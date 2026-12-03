@@ -30,9 +30,13 @@ export const defaultQuestionnaireLabels: QuestionnaireLabels = {
 export type QuestionnaireValues = Record<string, string | string[]>
 
 interface ItemConfig {
-  required?: boolean
-  when?: (values: QuestionnaireValues) => boolean
   el: HTMLFieldSetElement | null
+}
+
+/** What render needs from each item, kept in state so it never reads a ref. */
+interface ItemMeta {
+  applies: boolean
+  required: boolean
 }
 
 interface QuestionnaireContextValue {
@@ -44,7 +48,9 @@ interface QuestionnaireContextValue {
   total: number
   labels: QuestionnaireLabels
   items: React.RefObject<Map<string, ItemConfig>>
+  meta: Record<string, ItemMeta>
   register: (name: string) => () => void
+  report: (name: string, meta: ItemMeta) => void
   go: (index: number) => void
   skip: () => void
 }
@@ -123,6 +129,7 @@ function Questionnaire({
   const [ownIndex, setOwnIndex] = React.useState(defaultIndex)
   const [invalid, setInvalid] = React.useState<string | null>(null)
   const [names, setNames] = React.useState<string[]>([])
+  const [meta, setMeta] = React.useState<Record<string, ItemMeta>>({})
   const items = React.useRef(new Map<string, ItemConfig>())
   const focusNext = React.useRef(false)
 
@@ -144,8 +151,15 @@ function Questionnaire({
     }
   }, [])
 
-  // The items write their `when` to the ref on every render, so it is read fresh here.
-  const applicable = names.filter((n) => items.current.get(n)?.when?.(values) ?? true)
+  const report = React.useCallback((name: string, m: ItemMeta) => {
+    setMeta((prev) =>
+      prev[name]?.applies === m.applies && prev[name]?.required === m.required
+        ? prev
+        : { ...prev, [name]: m },
+    )
+  }, [])
+
+  const applicable = names.filter((n) => meta[n]?.applies ?? true)
   const total = applicable.length
   const current = Math.max(0, Math.min(indexProp ?? ownIndex, total - 1))
   const active = applicable[current]
@@ -177,7 +191,7 @@ function Questionnaire({
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!active) return
-    if (items.current.get(active)?.required && isEmpty(values[active])) {
+    if (meta[active]?.required && isEmpty(values[active])) {
       setInvalid(active)
       focusItem(items.current.get(active)?.el)
       return
@@ -223,7 +237,9 @@ function Questionnaire({
     total,
     labels,
     items,
+    meta,
     register,
+    report,
     go,
     skip,
   }
@@ -297,14 +313,20 @@ function QuestionnaireItem({
   children,
   ...props
 }: QuestionnaireItemProps) {
-  const { active, invalid, items, register } = useQuestionnaire()
+  const { values, active, invalid, items, register, report } = useQuestionnaire()
   const ref = React.useRef<HTMLFieldSetElement>(null)
   const id = React.useId()
+  // Worked out here, where `when` is fresh, and reported as booleans so the parent stays in sync.
+  const applies = when ? when(values) : true
 
   React.useLayoutEffect(() => {
-    items.current.set(name, { required, when, el: ref.current })
+    items.current.set(name, { el: ref.current })
   })
   React.useLayoutEffect(() => register(name), [name, register])
+  React.useLayoutEffect(
+    () => report(name, { applies, required: !!required }),
+    [name, applies, required, report],
+  )
 
   const isActive = active === name
   const item = React.useMemo<ItemContextValue>(
@@ -514,8 +536,8 @@ function QuestionnairePrevious({ children, onClick, ...props }: ActionProps) {
 
 /** Leaves an optional question empty and moves on. Not shown on required or last questions. */
 function QuestionnaireSkip({ children, onClick, ...props }: ActionProps) {
-  const { active, current, total, items, skip, labels } = useQuestionnaire()
-  if (!active || current >= total - 1 || items.current.get(active)?.required) return null
+  const { active, current, total, meta, skip, labels } = useQuestionnaire()
+  if (!active || current >= total - 1 || meta[active]?.required) return null
   return (
     <Button
       data-slot="questionnaire-skip"
