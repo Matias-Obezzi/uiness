@@ -1,0 +1,46 @@
+An input with icons, text, shortcuts or buttons inside its border.
+
+<ComponentPreview name="input-group-demo" />
+
+## Installation
+
+<Install name="input-group" />
+
+## Usage
+
+```tsx
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from '@/components/ui/input-group'
+
+<InputGroup>
+  <InputGroupInput placeholder="Search" aria-label="Search" />
+  <InputGroupAddon>
+    <SearchIcon />
+  </InputGroupAddon>
+  <InputGroupAddon align="inline-end">
+    <InputGroupButton>Go</InputGroupButton>
+  </InputGroupAddon>
+</InputGroup>
+```
+
+The group draws the border and the focus ring, so the field and its addons read as one control. Put the input first and the addons after it, then place each addon with `align`: `inline-start` and `inline-end` sit beside the text, `block-start` and `block-end` above or below it, for a toolbar under a textarea.
+
+A click on an addon focuses the input, so an icon or a prefix is part of the target. Buttons in an addon keep their own click. `aria-invalid` or `disabled` on the input styles the whole group.
+
+`InputGroupText` is muted text for prefixes and suffixes, `InputGroupButton` is a small ghost button, and `InputGroupTextarea` takes the place of the input for longer text and grows with it.
+
+## Props
+
+### InputGroupAddon
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `align` | `inline-start` | `inline-start`, `inline-end`, `block-start` or `block-end`. |
+
+### InputGroupButton
+
+Takes the props of [Button](/docs/components/button), with `variant="ghost"`, `size="sm"` and `type="button"` by default.

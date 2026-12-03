@@ -1,0 +1,67 @@
+The links at the top of a site, with panels that open under them. Moving from one trigger to the next slides the new panel in from that side, and the box around it resizes to fit.
+
+<ComponentPreview name="navigation-menu-demo" />
+
+## Installation
+
+<Install name="navigation-menu" />
+
+## Usage
+
+```tsx
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
+} from '@/components/ui/navigation-menu'
+
+<NavigationMenu>
+  <NavigationMenuList>
+    <NavigationMenuItem>
+      <NavigationMenuTrigger>Products</NavigationMenuTrigger>
+      <NavigationMenuContent>
+        <NavigationMenuLink href="/analytics">Analytics</NavigationMenuLink>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+    <NavigationMenuItem>
+      <NavigationMenuLink href="/pricing" className={navigationMenuTriggerStyle()}>
+        Pricing
+      </NavigationMenuLink>
+    </NavigationMenuItem>
+  </NavigationMenuList>
+</NavigationMenu>
+```
+
+An item holds either a trigger and its panel, or a single link. Give a top level link `navigationMenuTriggerStyle()` so it matches the triggers. Mark the current page with `active` on its link.
+
+With a router, pass its link through `asChild`:
+
+```tsx
+<NavigationMenuLink asChild>
+  <Link href="/docs">Docs</Link>
+</NavigationMenuLink>
+```
+
+By default every panel opens in one shared box, the viewport, that grows and shrinks between panels. Set `viewport={false}` to open each panel under its own trigger instead, which suits short lists. `NavigationMenuIndicator` adds a small arrow under the open trigger.
+
+People who ask for reduced motion get no slide, fade or resize: panels just appear.
+
+## Props
+
+| Component | Prop | Type | Default |
+| --- | --- | --- | --- |
+| `NavigationMenu` | `viewport` | `boolean` | `true` |
+| | `value` | `string` | |
+| | `onValueChange` | `(value: string) => void` | |
+| | `delayDuration` | `number` | `200` |
+| `NavigationMenuLink` | `active` | `boolean` | `false` |
+
+`delayDuration` is how long the pointer rests on a trigger before its panel opens.
+
+## Accessibility
+
+The menu is a `nav` landmark and each trigger is a button with `aria-expanded`. Tab moves through triggers and links. Enter or Space opens a panel, and Tab goes on into its links. Left and right arrows move between triggers. Esc closes the panel and puts focus back on its trigger. The active link gets `aria-current="page"`.

@@ -1,0 +1,25 @@
+A box that keeps its width-to-height ratio at any size, for images, videos and maps.
+
+<ComponentPreview name="aspect-ratio-demo" />
+
+## Installation
+
+<Install name="aspect-ratio" />
+
+## Usage
+
+```tsx
+import { AspectRatio } from '@/components/ui/aspect-ratio'
+
+<AspectRatio ratio={16 / 9}>
+  <img src="/photo.png" alt="" className="size-full object-cover" />
+</AspectRatio>
+```
+
+The box fills its parent's width and takes its height from `ratio`, using the CSS `aspect-ratio` property, so there is no script and nothing shifts while the image loads. Give the child `size-full` and `object-cover` to fill the box.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `ratio` | `1` | Width over height, `16 / 9` or `4 / 3`. |

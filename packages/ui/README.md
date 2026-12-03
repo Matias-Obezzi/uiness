@@ -60,6 +60,11 @@ Agents can use the registry through the MCP server at `https://uiness.vercel.app
 | `select`, `combobox` | Pick from a list; the combobox searches. |
 | `form` | Field wiring: ids, `aria-describedby`, `aria-invalid`, error messages. |
 | `radio-group`, `slider`, `toggle`, `toggle-group`, `input-otp` | The rest of the form controls. |
+| `native-select`, `input-group` | The browser's own select styled like the other fields, and an input with icons, text or buttons inside its border. |
+| `questionnaire` | A survey or onboarding flow, one question at a time: required checks, letter shortcuts, skips, conditional questions and progress. |
+| `aspect-ratio`, `item` | A box that keeps its shape on the CSS `aspect-ratio` property, and a row of media, text and actions. |
+| `liquid-glass` | A glass surface that frosts and bends what is behind it (bending in Chromium, frosted elsewhere), opaque under reduced transparency or more contrast. |
+| `menubar`, `navigation-menu` | Desktop style File, Edit, View menus, and site header links whose panels slide in a viewport that resizes to fit. |
 | `split-button`, `button-group`, `expanding-button-group`, `copy-button` | Buttons that do more: a main action with a menu, a joined row with a gliding highlight, icons that grow to show their label, a copy with instant confirmation. |
 | `hold-to-confirm`, `confirm-morph` | Confirmation without a dialog: press and hold, or "Are you sure?" in place with a spinner, a result and Undo. |
 | `segmented-control`, `theme-switch`, `kbd` | A sliding pick between a few views, a light and dark switch that sweeps the page with the View Transitions API, and platform aware key caps. |

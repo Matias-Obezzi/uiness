@@ -1,0 +1,39 @@
+A surface of liquid glass. What sits behind it is frosted, brightened and bent, under a thin tint of the theme and a bright rim.
+
+<ComponentPreview name="liquid-glass-demo" />
+
+## Installation
+
+<Install name="liquid-glass" />
+
+## Usage
+
+```tsx
+import { LiquidGlass } from '@/components/ui/liquid-glass'
+
+<LiquidGlass className="rounded-3xl p-5">
+  <h3>Now playing</h3>
+</LiquidGlass>
+```
+
+Put it over something with color and detail, like a photo or a gradient. Over a flat background, glass looks like a plain card. Set the shape with `className`: `rounded-full` for a pill, `rounded-3xl` for a card. With `asChild` the glass is your own element, a link or a `nav` for example.
+
+The tint is the theme background at 40%, so it turns dark in dark mode and text in `text-foreground` stays readable. Pass `tint` for a colored glass.
+
+## Browser support
+
+The bending is an SVG displacement filter inside `backdrop-filter`, and only Chromium browsers draw it: Chrome, Edge, Opera and Brave. Safari and Firefox get frosted glass with the same blur, tint and rim. The check runs in the browser, so the server and the first render show frosted glass, and the bending turns on right after. Each glass has its own filter, so many can share a page.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `blur` | `8` | How much it frosts what is behind it, in pixels. |
+| `refraction` | `24` | How far it bends what is behind it, in pixels. `0` turns the filter off. |
+| `tint` | the theme background at 40% | Any CSS color for the glass. |
+| `asChild` | `false` | Renders your child element as the glass instead of a div. |
+| `className` | | Sets the shape, size and layout, like any div. |
+
+## Accessibility
+
+The glass is decoration: it adds no role and leaves its children as they are. When the user turns on reduce transparency or increase contrast in their system settings, the glass becomes an opaque background in the theme color, so text keeps full contrast.
