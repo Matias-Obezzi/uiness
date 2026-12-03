@@ -1,0 +1,53 @@
+A row of media, text and actions, for settings, people, files and lists of links.
+
+<ComponentPreview name="item-demo" />
+
+## Installation
+
+<Install name="item" />
+
+## Usage
+
+```tsx
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemMedia,
+  ItemTitle,
+} from '@/components/ui/item'
+
+<Item variant="outline">
+  <ItemMedia variant="icon">
+    <BellIcon />
+  </ItemMedia>
+  <ItemContent>
+    <ItemTitle>Notifications</ItemTitle>
+    <ItemDescription>Email and push, for mentions only.</ItemDescription>
+  </ItemContent>
+  <ItemActions>
+    <Button size="sm">Edit</Button>
+  </ItemActions>
+</Item>
+```
+
+With `asChild` the whole row becomes the link or button you pass, with a hover and a focus ring. Media lines up with the title when there is a description below it.
+
+`ItemGroup` stacks items and `ItemSeparator` draws a line between them. For list semantics, render the group as a `<ul>` and each item as an `<li>` with `asChild`, and put the link inside.
+
+## Props
+
+### Item
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `variant` | `default` | `default`, `outline` or `muted`. |
+| `size` | `default` | `default` or `sm`. |
+| `asChild` | `false` | Render the child element, a link for example, as the item. |
+
+### ItemMedia
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `variant` | `default` | `default`, `icon` for an icon on a small tile, or `image` for a square crop. |

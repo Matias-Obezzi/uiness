@@ -444,6 +444,14 @@ export const zh = {
     morePages: '更多页',
     pageOf: (page: number, count: number) => `第 ${page} 页，共 ${count} 页`,
   },
+  questionnaire: {
+    previous: '上一题',
+    next: '下一题',
+    skip: '跳过',
+    submit: '提交',
+    required: '请回答此问题。',
+    progress: (current: number, total: number) => `第 ${current} 题，共 ${total} 题`,
+  },
   'password-field': {
     reveal: '显示密码',
     strength: '密码强度',

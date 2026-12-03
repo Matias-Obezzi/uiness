@@ -1,0 +1,125 @@
+A survey or onboarding flow that asks one question at a time. It checks required answers before moving on, skips questions that do not apply and hands you every answer at the end.
+
+<ComponentPreview name="questionnaire-demo" />
+
+## Installation
+
+<Install name="questionnaire" />
+
+## Usage
+
+```tsx
+import {
+  Questionnaire,
+  QuestionnaireActions,
+  QuestionnaireChoice,
+  QuestionnaireChoices,
+  QuestionnaireError,
+  QuestionnaireInput,
+  QuestionnaireItem,
+  QuestionnaireNext,
+  QuestionnairePrevious,
+  QuestionnaireProgress,
+  QuestionnaireSkip,
+  QuestionnaireSubmit,
+  QuestionnaireTitle,
+} from '@/components/ui/questionnaire'
+
+<Questionnaire onSubmit={(values) => save(values)}>
+  <QuestionnaireProgress />
+  <QuestionnaireItem name="role" required>
+    <QuestionnaireTitle>What best describes you?</QuestionnaireTitle>
+    <QuestionnaireChoices>
+      <QuestionnaireChoice value="design">Designer</QuestionnaireChoice>
+      <QuestionnaireChoice value="engineering">Engineer</QuestionnaireChoice>
+    </QuestionnaireChoices>
+    <QuestionnaireError />
+  </QuestionnaireItem>
+  <QuestionnaireItem name="team">
+    <QuestionnaireTitle>What is your team called?</QuestionnaireTitle>
+    <QuestionnaireInput />
+  </QuestionnaireItem>
+  <QuestionnaireActions>
+    <QuestionnairePrevious />
+    <QuestionnaireSkip />
+    <QuestionnaireNext />
+    <QuestionnaireSubmit />
+  </QuestionnaireActions>
+</Questionnaire>
+```
+
+Each `QuestionnaireItem` is one question. Only the current one is shown, the others are hidden and inert. Answers are kept by `name`: a string for a single choice or a text answer, an array of strings for a `multiple` item.
+
+Next checks a `required` question first. If it is empty, the question stays, its controls are marked invalid, `QuestionnaireError` shows the message and focus goes to the first control. Otherwise the next question shows and focus moves to its first control, or to its title when it has none. Enter in a text answer does the same as Next.
+
+Each choice shows a letter, A for the first. Pressing that letter picks it while focus is in the questionnaire and not in a text field.
+
+The buttons show only when they make sense. Previous is hidden on the first question, Skip on required and last questions, Next on the last one, and Submit everywhere else. Skip clears the answer and moves on.
+
+`onSubmit` gets the answers of the questions that apply, and only the ones that were answered.
+
+## Conditional questions
+
+<ComponentPreview name="questionnaire-conditional" />
+
+`when` gets the answers so far and returns whether the question applies. A question that does not apply is skipped, is not counted by the progress, and its answer is left out of `onSubmit`, even if it was answered before.
+
+```tsx
+<QuestionnaireItem name="problem" when={(values) => values.rating === 'bad'}>
+  <QuestionnaireTitle>What went wrong?</QuestionnaireTitle>
+  …
+</QuestionnaireItem>
+```
+
+## Props
+
+### Questionnaire
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `onSubmit` | | Called on the last question with the answers. |
+| `defaultValues` | `{}` | Answers to start with. |
+| `index` | | The current question, from 0, counting only the ones that apply. |
+| `defaultIndex` | `0` | The first question shown, when `index` is not set. |
+| `onIndexChange` | | Called with the new index on Next, Previous and Skip. |
+
+### QuestionnaireItem
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `name` | | The key of the answer. |
+| `required` | `false` | Next waits for an answer. |
+| `multiple` | `false` | Checkboxes instead of radios, and an array of answers. |
+| `when` | | Gets the answers, returns whether the question applies. |
+
+### QuestionnaireChoice
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `value` | | The answer it stands for. |
+| `disabled` | `false` | Can not be picked. |
+
+`QuestionnaireInput` takes the props of an input, except `name` and `value`. `QuestionnaireError` shows its children instead of the label when it has some.
+
+## Accessibility
+
+Each question is a `<fieldset>` named by its `<legend>`, the title. Choices are native radios, or checkboxes for `multiple`, inside the cards, so arrow keys and Space work as usual. The text answer is named by the title too, since a placeholder is not a name.
+
+An invalid question sets `aria-invalid` on its controls and points them at the message. Each choice carries its letter in `aria-keyshortcuts`. The progress is a named progressbar whose value reads "Question 2 of 5".
+
+The slide between questions is CSS only and turns off under reduced motion.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. `Questionnaire` takes them as `labels`. To set them for the whole app, put them under `'questionnaire'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers that go in the sentence.
+
+```ts
+export const defaultQuestionnaireLabels: QuestionnaireLabels = {
+  previous: 'Previous',
+  next: 'Next',
+  skip: 'Skip',
+  submit: 'Submit',
+  required: 'Please answer this question.',
+  progress: (current, total) => `Question ${current} of ${total}`,
+}
+```

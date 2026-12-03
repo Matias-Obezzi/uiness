@@ -458,6 +458,14 @@ export const fr = {
     morePages: 'Plus de pages',
     pageOf: (page: number, count: number) => `Page ${page} sur ${count}`,
   },
+  questionnaire: {
+    previous: 'Précédent',
+    next: 'Suivant',
+    skip: 'Passer',
+    submit: 'Envoyer',
+    required: 'Veuillez répondre à cette question.',
+    progress: (current: number, total: number) => `Question ${current} sur ${total}`,
+  },
   'password-field': {
     reveal: 'Afficher le mot de passe',
     strength: 'Robustesse du mot de passe',

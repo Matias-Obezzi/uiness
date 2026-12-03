@@ -1,0 +1,57 @@
+A row of menus that stays on screen, like File, Edit and View at the top of a desktop app. Each menu looks and works like a dropdown menu.
+
+<ComponentPreview name="menubar-demo" />
+
+## Installation
+
+<Install name="menubar" />
+
+## Usage
+
+```tsx
+import {
+  Menubar,
+  MenubarContent,
+  MenubarItem,
+  MenubarMenu,
+  MenubarSeparator,
+  MenubarShortcut,
+  MenubarTrigger,
+} from '@/components/ui/menubar'
+
+<Menubar>
+  <MenubarMenu>
+    <MenubarTrigger>File</MenubarTrigger>
+    <MenubarContent>
+      <MenubarItem>
+        New file <MenubarShortcut>⌘N</MenubarShortcut>
+      </MenubarItem>
+      <MenubarSeparator />
+      <MenubarItem variant="destructive">Delete</MenubarItem>
+    </MenubarContent>
+  </MenubarMenu>
+</Menubar>
+```
+
+Each `MenubarMenu` is one trigger and its menu. Inside a menu you have the same parts as the dropdown menu: `MenubarCheckboxItem`, `MenubarRadioGroup` and `MenubarRadioItem` for settings, `MenubarSub`, `MenubarSubTrigger` and `MenubarSubContent` for nested menus, `MenubarLabel` and `MenubarGroup` to name a section, and `MenubarShortcut` for the hint on the right. The shortcut is only a hint: bind the keys yourself.
+
+Control which menu is open with `value` and `onValueChange` on `Menubar`, where the value is the `value` of a `MenubarMenu`.
+
+## Props
+
+| Component | Prop | Type | Default |
+| --- | --- | --- | --- |
+| `Menubar` | `value` | `string` | |
+| | `onValueChange` | `(value: string) => void` | |
+| | `loop` | `boolean` | `true` |
+| `MenubarMenu` | `value` | `string` | |
+| `MenubarContent` | `align` | `start \| center \| end` | `start` |
+| `MenubarItem` | `variant` | `default \| destructive` | `default` |
+| | `inset` | `boolean` | `false` |
+| `MenubarLabel`, `MenubarSubTrigger` | `inset` | `boolean` | `false` |
+
+`inset` pads an item so its text lines up with checkbox and radio items.
+
+## Accessibility
+
+The bar is a `menubar` and each trigger is a menu item, so screen readers announce it as one control. Tab reaches the bar once. Left and right arrows move between triggers, and between open menus. Enter, Space or the down arrow opens a menu, up and down move through its items, and typing a letter jumps to the item that starts with it. Esc closes the menu and puts focus back on its trigger.

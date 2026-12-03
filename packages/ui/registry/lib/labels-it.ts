@@ -453,6 +453,14 @@ export const it = {
     morePages: 'Altre pagine',
     pageOf: (page: number, count: number) => `Pagina ${page} di ${count}`,
   },
+  questionnaire: {
+    previous: 'Indietro',
+    next: 'Avanti',
+    skip: 'Salta',
+    submit: 'Invia',
+    required: 'Rispondi a questa domanda.',
+    progress: (current: number, total: number) => `Domanda ${current} di ${total}`,
+  },
   'password-field': {
     reveal: 'Mostra la password',
     strength: 'Sicurezza della password',

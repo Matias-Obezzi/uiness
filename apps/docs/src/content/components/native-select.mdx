@@ -1,0 +1,28 @@
+The browser's own select, styled to sit next to the other fields.
+
+<ComponentPreview name="native-select-demo" />
+
+## Installation
+
+<Install name="native-select" />
+
+## Usage
+
+```tsx
+import { NativeSelect } from '@/components/ui/native-select'
+
+<NativeSelect name="country" defaultValue="ar">
+  <option value="ar">Argentina</option>
+  <option value="uy">Uruguay</option>
+</NativeSelect>
+```
+
+Use it when the list is plain text and the form matters more than the menu. On phones it opens the system picker, it fills in from autofill, and it posts with the form without extra code. For icons, search or custom rows in the list, use [Select](/docs/components/select) or [Combobox](/docs/components/combobox).
+
+Children are ordinary `<option>` and `<optgroup>` elements. Every prop goes to the `<select>`, so `value`, `onChange`, `disabled` and `aria-invalid` work as usual. Name it with a `<Label htmlFor>` or `aria-label`.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `size` | `default` | `default` or `sm`. On touch screens the default size grows to 44px. |
