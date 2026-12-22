@@ -35,3 +35,47 @@ import { Footer01 } from '@/components/footer-01'
 | `watermark` | The brand name set huge and faded above the bottom bar. Default `true`. |
 | `copyright` | The line in the bottom bar. Default `© <year> <legalName or name>`. |
 | `legal` | `{ label, href }` for the links in the bottom bar. |
+
+## Footer 02
+
+A reveal footer. It sits still underneath the page, and the content scrolls up off it like a curtain, uncovering a wordmark that fills the width, with a gradient and a fine grain. Its letters rise in as it is uncovered. Above it sit a newsletter signup, columns of links, social icons and a button back to the top.
+
+<BlockPreview name="footer-02" />
+
+<Install name="footer-02" />
+
+```tsx
+import { Footer02 } from '@/components/footer-02'
+
+<body>
+  <main className="relative z-10 bg-background">{/* the page */}</main>
+  <Footer02
+    brand={{ name: 'Harbor', legalName: 'Harbor Labs, Inc.' }}
+    columns={[{ title: 'Product', links: [{ label: 'Pricing', href: '/pricing' }] }]}
+    onSubscribe={async (email) => {
+      await fetch('/api/subscribe', { method: 'POST', body: JSON.stringify({ email }) })
+    }}
+  />
+</body>
+```
+
+The reveal is plain CSS: the footer is sticky to the bottom of the screen and sits under what comes before it. For it to work:
+
+- Make it the last child of the element that holds the whole page, like `body` or your layout's wrapper.
+- Give the content before it `relative z-10` and a background, so it covers the footer until it scrolls past.
+- Keep the footer shorter than the screen. The wordmark is capped at 40% of the screen height for this.
+- No ancestor may set `overflow: hidden`, which stops sticky elements from sticking. In the preview above it is an ordinary footer for that reason.
+
+| Prop | Description |
+| --- | --- |
+| `brand` | `{ name, legalName? }` for the wordmark and the copyright. Default `Harbor`. |
+| `columns` | `{ title, links }` for each column of links. Two to four read best. |
+| `newsletter` | `{ title, label?, placeholder?, button?, success?, error? }` for the signup. `null` hides it. |
+| `onSubscribe` | Called with the email. Return a promise to show a pending state, throw to show the error. |
+| `socials` | `{ label, href, icon }` for the icon links. `label` is the accessible name. |
+| `copyright` | The line in the bottom bar. Default `© <year> <legalName or name>`. |
+| `backToTop` | Text of the button that scrolls back up and moves keyboard focus to the top of the page. `null` hides it. |
+
+### Accessibility
+
+The wordmark is decoration and hidden from screen readers; the brand name is in the copyright line. Back to top scrolls smoothly, or jumps with reduced motion, and the next Tab starts from the top of the page. With reduced motion the letters are simply there.

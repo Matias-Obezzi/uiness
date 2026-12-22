@@ -1,0 +1,42 @@
+Light pouring in from above: soft beams fan out from a source, sway slowly and fade with distance, with dust floating in them.
+
+<ComponentPreview name="light-rays-demo" />
+
+## Installation
+
+<Install name="light-rays" />
+
+## Usage
+
+```tsx
+import { LightRays } from '@/components/ui/light-rays'
+
+<section className="relative isolate overflow-hidden bg-neutral-950">
+  <LightRays origin="top-left" color="oklch(0.95 0.06 90)" />
+  <div className="relative">...</div>
+</section>
+```
+
+It is absolutely positioned, so the parent needs `relative`, and the content needs `relative` too to sit on top. Light shows best on a dark background.
+
+## Origins
+
+- `top`: just above the middle of the top edge, shining down.
+- `top-left` and `top-right`: just outside a top corner, shining across.
+- `pointer`: above the top edge, sliding softly toward the pointer as it moves over the parent, and back to the middle when it leaves.
+
+## Performance
+
+The beams are two CSS conic gradients and the dust is a few small dots. They move only by rotation, translation and opacity, which the browser hands to the GPU, so nothing is painted again while it plays. No canvas, no loop in JavaScript. The animations pause while it is off screen. Use `dust={0}` on the slowest devices.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `origin` | `'top'` | `'top'`, `'top-left'`, `'top-right'` or `'pointer'`. |
+| `color` | the primary color | Any CSS color for the beams and the dust. |
+| `dust` | `24` | How many motes float in the beams. `0` for none. |
+
+## Accessibility
+
+It is decoration: hidden from screen readers and it takes no pointer events. With `prefers-reduced-motion` the beams and the dust hold still, and the `pointer` origin jumps to the pointer instead of gliding.

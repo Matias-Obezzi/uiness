@@ -1,0 +1,36 @@
+An image that sharpens from big pixels in steps when it comes into view, or while the pointer is over it. Each step halves the pixel size.
+
+<ComponentPreview name="pixel-image-demo" />
+
+## Installation
+
+<Install name="pixel-image" />
+
+## Usage
+
+```tsx
+import { PixelImage } from '@/components/ui/pixel-image'
+
+<PixelImage src="/cover.jpg" alt="The album cover" className="aspect-square w-64" />
+```
+
+A real `img` sits underneath with its alt text, and the pixels are a canvas laid over it. The page without JavaScript, search engines and screen readers all get the plain image. It covers the box, like `object-fit: cover`.
+
+With `trigger="hover"` it stays pixelated until the pointer is over it, and pixelates back when the pointer leaves. With the default `'view'` trigger, `pixelateOnHover` turns it back into pixels under the pointer.
+
+The canvas only scales the image, it never reads its pixels, so images from any origin work.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `src` | | The image. |
+| `alt` | | What the picture shows, for screen readers. |
+| `trigger` | `'view'` | Sharpen once in view, or while hovered: `'view'` or `'hover'`. |
+| `pixelateOnHover` | `false` | With the `'view'` trigger, the pointer turns it back into big pixels. |
+| `steps` | `6` | Steps from the biggest pixels to sharp. The biggest step is 4 pixels across. |
+| `duration` | `1000` | Milliseconds from the biggest pixels to sharp. |
+
+## Accessibility
+
+The `img` keeps its alt text, and the canvas is hidden from screen readers. With reduced motion the image is always sharp. A server-rendered image already on screen when the page loads is not pixelated again.

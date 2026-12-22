@@ -28,3 +28,30 @@ import { Logos01 } from '@/components/logos-01'
 | `title` | The line above the logos. |
 | `logos` | `{ name, icon?, className? }[]`. `className` styles the wordmark, to give each one its own type. |
 | `duration` | Seconds for one full loop. Default 40. |
+
+## Logos 02
+
+A caption over a wall of logos in a hairline grid. Every so often one cell crossfades to a logo that is not on the wall yet, in a scattered order, never all at once, and the grid lines glow near the pointer. The swapping pauses off screen and stops with reduced motion. Screen readers get the full list once, without the churn.
+
+<BlockPreview name="logos-02" />
+
+<Install name="logos-02" />
+
+```tsx
+import { Logos02 } from '@/components/logos-02'
+
+<Logos02
+  title="Trusted by 4,000+ teams"
+  logos={[
+    { name: 'Northwind', mark: 'N', className: 'font-semibold tracking-tight' },
+    { name: 'lumen', className: 'font-serif italic' },
+    { name: 'HEXA', mark: 'Hx', className: 'font-black tracking-widest' },
+    // …more than eight, so the cells have something to swap to
+  ]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title` | The caption above the wall. |
+| `logos` | `{ name, mark?, className? }[]`. `mark` is one or two letters in a badge before the name. `className` styles the wordmark. The wall has eight cells: with more logos they swap, with eight or fewer they stand still. |

@@ -29,3 +29,36 @@ import { Cta01 } from '@/components/cta-01'
 | `description` | The line under the headline. |
 | `primaryAction`, `secondaryAction` | `{ label, href }` for the two buttons. `null` hides one. |
 | `note` | A short line under the buttons. `null` hides it. |
+
+## Call to Action 02
+
+An oversized gradient headline whose letters catch a sweeping beam of light, sparkles drifting behind, an email field and button on one line that turn into a check with a small burst of confetti, and a row of trust marks.
+
+<BlockPreview name="cta-02" />
+
+<Install name="cta-02" />
+
+```tsx
+import { Cta02 } from '@/components/cta-02'
+
+<Cta02
+  title="Your inbox, finally calm"
+  onSubmit={async (email) => {
+    const res = await fetch('/api/waitlist', { method: 'POST', body: JSON.stringify({ email }) })
+    if (!res.ok) throw new Error('That did not go through. Try again.')
+  }}
+  badges={[{ label: 'No credit card' }, { label: 'Cancel any time' }]}
+/>
+```
+
+The address is checked before `onSubmit` runs. While its promise is pending the button shows a spinner; when it throws, its message shows under the field. With reduced motion the beam, the sparkles and the confetti stay still.
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow` | The small line above the headline. `null` hides it. |
+| `title` | The headline. |
+| `description` | The line under the headline. `null` hides it. |
+| `onSubmit` | Called with the trimmed address. Return a promise to show the pending state; throw to show an error. |
+| `note` | A short line under the form. `null` hides it. |
+| `badges` | `{ icon?, label }[]`, the trust marks at the bottom. An empty list hides the row. |
+| `labels` | `email`, `placeholder`, `submit`, `pending`, `invalid`, `error`, `success` (with `{email}`). Give only the ones you change. |

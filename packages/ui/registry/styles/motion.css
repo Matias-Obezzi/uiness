@@ -334,6 +334,36 @@
   }
 }
 
+@keyframes hero-06-title {
+  to {
+    opacity: 0;
+    transform: translateY(-10svh) scale(0.96);
+    pointer-events: none;
+  }
+}
+
+@keyframes hero-06-screenshot {
+  from {
+    transform: perspective(1600px) translateY(24svh) rotateX(58deg) scale(0.82);
+  }
+}
+
+@keyframes hero-06-caption {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+@keyframes zoom-parallax {
+  from {
+    scale: 1;
+  }
+  to {
+    scale: var(--zoom-parallax-scale);
+  }
+}
+
 /* Theme Switch draws its own reveal over the page, so the browser's cross fade is switched off
  * while one of its view transitions runs, and only then. Color transitions are held too: the
  * new theme is a live picture, and buttons still fading from the old colors would show in it. */

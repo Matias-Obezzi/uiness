@@ -485,11 +485,17 @@ export const es = {
     hint: 'Mantén presionado para confirmar.',
     confirmed: 'Confirmado',
   },
+  'horizontal-scroll': {
+    region: 'Paneles',
+  },
   'image-cropper': {
     area: 'Área de recorte',
     hint: 'Las flechas la mueven; Mayús con las flechas cambia su tamaño.',
     zoom: 'Zoom',
     size: (width: number, height: number) => `${width} por ${height} píxeles`,
+  },
+  'infinite-grid': {
+    region: 'Cuadrícula de imágenes',
   },
   'inline-edit': {
     placeholder: 'Vacío',
@@ -761,6 +767,11 @@ export const es = {
     clear: 'Borrar',
     replay: 'Reproducir',
     placeholder: 'Firma aquí',
+  },
+  'social-proof': {
+    region: 'Actividad reciente',
+    close: 'Ocultar actividad reciente',
+    who: (name: string, location?: string) => (location ? `${name} de ${location}` : name),
   },
   sortable: {
     item: 'elemento ordenable',

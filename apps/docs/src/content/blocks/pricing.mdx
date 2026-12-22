@@ -47,3 +47,51 @@ import { Pricing01 } from '@/components/pricing-01'
 | `defaultBilling` | `monthly` or `yearly`, the period shown first. |
 | `labels` | The words around the prices: `monthly`, `yearly`, `save`, `period`, `billedMonthly`, `billedYearly` (with `{total}`), `free`, `popular`. Give only the ones you change. |
 | `note` | A line under the plans. `null` hides it. |
+
+## Pricing 02
+
+Usage-based pricing on glass cards. A slider sets the usage, every plan works out its own price and rolls to it, the plan that fits lights up by itself, and yearly billing shows what it saves.
+
+<BlockPreview name="pricing-02" />
+
+<Install name="pricing-02" />
+
+```tsx
+import { Pricing02 } from '@/components/pricing-02'
+
+<Pricing02
+  title="Pay per seat"
+  usage={{ label: 'Seats', steps: [5, 10, 25, 50, 100], defaultValue: 10 }}
+  plans={[
+    {
+      name: 'Team',
+      price: (seats, billing) => seats * (billing === 'yearly' ? 8 : 10),
+      limit: 25,
+      features: ['Shared projects', 'Email support'],
+      cta: { label: 'Start free trial', href: '/signup?plan=team' },
+      recommended: true,
+    },
+    {
+      name: 'Business',
+      price: (seats, billing) => 99 + seats * (billing === 'yearly' ? 6 : 7),
+      features: ['SSO', 'Audit log', 'Priority support'],
+      cta: { label: 'Talk to sales', href: '/sales' },
+    },
+  ]}
+/>
+```
+
+The fitting plan is the first one whose `limit` covers the chosen usage, so list plans from smallest to largest. Plans past their limit fade back. A screen reader hears the fitting plan and its price each time the usage or billing changes.
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow` | The small line above the heading. `null` hides it. |
+| `title` | The heading. |
+| `description` | The lead under the heading. `null` hides it. |
+| `plans` | `{ name, description?, price(usage, billing), limit?, features, cta: { label, href }, recommended? }[]`. `price` returns the price per month; with `yearly` it is the monthly price when paid for a year. |
+| `usage` | `{ label, steps, defaultValue? }`. The slider stops at each step; `label` names it. |
+| `currency` | ISO 4217 code for the prices. Default `USD`. |
+| `locale` | Locale for the numbers. Default `en-US`. |
+| `defaultBilling` | `monthly` or `yearly`, the period shown first. |
+| `labels` | `monthly`, `yearly`, `save` (with `{percent}`), `period`, `billedMonthly`, `billedYearly` (with `{total}`), `saving` (with `{amount}`), `free`, `limit` (with `{limit}`), `recommended`, `fit`, `status` (with `{plan}` and `{price}`). Give only the ones you change. |
+| `note` | A line under the plans. `null` hides it. |

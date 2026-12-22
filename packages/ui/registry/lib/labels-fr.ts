@@ -490,11 +490,17 @@ export const fr = {
     hint: 'Maintenez appuyé pour confirmer.',
     confirmed: 'Confirmé',
   },
+  'horizontal-scroll': {
+    region: 'Panneaux',
+  },
   'image-cropper': {
     area: 'Zone de recadrage',
     hint: 'Les flèches la déplacent ; Maj avec les flèches la redimensionne.',
     zoom: 'Zoom',
     size: (width: number, height: number) => `${width} sur ${height} pixels`,
+  },
+  'infinite-grid': {
+    region: 'Grille d’images',
   },
   'inline-edit': {
     placeholder: 'Vide',
@@ -768,6 +774,12 @@ export const fr = {
     clear: 'Effacer',
     replay: 'Rejouer',
     placeholder: 'Signez ici',
+  },
+  'social-proof': {
+    region: 'Activité récente',
+    close: 'Masquer l’activité récente',
+    who: (name: string, location?: string) =>
+      location ? `${name} ${/^[aeiouyàâéèêîôh]/i.test(location) ? 'd’' : 'de '}${location}` : name,
   },
   sortable: {
     item: 'élément triable',

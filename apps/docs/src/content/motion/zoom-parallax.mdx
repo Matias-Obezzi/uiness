@@ -1,0 +1,32 @@
+A collage that zooms as you scroll through it: the middle image grows to fill the screen while the ones around it grow faster and fly out past the edges.
+
+<ComponentPreview name="zoom-parallax-demo" />
+
+## Installation
+
+<Install name="zoom-parallax" extra="No packages: where CSS cannot drive it, a small scroll listener in the use-scroll-driver hook does." />
+
+## Usage
+
+```tsx
+import { ZoomParallax } from '@/components/ui/zoom-parallax'
+
+<ZoomParallax
+  images={['/hero.jpg', '/a.jpg', '/b.jpg', '/c.jpg', '/d.jpg', '/e.jpg', '/f.jpg']}
+  className="h-[250vh]"
+/>
+```
+
+The section sticks to the top of the viewport while you scroll through its height, so its height sets how long the zoom lasts: three viewports by default. The first image sits in the middle at a quarter of the screen and grows four times, to fill it exactly. Up to six more sit around it and grow five to nine times, so the further out one sits, the faster it leaves. Pass fewer images and the outer spots stay empty.
+
+By default (`driver="auto"`) it runs on CSS scroll-driven animations: the section declares a view timeline and every layer scales over its `contain` range, with no JavaScript while you scroll. Where the browser has none, or an `overflow: hidden` ancestor would freeze the timeline, the use-scroll-driver listener writes the progress to one CSS variable instead. `driver="css"` and `driver="js"` force one or the other.
+
+The images are decorative, with empty `alt` text. Put the words that matter in the page around it. With reduced motion the collage sits still and the section is one screen tall.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `images` | | Up to seven image sources. The first is the middle one. |
+| `driver` | `'auto'` | `auto`, `css` or `js`. |
+| `imageClassName` | | Classes for every image. |

@@ -112,13 +112,13 @@ export function BlockPreview({ name, theme }: BlockPreviewProps) {
         )}
       </div>
       {tab === 'preview' ? (
-        <div className="mt-3 overflow-hidden rounded-xl border bg-muted/30">
+        <div className="mt-3 overflow-clip rounded-xl border bg-muted/30">
           {preset && <style>{presetCss(preset)}</style>}
           <div
             {...themeScope}
             data-preset={preset?.name}
             className={cn(
-              'mx-auto overflow-hidden bg-background transition-[max-width] duration-(--duration-slow,300ms) ease-(--easing-emphasized,ease-out)',
+              'mx-auto overflow-clip bg-background transition-[max-width] duration-(--duration-slow,300ms) ease-(--easing-emphasized,ease-out)',
               width !== 'desktop' && 'border-x',
             )}
             style={{ maxWidth: widths.find((w) => w.id === width)?.width }}

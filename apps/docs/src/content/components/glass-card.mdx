@@ -1,0 +1,47 @@
+A frosted glass card done right: blur and saturation behind it, grain so the blur does not band, a hairline rim, a highlight that follows the pointer, and an inner shadow for depth.
+
+<ComponentPreview name="glass-card-demo" />
+
+## Installation
+
+<Install name="glass-card" />
+
+## Usage
+
+```tsx
+import { GlassCard } from '@/components/ui/glass-card'
+
+<GlassCard className="p-6">
+  <p>Total balance</p>
+  <p className="font-semibold text-3xl">$12,480.00</p>
+</GlassCard>
+```
+
+Put it over something with color, like a photo or a [mesh gradient](/motion/mesh-gradient). Over a flat background, glass looks like a plain card. Set padding, size and shape with `className`.
+
+## Depth
+
+`depth` goes from `1` to `3`. Each step up blurs more, tints thicker and casts a deeper shadow, so cards stacked on top of each other read as layers. Stack them as siblings, placed over each other. A glass card inside another only blurs the card it sits in, not the page behind it.
+
+## Text contrast
+
+The tint is the theme background at 65% or more: 65%, 72% and 80% for the three depths. That is the least that keeps `text-foreground` at a contrast of at least 4.5:1 even with pure black or pure white behind the glass, in light and dark themes, with the highlight on top. Use `text-foreground` for body text. Muted colors like `text-muted-foreground` are not guaranteed to reach 4.5:1 on glass.
+
+## Fallbacks
+
+The card turns into a solid theme background, with no blur and no highlight, when:
+
+- the user turns on reduce transparency in their system settings,
+- the user turns on increase contrast,
+- the browser does not support `backdrop-filter`.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `depth` | `1` | `1`, `2` or `3`. Higher layers frost more and float higher. |
+| `className` | | Sets padding, size, shape and layout, like any div. |
+
+## Accessibility
+
+The glass is decoration: it adds no role and leaves its children as they are. The grain layer is hidden from screen readers. Text keeps the contrast above, and the solid fallbacks give full contrast to anyone who asks the system for it.
