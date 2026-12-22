@@ -63,6 +63,23 @@ export const en = {
       `Ends in ${[days > 0 && plural(days, 'day', 'days'), hours > 0 && plural(hours, 'hour', 'hours'), plural(minutes, 'minute', 'minutes')].filter(Boolean).join(' ')}`,
     days: (days: number) => `${days}d`,
   },
+  'area-chart': {
+    areaChart: (summary: string) => `Area chart of ${summary}`,
+  },
+  attachments: {
+    attachments: 'Attachments',
+    remove: (name: string) => `Remove ${name}`,
+    retry: (name: string) => `Retry ${name}`,
+    uploading: (name: string) => `Uploading ${name}`,
+  },
+  'audio-player': {
+    player: 'Audio player',
+    play: 'Play',
+    pause: 'Pause',
+    seek: 'Seek',
+    speed: (rate: number) => `Playback speed ${rate}×`,
+    progress: (current: string, total: string) => `${current} of ${total}`,
+  },
   'avatar-group': {
     group: (names: string[], more: number) =>
       more > 0
@@ -88,6 +105,25 @@ export const en = {
   calendar: {
     previousMonth: 'Previous month',
     nextMonth: 'Next month',
+  },
+  'candlestick-chart': {
+    open: 'Open',
+    high: 'High',
+    low: 'Low',
+    close: 'Close',
+    volume: 'Volume',
+    summary: (candles: number, from: string, to: string, first: string, last: string) =>
+      `Candlestick chart of ${candles} ${candles === 1 ? 'candle' : 'candles'} from ${from} to ${to}, opening at ${first} and closing at ${last}`,
+    candle: (
+      date: string,
+      open: string,
+      high: string,
+      low: string,
+      close: string,
+      up: boolean,
+      volume?: string,
+    ) =>
+      `${date}: ${up ? 'up' : 'down'}, open ${open}, high ${high}, low ${low}, close ${close}${volume ? `, volume ${volume}` : ''}`,
   },
   'card-stack': {
     region: 'Cards',
@@ -237,6 +273,12 @@ export const en = {
     copied: 'Copied',
     failed: 'Copy failed',
   },
+  'cover-flow': {
+    region: 'Cover flow',
+    carousel: 'carousel',
+    slide: 'slide',
+    position: (index: number, count: number) => `${index} of ${count}`,
+  },
   'credit-card': {
     summary: (brand: string, last4: string) =>
       last4 ? `${brand} card ending in ${last4}` : `${brand} card`,
@@ -254,6 +296,37 @@ export const en = {
     invalidExpiry: 'Use the MM/YY on the card',
     expired: 'This card has expired',
     invalidCvc: (digits: number) => `Enter the ${digits}-digit code`,
+  },
+  'cron-input': {
+    frequency: 'Frequency',
+    minutely: 'Every minute',
+    hourly: 'Every hour',
+    daily: 'Every day',
+    weekly: 'Every week',
+    monthly: 'Every month',
+    custom: 'Custom',
+    minute: 'Minute',
+    time: 'Time',
+    weekdays: 'Days of the week',
+    dayOfMonth: 'Day of the month',
+    expression: 'Cron expression',
+    invalid: 'Five fields: minute, hour, day of month, month and day of week.',
+    nextRuns: 'Next runs',
+    never: 'It never runs.',
+    everyMinute: 'every minute',
+    everyHourAt: (minute: number) => `Every hour at minute ${minute}`,
+    everyDayAt: (time: string) => `Every day at ${time}`,
+    everyWeekAt: (days: string, time: string) => `Every ${days} at ${time}`,
+    everyMonthAt: (day: number, time: string) => `Every month on day ${day} at ${time}`,
+    everyNMinutes: (n: number) => `every ${n} minutes`,
+    atMinutes: (minutes: string) => `at minute ${minutes}`,
+    everyNHours: (n: number) => `every ${n} hours`,
+    duringHours: (hours: string) => `during hours ${hours}`,
+    atTimes: (times: string) => `at ${times}`,
+    everyNDays: (n: number) => `every ${n} days`,
+    onDays: (days: string) => `on day ${days} of the month`,
+    onWeekdays: (days: string) => `on ${days}`,
+    inMonths: (months: string) => `in ${months}`,
   },
   'data-table': {
     search: 'Search…',
@@ -330,6 +403,40 @@ export const en = {
   'dotted-map': {
     map: 'World map',
   },
+  'emoji-picker': {
+    search: 'Search emoji',
+    categories: 'Emoji categories',
+    results: 'Search results',
+    noResults: 'No emoji found',
+    recent: 'Recently used',
+    smileys: 'Smileys',
+    people: 'People',
+    nature: 'Animals and nature',
+    food: 'Food and drink',
+    travel: 'Travel and places',
+    activities: 'Activities',
+    objects: 'Objects',
+    symbols: 'Symbols',
+    flags: 'Flags',
+    skinTone: 'Skin tone',
+    toneDefault: 'Default',
+    toneLight: 'Light',
+    toneMediumLight: 'Medium light',
+    toneMedium: 'Medium',
+    toneMediumDark: 'Medium dark',
+    toneDark: 'Dark',
+  },
+  'event-calendar': {
+    today: 'Today',
+    month: 'Month',
+    week: 'Week',
+    view: 'View',
+    previousMonth: 'Previous month',
+    nextMonth: 'Next month',
+    previousWeek: 'Previous week',
+    nextWeek: 'Next week',
+    more: (count: number) => `+${count} more`,
+  },
   'expandable-card': {
     close: 'Close',
   },
@@ -346,6 +453,14 @@ export const en = {
     next: 'Next image',
     show: (index: number) => `Show image ${index}`,
   },
+  'gantt-chart': {
+    chart: 'Schedule',
+    task: 'Task',
+    start: 'Start',
+    end: 'End',
+    progress: 'Progress',
+    dependsOn: 'Depends on',
+  },
   'generation-placeholder': {
     generating: 'Generating…',
   },
@@ -360,6 +475,12 @@ export const en = {
   'hold-to-confirm': {
     hint: 'Press and hold to confirm.',
     confirmed: 'Confirmed',
+  },
+  'image-cropper': {
+    area: 'Crop area',
+    hint: 'Arrow keys move it, Shift and the arrow keys resize it.',
+    zoom: 'Zoom',
+    size: (width: number, height: number) => `${width} by ${height} pixels`,
   },
   'inline-edit': {
     placeholder: 'Empty',
@@ -455,6 +576,13 @@ export const en = {
     more: 'More',
     morePages: 'More pages',
   },
+  'node-graph': {
+    graph: 'Flow diagram',
+    node: 'node',
+    input: (port: string, node: string) => `Input ${port} of ${node}`,
+    output: (port: string, node: string) => `Output ${port} of ${node}`,
+    edge: (source: string, target: string) => `Connection from ${source} to ${target}`,
+  },
   'notification-center': {
     title: 'Notifications',
     unread: (label: string, count: number) => `${label}, ${count} unread`,
@@ -538,6 +666,17 @@ export const en = {
   rating: {
     value: (value: number, max: number) => `${value} of ${max} stars`,
   },
+  'reaction-bar': {
+    reactions: 'Reactions',
+    addReaction: 'Add reaction',
+    you: 'You',
+    reactedBy: (names: string, emoji: string) => `${names} reacted with ${emoji}`,
+  },
+  reasoning: {
+    thinking: 'Thinking…',
+    thoughtFor: (seconds: number) => `Thought for ${seconds}s`,
+    thought: 'Thought',
+  },
   'reorderable-grid': {
     tile: 'grid item',
     ...drag,
@@ -576,6 +715,12 @@ export const en = {
   'sankey-chart': {
     summary: (nodes: string[]) => `Sankey chart of the flows between ${nodes.join(', ')}`,
     link: (source: string, target: string, value: string) => `${source} to ${target}: ${value}`,
+  },
+  'scatter-chart': {
+    points: 'Points',
+    summary: (series: string[], points: number) =>
+      `Scatter chart of ${series.join(', ')}, ${points} ${points === 1 ? 'point' : 'points'}`,
+    trend: (series: string, slope: string) => `${series} trend slope ${slope}`,
   },
   'scratch-reveal': {
     hint: 'Scratch to reveal',
@@ -696,6 +841,9 @@ export const en = {
     stop: 'Stop',
     tools: 'Tools',
     commands: 'Commands',
+  },
+  'virtual-list': {
+    loading: 'Loading more…',
   },
   'voice-input': {
     record: 'Record a voice message',
@@ -1121,5 +1269,13 @@ export const en = {
     listening: 'Voice assistant, listening',
     thinking: 'Voice assistant, thinking',
     speaking: 'Voice assistant, speaking',
+  },
+  'zoom-pan': {
+    canvas: 'Canvas',
+    controls: 'Zoom controls',
+    zoomIn: 'Zoom in',
+    zoomOut: 'Zoom out',
+    fit: 'Fit to view',
+    reset: 'Reset zoom',
   },
 } satisfies LabelsPack

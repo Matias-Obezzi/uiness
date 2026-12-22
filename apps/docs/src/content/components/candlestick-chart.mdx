@@ -1,0 +1,64 @@
+Open, high, low and close per period as candles, green when the price rose and red when it fell, with volume bars along the bottom. A readout above the chart shows the four prices of the candle under the pointer, or of the last one. It is a ready-made [Chart](/docs/components/chart) on recharts, which has no candlestick of its own: each candle is a custom shape on a bar from low to high.
+
+<ComponentPreview name="candlestick-chart-demo" align="start" />
+
+## Installation
+
+<Install name="candlestick-chart" extra="Brings the chart item and recharts along. Rising candles use --chart-2, falling ones --destructive." />
+
+## Usage
+
+```tsx
+import { CandlestickChart } from '@/components/ui/candlestick-chart'
+
+const data = [
+  { date: '2026-09-01', open: 100.2, high: 103.1, low: 99.4, close: 102.8, volume: 52000 },
+  { date: '2026-09-02', open: 102.8, high: 104.0, low: 100.9, close: 101.3, volume: 61000 },
+  // ...
+]
+
+<CandlestickChart data={data} x="date" yFormat={(v) => `$${v.toFixed(2)}`} />
+```
+
+Each row is one period with `open`, `high`, `low` and `close`. The thin wick runs from low to high and the body from open to close. A row missing any of the four prices leaves its slot empty. With a `volume` in the rows, faint bars in the candle colors fill the bottom quarter on their own scale; `showVolume={false}` leaves them out.
+
+## Reading values
+
+Hover anywhere over the chart for the nearest candle: a band marks it and the readout switches from the last candle to that one. The chart takes focus too, and the left and right arrow keys move through the candles.
+
+## Accessibility
+
+The chart is a figure whose label gives the number of candles, the date range and the first and last price. Every candle is an image with its own text: the date, up or down, the four prices and the volume. Up and down are told apart by the words as well as the color. With reduced motion the candles appear without growing in.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `data` | | One row per period, with `open`, `high`, `low`, `close` and optionally `volume`. |
+| `x` | | Key of the period in each row. Dates, ISO date strings, strings or numbers. |
+| `showVolume` | when rows have `volume` | Volume bars along the bottom. |
+| `height` | `280` | Height of the chart, readout excluded. |
+| `xFormat` | short date | Formats periods on the axis and in the readout. |
+| `yFormat` | compact number | Formats prices on the axis and in the readout. |
+| `locale` | browser | Locale of the default formats. |
+| `showGrid` | `true` | Horizontal gridlines. |
+| `empty` | `"No data"` | Shown when no row is a whole candle. |
+| `aria-label` | generated | Replaces the generated summary. |
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'candlestick-chart'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers and names that go in the sentence.
+
+```ts
+const defaultCandlestickChartLabels: CandlestickChartLabels = {
+  open: 'Open',
+  high: 'High',
+  low: 'Low',
+  close: 'Close',
+  volume: 'Volume',
+  summary: (candles, from, to, first, last) =>
+    `Candlestick chart of ${candles} ${candles === 1 ? 'candle' : 'candles'} from ${from} to ${to}, opening at ${first} and closing at ${last}`,
+  candle: (date, open, high, low, close, up, volume) =>
+    `${date}: ${up ? 'up' : 'down'}, open ${open}, high ${high}, low ${low}, close ${close}${volume ? `, volume ${volume}` : ''}`,
+}
+```

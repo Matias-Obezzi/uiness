@@ -1,0 +1,43 @@
+Text that runs along an SVG path: a circle, a wave, an arc or any path you draw. It can sit still, loop along the path, or move with the scroll.
+
+<ComponentPreview name="text-path-demo" />
+
+## Installation
+
+<Install name="text-path" />
+
+## Usage
+
+```tsx
+import { TextPath } from '@/components/ui/text-path'
+
+<TextPath mode="loop" className="w-48 text-[15px] uppercase">
+  Made with care • Shipped with love •
+</TextPath>
+
+<TextPath path="wave" mode="scroll">Ride the wave</TextPath>
+
+<TextPath path="M10 80 C 40 10, 160 10, 190 80" viewBox="0 0 200 100">
+  Your own curve
+</TextPath>
+```
+
+`path` takes `circle`, `wave` or `arc`, or path data of your own. Each preset brings its view box; with your own path, pass `viewBox` too. Sizes are in view box units, so `text-[15px]` on a 200 wide circle drawn 192px wide comes out a little smaller than 15px. The text is filled with the current color.
+
+- **Static**: the text sits centered on the path. On the circle that is along the top, upright.
+- **Loop**: the text runs along the path for ever. A second copy follows a lap behind, so it wraps round with no gap. Keep the text shorter than the path, or the copies overlap.
+- **Scroll**: the text moves one lap along the path while the SVG crosses the viewport, from entering at the bottom to leaving at the top.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `children` | | The text. |
+| `path` | `'circle'` | `circle`, `wave`, `arc`, or path data. |
+| `mode` | `'static'` | `static`, `loop` or `scroll`. |
+| `duration` | `10` | Seconds one lap takes in `loop` mode. |
+| `viewBox` | from the preset | The coordinate space of the path. |
+
+## Accessibility
+
+The SVG is an image named by the text, so screen readers hear it once. The drawn text, which a loop draws twice, is hidden from them. With `prefers-reduced-motion` the text sits still in every mode.

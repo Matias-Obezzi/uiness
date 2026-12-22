@@ -1,0 +1,72 @@
+Crop an image with a box you drag and resize, optionally held to an aspect ratio. Zoom with the wheel, a pinch or the slider, and mask the box round for avatars.
+
+<ComponentPreview name="image-cropper-demo" />
+
+## Installation
+
+<Install name="image-cropper" extra="Installs the Slider along with it." />
+
+## Usage
+
+```tsx
+import { ImageCropper, type ImageCropperHandle } from '@/components/ui/image-cropper'
+
+const cropper = React.useRef<ImageCropperHandle>(null)
+
+<ImageCropper
+  ref={cropper}
+  src="/avatar.jpg"
+  alt="Your photo"
+  aspect={1}
+  shape="circle"
+  onCropComplete={(area) => setArea(area)}
+/>
+
+const blob = await cropper.current?.getCroppedBlob('image/jpeg', 0.9)
+```
+
+Drag the box to move it and its corners or edges to resize it. Once zoomed in, drag the image outside the box to pan it. The image always covers the frame, so the crop never takes in an empty edge.
+
+## Getting the crop
+
+`onCropComplete` gets the crop in pixels of the image file, `{ x, y, width, height }`, when the image loads and after each change. It waits for a drag to end.
+
+To upload it, call `getCroppedBlob(type, quality)` on a ref: it resolves to a PNG by default. Or draw the area yourself with the exported helper, for instance on a server that stored the area:
+
+```ts
+import { drawCrop } from '@/components/ui/image-cropper'
+
+const canvas = drawCrop(image, area)
+```
+
+Both read the image's pixels, so it has to come from the same origin, or from one that sends CORS headers with `crossOrigin="anonymous"` set. The round mask is only on screen: the file is the square under it.
+
+## Accessibility
+
+The box is a focusable group named Crop area. The arrows move it, and Shift with the arrows resizes it from its bottom right corner, keeping the aspect ratio. The zoom is a slider, and the size of the crop in pixels is announced as it changes.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `src` |  | The image. |
+| `alt` |  | Its description. |
+| `aspect` | free | Width over height to hold the crop to, like `1` or `16 / 9`. |
+| `shape` | `'rect'` | `'circle'` masks the box round and makes it square unless `aspect` is set. |
+| `onCropComplete` |  | Called with the crop in pixels of the image. |
+| `crossOrigin` |  | For an image from another origin, so the crop can be exported. |
+| `ref` |  | `{ getCroppedBlob(type?, quality?) }`. |
+| `labels` |  | The words it shows and reads out, below. |
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. `ImageCropper` takes them as `labels`. To set them for the whole app, put them under `'image-cropper'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+export const defaultImageCropperLabels: ImageCropperLabels = {
+  area: 'Crop area',
+  hint: 'Arrow keys move it, Shift and the arrow keys resize it.',
+  zoom: 'Zoom',
+  size: (width, height) => `${width} by ${height} pixels`,
+}
+```

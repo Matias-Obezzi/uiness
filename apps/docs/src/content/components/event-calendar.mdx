@@ -1,0 +1,79 @@
+A scheduling calendar with a month and a week view. Events show as chips on the days of the month, or as blocks placed by time in the week, side by side when they overlap. Plain dates and `Intl`, no date library.
+
+<ComponentPreview name="event-calendar-demo" align="start" />
+
+## Installation
+
+<Install name="event-calendar" />
+
+## Usage
+
+```tsx
+import { type CalendarEvent, EventCalendar } from '@/components/ui/event-calendar'
+
+const events: CalendarEvent[] = [
+  { id: '1', title: 'Standup', start: new Date(2026, 11, 21, 9), end: new Date(2026, 11, 21, 9, 30) },
+  { id: '2', title: 'Offsite', start: new Date(2026, 11, 23, 10), end: new Date(2026, 11, 24, 15), color: 'var(--chart-2)' },
+]
+
+<EventCalendar
+  events={events}
+  onEventClick={(event) => open(event.id)}
+  onSlotClick={(date) => create(date)}
+/>
+```
+
+Each event has an `id`, a `title`, a `start` and an `end` as `Date` objects, and an optional `color`, any CSS color, `--chart-1` by default.
+
+## Month and week
+
+The month view is a grid of days. A day shows up to three events; with more, it shows two and a "+2 more" button that opens the week of that day. An event that lasts several days shows on each of them. Chips show the start time on the first day when the day is wide enough.
+
+The week view has seven columns and an hour axis, and opens scrolled to 7 AM. Events are placed by their start and end, and events that overlap share the width of the column. An event that runs past midnight is cut at the end of the day and goes on the next.
+
+The arrows move a month or a week, and Today comes back to the current one. Use `view` and `onViewChange`, or `date` and `onDateChange`, to control them, for example to load the events of the month on screen.
+
+`onSlotClick` gets the day you clicked in the month view, at midnight, or the start of the hour in the week view. `onEventClick` gets the event.
+
+## Accessibility
+
+The month is a table with the ARIA grid pattern, like the [calendar](/docs/components/calendar): one day is in the tab order, the arrows move between days, Home and End to the start and end of the week, and Page Up and Page Down a month. Tab goes from the focused day to its events. Every day is a button named with its full date, and today is marked with `aria-current="date"`.
+
+In the week view each hour of each day is a button named with its date and time. The left and right arrows move a day, up and down an hour, and Page Up and Page Down a week. Tab goes from the focused hour to the events of that day.
+
+Every event is a button named with its title and its start and end. The title above the grid is a live region, so screen readers hear the new month or week.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `events` | | `{ id, title, start, end, color? }[]`. |
+| `view` | | `month` or `week`. Controlled. |
+| `defaultView` | `month` | The view at first. |
+| `onViewChange` | | Called with the new view. |
+| `date` | | A day inside the month or week shown. Controlled. |
+| `defaultDate` | today | The day shown at first. |
+| `onDateChange` | | Called with a day of the new month or week. |
+| `onEventClick` | | Called with the event clicked. |
+| `onSlotClick` | | Called with the day or hour clicked. |
+| `locale` | browser | Locale of the day and month names and the times. |
+| `weekStartsOn` | `0` | `0` Sunday to `6` Saturday. |
+| `today` | now | The day marked as today. |
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'event-calendar'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers that go in the sentence.
+
+```ts
+const defaultEventCalendarLabels: EventCalendarLabels = {
+  today: 'Today',
+  month: 'Month',
+  week: 'Week',
+  view: 'View',
+  previousMonth: 'Previous month',
+  nextMonth: 'Next month',
+  previousWeek: 'Previous week',
+  nextWeek: 'Next week',
+  more: (count) => `+${count} more`,
+}
+```

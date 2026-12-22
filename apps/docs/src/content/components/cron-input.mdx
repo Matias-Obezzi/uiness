@@ -1,0 +1,105 @@
+Builds a schedule without writing cron. Pick how often, then the time, the weekdays or the day of the month. The cron expression stays editable for anyone who knows it, and a sentence and the next three runs show what it means.
+
+<ComponentPreview name="cron-input-demo" />
+
+## Installation
+
+<Install name="cron-input" />
+
+## Usage
+
+```tsx
+import { CronInput } from '@/components/ui/cron-input'
+
+const [schedule, setSchedule] = React.useState('0 9 * * 1,5')
+
+<CronInput value={schedule} onValueChange={setSchedule} />
+```
+
+The value is a standard five field cron expression: minute, hour, day of month, month and day of week. `onValueChange` only ever gets a valid one.
+
+## How it works
+
+The frequency picks which controls show:
+
+| Frequency | Controls | Expression |
+| --- | --- | --- |
+| Every minute | none | `* * * * *` |
+| Every hour | minute past the hour | `15 * * * *` |
+| Every day | time | `30 9 * * *` |
+| Every week | time and weekdays | `0 9 * * 1,5` |
+| Every month | time and day of the month | `0 9 15 * *` |
+| Custom | the expression only | anything valid |
+
+The expression field is always there. Type into it and every valid expression is taken at once. While it is not valid the field is marked invalid, a hint shows the five fields, and the last valid value stays. When a typed expression fits one of the shapes above, the frequency and its controls follow it. Anything else shows as Custom.
+
+The field accepts `*`, numbers, ranges `1-5`, steps `*/15` and `8-18/2`, lists with commas, and the English short names of months and days, `JAN` and `MON`. Day of week 0 and 7 are both Sunday. When both day of month and day of week are set, a run happens on either, the way cron reads them.
+
+The sentence covers every valid expression. The shapes above read as "Every Monday and Friday at 09:00"; anything else is put together from parts, such as "Every 15 minutes, during hours 9–17, on Monday–Friday". Day and month names, times and lists come from `locale`, and the words from the labels.
+
+The next three runs are worked out in the component, in the browser's time zone, and refresh as time passes. They show only in the browser, so the server and the first render agree. A date that never comes, like February 30th, says so.
+
+`parseCron`, `describeCron`, `nextRuns`, `toSchedule` and `toCron` are exported for use elsewhere, like showing a saved schedule in a table.
+
+```ts
+describeCron('0 9 * * 1-5', labels, 'en-GB') // "Every Monday–Friday at 09:00"
+nextRuns('0 9 * * 1-5', new Date(), 3) // the next three dates
+```
+
+## Accessibility
+
+- Every control has a visible name: frequency, minute, time, weekdays, day of the month and the expression.
+- The weekdays are toggle buttons with their full names, so a screen reader says "Monday, pressed".
+- The invalid expression is marked with `aria-invalid` and described by the hint. A valid one is described by the sentence.
+- The sentence is a polite live region, so a change is read out once.
+- The next runs are an ordered list of `<time>` elements with machine readable dates.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `value` | | The cron expression. Controlled. |
+| `defaultValue` | `'0 9 * * 1'` | The starting expression when uncontrolled. |
+| `onValueChange` | | Called with each valid expression. |
+| `locale` | browser | Locale for day names, times and lists. |
+| `disabled` | `false` | Turns every control off. |
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'cron-input'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers, times and names that go in the sentence, already formatted for the locale.
+
+```ts
+const defaultCronInputLabels: CronInputLabels = {
+  frequency: 'Frequency',
+  minutely: 'Every minute',
+  hourly: 'Every hour',
+  daily: 'Every day',
+  weekly: 'Every week',
+  monthly: 'Every month',
+  custom: 'Custom',
+  minute: 'Minute',
+  time: 'Time',
+  weekdays: 'Days of the week',
+  dayOfMonth: 'Day of the month',
+  expression: 'Cron expression',
+  invalid: 'Five fields: minute, hour, day of month, month and day of week.',
+  nextRuns: 'Next runs',
+  never: 'It never runs.',
+  everyMinute: 'every minute',
+  everyHourAt: (minute) => `Every hour at minute ${minute}`,
+  everyDayAt: (time) => `Every day at ${time}`,
+  everyWeekAt: (days, time) => `Every ${days} at ${time}`,
+  everyMonthAt: (day, time) => `Every month on day ${day} at ${time}`,
+  everyNMinutes: (n) => `every ${n} minutes`,
+  atMinutes: (minutes) => `at minute ${minutes}`,
+  everyNHours: (n) => `every ${n} hours`,
+  duringHours: (hours) => `during hours ${hours}`,
+  atTimes: (times) => `at ${times}`,
+  everyNDays: (n) => `every ${n} days`,
+  onDays: (days) => `on day ${days} of the month`,
+  onWeekdays: (days) => `on ${days}`,
+  inMonths: (months) => `in ${months}`,
+}
+```
+
+The pieces in the second half start lowercase: they are joined with commas for a custom expression and the first letter is capitalized.

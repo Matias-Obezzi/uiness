@@ -66,6 +66,13 @@ Agents can use the registry through the MCP server at `https://uiness.vercel.app
 | `liquid-glass` | A glass surface that frosts and bends what is behind it (bending in Chromium, frosted elsewhere), opaque under reduced transparency or more contrast. |
 | `rating`, `scrub-input`, `shortcut-recorder`, `histogram-slider`, `morph-select` | A star rating with half steps, a number you change by dragging its label, a field that records a key combination, a range slider over a histogram of the data, and a select whose trigger grows into the list. |
 | `sankey-chart`, `radar-chart`, `funnel-chart`, `treemap-chart`, `radial-bar-chart` | More charts on `chart`: flows with the hovered path lit, shared axes with a hovered-axis headline, conversion between stages, parts of a whole, and named rings. |
+| `area-chart`, `scatter-chart`, `candlestick-chart`, `gantt-chart` | Filled areas (overlapping, stacked or as shares of 100%), points or bubbles with a trend line, price candles with volume, and tasks on a timeline with dependency arrows. |
+| `event-calendar`, `cron-input` | A month and week calendar of events, and a schedule built from plain pickers with its cron expression, a sentence and the next runs. |
+| `streaming-markdown`, `reasoning`, `attachments` | Model output rendered as it streams without half-written syntax, the timed thinking block that folds when done, and file chips with upload progress. |
+| `audio-player`, `image-cropper` | A player whose seek bar is the waveform, and a crop box with aspect lock, zoom and a round mask. |
+| `emoji-picker`, `reaction-bar` | A searchable emoji grid with skin tones and recents, and the reactions under a message. |
+| `zoom-pan`, `node-graph`, `virtual-list` | An infinite canvas with a minimap, a small flow diagram on it, and long lists that draw only the rows on screen. |
+| `cover-flow`, `text-path`, `stagger-grid` | A 3D carousel, text along a curve, and grid cells that appear in rings from a corner or a click. |
 | `qr-code` | A QR code as SVG with its own encoder, no dependency: round dots, a center logo and a ripple on mount. |
 | `dissolve`, `dot-matrix-loader`, `glow-border` | Text that drifts off word by word and elements that turn to dust, a grid of dots pulsing while something loads, and an iridescent light orbiting a border while an agent works. |
 | `voice-orb`, `generation-placeholder`, `agent-metro-map`, `trace-waterfall` | Agent pieces: an orb that reacts to the voice, an image slot that resolves out of noise, multi-agent work as a metro map, and a run's spans as a waterfall. |

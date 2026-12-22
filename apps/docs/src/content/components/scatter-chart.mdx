@@ -1,0 +1,79 @@
+Points by x and y, one color per series, with an optional third value as the size of each bubble and an optional trend line per series. A readout above the chart shows the point under the pointer. It is a ready-made [Chart](/docs/components/chart): recharts underneath, with the same rows, series and legend as the [Line Chart](/docs/components/line-chart).
+
+<ComponentPreview name="scatter-chart-demo" align="start" />
+
+## Installation
+
+<Install name="scatter-chart" extra="Brings the chart item and recharts along. Colors come from the --chart-1 to --chart-5 variables of the theme." />
+
+## Usage
+
+```tsx
+import { ScatterChart } from '@/components/ui/scatter-chart'
+
+const data = [
+  { spend: 400, search: 110, reach: 3 },
+  { spend: 650, social: 120, reach: 5 },
+  // ...
+]
+
+<ScatterChart
+  trend
+  data={data}
+  x="spend"
+  z="reach"
+  xLabel="Spend"
+  zLabel="Reach"
+  series={[
+    { key: 'search', label: 'Search signups' },
+    { key: 'social', label: 'Social signups' },
+  ]}
+/>
+```
+
+Each row is one point: a number under `x` and a number under the key of its series. A row can carry several series; a row without a number for a series simply has no point in it. With `z`, the points grow with that value into bubbles. The y axis fits the data instead of keeping zero.
+
+## Trend line
+
+`trend` draws a dashed line per series, fitted by least squares over that series' points and running from its leftmost to its rightmost point. A series with fewer than two distinct x values has no line. The slope goes into the chart's label for screen readers.
+
+## Reading values
+
+Hover a point to see its x, its y and its size above the chart; a ring marks it. The chart takes focus, and the arrow keys walk the points from left to right across every visible series. Home and End jump to the first and last point, Escape clears the readout.
+
+## Accessibility
+
+The chart is a focusable figure whose label names the series, the number of points and each trend. The readout is a polite live region, so screen readers hear each point as the arrow keys reach it. The legend is a row of toggle buttons; the last visible series stays. With reduced motion the points appear without animating in.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `data` | | One row per point. |
+| `x` | | Key of the x number in each row. |
+| `series` | | `{ key, label?, color? }` per series. Colors default to `--chart-1` to `--chart-5` in order. |
+| `z` | | Key of the bubble size in each row. |
+| `xLabel` | the `x` key | Name of the x value in the readout. |
+| `zLabel` | the `z` key | Name of the size in the readout. |
+| `trend` | `false` | A least squares line per series. |
+| `height` | `280` | Height of the chart, readout and legend excluded. |
+| `xFormat` | compact number | Formats x values on the axis and in the readout. |
+| `yFormat` | compact number | Formats y values on the axis and in the readout. |
+| `locale` | browser | Locale of the default formats. |
+| `showGrid` | `true` | Gridlines both ways. |
+| `showLegend` | two series or more | Legend above the chart, click to toggle a series. |
+| `empty` | `"No data"` | Shown when there is nothing to plot. |
+| `aria-label` | generated | Replaces the generated summary. |
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'scatter-chart'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers and names that go in the sentence.
+
+```ts
+const defaultScatterChartLabels: ScatterChartLabels = {
+  points: 'Points',
+  summary: (series, points) =>
+    `Scatter chart of ${series.join(', ')}, ${points} ${points === 1 ? 'point' : 'points'}`,
+  trend: (series, slope) => `${series} trend slope ${slope}`,
+}
+```

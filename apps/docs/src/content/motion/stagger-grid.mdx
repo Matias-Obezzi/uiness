@@ -1,0 +1,41 @@
+A grid whose cells appear one ring at a time, spreading out from a corner or the center. A click on a cell can send a ripple out from it.
+
+<ComponentPreview name="stagger-grid-demo" />
+
+## Installation
+
+<Install name="stagger-grid" />
+
+## Usage
+
+```tsx
+import { StaggerGrid } from '@/components/ui/stagger-grid'
+
+<StaggerGrid origin="center" className="grid-cols-4 gap-4">
+  {features.map((f) => (
+    <FeatureCard key={f.title} {...f} />
+  ))}
+</StaggerGrid>
+```
+
+The children are the grid's cells; set the columns and the gap with `className`. Cells start at the same time as their distance from the origin, counted in cells, so the stagger spreads in rings whatever the cell size.
+
+- **On view**: by default the cells play in once, when the grid scrolls into view. They are hidden only after the page has loaded and only while the grid is off screen, so a grid already on screen never blinks out, and without JavaScript every cell shows.
+- **On trigger**: with `trigger`, the cells show normally and play in again each time its value changes. Pass a counter and bump it, or the filter the grid shows.
+- **Ripple**: with `ripple`, a click on a cell sends a dip out across the grid from it. Controls inside the cells still get their clicks.
+
+The cells move with the Web Animations API, on opacity and transform only.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `origin` | `'top-left'` | `center`, `top-left`, `top-right`, `bottom-left` or `bottom-right`. |
+| `stagger` | `60` | Milliseconds between one ring of cells and the next. |
+| `duration` | `500` | Milliseconds each cell takes to appear. |
+| `trigger` | | Plays again when it changes, instead of on view. |
+| `ripple` | `false` | A click on a cell sends a ripple from it. |
+
+## Accessibility
+
+The grid adds no roles of its own and keeps the cells in reading order, so what is inside reads as it would without it. The ripple is decoration and has no keyboard counterpart. With `prefers-reduced-motion` the cells show at once and do not ripple.
