@@ -1,0 +1,61 @@
+Flows between groups around a circle: who sends to whom, and how much. Each group is an arc as long as what it sends and receives, and each flow is a ribbon from the sender to the receiver. Hover a group to fade everything it has no part in.
+
+<ComponentPreview name="chord-chart-demo" align="start" />
+
+## Installation
+
+<Install name="chord-chart" extra="Brings the chart item along. Colors come from the --chart-1 to --chart-5 variables of the theme." />
+
+## Usage
+
+```tsx
+import { ChordChart } from '@/components/ui/chord-chart'
+
+<ChordChart
+  groups={[
+    { key: 'design', label: 'Design' },
+    { key: 'eng', label: 'Engineering' },
+    { key: 'product', label: 'Product' },
+  ]}
+  links={[
+    { source: 'design', target: 'eng', value: 180 },
+    { source: 'eng', target: 'design', value: 140 },
+    { source: 'product', target: 'eng', value: 260 },
+  ]}
+/>
+```
+
+Groups sit clockwise from the top in the order you pass them. Inside a group, what it sends comes first and what it receives after, so each ribbon leaves one section of its sender and lands in the other section of its receiver. A ribbon takes the color of the group that sends it. Flows from a group to itself, and groups no flow touches, are left out.
+
+## Readout
+
+The line above the chart shows the largest flow. Hovering or focusing a ribbon shows that flow, like "Product → Engineering 260", and a group shows what it sends and receives.
+
+## Accessibility
+
+The chart is a figure named after its groups. Every group and every ribbon takes focus with Tab and reads out in words, like "Engineering: Sends 410, receives 580" or "Product to Engineering: 260". Focus fades the rest and updates the readout the same way hovering does.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `groups` | | `{ key, label?, color? }` per group. |
+| `links` | | `{ source, target, value }` per flow, by group key. |
+| `height` | `320` | Size in pixels, as wide as it is tall. |
+| `format` | | Extra `Intl.NumberFormat` options for values. |
+| `locale` | browser | Locale of the formats. |
+| `empty` | `"No data"` | Shown when there is no flow. |
+| `aria-label` | generated | Replaces the generated summary. |
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'chord-chart'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers and names that go in the sentence.
+
+```ts
+const defaultChordChartLabels: ChordChartLabels = {
+  largest: 'Largest flow',
+  summary: (groups) => `Chord chart of the flows between ${groups.join(', ')}`,
+  flow: (source, target, value) => `${source} to ${target}: ${value}`,
+  totals: (sent, received) => `Sends ${sent}, receives ${received}`,
+}
+```

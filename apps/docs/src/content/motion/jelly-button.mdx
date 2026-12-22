@@ -1,0 +1,25 @@
+A button that squishes when you press it and wobbles back like jelly when you let go. Only the surface behind the label stretches, so the words stay crisp.
+
+<ComponentPreview name="jelly-button-demo" />
+
+## Installation
+
+<Install name="jelly-button" />
+
+## Usage
+
+```tsx
+import { JellyButton } from '@/components/ui/jelly-button'
+
+<JellyButton onClick={save}>Save</JellyButton>
+
+<JellyButton className="text-white [--jelly:var(--color-rose-500)]">Like</JellyButton>
+```
+
+It takes every prop a `<button>` does and defaults to `type="button"`. Set the surface color with the `--jelly` variable; it defaults to `--primary`. Hold the press and it stays squished; let go anywhere, even off the button, and it wobbles back. Enter and Space play the squish and the wobble in one go.
+
+The surface moves with the Web Animations API, on `scale` only.
+
+## Accessibility
+
+It is a native `<button>`, so focus, keyboard and disabled work as usual. On touch screens it reaches 44 pixels. With `prefers-reduced-motion` it does not squish or wobble.

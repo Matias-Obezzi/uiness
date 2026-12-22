@@ -96,10 +96,23 @@ export const zh = {
     yearly: '年付',
     save: (percent: string) => `节省 ${percent}`,
   },
+  'bottom-sheet': {
+    handle: '面板高度',
+    height: (percent: number) => `${percent}%`,
+  },
   breadcrumb: {
     nav: '面包屑导航',
     more: '更多',
     showMore: (count: number) => `显示其余 ${count} 项`,
+  },
+  'bullet-chart': {
+    poor: '差',
+    ok: '一般',
+    good: '良好',
+    target: '目标',
+    summary: (rows: number) => `${rows} 项指标的子弹图`,
+    row: (label: string, value: string, band: string, target?: string) =>
+      `${label}：${value}，${band}${target === undefined ? '' : `，目标 ${target}`}`,
   },
   calendar: {
     previousMonth: '上个月',
@@ -140,6 +153,11 @@ export const zh = {
     play: '开始自动滚动',
     pause: '暂停自动滚动',
   },
+  cascader: {
+    placeholder: '请选择…',
+    search: '搜索…',
+    empty: '没有结果。',
+  },
   chart: {
     empty: '暂无数据',
     summary: (series: string[], points: number, from?: string, to?: string) =>
@@ -165,6 +183,12 @@ export const zh = {
     send: '发送',
     sending: '发送中…',
     notSent: '未发送',
+  },
+  'chord-chart': {
+    largest: '最大流量',
+    summary: (groups: string[]) => `${groups.join('、')} 之间流量的弦图`,
+    flow: (source: string, target: string, value: string) => `${source} 到 ${target}：${value}`,
+    totals: (sent: string, received: string) => `发送 ${sent}，接收 ${received}`,
   },
   'code-block': {
     wrap: '自动换行',
@@ -443,6 +467,20 @@ export const zh = {
   'expandable-card': {
     close: '关闭',
   },
+  flashcards: {
+    deck: '抽认卡',
+    question: '问题',
+    answer: '答案',
+    showAnswer: '显示答案',
+    again: '重来',
+    hard: '困难',
+    good: '良好',
+    easy: '简单',
+    progress: (done: number, total: number) => `已完成 ${done}/${total}`,
+    complete: '学习完成',
+    summary: (cards: number, reviews: number) => `${cards} 张卡片，共复习 ${reviews} 次`,
+    restart: '再学一次',
+  },
   'funnel-chart': {
     summary: (stages: number) => `漏斗图，共 ${stages} 个阶段`,
     conversion: (percent: string) => `上一阶段的 ${percent}`,
@@ -561,11 +599,31 @@ export const zh = {
     chat: '光标聊天',
     chatPlaceholder: '说点什么',
   },
+  'log-viewer': {
+    log: '日志',
+    levels: '级别',
+    debug: '调试',
+    info: '信息',
+    warn: '警告',
+    error: '错误',
+    search: '搜索日志',
+    previous: '上一个匹配',
+    next: '下一个匹配',
+    matches: (current: number, total: number) => `${current} / ${total}`,
+    noMatches: '无匹配',
+    wrap: '自动换行',
+    jumpToLatest: '跳到最新',
+    copyLine: '复制此行',
+    empty: '没有日志',
+  },
   map: {
     map: '地图',
     zoomIn: '放大',
     zoomOut: '缩小',
     close: '关闭',
+  },
+  'mask-input': {
+    incomplete: '请按格式填写完整。',
   },
   'mention-input': {
     empty: '无匹配项',
@@ -577,6 +635,13 @@ export const zh = {
     up: '上升',
     down: '下降',
     noChange: '无变化',
+  },
+  'mind-map': {
+    map: '思维导图',
+    newNode: '新想法',
+    rename: '重命名',
+    expand: (node: string) => `展开 ${node}`,
+    collapse: (node: string) => `折叠 ${node}`,
   },
   'morph-select': {
     placeholder: '请选择一项',
@@ -599,6 +664,11 @@ export const zh = {
     more: '更多',
     morePages: '更多页面',
   },
+  'network-graph': {
+    summary: (nodes: number, links: number) => `${nodes} 个节点、${links} 条连线的网络`,
+    node: (name: string, value: string | undefined, neighbors: string[]) =>
+      `${name}${value === undefined ? '' : `：${value}`}，${neighbors.length ? `连接到 ${neighbors.join('、')}` : '无连线'}`,
+  },
   'node-graph': {
     graph: '流程图',
     node: '节点',
@@ -618,6 +688,19 @@ export const zh = {
     caughtUpHint: '自上次查看以来没有新内容。',
     empty: '暂无通知',
     emptyHint: '新动态会显示在这里。',
+  },
+  'nps-survey': {
+    question: '你有多大可能向朋友或同事推荐我们？',
+    low: '完全不可能',
+    high: '非常可能',
+    followUp: (score: number) =>
+      score <= 6
+        ? '我们最应该改进的是什么？'
+        : score <= 8
+          ? '怎样才能让它成为 10 分？'
+          : '你最喜欢什么？',
+    submit: '发送',
+    thanks: '感谢你的反馈！',
   },
   'number-field': {
     decrement: '减少',
@@ -646,6 +729,13 @@ export const zh = {
     morePages: '更多页',
     pageOf: (page: number, count: number) => `第 ${page} 页，共 ${count} 页`,
   },
+  poll: {
+    vote: '投票',
+    votes: (count: number) => `${count} 票`,
+    endsIn: (time: string) => `${time}结束`,
+    closed: '最终结果',
+    yourVote: '你的投票',
+  },
   presence: {
     group: (count: number) => `${count} 人在此`,
     follow: (name: string) => `关注 ${name}`,
@@ -657,6 +747,11 @@ export const zh = {
       names.length <= 2
         ? `${names.join('和')}正在输入…`
         : `${names[0]}等 ${names.length} 人正在输入…`,
+  },
+  'pull-to-refresh': {
+    refresh: '刷新',
+    refreshing: '正在刷新',
+    refreshed: '已是最新',
   },
   'qr-scanner': {
     intro: '用摄像头扫描二维码或条形码，或上传一张包含它的图片。',
@@ -865,11 +960,20 @@ export const zh = {
       `${count} 个值的趋势${first !== undefined && last !== undefined ? `，从 ${first} 到 ${last}` : ''}，最低 ${low}，最高 ${high}`,
     empty: '暂无数据',
   },
+  'speed-dial': {
+    trigger: '操作',
+  },
   spinner: {
     loading: '加载中',
   },
   'split-button': {
     more: '更多选项',
+  },
+  spreadsheet: {
+    sheet: '电子表格',
+    formula: '公式',
+    selection: '所选单元格',
+    resizeColumn: (column: string) => `调整 ${column} 列宽度`,
   },
   stepper: {
     complete: '已完成',
@@ -877,6 +981,20 @@ export const zh = {
     upcoming: '未开始',
     error: '有错误',
     stepOf: (step: number, count: number) => `第 ${step} 步，共 ${count} 步`,
+  },
+  stopwatch: {
+    stopwatch: '秒表',
+    start: '开始',
+    stop: '停止',
+    lap: '计圈',
+    reset: '重置',
+    laps: '圈数',
+    split: '单圈',
+    total: '总计',
+    fastest: '最快',
+    slowest: '最慢',
+    lapTaken: (lap: number, split: string) => `第 ${lap} 圈：${split}`,
+    stoppedAt: (time: string) => `停在 ${time}`,
   },
   'sunburst-chart': {
     total: '总计',
@@ -912,12 +1030,37 @@ export const zh = {
     result: (direction: 'left' | 'right' | 'up') =>
       direction === 'right' ? '已喜欢' : direction === 'left' ? '已跳过' : '已超级喜欢',
   },
+  timer: {
+    timer: '计时器',
+    duration: '时长',
+    start: '开始',
+    pause: '暂停',
+    reset: '重置',
+    add: (minutes: number) => `+${minutes} 分钟`,
+    minutesLeft: (minutes: number) => `还剩 ${minutes} 分钟`,
+    secondsLeft: (seconds: number) => `还剩 ${seconds} 秒`,
+    done: '时间到',
+  },
   'trace-waterfall': {
     trace: '追踪',
     kind: { llm: 'LLM', tool: '工具', retrieval: '检索', http: 'HTTP', custom: '自定义' },
     error: '失败',
     timing: (duration: string, offset: string) => `${duration}，开始于 +${offset}`,
     total: (duration: string) => `总计 ${duration}`,
+  },
+  'transfer-list': {
+    available: '可选',
+    chosen: '已选',
+    search: '搜索…',
+    searchIn: (list: string) => `搜索${list}`,
+    checkAll: (list: string) => `全选${list}`,
+    empty: '这里什么都没有。',
+    moveSelectedRight: '将勾选项移到已选',
+    moveAllRight: '全部移到已选',
+    moveSelectedLeft: '将勾选项移到可选',
+    moveAllLeft: '全部移到可选',
+    count: (checked: number, total: number) => `${checked}/${total}`,
+    moved: (count: number, list: string) => `已将 ${count} 项移到${list}。`,
   },
   'treemap-chart': {
     summary: (items: string[]) => `矩形树图：${items.join('、')}`,
@@ -1360,6 +1503,9 @@ export const zh = {
     thinking: '语音助手，正在思考',
     speaking: '语音助手，正在说话',
   },
+  'waffle-chart': {
+    summary: (parts: string[]) => `100 格华夫图，${parts.join('，')}`,
+  },
   'waterfall-chart': {
     increase: '增加',
     decrease: '减少',
@@ -1370,6 +1516,50 @@ export const zh = {
       `瀑布图：${steps} 步，从 ${start} 到 ${end}`,
     step: (label: string, total: string, change?: string) =>
       change ? `${label}：${change}，累计 ${total}` : `${label}：${total}`,
+  },
+  whiteboard: {
+    board: '白板',
+    empty: '空白',
+    select: '选择',
+    pen: '钢笔',
+    highlighter: '荧光笔',
+    eraser: '橡皮擦',
+    rectangle: '矩形',
+    ellipse: '椭圆',
+    arrow: '箭头',
+    text: '文字',
+    style: '样式',
+    color: '颜色',
+    size: '大小',
+    ink: '墨水',
+    red: '红色',
+    orange: '橙色',
+    green: '绿色',
+    blue: '蓝色',
+    violet: '紫色',
+    small: '小',
+    medium: '中',
+    large: '大',
+    undo: '撤销',
+    redo: '重做',
+    clear: '清空',
+    exportPng: '导出 PNG',
+    exportSvg: '导出 SVG',
+    shapes: (count: number) => `${count} 个图形`,
+  },
+  'world-clock': {
+    scrubber: '安排时间',
+    now: '现在',
+    at: (time: string) => `你的时间 ${time}`,
+    backToNow: '回到现在',
+    same: '时间相同',
+    offset: (minutes: number) => {
+      const h = Math.floor(Math.abs(minutes) / 60)
+      const m = Math.abs(minutes) % 60
+      return `${minutes < 0 ? '−' : '+'}${h}小时${m ? ` ${m}分` : ''}`
+    },
+    day: '白天',
+    night: '夜晚',
   },
   'zoom-pan': {
     canvas: '画布',

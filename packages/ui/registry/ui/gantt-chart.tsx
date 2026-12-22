@@ -139,6 +139,17 @@ function GanttChart({
   const todayX =
     (daysBetween(first, today) + (today.getHours() * 60 + today.getMinutes()) / 1440) * DAY
   const showToday = todayX >= 0 && todayX <= width
+  const scroller = React.useRef<HTMLElement>(null)
+  const scrolled = React.useRef(false)
+  const startX = showToday ? todayX : -1
+  // Open with today in view, once: a long plan otherwise starts scrolled to its first day.
+  React.useEffect(() => {
+    const el = scroller.current
+    if (!el || startX < 0 || scrolled.current) return
+    scrolled.current = true
+    const visible = el.clientWidth - NAME
+    if (startX > el.scrollLeft + visible - DAY) el.scrollLeft = startX - visible / 3
+  }, [startX])
 
   const months: { key: string; label: string; days: number }[] = []
   for (const d of days) {
@@ -153,6 +164,7 @@ function GanttChart({
   return (
     <section
       data-slot="gantt-chart"
+      ref={scroller}
       aria-label={labels.chart}
       // biome-ignore lint/a11y/noNoninteractiveTabindex: a region that scrolls has to be focusable, or the end of the timeline is out of reach by keyboard
       tabIndex={0}

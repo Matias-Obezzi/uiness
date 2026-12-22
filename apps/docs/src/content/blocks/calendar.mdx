@@ -1,0 +1,192 @@
+Calendar and scheduling screens built around the [Event Calendar](/docs/components/event-calendar), [Calendar](/docs/components/calendar) and [Slot Picker](/docs/components/slot-picker). Every block takes its data and words through props, reports each change through a callback, and lays itself out by the width of its container.
+
+## Calendar 01
+
+A calendar app. A mini month and the list of calendars sit beside the week. Each calendar has a color, and its checkbox shows or hides its events. Click an event to see its time, place and guests in a popover, and delete it from there. Click an empty hour, or New event, to open a dialog that starts at that day and hour.
+
+<BlockPreview name="calendar-01" />
+
+<Install name="calendar-01" />
+
+```tsx
+import { Calendar01 } from '@/components/calendar-01'
+
+<Calendar01
+  calendars={[
+    { id: 'work', name: 'Work', color: 'var(--chart-1)' },
+    { id: 'home', name: 'Home', color: 'var(--chart-2)' },
+  ]}
+  events={events.map((e) => ({
+    id: e.id,
+    title: e.summary,
+    start: new Date(e.start),
+    end: new Date(e.end),
+    calendar: e.calendarId,
+    location: e.location,
+    guests: e.attendees.map((a) => ({ name: a.name, src: a.photo })),
+  }))}
+  onCreate={(event) => api.create(event)}
+  onDelete={(id) => api.remove(id)}
+/>
+```
+
+The week and the month come from the Event Calendar, so its keys work here too: arrows move between days or hours, Page Up and Page Down change the week or month. The popover gives the focus back to the event that opened it. Picking a day in the mini month moves the main view to it. The new event dialog stops you from saving an end before the start.
+
+| Prop | Description |
+| --- | --- |
+| `calendars` | `{ id, name, color }[]`. The first is the default for new events. |
+| `events` | `{ id, title, start, end, calendar, location?, guests? }[]`, with `calendar` the id of one of `calendars`. Read once, on mount. |
+| `onCreate` | Called with the new event, after it is added. |
+| `onDelete` | Called with the id of a deleted event. |
+| `onVisibleChange` | Called with the ids of the calendars shown, when one is turned on or off. |
+| `locale` | How dates and times are written. Defaults to the browser's. |
+| `labels` | Every word in the block. |
+
+## Calendar 02
+
+A booking page for one host. The visitor picks a length, then a day in the month, then a time. Days with no free time are turned off. Every time shows in the visitor's own time zone, which they can change; the host's hours are read in the host's zone. Picking a time opens a short form, and sending it shows the booking.
+
+<BlockPreview name="calendar-02" />
+
+<Install name="calendar-02" />
+
+```tsx
+import { Calendar02 } from '@/components/calendar-02'
+
+<Calendar02
+  host={{ name: 'Camille Laurent', role: 'Head of Design', avatar: '/camille.jpg' }}
+  title="Intro call"
+  durations={[15, 30, 60]}
+  hostTimeZone="Europe/Paris"
+  hours={{ start: 9, end: 17 }}
+  busy={taken.map((t) => ({ start: new Date(t.start), end: new Date(t.end) }))}
+  onBook={(request) => api.book(request)}
+/>
+```
+
+Times start every 30 minutes, or every 15 for a 15 minute meeting. A time already taken, or one that overlaps a taken time, is left out. The block finds the zone from the browser. While `onBook` runs the button spins. If it throws, the form stays with a message, and nothing is lost. A booked time is no longer offered.
+
+| Prop | Description |
+| --- | --- |
+| `host` | `{ name, avatar?, role? }`. |
+| `title` | The name of the meeting. |
+| `description` | A line about the meeting. |
+| `durations` | Lengths to choose from, in minutes. The first is picked at first. |
+| `hostTimeZone` | The host's zone, like `America/New_York`. |
+| `hours` | `{ start, end }`, whole hours in the host's zone. Default 9 to 17. |
+| `workdays` | Days the host takes meetings, 0 Sunday to 6 Saturday. Default Monday to Friday. |
+| `busy` | `{ start, end }[]`, times already taken. |
+| `daysAhead` | How far ahead a visitor may book. Default 30 days. |
+| `onBook` | `({ start, end, timeZone, name, email, notes }) => unknown`. |
+| `locale` | How dates and times are written. |
+| `labels` | Every word in the block. |
+
+## Calendar 03
+
+A team availability finder. Each person is a row of their taken times across the working day. The block finds the first time everyone invited is free, from now on, and marks it on every row. Untick a person to leave them out. First free time looks ahead day by day when the day is full. Below, a [Slot Picker](/docs/components/slot-picker) holds everyone's busy times together, so you can drag the meeting to another free gap.
+
+<BlockPreview name="calendar-03" />
+
+<Install name="calendar-03" />
+
+```tsx
+import { Calendar03 } from '@/components/calendar-03'
+
+<Calendar03
+  people={team.map((p) => ({
+    id: p.id,
+    name: p.name,
+    avatar: p.photo,
+    role: p.title,
+    busy: p.freeBusy.map((b) => ({ start: new Date(b.start), end: new Date(b.end) })),
+  }))}
+  durations={[30, 60]}
+  onSchedule={({ start, end, attendees }) => api.invite({ start, end, attendees })}
+/>
+```
+
+Changing the day, the length or who is invited goes back to the first free time. On the keyboard, the arrows move the meeting on the rail and skip over busy times; Shift and the arrows change its length. Each row tells a screen reader when that person is busy.
+
+| Prop | Description |
+| --- | --- |
+| `people` | `{ id, name, avatar?, role?, busy }[]`, with `busy` as `{ start, end }[]` on any day. |
+| `durations` | Meeting lengths, in minutes. The first is picked at first. |
+| `startHour`, `endHour` | The hours shown. Default 8 and 18. |
+| `onSchedule` | Called with `{ start, end, attendees }` when the invite is sent. |
+| `locale` | How dates and times are written. |
+| `labels` | Every word in the block. |
+
+## Calendar 04
+
+A day agenda for a phone. A strip of the week picks the day, with a dot on days that have events. The day's events run down a timeline. Between two events it shows the trip, when to leave, and a warning when the trip takes longer than the gap. Free time of half an hour or more is marked too. On today a line marks now, and the event under way counts down to its end.
+
+<BlockPreview name="calendar-04" />
+
+<Install name="calendar-04" />
+
+```tsx
+import { Calendar04 } from '@/components/calendar-04'
+
+<Calendar04
+  events={[
+    { id: '1', title: 'Design review', start, end, location: 'Office' },
+    {
+      id: '2',
+      title: 'Client workshop',
+      start: later,
+      end: evenLater,
+      location: 'Northwind HQ',
+      travel: { minutes: 35, mode: 'drive' },
+    },
+  ]}
+/>
+```
+
+`travel` is the trip to an event from the one before; the block does not look up routes. Now moves every 30 seconds.
+
+| Prop | Description |
+| --- | --- |
+| `events` | `{ id, title, start, end, location?, color?, travel? }[]`, with `travel` as `{ minutes, mode? }` and `mode` one of `walk`, `drive` or `transit`. |
+| `locale` | How dates and times are written. |
+| `labels` | Every word in the block, like `duration`, `travel` and `leaveBy`. |
+
+## Calendar 05
+
+An editorial calendar. A month of posts, each with the color of its channel and a mark for its status: draft, scheduled or published. Drag a post to another day to reschedule it; it keeps its time. Chips filter the channels. Pick a post to change its status, or send it to any date, in the panel beside the month.
+
+<BlockPreview name="calendar-05" />
+
+<Install name="calendar-05" />
+
+```tsx
+import { Calendar05 } from '@/components/calendar-05'
+
+<Calendar05
+  channels={[
+    { id: 'blog', name: 'Blog', color: 'var(--chart-1)' },
+    { id: 'linkedin', name: 'LinkedIn', color: 'var(--chart-2)' },
+  ]}
+  posts={posts.map((p) => ({
+    id: p.id,
+    title: p.title,
+    channel: p.channel,
+    status: p.status, // 'draft' | 'scheduled' | 'published'
+    date: new Date(p.publishAt),
+  }))}
+  onChange={(post) => api.update(post)}
+/>
+```
+
+The days are a [Kanban](/docs/dnd/kanban), so moving a post works without a mouse: focus it, press Space to pick it up, the left and right arrows to move it a day, and Space to drop it, or Escape to put it back. A screen reader hears each step. In a narrow container the month becomes a list of the days that have posts.
+
+| Prop | Description |
+| --- | --- |
+| `channels` | `{ id, name, color }[]`. |
+| `posts` | `{ id, title, channel, status, date }[]`. Read once, on mount. |
+| `onChange` | Called with a post after it moves to another day or changes status. |
+| `locale` | How dates and times are written. |
+| `labels` | Every word in the block. |
+
+### Accessibility
+
+Every control has a name, and every block works from the keyboard. The week and month views are grids with arrow keys. Popovers and dialogs keep focus inside and give it back when they close. Times are written in the reader's locale, and the booking page says which time zone they are in. Colors always come with a name or a status, never alone.

@@ -1,0 +1,90 @@
+An editable grid of cells with formulas. Select a cell or a range, type to edit, and copy and paste ranges to and from Excel and Google Sheets.
+
+<ComponentPreview name="spreadsheet-demo" />
+
+## Installation
+
+<Install name="spreadsheet" />
+
+## Usage
+
+```tsx
+import { Spreadsheet } from '@/components/ui/spreadsheet'
+
+const [data, setData] = React.useState([
+  ['Rent', '1200'],
+  ['Food', '340'],
+  ['Total', '=SUM(B1:B2)'],
+])
+
+<Spreadsheet value={data} onChange={setData} className="h-80" />
+```
+
+The data is an array of rows, each an array of cells as typed. A cell that starts with `=` is a formula. `onChange` gets every cell after each change, so you can save it as it is. Leave out `value` and pass `defaultValue` to let the grid keep its own state.
+
+The grid shows at least `rows` rows and `columns` columns, 20 and 8 by default, and grows when the data or a paste needs more. Give it a height, since it scrolls inside itself. Column and row headers stay in view while you scroll.
+
+## Editing
+
+- Click a cell to select it. Drag, or Shift and click, to select a range. Shift and the arrow keys grow the range from the selected cell.
+- Start typing to replace the cell. Enter or F2 edits what is there, and a double click does too.
+- While editing, Enter saves and moves down, Tab saves and moves right, and Shift goes the other way. Escape drops the edit.
+- Delete or Backspace clears the selection. Ctrl+A, or ⌘A on a Mac, selects every cell.
+- The formula bar shows what the selected cell holds, formula and all, and edits it too.
+- Drag the edge of a column header to resize the column. With the keyboard, focus the handle and use the left and right arrows, with Shift for bigger steps.
+
+## Formulas
+
+| Write | Means |
+| --- | --- |
+| `=A1*2` | Cell references, numbers, `+ - * /` and parentheses. |
+| `=SUM(A1:A3)` | Total of a range. Ranges and single values can be mixed: `=SUM(A1:A3, 10)`. |
+| `=AVG(B1:B9)` | Average. `AVERAGE` works too. |
+| `=MIN(A1:C3)` and `=MAX(A1:C3)` | Smallest and largest. |
+
+Blank cells count as zero, and functions skip text in a range. A problem shows as an error code in the cell, and cells that use it show the same code:
+
+| Code | Why |
+| --- | --- |
+| `#DIV/0!` | Division by zero, or the average of nothing. |
+| `#VALUE!` | Arithmetic on text. |
+| `#NAME?` | A function it does not know. |
+| `#ERROR!` | The formula does not parse. |
+| `#CYCLE!` | The formula refers back to itself, directly or through other cells. |
+
+The evaluator is exported as `evaluateSheet(data)`, along with `columnName`, `parseRef` and `formatValue`, so you can work out the values on a server too.
+
+## Copy and paste
+
+Copying puts the selected range on the clipboard as tab-separated text, with the values you see, the way Excel and Google Sheets do it themselves. Pasting reads the same format, quotes and line breaks inside cells included, and writes it from the top-left cell of the selection. A single value pasted over a range fills the whole range. `toTSV` and `parseTSV` are exported too.
+
+## Accessibility
+
+- The grid is a `table` with the `grid` role and `aria-multiselectable`. Column letters and row numbers are header cells, so screen readers say where each cell is.
+- One cell is in the tab order. The arrow keys, Home, End and Ctrl with them move between cells. At the first or last column, Tab leaves the grid, so it never traps focus.
+- Selected cells have `aria-selected`. The box next to the formula bar names the selection, like `B2` or `A1:C4`, and describes the formula bar.
+- The resize handle of the selected column is a focusable `separator` with its width as `aria-valuenow`. Only that one is a tab stop. On touch screens it reaches 44px.
+- Error codes are written in the cell, not only shown in red.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `value` | | The cells as typed, by row then column. |
+| `defaultValue` | `[]` | The starting cells, when the grid keeps its own state. |
+| `onChange` | | `(data: string[][]) => void`, called after each change with every cell. |
+| `rows` | `20` | Rows shown at least. |
+| `columns` | `8` | Columns shown at least. |
+
+## Labels
+
+Every word it shows or says, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'spreadsheet'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+const defaultSpreadsheetLabels: SpreadsheetLabels = {
+  sheet: 'Spreadsheet',
+  formula: 'Formula',
+  selection: 'Selected cells',
+  resizeColumn: (column: string) => `Resize column ${column}`,
+}
+```

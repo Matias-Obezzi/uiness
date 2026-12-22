@@ -1,0 +1,62 @@
+Clocks for several time zones. Each shows how far it is from yours, whether it is day or night there, and "tomorrow" or "yesterday" when the date differs.
+
+<ComponentPreview name="world-clock-demo" />
+
+## Installation
+
+<Install name="world-clock" />
+
+## Usage
+
+```tsx
+import { WorldClock } from '@/components/ui/world-clock'
+
+<WorldClock
+  zones={[
+    { city: 'New York', timeZone: 'America/New_York' },
+    { city: 'Bangalore', timeZone: 'Asia/Kolkata', workStart: 10, workEnd: 19 },
+  ]}
+/>
+```
+
+Drag the scrubber to move every clock together, up to 12 hours either way, and plan a meeting. A planned time snaps to the quarter hour. Under it, each clock has a row with its working hours shaded, 9 to 18 unless you set `workStart` and `workEnd`. Back to now returns to the live time.
+
+Times, offsets and day names come from the browser's own time zone data through `Intl`, so daylight saving is right with no library. Offsets are measured from the viewer's zone; pass `timeZone` to measure from another one, such as the zone in a user's profile. Day is 6:00 to 18:00 local time. Use `variant="digital"` to drop the faces. `wallClock` is exported.
+
+The clocks render after hydration, so the server never paints a wrong time.
+
+To find a time across people rather than cities, see [Timezone Planner](/docs/components/timezone-planner).
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `zones` | | Each `{ city, timeZone, workStart?, workEnd? }`. |
+| `variant` | `analog` | `analog` faces with hands, or `digital`. |
+| `timeZone` | the browser's | The viewer's zone. |
+| `locale` | the browser's | For times and day names. |
+
+## Accessibility
+
+Each clock is a list item that reads as city, time, day difference, offset and day or night. The faces are hidden from screen readers, since the digits say the same. The scrubber is a slider: the arrows move it by 15 minutes, Page Up and Page Down by two and a half hours, and its value is read as the time in your zone. The shading is for the eye only.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. `WorldClock` takes them as `labels`. To set them for the whole app, put them under `'world-clock'` in a [`LabelsProvider`](/docs/localization). "Tomorrow" and "yesterday" come from `Intl` in the right language.
+
+```ts
+export const defaultWorldClockLabels: WorldClockLabels = {
+  scrubber: 'Plan a time',
+  now: 'Now',
+  at: (time: string) => `${time} your time`,
+  backToNow: 'Back to now',
+  same: 'Same time',
+  offset: (minutes: number) => {
+    const h = Math.floor(Math.abs(minutes) / 60)
+    const m = Math.abs(minutes) % 60
+    return `${minutes < 0 ? '−' : '+'}${h}h${m ? ` ${m}m` : ''}`
+  },
+  day: 'Day',
+  night: 'Night',
+}
+```

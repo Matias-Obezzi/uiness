@@ -1,0 +1,83 @@
+Pick a value from nested options, like country, region and city. Each level opens in its own column as you hover or arrow into it, the search finds any final choice and shows its whole path, and the trigger shows the path you picked.
+
+<ComponentPreview name="cascader-demo" />
+
+## Installation
+
+<Install name="cascader" extra="Installs Popover and Button along with it." />
+
+## Usage
+
+```tsx
+import { Cascader } from '@/components/ui/cascader'
+
+const places = [
+  {
+    value: 'es',
+    label: 'Spain',
+    children: [
+      {
+        value: 'ct',
+        label: 'Catalonia',
+        children: [
+          { value: 'bcn', label: 'Barcelona' },
+          { value: 'gir', label: 'Girona' },
+        ],
+      },
+    ],
+  },
+]
+
+const [path, setPath] = useState<string[]>([])
+
+<Cascader options={places} value={path} onValueChange={setPath} />
+```
+
+The value is the path, one value per level, like `['es', 'ct', 'bcn']`, and the trigger reads "Spain / Catalonia / Barcelona". `onValueChange` also gets the options along the path, for their labels. Only options without `children` can be picked. A `disabled` option is shown but cannot be opened or picked.
+
+## Columns and search
+
+Hovering an option with children opens them in the next column, and a tap does the same on a touch screen. When the panel opens again, it opens on the path you picked.
+
+Typing in the search swaps the columns for a flat list of every final choice whose path matches any of its parts, so "cata" finds "Spain / Catalonia / Barcelona" and "Spain / Catalonia / Girona".
+
+## Keyboard
+
+Focus stays in the search field, and the keys move through the columns from there.
+
+| Key | Does |
+| --- | --- |
+| `ArrowUp`, `ArrowDown` | Move through the current column, or through the search results. |
+| `Home`, `End` | Jump to the first or last option of the column. While searching they move the text caret. |
+| `ArrowRight` | Opens the lit option's children and steps into them. |
+| `ArrowLeft` | Steps back to the column before. |
+| `Enter` | Picks the lit option, or steps into its children. |
+| `Escape` | Closes the panel. |
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `options` | | Each with `value` and `label`, and optionally `children` and `disabled`. |
+| `value`, `defaultValue` | | The picked path. |
+| `onValueChange` | | `(path, options)` when a final option is picked. |
+| `name` | | Posts the last value of the path with a form. |
+| `disabled` | `false` | Turns off the trigger. |
+| `align` | `'start'` | Where the panel sits under the trigger. |
+| `className`, `contentClassName` | | Classes for the trigger and the panel. |
+
+## Accessibility
+
+The trigger is a combobox. Name it with a `<label>` pointing at its `id`, or with `aria-label`, and the picked path is read out after the name. Each column is a listbox named after the option it opened from, and the search field points screen readers at the lit option as the keys move it.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'cascader'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+const defaultCascaderLabels: CascaderLabels = {
+  placeholder: 'Select…',
+  search: 'Search…',
+  empty: 'No results.',
+}
+```

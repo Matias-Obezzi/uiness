@@ -1,0 +1,52 @@
+Parts of a whole as a 10 by 10 grid of squares, each square one percent. Squares fill in order, a part at a time, and the legend lists each part's value and share. Hover a part to see its squares.
+
+<ComponentPreview name="waffle-chart-demo" />
+
+## Installation
+
+<Install name="waffle-chart" extra="Brings the chart item along. Colors come from the --chart-1 to --chart-5 variables of the theme." />
+
+## Usage
+
+```tsx
+import { WaffleChart } from '@/components/ui/waffle-chart'
+
+<WaffleChart
+  data={[
+    { key: 'housing', label: 'Housing', value: 1450 },
+    { key: 'food', label: 'Food', value: 620 },
+    { key: 'savings', label: 'Savings', value: 540, color: 'var(--primary)' },
+  ]}
+/>
+```
+
+Shares are rounded to whole squares so they always add up to 100: each part gets the whole squares of its share, and the squares left over go to the parts closest to the next one. A part under half a percent can end up with no square, but it still shows in the legend with its exact share. Parts take `--chart-1` to `--chart-5` in order.
+
+## Highlighting
+
+Hovering a square or a legend entry fades every other part. Clicking a legend entry keeps its part lit until you click it again, which helps on touch screens where there is no hover.
+
+## Accessibility
+
+The grid is an image named after every part's share, like "Waffle chart of 100 squares, Housing: 45.7%, Food: 19.6%". The legend entries are buttons that take focus with Tab: focus highlights a part the same way hovering does, and Enter or Space keeps it lit, with `aria-pressed` saying so.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `data` | | `{ key, label?, value, color? }` per part, in the order they fill the grid. |
+| `size` | `200` | Width and height of the grid in pixels. |
+| `format` | | Extra `Intl.NumberFormat` options for values. |
+| `locale` | browser | Locale of the formats. |
+| `empty` | `"No data"` | Shown when every value is zero. |
+| `aria-label` | generated | Replaces the generated summary. |
+
+## Labels
+
+Every word it reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'waffle-chart'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+const defaultWaffleChartLabels: WaffleChartLabels = {
+  summary: (parts) => `Waffle chart of 100 squares, ${parts.join(', ')}`,
+}
+```

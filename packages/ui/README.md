@@ -80,6 +80,14 @@ Agents can use the registry through the MCP server at `https://uiness.vercel.app
 | `live-cursors`, `presence`, `share-dialog` | Collaboration pieces: other people's pointers with names, who is here with typing dots, and a share dialog with invites, roles and a link. |
 | `code-editor`, `qr-scanner`, `shortcuts-dialog` | A small code editor with line numbers and highlighting, a QR and barcode reader for the camera or an uploaded image on `BarcodeDetector`, and a searchable list of keyboard shortcuts on `?`. |
 | `gooey-menu`, `sticker-peel`, `marquee-3d`, `hover-image-list` | A menu whose items melt out of one button, a sticker that peels on hover or drag, a tilted wall of moving tiles, and a list of names with a picture that follows the pointer. |
+| `poll`, `nps-survey`, `flashcards` | A poll with animated result bars, a 0 to 10 score with a follow-up question, and a study deck that flips, takes a self grade and brings missed cards back. |
+| `mask-input`, `transfer-list`, `cascader` | A field that formats as you type from a pattern, two searchable lists to move items between, and nested options picked column by column. |
+| `spreadsheet`, `log-viewer` | Editable cells with formulas, range selection and TSV copy and paste; streaming logs with level filters, search and follow-tail on `virtual-list`. |
+| `whiteboard`, `mind-map` | A sketch board with pen, shapes, text, undo and PNG or SVG export, and ideas branching both ways from a center, edited from the keyboard. Both on `zoom-pan`. |
+| `timer`, `stopwatch`, `world-clock` | A countdown in a draining ring, a stopwatch with laps and keyboard shortcuts, and clocks for time zones with a scrubber that moves them all. Both counters keep the right time in background tabs. |
+| `bottom-sheet`, `speed-dial`, `pull-to-refresh` | Phone patterns: a sheet with snap points and flicks, a floating button that opens labelled actions, and pull down to refresh by touch or mouse. |
+| `bullet-chart`, `waffle-chart`, `chord-chart`, `network-graph` | A value against its target and bands, shares as 100 squares, flows between groups around a circle, and a force laid out graph you can drag. |
+| `masonry`, `elastic-slider`, `jelly-button`, `scroll-velocity-text` | Items packed in columns that glide when they change, a slider that stretches past its ends, a button that squishes on press, and a heading that skews with the scroll speed. |
 | `social-proof` | Recent activity popups that slide in at a corner one at a time, with a per-visit cap. |
 | `qr-code` | A QR code as SVG with its own encoder, no dependency: round dots, a center logo and a ripple on mount. |
 | `dissolve`, `dot-matrix-loader`, `glow-border` | Text that drifts off word by word and elements that turn to dust, a grid of dots pulsing while something loads, and an iridescent light orbiting a border while an agent works. |
@@ -132,7 +140,7 @@ Agents can use the registry through the MCP server at `https://uiness.vercel.app
 
 ### Blocks
 
-Whole page sections built from the items above, installed into `components/` to be edited. Every category has at least five variants, from `hero-01` to `hero-06`, `pricing-01` to `pricing-05` and `navbar-01` to `navbar-05`. Marketing: hero, logos, features, stats, pricing, testimonials, faq, cta, footer, newsletter, waitlist, integrations, comparison, contact, team, blog, changelog, global, page-header, not-found, roadmap, careers, process and event. Application: auth, dashboard, settings, notifications, command-palette, file-upload, files, mail, ai-chat, checkout, invoice, onboarding and product. Gaming: shop, battle-pass, leaderboard, player and patch-notes. Each takes its copy through props and lays itself out with container queries, by the width of its container.
+Whole page sections built from the items above, installed into `components/` to be edited. Every category has at least five variants, from `hero-01` to `hero-06`, `pricing-01` to `pricing-05` and `navbar-01` to `navbar-05`. Marketing: hero, logos, features, stats, pricing, testimonials, faq, cta, footer, newsletter, waitlist, integrations, comparison, contact, team, blog, changelog, global, page-header, not-found, roadmap, careers, process and event. Application: auth, dashboard, settings, notifications, command-palette, file-upload, files, mail, ai-chat, checkout, invoice, onboarding, product, chat, calendar, projects, search and profile. Gaming: shop, battle-pass, leaderboard, player and patch-notes. Each takes its copy through props and lays itself out with container queries, by the width of its container.
 
 Components import the unified `radix-ui` package and mark themselves `'use client'` where they hold state, so they work in Next.js App Router out of the box.
 

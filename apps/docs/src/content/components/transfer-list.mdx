@@ -1,0 +1,77 @@
+Two lists side by side, what is available and what is chosen. Check items and move them across, or move one with a double click or `Enter`. Each list has its own search, and the headers count what is checked.
+
+<ComponentPreview name="transfer-list-demo" />
+
+## Installation
+
+<Install name="transfer-list" extra="Installs Button, Checkbox and Input along with it." />
+
+## Usage
+
+```tsx
+import { TransferList } from '@/components/ui/transfer-list'
+
+const items = [
+  { value: 'read', label: 'Read projects' },
+  { value: 'write', label: 'Edit projects' },
+  { value: 'owner', label: 'Transfer ownership', disabled: true },
+]
+
+const [chosen, setChosen] = useState<string[]>(['read'])
+
+<TransferList items={items} value={chosen} onValueChange={setChosen} />
+```
+
+The value is the list of chosen values, always in the order of `items`, so moving things back and forth never reshuffles them. Leave out `value` and pass `defaultValue` to let it keep its own state.
+
+## Moving items
+
+- Click an item to check it, and the checkbox in a header checks every item its search shows. It reads as mixed when only some are.
+- The inner arrow buttons move what is checked. The outer ones move every item the search left showing, so you can search "projects" and move all of them at once.
+- A double click, or `Enter` on the lit item, moves just that one.
+- Disabled items are shown but never checked or moved.
+- On a narrow screen the lists stack and the arrows turn to point down and up.
+
+## Keyboard
+
+| Key | Does |
+| --- | --- |
+| `Tab` | Goes to each list, its search and its header checkbox, and to the buttons. |
+| `ArrowUp`, `ArrowDown`, `Home`, `End` | Move the lit item in the focused list. |
+| `Space` | Checks or unchecks the lit item. |
+| `Enter` | Moves the lit item to the other list. |
+| `Ctrl` `A` or `⌘` `A` | Checks every item the search shows, or unchecks them. |
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `items` | | Each with `value` and `label`, and optionally `disabled`. |
+| `value`, `defaultValue`, `onValueChange` | | The chosen values. |
+| `name` | | Posts one value per chosen item with a form. |
+| `disabled` | `false` | Turns off both lists and the buttons. |
+
+## Accessibility
+
+Each list is a listbox that allows several picks, named by its heading, and checked items are its selected options. Focus stays on the list while the arrow keys move a highlight through it, which screen readers follow. Every move is announced, "Moved 2 to Chosen.", since the items leave the list you are in.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'transfer-list'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers and names that go in the sentence.
+
+```ts
+const defaultTransferListLabels: TransferListLabels = {
+  available: 'Available',
+  chosen: 'Chosen',
+  search: 'Search…',
+  searchIn: (list) => `Search ${list}`,
+  checkAll: (list) => `Check all in ${list}`,
+  empty: 'Nothing here.',
+  moveSelectedRight: 'Move checked to chosen',
+  moveAllRight: 'Move all to chosen',
+  moveSelectedLeft: 'Move checked to available',
+  moveAllLeft: 'Move all to available',
+  count: (checked, total) => `${checked}/${total}`,
+  moved: (count, list) => `Moved ${count} to ${list}.`,
+}
+```

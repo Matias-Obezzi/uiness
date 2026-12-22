@@ -1,0 +1,62 @@
+A force-directed graph of nodes and links on a canvas you can zoom and pan. Linked nodes pull together and the rest push apart, so clusters show on their own. Drag a node to move it, and hover one to light up its neighbors.
+
+<ComponentPreview name="network-graph-demo" />
+
+## Installation
+
+<Install name="network-graph" extra="Brings the chart and zoom pan items along. Colors come from the --chart-1 to --chart-5 variables of the theme." />
+
+## Usage
+
+```tsx
+import { NetworkGraph } from '@/components/ui/network-graph'
+
+<NetworkGraph
+  nodes={[
+    { id: 'maya', label: 'Maya', value: 42, group: 'Design' },
+    { id: 'sam', label: 'Sam', value: 38, group: 'Engineering' },
+    { id: 'kai', label: 'Kai', value: 30, group: 'Engineering' },
+  ]}
+  links={[
+    { source: 'maya', target: 'sam' },
+    { source: 'sam', target: 'kai' },
+  ]}
+/>
+```
+
+A node's area follows its `value`, from 6 to 18 pixels across in radius; nodes without one get a middle size. Nodes of the same `group` share a color, `--chart-1` to `--chart-5` in the order groups first appear, and a legend below names them.
+
+## Layout
+
+The layout comes from a small simulation, with no library: every pair of nodes pushes apart, each link pulls its ends toward a rest length, and a weak pull keeps the whole near the center. It runs a fixed number of steps, cooling as it goes, and gives the same layout every time for the same data. The nodes then spread out from the center and settle into place over about a second. With reduced motion, the settled layout shows right away.
+
+The canvas frames the whole graph when it first draws. Drag empty space to pan, hold ctrl or ⌘ and scroll to zoom, or use the buttons in the corner. A node you move stays where you put it.
+
+## Accessibility
+
+The canvas is named after the size of the graph, like "Network of 11 nodes and 14 links". Every node takes focus with Tab and reads out its name, value and neighbors, like "Maya: 42, linked to Leo, Inés, Ada, Sam". Focus lights its neighbors the same way hovering does, and the arrow keys move it, so you can rearrange the graph without a pointer. With the canvas itself focused, the arrow keys pan and + and − zoom.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `nodes` | | `{ id, label?, value?, group? }` per node. |
+| `links` | | `{ source, target }` per link, by node id. Links to unknown nodes are dropped. |
+| `height` | `360` | Height of the canvas in pixels. |
+| `format` | | Extra `Intl.NumberFormat` options for values. |
+| `locale` | browser | Locale of the formats. |
+| `empty` | `"No data"` | Shown when there is no node. |
+| `aria-label` | generated | Replaces the generated name of the canvas. |
+
+## Labels
+
+Every word it reads out to screen readers, in English by default. Pass the ones to change as `labels`, along with any of the [zoom pan](/docs/components/zoom-pan) labels for the canvas buttons. To set them for the whole app, put them under `'network-graph'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers and names that go in the sentence.
+
+```ts
+const defaultNetworkGraphLabels: NetworkGraphLabels = {
+  summary: (nodes, links) =>
+    `Network of ${nodes} ${nodes === 1 ? 'node' : 'nodes'} and ${links} ${links === 1 ? 'link' : 'links'}`,
+  node: (name, value, neighbors) =>
+    `${name}${value === undefined ? '' : `: ${value}`}, ${neighbors.length ? `linked to ${neighbors.join(', ')}` : 'no links'}`,
+}
+```

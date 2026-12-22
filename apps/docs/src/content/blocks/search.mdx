@@ -1,0 +1,161 @@
+Search results pages and search experiences. Every block takes its data and words through props, reports searches through callbacks, and lays itself out by the width of its container.
+
+## Search 01
+
+A web results page. The [Search Field](/docs/components/search-field) suggests searches as you type: arrow keys move through them, Enter runs one and Escape closes the list. Tabs split the results into all, images and news. Matched words are bold, the first result shows its sitelinks, and a query with a known typo gets a "Did you mean" that runs the fix. Related searches and a [Pagination](/docs/components/pagination) close the page.
+
+<BlockPreview name="search-01" />
+
+<Install name="search-01" />
+
+```tsx
+import { Search01 } from '@/components/search-01'
+
+<Search01
+  defaultQuery={params.q}
+  results={[
+    {
+      id: 'guide',
+      title: 'The best trail shoes of the year',
+      url: 'https://www.trailmag.com/gear/best-trail-shoes',
+      snippet: 'We ran mud, scree and wet roots in 32 pairs…',
+      sitelinks: [{ title: 'Best for mud', href: '/gear/best-trail-shoes#mud' }],
+    },
+  ]}
+  suggestions={popularSearches}
+  related={['waterproof trail shoes', 'zero drop trail shoes']}
+  corrections={{ runing: 'running' }}
+  onSearch={(q) => router.push(`/search?q=${encodeURIComponent(q)}`)}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `defaultQuery` | The search the page opens on. |
+| `results` | `{ id, title, url, snippet, date?, image?, sitelinks? }[]`. Results with an `image` show under Images, those with a `date` under News. |
+| `suggestions` | Searches offered under the field as the visitor types. |
+| `related` | Searches offered at the bottom. |
+| `corrections` | Misspelled words and their fix, like `{ runing: 'running' }`. |
+| `pageSize` | Results on each page. Default `4`. |
+| `onSearch` | Called with every search the visitor runs. |
+| `labels` | `placeholder`, `suggestions`, `all`, `images`, `news`, `about` (a function of the count), `didYouMean`, `related`, `noResults` (a function of the query) and `noResultsHint`. |
+
+## Search 02
+
+A faceted product search. Category and brand checkboxes show how many products each would leave, counted against the other filters, so the numbers change as you pick. A [Histogram Slider](/docs/components/histogram-slider) sets the price and [Chip Group](/docs/components/chip-group) chips the rating. Every filter in force shows as a chip that removes it. Sort and a grid or list view sit above the results, which show [Skeleton](/docs/components/skeleton) placeholders while they load. When nothing matches, the [Empty State](/docs/components/empty-state) offers the filters worth dropping, with how many products each brings back.
+
+<BlockPreview name="search-02" />
+
+<Install name="search-02" />
+
+```tsx
+import { Search02 } from '@/components/search-02'
+
+<Search02
+  products={[
+    { id: '1', name: 'Aero Runner', brand: 'Stride', category: 'Shoes', price: 129, rating: 4.6, image: '/p/aero.jpg', href: '/p/aero' },
+  ]}
+  currency="EUR"
+  delay={0}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `products` | `{ id, name, brand, category, price, rating, image?, href? }[]`. The facets come from their categories, brands and prices. |
+| `defaultQuery` | Text the search starts with. |
+| `delay` | How long the skeletons show after a change, in milliseconds, standing in for a fetch. Default `400`; `0` turns them off. |
+| `currency` | The ISO code of the prices. Default `USD`. |
+| `labels` | Every word on the block: the facet names, `ratingAtLeast`, `results`, `remove` and `relax` are functions. |
+
+## Search 03
+
+A docs search page. Results show as you type, grouped by section, and chips narrow them to one section. Up and down arrows move through the results while focus stays in the field, and a preview beside them shows the page, the heading and a paragraph with the matches marked. Enter opens the active result. Press / anywhere to jump to the field. On narrow screens the preview folds away.
+
+<BlockPreview name="search-03" />
+
+<Install name="search-03" />
+
+```tsx
+import { Search03 } from '@/components/search-03'
+
+<Search03
+  entries={[
+    { id: 'install', section: 'Guides', title: 'Installation', href: '/docs/installation', excerpt: 'Add the registry…' },
+    { id: 'dark', section: 'Guides', title: 'Theming', heading: 'Dark mode', href: '/docs/theming#dark-mode', excerpt: 'Put the dark class…' },
+  ]}
+  popular={['install', 'dark mode']}
+  onOpen={(entry) => router.push(entry.href)}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `entries` | `{ id, section, title, heading?, href, excerpt }[]`. An entry with a `heading` points at a part of the page. |
+| `defaultQuery` | Text the search starts with. |
+| `popular` | Searches offered when nothing matches. |
+| `onOpen` | Called when a result is opened. Without it the browser follows the entry's `href`. |
+| `labels` | `title`, `description`, `placeholder`, `results`, `preview`, `open`, the key hints `move`, `select` and `clear`, `count` and `noResults` (functions) and `noResultsHint`. |
+
+## Search 04
+
+A map and list search for places to stay. Each stay is a card in the list and a price pin on the [Map](/docs/map). Hovering or focusing a card lifts its pin; clicking a pin opens a popup and brings its card into view. Once the map moves, a "Search this area" button narrows the list to the stays in view and reports the area, and "Show all" brings the rest back. On narrow screens the map sits above the list.
+
+<BlockPreview name="search-04" />
+
+<Install name="search-04" />
+
+```tsx
+import { Search04 } from '@/components/search-04'
+
+<Search04
+  stays={[
+    { id: '1', name: 'Tiled loft by the river', area: 'Alfama', price: 142, rating: 4.9, image: '/stays/1.jpg', lngLat: [-9.1302, 38.7114] },
+  ]}
+  defaultCenter={[-9.1425, 38.7165]}
+  defaultZoom={13.5}
+  onAreaSearch={(bounds) => fetchStays(bounds)}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `stays` | `{ id, name, area, price, rating, image?, href?, lngLat }[]`. `lngLat` is `[longitude, latitude]`. |
+| `defaultCenter`, `defaultZoom` | Where the map starts. |
+| `currency` | The ISO code of the prices. Default `USD`. |
+| `onAreaSearch` | Called with `{ west, east, south, north }` when the visitor searches the area in view. |
+| `labels` | `title`, `count` (a function), `searchArea`, `inArea`, `showAll`, `perNight`, `rating` and `empty`. |
+
+## Search 05
+
+An AI answer search. A question gets a written answer, typed out a few words at a time, with numbered citations; hovering or focusing a citation lights up its source in the list below. Follow-up questions continue the thread, and a field at the bottom takes your own. The answer shows [Skeleton](/docs/components/skeleton) lines while it searches, and a failed answer offers a retry. Reduced motion shows each answer whole.
+
+<BlockPreview name="search-05" />
+
+<Install name="search-05" />
+
+```tsx
+import { Search05 } from '@/components/search-05'
+
+<Search05
+  defaultQuery=""
+  ask={async (question, history) => {
+    const res = await fetch('/api/answer', { method: 'POST', body: JSON.stringify({ question, history }) })
+    return res.json() // { text: 'Heat pumps move heat [1]…', sources: [{ title, url }], followUps: [] }
+  }}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `defaultQuery` | The question asked when the block opens. Empty waits for one. |
+| `ask` | Called with the question and the earlier questions. Returns `{ text, sources, followUps? }` or a promise of it; `[1]` in `text` cites the first source. A rejection offers a retry. |
+| `labels` | `placeholder`, `followUp`, `answer`, `sources`, `related`, `searching`, `ready`, `error`, `retry` and `source` (a function of the number and title). |
+
+## Accessibility
+
+- Each search field sits in a search landmark. The suggestion list and the docs results follow the combobox pattern: focus stays in the field while the arrow keys move, and the active option is announced.
+- Result counts and answer progress are read out as they change.
+- Filters are real checkboxes, chips and sliders, and each filter chip says what it removes.
+- Map pins are buttons named after the stay and its price, so the map can be used from the keyboard.
+- Citations are links named after their source.

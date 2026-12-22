@@ -10096,6 +10096,949 @@
       ]
     },
     {
+      "name": "calendar-01",
+      "type": "registry:block",
+      "title": "Calendar 01",
+      "description": "A calendar app: mini month, calendars with color toggles, a week and month view, event details in a popover and a new event dialog.",
+      "categories": ["calendar"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/avatar-group",
+        "@uiness/button",
+        "@uiness/calendar",
+        "@uiness/checkbox",
+        "@uiness/date-picker",
+        "@uiness/dialog",
+        "@uiness/event-calendar",
+        "@uiness/input",
+        "@uiness/label",
+        "@uiness/native-select",
+        "@uiness/popover",
+        "@uiness/time-picker"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/calendar-01.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "calendar-02",
+      "type": "registry:block",
+      "title": "Calendar 02",
+      "description": "A booking page for one host: meeting length, a month with the free days, times in the visitor's zone and a confirm form.",
+      "categories": ["calendar"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/avatar",
+        "@uiness/button",
+        "@uiness/calendar",
+        "@uiness/input",
+        "@uiness/label",
+        "@uiness/native-select",
+        "@uiness/segmented-control",
+        "@uiness/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/calendar-02.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "calendar-03",
+      "type": "registry:block",
+      "title": "Calendar 03",
+      "description": "A team availability finder: people rows with busy blocks, the first time everyone is free and a rail to drag the meeting.",
+      "categories": ["calendar"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/avatar",
+        "@uiness/avatar-group",
+        "@uiness/button",
+        "@uiness/calendar",
+        "@uiness/checkbox",
+        "@uiness/date-picker",
+        "@uiness/segmented-control",
+        "@uiness/slot-picker"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/calendar-03.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "calendar-04",
+      "type": "registry:block",
+      "title": "Calendar 04",
+      "description": "A phone day agenda: a week strip, a timeline with travel time and when to leave, free gaps, a now line and a countdown.",
+      "categories": ["calendar"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@uiness/utils", "@uiness/button", "@uiness/calendar"],
+      "files": [
+        {
+          "path": "registry/blocks/calendar-04.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "calendar-05",
+      "type": "registry:block",
+      "title": "Calendar 05",
+      "description": "An editorial calendar: a month of posts by channel and status, drag or keyboard to reschedule, channel filters and a details panel.",
+      "categories": ["calendar"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/button",
+        "@uiness/calendar",
+        "@uiness/chip-group",
+        "@uiness/date-picker",
+        "@uiness/kanban",
+        "@uiness/label",
+        "@uiness/native-select"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/calendar-05.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "whiteboard",
+      "type": "registry:ui",
+      "title": "Whiteboard",
+      "description": "A sketch board on a zoomable canvas: pen with pressure, highlighter, eraser, shapes, arrows, text, undo, and PNG or SVG export.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/labels",
+        "@uiness/button",
+        "@uiness/toggle-group",
+        "@uiness/toolbar",
+        "@uiness/zoom-pan"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/whiteboard.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "mind-map",
+      "type": "registry:ui",
+      "title": "Mind Map",
+      "description": "A mind map from nested data: branches laid out to both sides in their own colors, fold, add, rename and walk ideas from the keyboard, pan and zoom.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@uiness/utils", "@uiness/labels", "@uiness/zoom-pan"],
+      "files": [
+        {
+          "path": "registry/ui/mind-map.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bullet-chart",
+      "type": "registry:ui",
+      "title": "Bullet Chart",
+      "description": "Measures as bars over poor, OK and good bands with a target marker, one scale per row, read out in words with arrow keys between rows.",
+      "dependencies": [],
+      "registryDependencies": ["@uiness/chart", "@uiness/utils", "@uiness/labels"],
+      "files": [
+        {
+          "path": "registry/ui/bullet-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "waffle-chart",
+      "type": "registry:ui",
+      "title": "Waffle Chart",
+      "description": "Parts of a whole as a 10 by 10 grid of squares filled in order, with a legend whose hover, focus or click highlights a part's squares.",
+      "dependencies": [],
+      "registryDependencies": ["@uiness/chart", "@uiness/utils", "@uiness/labels"],
+      "files": [
+        {
+          "path": "registry/ui/waffle-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chord-chart",
+      "type": "registry:ui",
+      "title": "Chord Chart",
+      "description": "Flows between groups around a circle in SVG: arcs sized by what each sends and receives, ribbons tinted by sender, fading on hover and a flow readout.",
+      "dependencies": [],
+      "registryDependencies": ["@uiness/chart", "@uiness/utils", "@uiness/labels"],
+      "files": [
+        {
+          "path": "registry/ui/chord-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "network-graph",
+      "type": "registry:ui",
+      "title": "Network Graph",
+      "description": "A force-directed graph from a small built-in simulation on zoom pan, with draggable nodes sized by value, colored by group and neighbor highlighting.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@uiness/chart",
+        "@uiness/zoom-pan",
+        "@uiness/utils",
+        "@uiness/use-reduced-motion",
+        "@uiness/labels"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/network-graph.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chat-01",
+      "type": "registry:block",
+      "title": "Chat 01",
+      "description": "A team workspace: channels with unread counts and mentions, messages by day, reactions, threads in a side panel and a composer with @ and # suggestions.",
+      "categories": ["chat"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/avatar",
+        "@uiness/button",
+        "@uiness/chat-thread",
+        "@uiness/emoji-picker",
+        "@uiness/mention-input",
+        "@uiness/popover",
+        "@uiness/presence",
+        "@uiness/reaction-bar"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/chat-01.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "chat-02",
+      "type": "registry:block",
+      "title": "Chat 02",
+      "description": "A phone messenger: pinned chats first, unread counts, bubbles by day with sent, delivered and read ticks, typing, and swipe a bubble to reply.",
+      "categories": ["chat"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/use-reduced-motion",
+        "@uiness/avatar",
+        "@uiness/button",
+        "@uiness/chat-thread"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/chat-02.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "chat-03",
+      "type": "registry:block",
+      "title": "Chat 03",
+      "description": "A support inbox for agents: a queue by Mine, Open and Closed with waiting times, internal notes, saved replies, assign and close, and customer details.",
+      "categories": ["chat"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/attachments",
+        "@uiness/avatar",
+        "@uiness/button",
+        "@uiness/chat-thread",
+        "@uiness/dropdown-menu",
+        "@uiness/segmented-control",
+        "@uiness/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/chat-03.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "chat-04",
+      "type": "registry:block",
+      "title": "Chat 04",
+      "description": "A community server: a servers rail, text and voice channels with who speaks ringed in green, mute and deafen, and members grouped by role.",
+      "categories": ["chat"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/avatar",
+        "@uiness/button",
+        "@uiness/chat-thread",
+        "@uiness/presence"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/chat-04.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "chat-05",
+      "type": "registry:block",
+      "title": "Chat 05",
+      "description": "A one to one chat with a pinned bar that jumps through pins, a media gallery with a full size viewer, files, and pin or unpin on any message.",
+      "categories": ["chat"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/use-reduced-motion",
+        "@uiness/attachments",
+        "@uiness/avatar",
+        "@uiness/button",
+        "@uiness/chat-thread",
+        "@uiness/dialog",
+        "@uiness/tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/chat-05.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "spreadsheet",
+      "type": "registry:ui",
+      "title": "Spreadsheet",
+      "description": "An editable grid of cells with range selection, formulas like SUM and AVG, a formula bar, column resize, and copy and paste as TSV to and from Excel.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@uiness/utils", "@uiness/labels"],
+      "files": [
+        {
+          "path": "registry/ui/spreadsheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "log-viewer",
+      "type": "registry:ui",
+      "title": "Log Viewer",
+      "description": "A terminal-like view of streaming logs with level filters and counts, search with next and previous, follow-tail, wrap, copy line and virtualization.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/labels",
+        "@uiness/button",
+        "@uiness/copy-button",
+        "@uiness/input",
+        "@uiness/toggle",
+        "@uiness/virtual-list"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/log-viewer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "poll",
+      "type": "registry:ui",
+      "title": "Poll",
+      "description": "A question to vote on, with bars that grow to each option's share, a closing time and final results.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/labels",
+        "@uiness/button",
+        "@uiness/checkbox"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/poll.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "nps-survey",
+      "type": "registry:ui",
+      "title": "NPS Survey",
+      "description": "The 0 to 10 recommend question, tinted by group, with a follow-up that fits the score and a thank-you.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/labels",
+        "@uiness/button",
+        "@uiness/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/nps-survey.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "flashcards",
+      "type": "registry:ui",
+      "title": "Flashcards",
+      "description": "A study deck that flips to the answer, takes a self grade and brings missed cards back in the session.",
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/labels",
+        "@uiness/button",
+        "@uiness/flip-card",
+        "@uiness/kbd",
+        "@uiness/progress"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/flashcards.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "mask-input",
+      "type": "registry:ui",
+      "title": "Mask Input",
+      "description": "A text field that formats as you type with a pattern, keeping the caret in place.",
+      "registryDependencies": ["@uiness/utils", "@uiness/labels"],
+      "files": [
+        {
+          "path": "registry/ui/mask-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "transfer-list",
+      "type": "registry:ui",
+      "title": "Transfer List",
+      "description": "Two searchable lists to move items between, available and chosen.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/button",
+        "@uiness/checkbox",
+        "@uiness/input",
+        "@uiness/labels"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/transfer-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "cascader",
+      "type": "registry:ui",
+      "title": "Cascader",
+      "description": "Pick from nested options in side-by-side columns, with a search that shows full paths.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/button",
+        "@uiness/popover",
+        "@uiness/labels"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/cascader.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bottom-sheet",
+      "type": "registry:ui",
+      "title": "Bottom Sheet",
+      "description": "A sheet from the bottom that rests at snap points, follows flicks, dims with its height and can leave the page usable.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["@uiness/utils", "@uiness/labels"],
+      "files": [
+        {
+          "path": "registry/ui/bottom-sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "speed-dial",
+      "type": "registry:ui",
+      "title": "Speed Dial",
+      "description": "A floating action button that opens labelled actions in a column or a fan, with full keyboard support.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@uiness/utils", "@uiness/labels", "@uiness/use-click-outside"],
+      "files": [
+        {
+          "path": "registry/ui/speed-dial.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pull-to-refresh",
+      "type": "registry:ui",
+      "title": "Pull to Refresh",
+      "description": "A scroll container that refreshes when pulled down from the top, with resistance and a keyboard button.",
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/labels",
+        "@uiness/button",
+        "@uiness/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/pull-to-refresh.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "masonry",
+      "type": "registry:ui",
+      "title": "Masonry",
+      "description": "A masonry layout that balances columns by measured height and glides items to new spots when they change.",
+      "registryDependencies": ["@uiness/utils", "@uiness/use-reduced-motion"],
+      "files": [
+        {
+          "path": "registry/ui/masonry.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "elastic-slider",
+      "type": "registry:ui",
+      "title": "Elastic Slider",
+      "description": "A slider whose track stretches like rubber past the ends and springs back, with a squashing thumb and growing end icons.",
+      "registryDependencies": ["@uiness/utils", "@uiness/use-reduced-motion"],
+      "files": [
+        {
+          "path": "registry/ui/elastic-slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "jelly-button",
+      "type": "registry:ui",
+      "title": "Jelly Button",
+      "description": "A button that squishes when pressed and wobbles back like jelly, while its label stays crisp.",
+      "registryDependencies": ["@uiness/utils", "@uiness/use-reduced-motion"],
+      "files": [
+        {
+          "path": "registry/ui/jelly-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-velocity-text",
+      "type": "registry:ui",
+      "title": "Scroll Velocity Text",
+      "description": "Text that skews and stretches with the speed of the scroll and settles when it stops.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/use-in-view",
+        "@uiness/use-reduced-motion",
+        "@uiness/use-scroll-driver"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/scroll-velocity-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "timer",
+      "type": "registry:ui",
+      "title": "Timer",
+      "description": "A countdown in a draining ring: type a time or add minutes, start, pause and reset. Keeps time in a background tab and says what is left at sensible moments.",
+      "registryDependencies": [
+        "@uiness/button",
+        "@uiness/input",
+        "@uiness/labels",
+        "@uiness/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/timer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stopwatch",
+      "type": "registry:ui",
+      "title": "Stopwatch",
+      "description": "Start, stop, lap and reset with centiseconds; laps show split and total with the fastest and slowest marked, and Space, L and R work from the keyboard.",
+      "registryDependencies": ["@uiness/button", "@uiness/kbd", "@uiness/labels", "@uiness/utils"],
+      "files": [
+        {
+          "path": "registry/ui/stopwatch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "world-clock",
+      "type": "registry:ui",
+      "title": "World Clock",
+      "description": "Analog or digital clocks for time zones with offsets, day or night and tomorrow or yesterday, plus a scrubber that moves them all with working hours shaded.",
+      "registryDependencies": ["@uiness/labels", "@uiness/utils"],
+      "files": [
+        {
+          "path": "registry/ui/world-clock.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "profile-01",
+      "type": "registry:block",
+      "title": "Profile 01",
+      "description": "A developer profile: bio and achievements beside pinned projects, a contribution heatmap and a languages bar.",
+      "categories": ["profile"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/activity-heatmap",
+        "@uiness/avatar",
+        "@uiness/badge",
+        "@uiness/button",
+        "@uiness/number-ticker"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/profile-01.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "profile-02",
+      "type": "registry:block",
+      "title": "Profile 02",
+      "description": "A creator profile: rolling follower count, mutual followers, story highlights and tabs of posts, reels and tags.",
+      "categories": ["profile"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/avatar",
+        "@uiness/avatar-group",
+        "@uiness/button",
+        "@uiness/odometer",
+        "@uiness/stories",
+        "@uiness/tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/profile-02.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "profile-03",
+      "type": "registry:block",
+      "title": "Profile 03",
+      "description": "A professional profile: experience timeline, skills you can endorse, recommendations and a contact card.",
+      "categories": ["profile"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/avatar",
+        "@uiness/avatar-group",
+        "@uiness/badge",
+        "@uiness/button",
+        "@uiness/copy-button"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/profile-03.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "profile-04",
+      "type": "registry:block",
+      "title": "Profile 04",
+      "description": "A link-in-bio page: big link buttons with a press ripple, social icons, a share button and color themes.",
+      "categories": ["profile"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/avatar",
+        "@uiness/copy-button",
+        "@uiness/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/profile-04.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "profile-05",
+      "type": "registry:block",
+      "title": "Profile 05",
+      "description": "An editable account profile: inline fields, per-field visibility, a round photo cropper and a save bar.",
+      "categories": ["profile"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/avatar",
+        "@uiness/button",
+        "@uiness/dialog",
+        "@uiness/image-cropper",
+        "@uiness/input",
+        "@uiness/textarea",
+        "@uiness/toggle"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/profile-05.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "projects-01",
+      "type": "registry:block",
+      "title": "Projects 01",
+      "description": "An issue list grouped by status, with priority filters, J and K to move, S and P pickers and a details panel.",
+      "categories": ["projects"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/badge",
+        "@uiness/button",
+        "@uiness/command",
+        "@uiness/dialog",
+        "@uiness/input",
+        "@uiness/kbd"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/projects-01.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "projects-02",
+      "type": "registry:block",
+      "title": "Projects 02",
+      "description": "A sprint board with a swimlane per person, WIP limits, story point totals and drag between cells.",
+      "categories": ["projects"],
+      "registryDependencies": ["@uiness/utils", "@uiness/kanban", "@uiness/progress"],
+      "files": [
+        {
+          "path": "registry/blocks/projects-02.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "projects-03",
+      "type": "registry:block",
+      "title": "Projects 03",
+      "description": "A project overview: health, progress figures, milestones on a Gantt chart, team progress, risks and activity.",
+      "categories": ["projects"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/avatar-group",
+        "@uiness/checkbox",
+        "@uiness/gantt-chart",
+        "@uiness/progress"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/projects-03.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "projects-04",
+      "type": "registry:block",
+      "title": "Projects 04",
+      "description": "A task page: description, a sortable subtask checklist with progress, attachments, history, comments and properties.",
+      "categories": ["projects"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/badge",
+        "@uiness/button",
+        "@uiness/checkbox",
+        "@uiness/comment-thread",
+        "@uiness/input",
+        "@uiness/native-select",
+        "@uiness/progress",
+        "@uiness/sortable"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/projects-04.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "projects-05",
+      "type": "registry:block",
+      "title": "Projects 05",
+      "description": "A portfolio of projects with health, owners, due dates and progress, as cards or a sortable table.",
+      "categories": ["projects"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/avatar-group",
+        "@uiness/button",
+        "@uiness/data-table",
+        "@uiness/progress",
+        "@uiness/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/projects-05.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "search-01",
+      "type": "registry:block",
+      "title": "Search 01",
+      "description": "A web results page: suggestions as you type, All, Images and News tabs, bold matches, sitelinks, a did-you-mean, related searches and pages.",
+      "categories": ["search"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/search-field",
+        "@uiness/tabs",
+        "@uiness/pagination"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/search-01.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "search-02",
+      "type": "registry:block",
+      "title": "Search 02",
+      "description": "A faceted product search: filter counts that follow the other filters, a price histogram, filter chips, sort, grid or list, skeletons and no-results fixes.",
+      "categories": ["search"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/button",
+        "@uiness/checkbox",
+        "@uiness/chip-group",
+        "@uiness/empty-state",
+        "@uiness/histogram-slider",
+        "@uiness/native-select",
+        "@uiness/search-field",
+        "@uiness/segmented-control",
+        "@uiness/skeleton"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/search-02.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "search-03",
+      "type": "registry:block",
+      "title": "Search 03",
+      "description": "A docs search page: instant results grouped by section, section chips, and a preview of the active result driven by the arrow keys.",
+      "categories": ["search"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/chip-group",
+        "@uiness/empty-state",
+        "@uiness/kbd",
+        "@uiness/search-field"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/search-03.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "search-04",
+      "type": "registry:block",
+      "title": "Search 04",
+      "description": "A map and list search for stays: price pins synced with the cards, hover lifts a pin, a pin finds its card, and search this area.",
+      "categories": ["search"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@uiness/utils", "@uiness/button", "@uiness/map"],
+      "files": [
+        {
+          "path": "registry/blocks/search-04.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "search-05",
+      "type": "registry:block",
+      "title": "Search 05",
+      "description": "An AI answer search: a typed-out answer with citations that light up their source, the sources below and follow-up questions.",
+      "categories": ["search"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/button",
+        "@uiness/search-field",
+        "@uiness/skeleton",
+        "@uiness/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/search-05.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "uiness-skill",
       "type": "registry:file",
       "title": "uiness agent skill",

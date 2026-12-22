@@ -1,0 +1,42 @@
+A slider made of rubber. Drag past either end and the track stretches, harder the further you pull, then snaps back with a spring when you let go. The thumb squashes while you drag and the icon at the pulled end grows.
+
+<ComponentPreview name="elastic-slider-demo" />
+
+## Installation
+
+<Install name="elastic-slider" />
+
+## Usage
+
+```tsx
+import { Volume1Icon, Volume2Icon } from 'lucide-react'
+import { ElasticSlider } from '@/components/ui/elastic-slider'
+
+<ElasticSlider
+  label="Volume"
+  value={volume}
+  onValueChange={setVolume}
+  startIcon={<Volume1Icon />}
+  endIcon={<Volume2Icon />}
+/>
+```
+
+The value stops at the ends; only the track keeps going. The stretch follows a rubber band curve, so it never goes more than about 48 pixels however far the pointer travels. It takes the full width of its container.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `label` | | Names the slider. Required. |
+| `value` | | The value, when you control it. |
+| `defaultValue` | `50` | The starting value otherwise. |
+| `onValueChange` | | Called with each new value. |
+| `min` | `0` | The lowest value. |
+| `max` | `100` | The highest value. |
+| `step` | `1` | The step between values. |
+| `startIcon` | | Drawn before the track. It grows when the track is pulled past the start. |
+| `endIcon` | | Drawn after the track. It grows when the track is pulled past the end. |
+
+## Accessibility
+
+The thumb has `role="slider"` with its value, range and the `label` as its name, and takes focus. Arrow keys move one step, Page Up and Page Down ten, Home and End go to the ends. Clicking the track moves focus to the thumb. The icons are decoration and hidden from assistive tech. On touch screens the thumb reaches 44 pixels. With `prefers-reduced-motion` the track does not stretch and the thumb does not squash.

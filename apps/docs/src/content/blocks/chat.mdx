@@ -1,0 +1,260 @@
+Messaging between people: a team workspace, a phone messenger, a support inbox, a community server and a one to one chat. Every block takes its people, messages and words through props and lays itself out by the width of its container. For chatting with a model, see [AI chat](/blocks/ai-chat).
+
+## Chat 01
+
+A team workspace. Channels and direct messages sit down the side: bold with a count while unread, and with a red badge when they mention you. The open channel groups its messages by day, one avatar per run, with reactions under each. Hover a message to react or to reply in a thread, which opens in a side panel with its own composer. In the composer, `@` suggests people and `#` suggests channels. In a narrow container the side opens into the channel, with a back button to return.
+
+<BlockPreview name="chat-01" />
+
+<Install name="chat-01" />
+
+```tsx
+import { Chat01 } from '@/components/chat-01'
+
+<Chat01
+  currentUserId={me.id}
+  users={members.map((u) => ({ id: u.id, name: u.name, avatar: u.photo, status: u.presence }))}
+  channels={channels.map((c) => ({
+    id: c.id,
+    name: c.name,
+    kind: c.isDirect ? 'dm' : 'channel',
+    userId: c.otherUserId, // for direct messages
+    topic: c.topic,
+    unread: c.unreadCount,
+    mentions: c.mentionCount,
+  }))}
+  messages={messages.map((m) => ({
+    id: m.id,
+    channelId: m.channel,
+    authorId: m.user,
+    text: m.text,
+    createdAt: m.ts, // ISO
+    reactions: m.reactions, // { emoji, userIds }[]
+    parentId: m.threadTs, // replies stay in their thread
+  }))}
+  onSend={({ channelId, text, mentions, parentId }) => api.post(channelId, text, { mentions, parentId })}
+  onReact={(id, emoji, added) => api.react(id, emoji, added)}
+/>
+```
+
+Enter sends and Shift + Enter starts a new line. While suggestions are open, Enter picks one instead. Escape closes the thread panel.
+
+| Prop | Description |
+| --- | --- |
+| `channels` | `{ id, name, kind?, userId?, topic?, private?, unread?, mentions? }[]`. Read once, on mount. Opening a channel clears its counts. |
+| `users` | `{ id, name, avatar?, status? }[]`, with `status` as `'online'`, `'away'` or `'offline'`. People online or away show in the header. |
+| `messages` | `{ id, channelId, authorId, text, createdAt, reactions?, parentId? }[]`, oldest first. Read once, on mount. |
+| `currentUserId` | You. Defaults to the first user. |
+| `defaultChannelId` | The channel open first. Defaults to the first one. |
+| `onSend` | Called with `{ channelId, text, mentions, parentId? }` after the message joins. `text` writes mentions as `@Name` and `#channel`, and `mentions` holds the ids of the people. |
+| `onReact` | Called with the message id, the emoji and whether your reaction was added. |
+| `locale` | How times and days are written. Defaults to the browser's. |
+| `labels` | Every word in the block, like `channels`, `replyInThread`, `replies` and `message`. |
+
+The default height is 40rem. Pass a `className` like `h-dvh` to fill the screen.
+
+### Accessibility
+
+The channel list is a navigation landmark, with the open channel marked and unread counts and mentions read out after each name. The messages are a log named by the channel. Message actions stay in the tab order and show on focus as well as on hover. Opening a thread moves focus to its heading, and closing it returns focus to the button that opened it.
+
+## Chat 02
+
+A messenger for the phone. The chat list puts pinned chats first, then the latest, with the last line, its time, a tick for how far your own message got and a count of unread ones; a chat where the other person is writing says so instead. Open one to read its bubbles, grouped by day, with ticks for sent, delivered and read, and a typing indicator. Swipe a bubble to the right to reply to it: the reply quotes it above your answer.
+
+<BlockPreview name="chat-02" />
+
+<Install name="chat-02" />
+
+```tsx
+import { Chat02 } from '@/components/chat-02'
+
+<Chat02
+  conversations={chats.map((c) => ({
+    id: c.id,
+    contact: { id: c.peer.id, name: c.peer.name, avatar: c.peer.photo, online: c.peer.online },
+    pinned: c.pinned,
+    unread: c.unreadCount,
+    typing: c.peerTyping,
+    messages: c.messages.map((m) => ({
+      id: m.id,
+      text: m.body,
+      createdAt: m.sentAt, // ISO
+      fromMe: m.sender === me.id,
+      receipt: m.state, // 'sent' | 'delivered' | 'read'
+      replyTo: m.quotedId,
+    })),
+  }))}
+  onOpen={(id) => api.markRead(id)}
+  onSend={(id, { text, replyTo }) => api.send(id, text, replyTo)}
+/>
+```
+
+The block keeps to one screen at a time, a column up to 28rem wide, centered in wider containers.
+
+| Prop | Description |
+| --- | --- |
+| `conversations` | `{ id, contact, messages, unread?, pinned?, typing? }[]`. `contact` is `{ id, name, avatar?, online? }` and `messages` are `{ id, text, createdAt, fromMe?, receipt?, replyTo? }`, oldest first. Read once, on mount. |
+| `onOpen` | Called with the id of the chat that opens. Opening one clears its unread count. |
+| `onSend` | Called with the chat id and `{ text, replyTo? }` after the message joins the chat. |
+| `locale` | How times and days are written. Defaults to the browser's. |
+| `labels` | Every word in the block, like `search`, `typing`, `replyingTo` and `receipts`. |
+
+### Accessibility
+
+Each chat in the list is a button that reads the name, the last line and the unread count. Ticks are images named Sent, Delivered or Read. Every bubble has a Reply button that does what the swipe does, shown on hover and on focus. Opening a chat moves focus to its name, and going back returns it to that chat in the list.
+
+## Chat 03
+
+A support inbox for the agents answering customers. The queue shows your conversations, every open one or the closed ones, urgent first, with how long each customer has been waiting and who has it. The open conversation reads like a chat, with internal notes in yellow that only the team sees. Answer in place or pick a saved reply, which comes in with the customer's first name. Assign it and close it from its header. The customer's plan, tags and earlier conversations sit on the right.
+
+<BlockPreview name="chat-03" />
+
+<Install name="chat-03" />
+
+```tsx
+import { Chat03 } from '@/components/chat-03'
+
+<Chat03
+  currentAgentId={agent.id}
+  agents={team}
+  cannedReplies={macros.map((m) => ({ id: m.id, title: m.name, text: m.body }))} // {name} is filled in
+  conversations={tickets.map((t) => ({
+    id: t.id,
+    subject: t.subject,
+    status: t.state, // 'open' | 'closed'
+    assigneeId: t.assignee,
+    urgent: t.priority === 'high',
+    unread: t.hasNewReply,
+    customer: { name: t.requester.name, email: t.requester.email, plan: t.requester.plan, tags: t.tags },
+    messages: t.events.map((e) => ({
+      id: e.id,
+      from: e.internal ? 'note' : e.byCustomer ? 'customer' : 'agent',
+      agentId: e.agent,
+      text: e.body,
+      createdAt: e.at, // ISO
+      attachments: e.files, // { id, name, size?, type?, url? }[]
+    })),
+  }))}
+  onReply={(id, { text, note }) => (note ? api.note(id, text) : api.reply(id, text))}
+  onAssign={(id, agentId) => api.assign(id, agentId)}
+  onStatusChange={(id, status) => api.setStatus(id, status)}
+/>
+```
+
+In the answer box, Ctrl + Enter or ⌘ + Enter sends. Below about 64rem the customer details open from the panel button in the header.
+
+| Prop | Description |
+| --- | --- |
+| `conversations` | `{ id, subject, customer, messages, status, assigneeId?, urgent?, unread? }[]`. Read once, on mount. |
+| `agents` | `{ id, name, avatar? }[]`, offered by Assign. |
+| `currentAgentId` | You: Mine lists what is assigned to you. Defaults to the first agent. |
+| `cannedReplies` | `{ id, title, text }[]`, where `{name}` in `text` becomes the customer's first name. |
+| `onReply` | Called with the conversation id and `{ text, note }` after it joins the conversation. |
+| `onAssign` | Called with the conversation id and the agent id, or `null` for nobody. |
+| `onStatusChange` | Called with the conversation id and `'open'` or `'closed'`. |
+| `locale` | How times, dates and waiting times are written. Defaults to the browser's. |
+| `labels` | Every word in the block, like `views`, `internalNote`, `cannedReplies` and `closedNotice`. |
+
+### Accessibility
+
+The views are a radio group with their counts. Each conversation in the queue reads the customer, the subject, the last line and who has it. The assign button names the current assignee, and the reply box is named for what it sends, a reply or an internal note. Customer details are a complementary landmark.
+
+## Chat 04
+
+A community server. Servers sit in a rail, with a pip for unread ones and a count of mentions. The channel list splits text from voice; voice channels show who is inside, ringed in green while they speak. Pick one to join, and the panels at the bottom offer mute, deafen and disconnect. The open text channel groups messages by day, with names in their role's color, and the members down the right are grouped by role, then online, then offline.
+
+<BlockPreview name="chat-04" />
+
+<Install name="chat-04" />
+
+```tsx
+import { Chat04 } from '@/components/chat-04'
+
+<Chat04
+  currentUserId={me.id}
+  servers={guilds.map((g) => ({
+    id: g.id,
+    name: g.name,
+    icon: g.iconUrl,
+    channels: g.channels.map((c) => ({
+      id: c.id,
+      name: c.name,
+      kind: c.type, // 'text' | 'voice'
+      unread: c.hasUnread,
+      mentions: c.mentionCount,
+      members: c.voiceStates?.map((v) => v.userId),
+    })),
+  }))}
+  members={people} // { id, name, avatar?, status?, roleId?, activity? }[]
+  roles={[{ id: 'mod', name: 'Moderators', color: '#f97316' }]}
+  messages={history} // { id, channelId, authorId, text, createdAt }[]
+  speaking={voice.speakingIds}
+  typing={channel.typingIds}
+  onSend={(channelId, text) => api.send(channelId, text)}
+  onVoiceChange={(channelId) => (channelId ? voice.join(channelId) : voice.leave())}
+/>
+```
+
+Below about 48rem the rail and channels open from the menu button, and below about 64rem the members open from the people button.
+
+| Prop | Description |
+| --- | --- |
+| `servers` | `{ id, name, icon?, channels }[]`. Read once, on mount; the first one opens. |
+| `members` | `{ id, name, avatar?, status?, roleId?, activity? }[]`, with `status` as `'online'`, `'idle'`, `'dnd'` or `'offline'`. |
+| `roles` | `{ id, name, color? }[]` in display order. The color tints names, mixed with the text color so they stay readable. |
+| `messages` | Every text channel's `{ id, channelId, authorId, text, createdAt }`, oldest first. Read once, on mount. |
+| `currentUserId` | You. Defaults to the first member. |
+| `speaking` | Ids of the people talking in voice right now. You only ring while connected and not muted. |
+| `typing` | Ids of the people writing in the open channel. |
+| `onSend` | Called with the channel id and the text. |
+| `onVoiceChange` | Called with the voice channel you joined, or `null` when you leave. |
+| `locale` | How times and days are written. Defaults to the browser's. |
+| `labels` | Every word in the block, like `voiceConnected`, `mute`, `deafen` and `status`. |
+
+### Accessibility
+
+Servers and channels are navigation landmarks, with the current ones marked and unread state and mentions in their names. Voice channels are toggle buttons that say whether you are in them, and the people inside are a list where speakers are announced as speaking. Mute and deafen are toggle buttons. The speaking pulse stops with reduced motion, leaving a still ring.
+
+## Chat 05
+
+A quiet one to one chat. Pinned messages ride in a bar under the header: tap it to jump to the message, and again for the one before. Pin or unpin any message from beside it. The details panel holds every photo shared, which opens full size and steps through with the arrow keys, the files, and the pins. Photos you send land in the gallery straight away.
+
+<BlockPreview name="chat-05" />
+
+<Install name="chat-05" />
+
+```tsx
+import { Chat05 } from '@/components/chat-05'
+
+<Chat05
+  me={{ id: me.id, name: me.name }}
+  contact={{ id: peer.id, name: peer.name, avatar: peer.photo, status: 'Active now' }}
+  messages={messages.map((m) => ({
+    id: m.id,
+    authorId: m.from,
+    text: m.body,
+    createdAt: m.sentAt, // ISO
+    attachments: m.files, // { id, name, url?, kind?, type?, size? }[]
+    pinned: m.pinned,
+    seen: m.readByPeer,
+  }))}
+  onSend={({ text, files }) => api.send(peer.id, text, files)}
+  onPinChange={(id, pinned) => api.pin(id, pinned)}
+/>
+```
+
+Below about 56rem the details panel opens over the chat from the info button.
+
+| Prop | Description |
+| --- | --- |
+| `contact` | `{ id, name, avatar?, status? }`, the person you talk to. |
+| `me` | `{ id, name }`, you. |
+| `messages` | `{ id, authorId, createdAt, text?, attachments?, pinned?, seen? }[]`, oldest first. Read once, on mount. Images, by `kind` or `type`, fill the gallery; other files fill Files. |
+| `onSend` | Called with `{ text, files }`, where `files` are `File`s. |
+| `onPinChange` | Called with the message id and whether it is pinned now. |
+| `locale` | How times and days are written. Defaults to the browser's. |
+| `labels` | Every word in the block, like `pinnedOf`, `media`, `files` and `jump`. |
+
+### Accessibility
+
+The pinned bar is a button that says which pin it shows, like "Pinned message 2 of 3". Jumping moves focus to the message. Pin buttons are toggles, shown on hover, on focus and always on touch screens. Each photo in the gallery is a button named by its file, and the full size view is a dialog where the arrow keys and the Previous and Next buttons step through.

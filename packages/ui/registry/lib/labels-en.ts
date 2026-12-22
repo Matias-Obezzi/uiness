@@ -97,10 +97,23 @@ export const en = {
     yearly: 'Yearly',
     save: (percent: string) => `Save ${percent}`,
   },
+  'bottom-sheet': {
+    handle: 'Sheet height',
+    height: (percent: number) => `${percent}%`,
+  },
   breadcrumb: {
     nav: 'Breadcrumb',
     more: 'More',
     showMore: (count: number) => `Show ${count} more`,
+  },
+  'bullet-chart': {
+    poor: 'Poor',
+    ok: 'OK',
+    good: 'Good',
+    target: 'Target',
+    summary: (rows: number) => `Bullet chart of ${rows} ${rows === 1 ? 'measure' : 'measures'}`,
+    row: (label: string, value: string, band: string, target?: string) =>
+      `${label}: ${value}, ${band}${target === undefined ? '' : `, target ${target}`}`,
   },
   calendar: {
     previousMonth: 'Previous month',
@@ -141,6 +154,11 @@ export const en = {
     play: 'Start automatic scrolling',
     pause: 'Pause automatic scrolling',
   },
+  cascader: {
+    placeholder: 'Select…',
+    search: 'Search…',
+    empty: 'No results.',
+  },
   chart: {
     empty: 'No data',
     summary: (series: string[], points: number, from?: string, to?: string) =>
@@ -166,6 +184,12 @@ export const en = {
     send: 'Send',
     sending: 'Sending…',
     notSent: 'Not sent',
+  },
+  'chord-chart': {
+    largest: 'Largest flow',
+    summary: (groups: string[]) => `Chord chart of the flows between ${groups.join(', ')}`,
+    flow: (source: string, target: string, value: string) => `${source} to ${target}: ${value}`,
+    totals: (sent: string, received: string) => `Sends ${sent}, receives ${received}`,
   },
   'code-block': {
     wrap: 'Wrap lines',
@@ -444,6 +468,21 @@ export const en = {
   'expandable-card': {
     close: 'Close',
   },
+  flashcards: {
+    deck: 'Flashcards',
+    question: 'Question',
+    answer: 'Answer',
+    showAnswer: 'Show answer',
+    again: 'Again',
+    hard: 'Hard',
+    good: 'Good',
+    easy: 'Easy',
+    progress: (done: number, total: number) => `${done} of ${total} done`,
+    complete: 'Session complete',
+    summary: (cards: number, reviews: number) =>
+      `${cards} ${cards === 1 ? 'card' : 'cards'} in ${reviews} ${reviews === 1 ? 'review' : 'reviews'}`,
+    restart: 'Study again',
+  },
   'funnel-chart': {
     summary: (stages: number) => `Funnel chart, ${stages} ${stages === 1 ? 'stage' : 'stages'}`,
     conversion: (percent: string) => `${percent} of the previous stage`,
@@ -562,11 +601,31 @@ export const en = {
     chat: 'Cursor chat',
     chatPlaceholder: 'Say something',
   },
+  'log-viewer': {
+    log: 'Log',
+    levels: 'Levels',
+    debug: 'Debug',
+    info: 'Info',
+    warn: 'Warnings',
+    error: 'Errors',
+    search: 'Search logs',
+    previous: 'Previous match',
+    next: 'Next match',
+    matches: (current: number, total: number) => `${current} of ${total}`,
+    noMatches: 'No matches',
+    wrap: 'Wrap lines',
+    jumpToLatest: 'Jump to latest',
+    copyLine: 'Copy line',
+    empty: 'No lines',
+  },
   map: {
     map: 'Map',
     zoomIn: 'Zoom in',
     zoomOut: 'Zoom out',
     close: 'Close',
+  },
+  'mask-input': {
+    incomplete: 'Fill in the whole pattern.',
   },
   'mention-input': {
     empty: 'No matches',
@@ -578,6 +637,13 @@ export const en = {
     up: 'Up',
     down: 'Down',
     noChange: 'No change',
+  },
+  'mind-map': {
+    map: 'Mind map',
+    newNode: 'New idea',
+    rename: 'Rename',
+    expand: (node: string) => `Expand ${node}`,
+    collapse: (node: string) => `Collapse ${node}`,
   },
   'morph-select': {
     placeholder: 'Select an option',
@@ -600,6 +666,12 @@ export const en = {
     more: 'More',
     morePages: 'More pages',
   },
+  'network-graph': {
+    summary: (nodes: number, links: number) =>
+      `Network of ${nodes} ${nodes === 1 ? 'node' : 'nodes'} and ${links} ${links === 1 ? 'link' : 'links'}`,
+    node: (name: string, value: string | undefined, neighbors: string[]) =>
+      `${name}${value === undefined ? '' : `: ${value}`}, ${neighbors.length ? `linked to ${neighbors.join(', ')}` : 'no links'}`,
+  },
   'node-graph': {
     graph: 'Flow diagram',
     node: 'node',
@@ -619,6 +691,19 @@ export const en = {
     caughtUpHint: 'Nothing new since you last looked.',
     empty: 'No notifications',
     emptyHint: 'New activity will show up here.',
+  },
+  'nps-survey': {
+    question: 'How likely are you to recommend us to a friend or colleague?',
+    low: 'Not at all likely',
+    high: 'Extremely likely',
+    followUp: (score: number) =>
+      score <= 6
+        ? 'What is the main thing we should improve?'
+        : score <= 8
+          ? 'What would make it a 10?'
+          : 'What do you like most?',
+    submit: 'Send',
+    thanks: 'Thanks for your feedback!',
   },
   'number-field': {
     decrement: 'Decrease',
@@ -647,6 +732,13 @@ export const en = {
     morePages: 'More pages',
     pageOf: (page: number, count: number) => `Page ${page} of ${count}`,
   },
+  poll: {
+    vote: 'Vote',
+    votes: (count: number) => `${count} ${count === 1 ? 'vote' : 'votes'}`,
+    endsIn: (time: string) => `Ends ${time}`,
+    closed: 'Final results',
+    yourVote: 'Your vote',
+  },
   presence: {
     group: (count: number) => (count === 1 ? '1 person here' : `${count} people here`),
     follow: (name: string) => `Follow ${name}`,
@@ -660,6 +752,11 @@ export const en = {
         : names.length === 2
           ? `${names[0]} and ${names[1]} are typing…`
           : `${names[0]} and ${names.length - 1} others are typing…`,
+  },
+  'pull-to-refresh': {
+    refresh: 'Refresh',
+    refreshing: 'Refreshing',
+    refreshed: 'Up to date',
   },
   'qr-scanner': {
     intro: 'Scan a QR code or barcode with your camera, or upload a picture of one.',
@@ -870,11 +967,20 @@ export const en = {
       `Trend of ${count} values${first !== undefined && last !== undefined ? `, from ${first} to ${last}` : ''}, low ${low}, high ${high}`,
     empty: 'No data',
   },
+  'speed-dial': {
+    trigger: 'Actions',
+  },
   spinner: {
     loading: 'Loading',
   },
   'split-button': {
     more: 'More options',
+  },
+  spreadsheet: {
+    sheet: 'Spreadsheet',
+    formula: 'Formula',
+    selection: 'Selected cells',
+    resizeColumn: (column: string) => `Resize column ${column}`,
   },
   stepper: {
     complete: 'completed',
@@ -882,6 +988,20 @@ export const en = {
     upcoming: 'not started',
     error: 'has an error',
     stepOf: (step: number, count: number) => `Step ${step} of ${count}`,
+  },
+  stopwatch: {
+    stopwatch: 'Stopwatch',
+    start: 'Start',
+    stop: 'Stop',
+    lap: 'Lap',
+    reset: 'Reset',
+    laps: 'Laps',
+    split: 'Split',
+    total: 'Total',
+    fastest: 'Fastest',
+    slowest: 'Slowest',
+    lapTaken: (lap: number, split: string) => `Lap ${lap}: ${split}`,
+    stoppedAt: (time: string) => `Stopped at ${time}`,
   },
   'sunburst-chart': {
     total: 'Total',
@@ -916,12 +1036,37 @@ export const en = {
     result: (direction: 'left' | 'right' | 'up') =>
       direction === 'right' ? 'Liked' : direction === 'left' ? 'Passed' : 'Super liked',
   },
+  timer: {
+    timer: 'Timer',
+    duration: 'Duration',
+    start: 'Start',
+    pause: 'Pause',
+    reset: 'Reset',
+    add: (minutes: number) => `+${minutes} min`,
+    minutesLeft: (minutes: number) => (minutes === 1 ? '1 minute left' : `${minutes} minutes left`),
+    secondsLeft: (seconds: number) => `${seconds} seconds left`,
+    done: 'Time’s up',
+  },
   'trace-waterfall': {
     trace: 'Trace',
     kind: { llm: 'LLM', tool: 'Tool', retrieval: 'Retrieval', http: 'HTTP', custom: 'Custom' },
     error: 'Failed',
     timing: (duration: string, offset: string) => `${duration}, starts at +${offset}`,
     total: (duration: string) => `Total ${duration}`,
+  },
+  'transfer-list': {
+    available: 'Available',
+    chosen: 'Chosen',
+    search: 'Search…',
+    searchIn: (list: string) => `Search ${list}`,
+    checkAll: (list: string) => `Check all in ${list}`,
+    empty: 'Nothing here.',
+    moveSelectedRight: 'Move checked to chosen',
+    moveAllRight: 'Move all to chosen',
+    moveSelectedLeft: 'Move checked to available',
+    moveAllLeft: 'Move all to available',
+    count: (checked: number, total: number) => `${checked}/${total}`,
+    moved: (count: number, list: string) => `Moved ${count} to ${list}.`,
   },
   'treemap-chart': {
     summary: (items: string[]) => `Treemap of ${items.join(', ')}`,
@@ -1373,6 +1518,9 @@ export const en = {
     thinking: 'Voice assistant, thinking',
     speaking: 'Voice assistant, speaking',
   },
+  'waffle-chart': {
+    summary: (parts: string[]) => `Waffle chart of 100 squares, ${parts.join(', ')}`,
+  },
   'waterfall-chart': {
     increase: 'Increase',
     decrease: 'Decrease',
@@ -1383,6 +1531,50 @@ export const en = {
       `Waterfall chart of ${steps} ${steps === 1 ? 'step' : 'steps'}, from ${start} to ${end}`,
     step: (label: string, total: string, change?: string) =>
       change ? `${label}: ${change}, running total ${total}` : `${label}: ${total}`,
+  },
+  whiteboard: {
+    board: 'Whiteboard',
+    empty: 'empty',
+    select: 'Select',
+    pen: 'Pen',
+    highlighter: 'Highlighter',
+    eraser: 'Eraser',
+    rectangle: 'Rectangle',
+    ellipse: 'Ellipse',
+    arrow: 'Arrow',
+    text: 'Text',
+    style: 'Style',
+    color: 'Color',
+    size: 'Size',
+    ink: 'Ink',
+    red: 'Red',
+    orange: 'Orange',
+    green: 'Green',
+    blue: 'Blue',
+    violet: 'Violet',
+    small: 'Small',
+    medium: 'Medium',
+    large: 'Large',
+    undo: 'Undo',
+    redo: 'Redo',
+    clear: 'Clear',
+    exportPng: 'Export PNG',
+    exportSvg: 'Export SVG',
+    shapes: (count: number) => `${count} ${count === 1 ? 'shape' : 'shapes'}`,
+  },
+  'world-clock': {
+    scrubber: 'Plan a time',
+    now: 'Now',
+    at: (time: string) => `${time} your time`,
+    backToNow: 'Back to now',
+    same: 'Same time',
+    offset: (minutes: number) => {
+      const h = Math.floor(Math.abs(minutes) / 60)
+      const m = Math.abs(minutes) % 60
+      return `${minutes < 0 ? '−' : '+'}${h}h${m ? ` ${m}m` : ''}`
+    },
+    day: 'Day',
+    night: 'Night',
   },
   'zoom-pan': {
     canvas: 'Canvas',

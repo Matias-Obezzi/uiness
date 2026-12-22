@@ -1,0 +1,118 @@
+A board to sketch on: a pen that follows pressure, a highlighter, an eraser, boxes, ellipses, arrows and text, on a canvas that pans and zooms. Every shape is data, so the drawing saves as JSON and comes back from it, and exports as a PNG or an SVG.
+
+<ComponentPreview name="whiteboard-demo" />
+
+## Installation
+
+<Install name="whiteboard" extra="Installs Zoom Pan, Toolbar, Toggle Group and Button along with it." />
+
+## Usage
+
+```tsx
+import { Whiteboard, type WhiteboardShape } from '@/components/ui/whiteboard'
+
+const [shapes, setShapes] = useState<WhiteboardShape[]>(saved)
+
+<Whiteboard value={shapes} onChange={setShapes} />
+```
+
+`onChange` gets the whole list after every finished stroke or shape, move, erase, undo, redo and clear. Store it as JSON and pass it back through `value`, or `defaultValue` to let the board own it.
+
+## Tools
+
+| Tool | Key | Does |
+| --- | --- | --- |
+| Select | <kbd>V</kbd> | Press a shape to select it and drag to move it. Delete or Backspace removes it. On empty space it moves the canvas. |
+| Pen | <kbd>P</kbd> | Draws a smoothed line. A pen's pressure makes it thicker. |
+| Highlighter | <kbd>H</kbd> | A wide, see-through line. |
+| Eraser | <kbd>E</kbd> | Removes every shape it touches. |
+| Rectangle, Ellipse, Arrow | <kbd>R</kbd> <kbd>O</kbd> <kbd>A</kbd> | Drag from one corner, or from the tail, to the other end. |
+| Text | <kbd>T</kbd> | Click where the text goes, type, and press Enter. Escape drops it. |
+
+The letters work anywhere on the page while focus is not in a field. Above the canvas sit the color, the size, Undo (<kbd>Ctrl</kbd> <kbd>Z</kbd>), Redo (<kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Z</kbd>), Clear and the two exports. On a Mac, ⌘ works in place of Ctrl.
+
+The canvas is a [Zoom Pan](/docs/components/zoom-pan): the wheel scrolls it, ctrl or ⌘ and the wheel zoom toward the pointer, space and drag or the middle button move it while a drawing tool is on, and the buttons in the corner zoom and fit the drawing in view.
+
+## Shapes
+
+```ts
+type WhiteboardShape = { id: string; color: string; size: number } & (
+  | { type: 'pen' | 'highlighter'; points: [x: number, y: number, pressure: number][] }
+  | { type: 'rectangle' | 'ellipse' | 'arrow'; from: [number, number]; to: [number, number] }
+  | { type: 'text'; x: number; y: number; text: string }
+)
+```
+
+Coordinates are canvas pixels. A pen point keeps its pressure, 0 to 1, or 0.5 from a mouse or a finger. The color `currentColor` is the ink: it follows the text color, so a drawing made in light mode reads in dark mode too.
+
+## Export
+
+The PNG and SVG buttons download the drawing, cropped to it, on the canvas's background. From code, use the handle:
+
+```tsx
+const board = useRef<WhiteboardHandle>(null)
+
+<Whiteboard ref={board} />
+
+const svg = board.current?.toSVG({ background: '#fff' })
+const png = await board.current?.toPNG({ scale: 2 })
+```
+
+| Method | Returns |
+| --- | --- |
+| `toSVG({ background, padding })` | An SVG document as a string. The ink becomes the color it has on screen. |
+| `toPNG({ background, padding, scale })` | A promise of a PNG data URL. Scale defaults to 2. |
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `value`, `defaultValue`, `onChange` | | The shapes. |
+| `ref` | | The export handle. |
+| `canvasClassName` | | Classes for the canvas, its height included. `h-[28rem]` by default. `className` goes on the wrapper. |
+| `labels` | English | Tool, button and canvas names. See [Labels](#labels). |
+
+## Accessibility
+
+Drawing needs a pointer. Everything else works from the keyboard: the tools are a toolbar of toggle buttons with their letters in `aria-keyshortcuts`, moved through with the arrow keys; colors and sizes are radio groups; Undo, Redo, Clear and the exports are named buttons. The canvas is a focusable group whose name says how many shapes it holds, and the text field has a name. Toolbar buttons reach 44 pixels on touch screens.
+
+## What it leaves out
+
+No multiple selection, resize handles, editing text after it is placed, or drawing together in real time. It is a few hundred lines to copy and change; for those, use a dedicated whiteboard library.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. `Whiteboard` takes them as `labels`. To set them for the whole app, put them under `'whiteboard'` in a [`LabelsProvider`](/docs/localization). The tool dock and the canvas use the [Toolbar](/docs/components/toolbar#labels) and [Zoom Pan](/docs/components/zoom-pan#labels) labels for the rest.
+
+```ts
+const defaultWhiteboardLabels: WhiteboardLabels = {
+  board: 'Whiteboard',
+  shapes: (count: number) => `${count} ${count === 1 ? 'shape' : 'shapes'}`,
+  empty: 'empty',
+  select: 'Select',
+  pen: 'Pen',
+  highlighter: 'Highlighter',
+  eraser: 'Eraser',
+  rectangle: 'Rectangle',
+  ellipse: 'Ellipse',
+  arrow: 'Arrow',
+  text: 'Text',
+  style: 'Style',
+  color: 'Color',
+  size: 'Size',
+  ink: 'Ink',
+  red: 'Red',
+  orange: 'Orange',
+  green: 'Green',
+  blue: 'Blue',
+  violet: 'Violet',
+  small: 'Small',
+  medium: 'Medium',
+  large: 'Large',
+  undo: 'Undo',
+  redo: 'Redo',
+  clear: 'Clear',
+  exportPng: 'Export PNG',
+  exportSvg: 'Export SVG',
+}
+```

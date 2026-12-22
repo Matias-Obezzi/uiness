@@ -1,0 +1,169 @@
+The screens of a project management app: an issue list, a sprint board, a project overview, a task page and a portfolio. Every block takes its data and words through props, reports each change through a callback, and lays itself out by the width of its container.
+
+## Projects 01
+
+An issue list for a fast tracker. Issues are grouped by status, with a priority icon, the key, labels and the assignee on each row. A search field and priority chips filter the list, and clicking an issue opens its details in a panel beside it.
+
+<BlockPreview name="projects-01" />
+
+<Install name="projects-01" />
+
+```tsx
+import { Projects01 } from '@/components/projects-01'
+
+<Projects01
+  issues={issues} // { id, key, title, status, priority, assignee?, labels?, description? }[]
+  onStatusChange={(id, status) => api.update(id, { status })}
+  onPriorityChange={(id, priority) => api.update(id, { priority })}
+/>
+```
+
+The keyboard runs the list. J and K, or the arrows, move between issues, across groups. Enter opens the panel and Escape closes it. S and P open a picker for the status or priority of the focused issue; type to narrow it and press Enter. The list is one focus stop, so Tab goes from it straight to the panel. On a narrow screen the panel takes the place of the list until it is closed.
+
+| Prop | Description |
+| --- | --- |
+| `title`, `description` | The heading. `null` hides the description. |
+| `issues` | `status` is `backlog`, `todo`, `progress`, `review` or `done`; `priority` is `urgent`, `high`, `medium`, `low` or `none`. |
+| `onStatusChange` | `(id, status)`, from the row's status icon, the S key or the panel. |
+| `onPriorityChange` | `(id, priority)`, from the P key or the panel. |
+| `labels` | Every word in the block, including `statuses` and `priorities`. |
+
+## Projects 02
+
+A sprint board with a swimlane per person. Each column header counts its stories against a WIP limit and turns red when the limit is passed. Columns and lanes add up their story points, and the bar on top shows the points done. Drag a story by its grip to another column or another person's lane.
+
+<BlockPreview name="projects-02" />
+
+<Install name="projects-02" />
+
+```tsx
+import { Projects02 } from '@/components/projects-02'
+
+<Projects02
+  columns={[
+    { id: 'todo', label: 'To do' },
+    { id: 'progress', label: 'In progress', limit: 3 },
+    { id: 'done', label: 'Done' },
+  ]}
+  people={['Ana Ruiz', 'Tom Becker']}
+  stories={stories} // { id, key, title, points, assignee, status }[]
+  onMove={(id, { status, assignee }) => api.update(id, { status, assignee })}
+/>
+```
+
+With the keyboard, focus a story and press Space to pick it up. Up and down move it within the cell. Left and right walk the columns and carry on into the next lane, which is how a story changes hands. Space drops it and Escape puts it back. The board scrolls sideways when the columns do not fit.
+
+| Prop | Description |
+| --- | --- |
+| `title`, `description` | The heading. `null` hides the description. |
+| `columns` | `{ id, label, limit? }[]`, left to right. The last one counts as done. |
+| `people` | One lane each, top to bottom. Default everyone with a story. |
+| `stories` | `{ id, key, title, points, assignee, status }[]`. `status` is a column id. |
+| `onMove` | `(id, { status, assignee })` when a story lands in another cell. |
+| `labels` | Every word in the block. |
+
+## Projects 03
+
+A project at a glance. The header shows its health, due date and people. Four figures give the overall progress, milestones done, open risks and days left. The milestones sit on a [Gantt Chart](/docs/components/gantt-chart) with today marked. Below are progress by team, the risks, which can be checked off as mitigated, and the latest activity.
+
+<BlockPreview name="projects-03" />
+
+<Install name="projects-03" />
+
+```tsx
+import { Projects03 } from '@/components/projects-03'
+
+<Projects03
+  title="Mobile app launch"
+  health="at-risk"
+  due={new Date('2027-01-15')}
+  members={[{ name: 'Ana Ruiz' }, { name: 'Tom Becker' }]}
+  milestones={milestones} // { id, name, start, end, progress?, dependsOn? }[]
+  teams={teams} // { id, name, done, total }[]
+  risks={risks} // { id, title, severity, owner, mitigated? }[]
+  activity={activity} // { id, person, action, target, time }[], newest first
+  onRiskChange={(id, mitigated) => api.updateRisk(id, { mitigated })}
+/>
+```
+
+The overall progress is added up from the teams, and the open risk count follows the checkboxes. The default data is dated around today, so the demo always looks current.
+
+| Prop | Description |
+| --- | --- |
+| `title`, `description` | The heading. `null` hides the description. |
+| `health` | `on-track`, `at-risk` or `off-track`. |
+| `due`, `members` | The delivery date, and the people as `{ name, src? }[]`. |
+| `milestones` | Gantt tasks. A milestone at `progress` 1 counts as done. |
+| `teams` | `{ id, name, done, total }[]`: tasks finished out of the team's total. |
+| `risks` | `severity` is `high`, `medium` or `low`. |
+| `activity` | `{ id, person, action, target, time }[]`, with `time` an ISO date. |
+| `onRiskChange` | `(id, mitigated)` when a risk is checked or unchecked. |
+| `today` | Where the today line goes and what days left count from. Default now. |
+| `locale`, `labels` | How dates are written, and every word in the block. |
+
+## Projects 04
+
+One task on its own page. The description comes first, then a checklist of subtasks with its progress, the attached files, the history and the [Comment Thread](/docs/components/comment-thread). The properties sit in a side panel: status, priority, assignee, due date and labels.
+
+<BlockPreview name="projects-04" />
+
+<Install name="projects-04" />
+
+```tsx
+import { Projects04 } from '@/components/projects-04'
+
+<Projects04
+  project="Website"
+  task={task} // { key, title, description?, status, priority, assignee?, due?, labels? }
+  subtasks={subtasks} // { id, title, done? }[]
+  attachments={files} // { id, name, size, type?, url? }[]
+  comments={comments}
+  users={users}
+  currentUserId="me"
+  onTaskChange={(patch) => api.update(task.key, patch)}
+  onSubtasksChange={(list) => api.saveSubtasks(task.key, list)}
+  onComment={(body, parentId) => api.comment(task.key, body, parentId)}
+/>
+```
+
+Tick a subtask with a click or Space on its box. Add one from the field under the list. Reorder them by the grip, or focus a row and use Space and the arrow keys. Image attachments show a thumbnail and files with a `url` download on click. When the container is narrow the properties move above the description.
+
+| Prop | Description |
+| --- | --- |
+| `project` | Shown before the task key. |
+| `task` | `status` is `todo`, `progress`, `review` or `done`; `priority` is `urgent`, `high`, `medium` or `low`; `due` is `YYYY-MM-DD`. |
+| `subtasks` | `{ id, title, done? }[]`, in order. |
+| `attachments` | `{ id, name, size, type?, url? }[]`. `size` is in bytes. |
+| `history` | `{ id, person, text, time }[]`, newest first. |
+| `comments`, `users`, `currentUserId` | Passed to the comment thread. Assignees are picked from `users`. |
+| `onTaskChange` | Called with only the fields that changed. |
+| `onSubtasksChange` | Called with the whole list after a subtask is added, ticked or moved. |
+| `onComment` | `(body, parentId?)`. |
+| `now`, `locale`, `labels` | What now is for comment times, how dates are written, and every word in the block. |
+
+## Projects 05
+
+A portfolio of projects, as a board of cards or a sortable [Data Table](/docs/components/data-table). Each project shows its health, team, owner, people, due date and progress. Chips filter both views by health and count the projects in each state, and a project past its due date that is not finished is marked overdue.
+
+<BlockPreview name="projects-05" />
+
+<Install name="projects-05" />
+
+```tsx
+import { Projects05 } from '@/components/projects-05'
+
+<Projects05
+  projects={projects} // { id, name, team?, health, owner, members?, due, progress }[]
+  defaultView="board"
+  onOpen={(project) => router.push(`/projects/${project.id}`)}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title`, `description` | The heading. `null` hides the description. |
+| `projects` | `health` is `on-track`, `at-risk` or `off-track`; `owner` and `members` are `{ name, src? }`; `due` is `YYYY-MM-DD`; `progress` from 0 to 1. |
+| `defaultView` | `board` or `table`. Default `board`. |
+| `onOpen` | Called when a project's name is clicked. Without it the names are plain text. |
+| `today` | What overdue is measured against. Default now. |
+| `locale`, `labels` | How dates are written, and every word in the block. |
