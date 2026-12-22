@@ -1,0 +1,52 @@
+The "how likely are you to recommend us" question, scored from 0 to 10. The boxes are tinted by the group they fall in, a follow-up question fits the score, and a thank-you replaces the survey once it is sent.
+
+<ComponentPreview name="nps-survey-demo" />
+
+## Installation
+
+<Install name="nps-survey" />
+
+## Usage
+
+```tsx
+import { NpsSurvey } from '@/components/ui/nps-survey'
+
+<NpsSurvey onSubmit={({ score, comment }) => send(score, comment)} />
+```
+
+Scores from 0 to 6 are detractors in red, 7 and 8 are passives in amber, and 9 and 10 are promoters in green. The chosen box fills with its color. `npsCategory(score)` returns the group, for your own reports, and the survey carries it as `data-category` once scored.
+
+Picking a score opens a text box under it. Its question depends on the score: what to improve for a detractor, what would make it a 10 for a passive, what they like for a promoter. The answer is optional. `onSubmit` gets the score and the comment, which may be empty.
+
+On a narrow card the scale breaks into two rows, 0 to 5 and 6 to 10, so each box stays big enough for a finger.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `onSubmit` | | Called with `{ score, comment }`. |
+| `onScoreChange` | | Called as the score changes, before sending. |
+
+## Accessibility
+
+The scale is a radio group named by the question, with one tab stop and the arrow keys to move between scores. The end labels describe it and say which end is 0 and which is 10. The follow-up is a labelled text box. After sending, focus moves to the thank-you, which is also a status message.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`, the question too. To set them for the whole app, put them under `'nps-survey'` in a [`LabelsProvider`](/docs/localization). `followUp` gets the score and returns the question for it.
+
+```ts
+const defaultNpsSurveyLabels: NpsSurveyLabels = {
+  question: 'How likely are you to recommend us to a friend or colleague?',
+  low: 'Not at all likely',
+  high: 'Extremely likely',
+  followUp: (score) =>
+    score <= 6
+      ? 'What is the main thing we should improve?'
+      : score <= 8
+        ? 'What would make it a 10?'
+        : 'What do you like most?',
+  submit: 'Send',
+  thanks: 'Thanks for your feedback!',
+}
+```

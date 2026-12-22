@@ -1,0 +1,54 @@
+Measures against qualitative bands, one row each: a bar for the value over poor, OK and good bands, with a marker at the target. Each row has its own scale, so revenue, margins and scores sit side by side.
+
+<ComponentPreview name="bullet-chart-demo" align="start" />
+
+## Installation
+
+<Install name="bullet-chart" extra="Brings the chart item along. The bar takes --chart-1 from the theme." />
+
+## Usage
+
+```tsx
+import { BulletChart } from '@/components/ui/bullet-chart'
+
+<BulletChart
+  data={[
+    { label: 'Revenue', value: 270, target: 250, ranges: [150, 225, 300] },
+    { label: 'Margin', value: 0.22, target: 0.26, ranges: [0.15, 0.25, 0.35], format: { style: 'percent' } },
+  ]}
+/>
+```
+
+`ranges` holds the upper edges of the poor, OK and good bands, from low to high. A row's scale runs from zero to the largest of its last band, its value and its target. Bands are shades of the text color, darkest for poor, so the bar stays the brightest thing in the row.
+
+Bands assume higher is better. For a measure where lower wins, like churn, flip it to its opposite (retention) before you pass it in.
+
+## Accessibility
+
+The rows are a list named "Bullet chart of 4 measures". Each row reads out its value, band and target in words, like "Revenue: $270K, Good, target $250K". The list is one Tab stop: the up and down arrows move between rows, and Home and End jump to the first and last. The legend is hidden from screen readers, since every row already says its band.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `data` | | `{ label, value, target?, ranges, format?, color? }` per row. |
+| `format` | | Extra `Intl.NumberFormat` options for every row. A row's own `format` goes over it. |
+| `locale` | browser | Locale of the formats. |
+| `empty` | `"No data"` | Shown when there is no row. |
+| `aria-label` | generated | Replaces the generated name of the list. |
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'bullet-chart'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers and names that go in the sentence.
+
+```ts
+const defaultBulletChartLabels: BulletChartLabels = {
+  poor: 'Poor',
+  ok: 'OK',
+  good: 'Good',
+  target: 'Target',
+  summary: (rows) => `Bullet chart of ${rows} ${rows === 1 ? 'measure' : 'measures'}`,
+  row: (label, value, band, target) =>
+    `${label}: ${value}, ${band}${target === undefined ? '' : `, target ${target}`}`,
+}
+```

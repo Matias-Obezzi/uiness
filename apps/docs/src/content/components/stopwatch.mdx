@@ -1,0 +1,46 @@
+A stopwatch with laps and centiseconds. Each lap shows its split and the running total, with the fastest and slowest marked.
+
+<ComponentPreview name="stopwatch-demo" />
+
+## Installation
+
+<Install name="stopwatch" />
+
+## Usage
+
+```tsx
+import { Stopwatch } from '@/components/ui/stopwatch'
+
+<Stopwatch />
+```
+
+While focus is anywhere inside, Space starts and stops, L takes a lap and R resets. The buttons show their key. Clicking the stopwatch focuses it, so the keys work right away, but they never catch keys pressed elsewhere on the page.
+
+Laps are listed newest first. Once there are two, the fastest is marked in green and the slowest in red, each with a word next to it, not only a color. Digits are tabular, so the time does not shift as it runs.
+
+The time comes from the clock, not from counting ticks, so a tab in the background loses nothing. `formatElapsed` is exported.
+
+## Accessibility
+
+The time is a `timer`, which screen readers do not read on every change. A polite live region says the split when you take a lap and the time when you stop. Each button names its key with `aria-keyshortcuts`. Lap and Reset stay focusable when they have nothing to do, so focus and the keys are never lost. Laps are a table with a header for lap, split and total.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. `Stopwatch` takes them as `labels`. To set them for the whole app, put them under `'stopwatch'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers and times that go in the sentence.
+
+```ts
+export const defaultStopwatchLabels: StopwatchLabels = {
+  stopwatch: 'Stopwatch',
+  start: 'Start',
+  stop: 'Stop',
+  lap: 'Lap',
+  reset: 'Reset',
+  laps: 'Laps',
+  split: 'Split',
+  total: 'Total',
+  fastest: 'Fastest',
+  slowest: 'Slowest',
+  lapTaken: (lap: number, split: string) => `Lap ${lap}: ${split}`,
+  stoppedAt: (time: string) => `Stopped at ${time}`,
+}
+```

@@ -1,0 +1,58 @@
+A countdown in a ring that drains. Type a time or add minutes with the chips, then start, pause and reset.
+
+<ComponentPreview name="timer-demo" />
+
+## Installation
+
+<Install name="timer" />
+
+## Usage
+
+```tsx
+import { Timer } from '@/components/ui/timer'
+
+<Timer defaultDuration={25 * 60} onComplete={() => navigator.vibrate?.(200)} />
+```
+
+Type `5` for five minutes, `1:30` for a minute and a half, or `1:00:00` for an hour, then press Enter or leave the field. Escape puts the old time back. The chips add a minute or five, running or not.
+
+The time comes from the clock, not from counting ticks. A tab in the background can hold timers back, but the countdown still ends on time and shows the right time when you come back.
+
+`onComplete` runs once at zero. Play a sound or vibrate there. With [`@uiness/sound`](/docs/sound):
+
+```tsx
+import { play } from '@uiness/sound'
+
+<Timer onComplete={() => play('success')} />
+```
+
+`parseDuration` and `formatDuration` are exported.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `defaultDuration` | `300` | Seconds it starts from. |
+| `onComplete` | | Called once at zero. |
+
+## Accessibility
+
+The time is a `timer`, which screen readers do not read on every change. A polite live region says how much is left instead: every five minutes above ten minutes, every minute below, then at 30 and 10 seconds, and when time is up. The field and the buttons are named, and Start stays focusable when there is no time left.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. `Timer` takes them as `labels`. To set them for the whole app, put them under `'timer'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers that go in the sentence.
+
+```ts
+export const defaultTimerLabels: TimerLabels = {
+  timer: 'Timer',
+  duration: 'Duration',
+  start: 'Start',
+  pause: 'Pause',
+  reset: 'Reset',
+  add: (minutes: number) => `+${minutes} min`,
+  minutesLeft: (minutes: number) => (minutes === 1 ? '1 minute left' : `${minutes} minutes left`),
+  secondsLeft: (seconds: number) => `${seconds} seconds left`,
+  done: 'Time’s up',
+}
+```

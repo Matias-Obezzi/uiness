@@ -1,0 +1,78 @@
+A study session with a deck of cards. Each card turns over to its answer, you grade how well you knew it, and the cards you missed come back later in the session. A bar counts the cards done and a summary ends the session.
+
+<ComponentPreview name="flashcards-demo" />
+
+## Installation
+
+<Install name="flashcards" />
+
+## Usage
+
+```tsx
+import { Flashcards } from '@/components/ui/flashcards'
+
+<Flashcards
+  cards={[
+    { id: 'au', front: 'Capital of Australia?', back: 'Canberra' },
+    { id: 'ca', front: 'Capital of Canada?', back: 'Ottawa' },
+  ]}
+  onGrade={(card, grade) => schedule(card.id, grade)}
+/>
+```
+
+Cards need an `id`, a `front` and a `back`, and either can hold any content. The cards turn over with [Flip Card](/docs/motion/flip-card), which cross-fades instead with reduced motion. To start a new deck, give it a new `key`.
+
+## The queue
+
+The deck is studied in order. After the answer shows, grade the card:
+
+| Grade | Key | Does |
+| --- | --- | --- |
+| Again | `1` | Back in the queue two cards later. |
+| Hard | `2` | Back in the queue four cards later. |
+| Good | `3` | Done for this session. |
+| Easy | `4` | Done for this session. |
+
+The session ends when every card is done. The summary shows how many times each grade was given and offers to study the deck again. The queue only lives for the session: to space reviews over days, keep the grades from `onGrade` with your deck and pick tomorrow's cards from them. `requeue(queue, grade)` is exported if you want the same rule elsewhere.
+
+## Keyboard
+
+| Key | Does |
+| --- | --- |
+| `Space` | Turn the card over, and back. |
+| `1` to `4` | Grade the card once the answer shows. |
+
+The keys work while focus is anywhere in the deck. The key caps on the buttons are hidden on touch screens.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `cards` | | `{ id, front, back }` for each card, in study order. |
+| `onGrade` | | Called with the card and `'again'`, `'hard'`, `'good'` or `'easy'`. |
+
+## Accessibility
+
+The deck is a region. Focus follows the face in view: it moves to the answer when the card turns over and to the next question after a grade, so screen readers read each face as it appears and the keys keep working. The face out of view is inert. The grade buttons name their keys with `aria-keyshortcuts`. When the session ends, focus moves to the summary heading.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'flashcards'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers that go in the sentence.
+
+```ts
+const defaultFlashcardsLabels: FlashcardsLabels = {
+  deck: 'Flashcards',
+  question: 'Question',
+  answer: 'Answer',
+  showAnswer: 'Show answer',
+  again: 'Again',
+  hard: 'Hard',
+  good: 'Good',
+  easy: 'Easy',
+  progress: (done, total) => `${done} of ${total} done`,
+  complete: 'Session complete',
+  summary: (cards, reviews) =>
+    `${cards} ${cards === 1 ? 'card' : 'cards'} in ${reviews} ${reviews === 1 ? 'review' : 'reviews'}`,
+  restart: 'Study again',
+}
+```

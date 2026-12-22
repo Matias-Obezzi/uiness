@@ -1,0 +1,64 @@
+A question with options to vote on. After the vote, each option turns into a bar that grows to its share, with the count, a check on your pick and the leading option in the primary color.
+
+<ComponentPreview name="poll-demo" />
+
+## Installation
+
+<Install name="poll" />
+
+## Usage
+
+```tsx
+import { Poll } from '@/components/ui/poll'
+
+<Poll
+  question="Which should we build next?"
+  options={[
+    { id: 'dark', label: 'Dark mode', votes: 182 },
+    { id: 'offline', label: 'Offline sync', votes: 141 },
+  ]}
+  endsAt={poll.closesAt}
+  onVote={(ids) => save(ids)}
+/>
+```
+
+A single choice poll votes on the click. With `multiple` each option gets a checkbox and a Vote button casts them together. `onVote` gets the picked ids either way.
+
+The poll adds a vote cast in it to the counts on its own, so pass the counts from before the vote. When the visitor voted on an earlier visit, pass their picks as `defaultValue`: the poll opens on the results and takes those votes as already counted in `votes`.
+
+## Closing
+
+With `endsAt` the footer says "Ends in 2 hours", in the reader's language, and keeps it current every minute. Once the time passes the poll closes on its own. `closed` closes it right away. A closed poll only shows the results, under "Final results".
+
+Shares are rounded to whole percents, so they may add up to 99 or 101. Ties for the most votes are all highlighted. The bars grow with a CSS transition, and appear at their size with reduced motion.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `question` | | The question, also the name of the poll. |
+| `options` | | `{ id, label, votes }` for each option. |
+| `multiple` | `false` | Pick several, then press Vote. |
+| `defaultValue` | | Ids the visitor already voted for. |
+| `onVote` | | Called with the picked ids. |
+| `endsAt` | | When voting closes, a `Date`, string or timestamp. |
+| `closed` | `false` | Only show the results. |
+| `locale` | | Language for the time left. |
+
+## Accessibility
+
+The poll is a region named by its question. Single choice options are buttons and multiple choice ones are labelled checkboxes. After a vote, focus moves to the results list, so screen readers read each option with its count and share, and "Your vote" next to the picks. The bars are decoration and hidden from them.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'poll'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers and words that go in the sentence.
+
+```ts
+const defaultPollLabels: PollLabels = {
+  vote: 'Vote',
+  votes: (count) => `${count} ${count === 1 ? 'vote' : 'votes'}`,
+  endsIn: (time) => `Ends ${time}`,
+  closed: 'Final results',
+  yourVote: 'Your vote',
+}
+```

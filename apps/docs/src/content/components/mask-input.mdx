@@ -1,0 +1,77 @@
+A text field that lays what you type into a pattern. Literals like brackets and dashes appear on their own, the caret stays where it belongs when you type, delete or paste in the middle, and the rest of the pattern waits as a faint ghost.
+
+<ComponentPreview name="mask-input-demo" />
+
+## Installation
+
+<Install name="mask-input" />
+
+## Usage
+
+```tsx
+import { MaskInput } from '@/components/ui/mask-input'
+
+<MaskInput
+  mask="(999) 999-9999"
+  onValueChange={(raw, formatted, complete) => {
+    // raw: "5551234567", formatted: "(555) 123-4567", complete: true
+  }}
+/>
+```
+
+## Patterns
+
+Each character of `mask` is a token or a literal. Tokens take one typed character, and anything else is shown as written.
+
+| Token | Takes |
+| --- | --- |
+| `9` | A digit. |
+| `a` | A letter. |
+| `*` | A letter or a digit. |
+
+Add your own with `tokens`, a map from a pattern character to a regular expression that tests one character. They are merged over the defaults:
+
+```tsx
+<MaskInput mask="#hhhhhh" tokens={{ h: /[0-9a-fA-F]/ }} />
+```
+
+## How it reads input
+
+- Characters a token does not take are dropped, and typing stops once the pattern is full.
+- A literal shows once a character follows it, so `(555` grows into `(555) 1` as you type.
+- Pasting reads a formatted value and bare characters the same way: `+1 (555) 123-4567` and `5551234567` both fill `+1 (999) 999-9999`.
+- Typing in the middle pushes the rest along, and the caret steps over a literal it lands on.
+- `Backspace` right after a literal removes the character before it, since a literal cannot go on its own.
+- The ghost shows `_` for every token left. Pass `ghost` to show something else, one character per pattern character: `ghost="DD/MM/YYYY"`. A `placeholder` shows instead while the field is empty and out of focus.
+- On a phone, a pattern of only digits brings up the number keyboard.
+
+## Forms
+
+The input posts the text as shown under its `name`. A half filled pattern makes the field invalid, so the form will not submit and the browser shows its own message, and `required` works as on any input. For the raw characters, read `onValueChange`.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `mask` | | The pattern, like `"99/99/9999"`. |
+| `tokens` | | Extra pattern characters and the regular expressions they test. |
+| `value`, `defaultValue` | | The raw characters, without literals. |
+| `onValueChange` | | `(raw, formatted, complete)` on every edit. |
+| `ghost` | `_` per token | The hint for the unfilled part. |
+| `inputClassName` | | Classes for the input. `className` goes on the wrapper. |
+
+Any other prop goes to the input, so `id`, `name`, `required`, `aria-*` and the wiring from `FormControl` land on it.
+
+## Accessibility
+
+It is a plain text input, so its label and value read as usual. The ghost is hidden from screen readers. Say what the pattern is in the label or a description, like "Date of birth, day month year".
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'mask-input'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+const defaultMaskInputLabels: MaskInputLabels = {
+  incomplete: 'Fill in the whole pattern.',
+}
+```

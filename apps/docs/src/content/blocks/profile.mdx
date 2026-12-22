@@ -1,0 +1,173 @@
+Full profile pages for apps. Every block takes its words and data through props and lays itself out by the width of its container.
+
+## Profile 01
+
+A developer's profile. A side column holds the avatar, bio, facts, a Follow button and the achievements they earned. The main column has pinned projects as cards, a year of contributions as a heatmap with a total that counts up, and a stacked bar of the languages they write. The side column moves above the rest when the container is narrow.
+
+<BlockPreview name="profile-01" />
+
+<Install name="profile-01" />
+
+```tsx
+import { Profile01 } from '@/components/profile-01'
+
+<Profile01
+  person={{ name: 'Inés Duarte', handle: '@ines', bio: 'Builds small, fast tools.' }}
+  pinned={[{ name: 'quill', href: '/quill', language: 'TypeScript', stars: 2481 }]}
+  contributions={{ '2026-12-01': 4, '2026-12-02': 3 }}
+  languages={[{ name: 'TypeScript', percent: 70 }, { name: 'Rust', percent: 30 }]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `person` | `{ name, handle?, bio?, image? }`. Without an image the initials show. |
+| `facts` | `{ icon?, label, href? }[]` under the bio, like a company or a website. |
+| `followers`, `following` | The counts. Following adds one to `followers`. |
+| `defaultFollowing`, `onFollowChange` | The Follow button's start state and what to call when it changes. |
+| `achievements` | `{ label, icon, description?, count? }[]`. A count of 2 or more shows as ×2. |
+| `pinned` | `{ name, href, description?, language?, stars?, forks?, tag? }[]`. The language picks its dot color from `languages`. |
+| `contributions` | Contributions per ISO day. The heatmap ends on the latest day and the heading sums them. |
+| `languages` | `{ name, percent, color? }[]`. Colors default to the chart colors. |
+| `locale`, `labels` | Number formatting and the words of the block. |
+
+## Profile 02
+
+A creator's profile, laid out like social apps do. The avatar sits beside the counts, and the follower count rolls when you follow. Faces of people you know who follow them come next, then a row of saved highlights that open full screen. Tabs hold posts, short videos and tagged photos in a tight grid. Each tile shows its likes and comments while pointed at or focused.
+
+<BlockPreview name="profile-02" />
+
+<Install name="profile-02" />
+
+```tsx
+import { Profile02 } from '@/components/profile-02'
+
+<Profile02
+  person={{ name: 'Inés Duarte', handle: 'ines.makes', category: 'Ceramic artist', verified: true }}
+  followers={48210}
+  tabs={[
+    {
+      id: 'posts',
+      label: 'Posts',
+      posts: [{ id: '1', src: '/posts/1.jpg', alt: 'A speckled mug', likes: 3120, comments: 84 }],
+    },
+  ]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `person` | `{ name, handle?, category?, bio?, image?, verified?, link? }`. |
+| `posts`, `followers`, `following` | The counts. The follower count rolls when it changes. |
+| `defaultFollowing`, `onFollowChange`, `onMessage` | The Follow and Message buttons. |
+| `mutuals`, `mutualsTotal` | People you follow who follow them, and how many there are in all. `[]` hides the line. |
+| `highlights` | Story groups for the round covers. `[]` hides the row. |
+| `tabs` | `{ id, label, icon?, posts, shape? }[]`. `shape: 'portrait'` makes 9:16 tiles. A post is `{ id, src, alt, href?, likes?, comments?, views? }`. |
+| `defaultTab`, `locale`, `labels` | The tab open first, number formatting and the words of the block. |
+
+## Profile 03
+
+A professional profile, like a résumé people can act on. It has a headline and a status badge, a Connect button, an about line and experience down a timeline. You can endorse skills, and the count moves when you do. Colleagues' recommendations come next. A contact card copies the email address in one press. The card sits beside the page when there is room and under the header when not.
+
+<BlockPreview name="profile-03" />
+
+<Install name="profile-03" />
+
+```tsx
+import { Profile03 } from '@/components/profile-03'
+
+<Profile03
+  person={{ name: 'Inés Duarte', headline: 'Staff product designer', status: 'Open to work' }}
+  experience={[{ role: 'Staff product designer', company: 'Fieldnote', period: '2022 – now' }]}
+  skills={[{ name: 'Design systems', endorsements: 48 }]}
+  contact={{ email: 'ines@example.com', booking: { label: 'Book a call', href: '/book' } }}
+  onEndorse={(skill, endorsed) => save(skill, endorsed)}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `person` | `{ name, headline?, location?, image?, status?, about? }`. `status: null` hides the badge. |
+| `connections`, `onConnect`, `onMessage` | The count, shown as 500+ from 500, and the two buttons. |
+| `experience` | `{ role, company, period, location?, description?, logo? }[]`. |
+| `skills`, `onEndorse` | `{ name, endorsements, endorsers? }[]`, and what to call when you endorse one or take it back. |
+| `recommendations` | `{ quote, name, relation, image? }[]`. |
+| `contact` | `{ email?, phone?, website?, availability?, booking? }`. `null` hides the card. |
+| `locale`, `labels` | Number formatting and the words of the block. |
+
+## Profile 04
+
+A link-in-bio page. One narrow column holds the avatar, a line about the person, their links as big buttons, and a row of social icons. A link with a picture becomes a featured card. Pressing a link squeezes it and sends a ripple out from where you pressed. A share button copies the page address.
+
+Four color themes and three button styles come through props. `default` follows the app's own colors.
+
+<BlockPreview name="profile-04" />
+
+<Install name="profile-04" />
+
+```tsx
+import { MailIcon, ShoppingBagIcon } from 'lucide-react'
+import { Profile04 } from '@/components/profile-04'
+
+<Profile04
+  name="Inés Duarte"
+  theme="sunset"
+  buttonStyle="soft"
+  links={[
+    { label: 'Winter batch is live', href: '/shop', image: '/img/batch.jpg' },
+    { label: 'Shop the studio', href: '/shop', icon: ShoppingBagIcon },
+  ]}
+  socials={[{ label: 'Email', href: 'mailto:hello@example.com', icon: MailIcon }]}
+  onLinkClick={(link) => track(link.href)}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `name`, `bio`, `image`, `verified` | The person at the top. |
+| `links` | `{ label, href, icon?, description?, image? }[]`. An image makes the link a featured card. |
+| `socials` | `{ label, href, icon }[]` for the row of round icons. The label is what screen readers say. |
+| `theme` | `default`, `sunset`, `ocean` or `paper`. |
+| `buttonStyle` | `solid`, `outline` or `soft`. Default `solid`. |
+| `shareUrl` | The address the share button copies. Default the page's own. `null` hides the button. |
+| `onLinkClick` | Called before the browser follows a link, for counting clicks. |
+| `labels` | The words of the block. |
+
+## Profile 05
+
+An account profile you edit in place. Press a line's pencil and it turns into a field: Enter keeps it and Escape puts it back. An eye beside a line decides whether others see it. A new photo opens a round cropper first. Nothing is sent until you press Save in the bar that slides up once something changed. Discard puts everything back.
+
+<BlockPreview name="profile-05" />
+
+<Install name="profile-05" />
+
+```tsx
+import { Profile05 } from '@/components/profile-05'
+
+<Profile05
+  avatar="/me.jpg"
+  fields={[
+    { id: 'name', label: 'Name', value: 'Ana Ruiz' },
+    { id: 'email', label: 'Email', value: 'ana@example.com', type: 'email', public: false },
+    { id: 'bio', label: 'Bio', value: '', multiline: true, maxLength: 160, public: true },
+  ]}
+  onSave={async ({ values, visibility, avatar }) => {
+    await api.saveProfile(values, visibility)
+    if (avatar !== undefined) await api.savePhoto(avatar)
+  }}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `avatar` | The photo to start with. |
+| `fields` | `{ id, label, value, public?, multiline?, type?, placeholder?, maxLength? }[]`. `public` adds the eye toggle; leave it out for lines everyone always sees. Ctrl or Cmd with Enter keeps a multiline field. |
+| `onSave` | Gets `{ values, visibility, avatar }`. `avatar` is the cropped photo as a Blob, `null` when removed, or `undefined` when unchanged. Return a promise to keep Save busy. |
+| `labels` | The words of the block. |
+
+## Accessibility
+
+- Follow, Connect and Endorse are toggle buttons with `aria-pressed`. Rolling and counting numbers give screen readers the final value.
+- Achievements, post tiles and social icons have text alternatives. Post tiles read their likes and comments.
+- In Profile 05, focus moves into a field when it opens and back to its pencil when it closes. The save bar is a named region, and a status line announces the save.
+- The press animation in Profile 04 and the hover zooms are skipped when reduced motion is on.

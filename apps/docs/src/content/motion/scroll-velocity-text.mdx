@@ -1,0 +1,30 @@
+Text that leans and stretches with the speed of the scroll, the way type smears past a moving camera, and settles upright when the page stops. Scroll up and it leans the other way.
+
+<ComponentPreview name="scroll-velocity-text-demo" />
+
+## Installation
+
+<Install name="scroll-velocity-text" />
+
+## Usage
+
+```tsx
+import { ScrollVelocityText } from '@/components/ui/scroll-velocity-text'
+
+<ScrollVelocityText asChild>
+  <h2 className="font-black text-7xl uppercase">Keep scrolling</h2>
+</ScrollVelocityText>
+```
+
+It reads the scroll of the nearest scrolling ancestor, or the window. The faster the scroll, the more it skews and stretches, up to about six degrees and fifteen percent at full speed. It only runs while on screen and while the page moves, and lets go of its transform once it settles.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `intensity` | `1` | How strongly it leans and stretches. `0` keeps it still. |
+| `asChild` | `false` | Render the child element, like a heading, instead of a `<div>`. |
+
+## Accessibility
+
+The text stays real text in its element, so it reads and selects as usual. With `prefers-reduced-motion` it stays still.

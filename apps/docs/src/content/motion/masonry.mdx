@@ -1,0 +1,39 @@
+A masonry layout for any children: each item drops into the shortest column, so cards of any height pack tight. Filter, add or shuffle and the items glide to their new places.
+
+<ComponentPreview name="masonry-demo" />
+
+## Installation
+
+<Install name="masonry" />
+
+## Usage
+
+```tsx
+import { Masonry } from '@/components/ui/masonry'
+
+<Masonry columnWidth={220} gap={16}>
+  {posts.map((post) => (
+    <PostCard key={post.id} {...post} />
+  ))}
+</Masonry>
+```
+
+Give every child a stable `key`: that is how the layout knows an item moved rather than changed.
+
+- **Columns**: as many columns of at least `columnWidth` pixels fit the width of the layout itself, not the viewport, so it works in a sidebar too. They share the leftover space.
+- **Balance**: it measures each item and places them in order, each into the column that is shortest at that point.
+- **Reflow**: it lays out again when its width changes or an item changes size, like an image that finished loading. Give images a size or an `aspect-ratio` so they hold their place before they load.
+- **Motion**: when the number of columns changes, or items are added, removed, filtered or reordered, the items glide from where they were to where they go, and new ones grow in. Items that leave are removed at once. Resizing within the same number of columns does not animate.
+
+Before it can measure, on the server and without JavaScript, the items flow in CSS columns, which look close. Put padding on a wrapper rather than on the layout itself.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `columnWidth` | `240` | The narrowest a column gets, in pixels. |
+| `gap` | `16` | Space between items, in pixels. |
+
+## Accessibility
+
+The items keep their order in the page, so the reading and tab order follow your list, not the columns. With `prefers-reduced-motion` the items jump to their places without gliding.

@@ -1,0 +1,90 @@
+A sheet that slides up from the bottom and rests at a few heights. Drag it between them, flick it to the next one, or keep it over a page that stays usable, like the list over a map.
+
+<ComponentPreview name="bottom-sheet-demo" />
+
+## Installation
+
+<Install name="bottom-sheet" />
+
+## Usage
+
+```tsx
+import {
+  BottomSheet,
+  BottomSheetBody,
+  BottomSheetContent,
+  BottomSheetDescription,
+  BottomSheetHeader,
+  BottomSheetTitle,
+  BottomSheetTrigger,
+} from '@/components/ui/bottom-sheet'
+
+<BottomSheet snapPoints={[0.25, 0.5, 0.9]}>
+  <BottomSheetTrigger>Open</BottomSheetTrigger>
+  <BottomSheetContent>
+    <BottomSheetHeader>
+      <BottomSheetTitle>Up next</BottomSheetTitle>
+      <BottomSheetDescription>Your queue.</BottomSheetDescription>
+    </BottomSheetHeader>
+    <BottomSheetBody>...</BottomSheetBody>
+  </BottomSheetContent>
+</BottomSheet>
+```
+
+`snapPoints` are the heights the sheet rests at, as fractions of the screen, smallest first. It opens at `defaultSnap`, and goes back to it every time it closes. Control the height with `snap` and `onSnapChange`.
+
+## The gesture
+
+Drag the sheet by its handle or anything outside `BottomSheetBody`. The body scrolls, so a drag that starts there scrolls the list instead. Let go slowly and the sheet settles on the nearest height. Flick it and it goes one height the way you threw it, whatever the distance. Below the smallest height it closes, unless `dismissible` is off.
+
+The backdrop darkens as the sheet grows. A modal sheet dims from its first height, a little at first and fully at the top. A non-modal one only dims between its two tallest heights, so the page under a low sheet stays clear.
+
+## Over a map
+
+<ComponentPreview name="bottom-sheet-map" />
+
+With `modal={false}` the page behind stays usable: focus is not trapped, the page scrolls, clicks reach it and the sheet does not take focus when it opens. Add `dismissible={false}` for a sheet that is always there. Pass `container` to keep the sheet and its backdrop inside an element with `position: relative` instead of the whole screen.
+
+```tsx
+<BottomSheet defaultOpen modal={false} dismissible={false} snapPoints={[0.2, 0.5, 0.92]}>
+  <BottomSheetContent container={mapElement}>...</BottomSheetContent>
+</BottomSheet>
+```
+
+## Compared with Drawer
+
+[Drawer](/docs/components/drawer) is a modal panel from any edge, with a check before it closes. Reach for the bottom sheet when the heights matter: a page that stays usable underneath, a flick that moves one height at a time, a backdrop that follows the height, and a handle the keyboard can move.
+
+## Props
+
+### BottomSheet
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `snapPoints` | `[0.25, 0.5, 0.9]` | Heights it rests at, fractions of the screen or `container`. |
+| `defaultSnap` | `0` | Index it opens at. |
+| `snap` | | Controlled index. Pair it with `onSnapChange`. |
+| `modal` | `true` | Trap focus and lock the page. `false` keeps the page usable. |
+| `dismissible` | `true` | Dragging down, Escape and the backdrop close it. |
+| `open`, `defaultOpen`, `onOpenChange` | | Open state, as in a dialog. |
+
+### BottomSheetContent
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `container` | page body | Element to render into. Give it `position: relative`. |
+
+## Accessibility
+
+The sheet is a dialog named by `BottomSheetTitle`. Modal, it traps focus, locks the page and closes on Escape, and focus starts on the handle. The handle is a slider: Up and Right go to the next height, Down and Left to the previous one, Home and End to the smallest and the tallest, and it reads out the height. Non-modal, it never takes focus, so the page around it keeps its place in the tab order. With reduced motion the sheet changes height without sliding. Inputs and anything marked `data-no-drag` never start a drag.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. `BottomSheetContent` takes them as `labels`. To set them for the whole app, put them under `'bottom-sheet'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers and names that go in the sentence.
+
+```ts
+const defaultBottomSheetLabels: BottomSheetLabels = {
+  handle: 'Sheet height',
+  height: (percent: number) => `${percent}%`,
+}
+```

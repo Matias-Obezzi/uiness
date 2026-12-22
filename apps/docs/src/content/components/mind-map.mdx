@@ -1,0 +1,78 @@
+A mind map from nested data: the central idea in the middle, its branches laid out to both sides, each branch in its own color. Add, rename, fold and delete ideas from the keyboard, and pan and zoom around a big map.
+
+<ComponentPreview name="mind-map-demo" />
+
+## Installation
+
+<Install name="mind-map" extra="Installs Zoom Pan along with it." />
+
+## Usage
+
+```tsx
+import { MindMap, type MindMapNode } from '@/components/ui/mind-map'
+
+const [tree, setTree] = useState<MindMapNode>({
+  id: 'root',
+  label: 'Product launch',
+  children: [
+    { id: 'design', label: 'Design', children: [{ id: 'logo', label: 'Logo' }] },
+    { id: 'build', label: 'Build' },
+  ],
+})
+
+<MindMap value={tree} onChange={setTree} className="h-96" />
+```
+
+The map draws `value` and hands the whole new tree to `onChange` after every add, rename, delete, collapse and expand. Pass `defaultValue` instead to let it own the tree. A node is `{ id, label, children?, collapsed? }`; `collapsed` is kept in the tree, so a folded branch stays folded when you store it.
+
+## Layout
+
+The first half of the branches go on the right of the center and the rest on the left. Each subtree takes as much height as the ideas it shows, so nothing overlaps, and each node sits after its parent by its measured width. The connectors are curves in the branch's color, from the `--chart-1` to `--chart-5` theme colors. The map is centered when it first shows; the fit button in the corner brings everything into view. `layoutMindMap(tree)` is exported too, for your own drawing.
+
+## Keyboard
+
+Focus a node, by Tab or a click, then:
+
+| Key | Does |
+| --- | --- |
+| <kbd>Tab</kbd> | Adds a child and starts naming it. |
+| <kbd>Enter</kbd> | Adds a sibling right after it and starts naming it. On the center, adds a child. |
+| <kbd>F2</kbd>, or a double click | Renames it. <kbd>Enter</kbd> keeps the new name, <kbd>Escape</kbd> the old one. |
+| <kbd>Delete</kbd> <kbd>Backspace</kbd> | Removes it and everything under it. The center stays. |
+| <kbd>Space</kbd> | Folds or unfolds its children. The round button at its outer end does the same. |
+| <kbd>←</kbd> <kbd>→</kbd> | Away from the center goes to its first child, toward the center to its parent. |
+| <kbd>↑</kbd> <kbd>↓</kbd> | The idea above or below in the same column. |
+
+Since Tab adds a child on a focused node, <kbd>Shift</kbd> <kbd>Tab</kbd> leaves the map. Everything else is [Zoom Pan](/docs/components/zoom-pan): drag empty space to move, ctrl or ⌘ and the wheel to zoom, and <kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd> on the canvas.
+
+## Props
+
+It takes every `ZoomPan` prop, `minimap` and `defaultViewport` included, plus:
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `value`, `defaultValue` | | The tree. Without either it starts with one idea. |
+| `onChange` | | The whole new tree after each change. |
+| `labels` | English | See [Labels](#labels). |
+
+## Accessibility
+
+The map is a tree and each idea a tree item, with its level, its place among its siblings, whether it is expanded, and the keys it takes in `aria-keyshortcuts`. One idea is in the tab order at a time, and the focus follows the arrow keys, new ideas and deletes. The rename field has a name, and the fold buttons say what they fold. The connectors are hidden from screen readers, since the tree already says who belongs to whom.
+
+## What it leaves out
+
+No dragging ideas to rearrange them, free placement, notes or pictures on ideas. Rearrange by editing the tree you pass in.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. `MindMap` takes them as `labels`, together with the [Zoom Pan labels](/docs/components/zoom-pan#labels). To set them for the whole app, put them under `'mind-map'` in a [`LabelsProvider`](/docs/localization). Functions get the names that go in the sentence.
+
+```ts
+const defaultMindMapLabels: MindMapLabels = {
+  map: 'Mind map',
+  newNode: 'New idea',
+  rename: 'Rename',
+  expand: (node: string) => `Expand ${node}`,
+  collapse: (node: string) => `Collapse ${node}`,
+}
+```

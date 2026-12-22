@@ -1,0 +1,49 @@
+A floating action button that opens a short list of labelled actions, one after another. The plus turns into a close icon while it is open.
+
+<ComponentPreview name="speed-dial-demo" />
+
+## Installation
+
+<Install name="speed-dial" />
+
+## Usage
+
+```tsx
+import { SpeedDial } from '@/components/ui/speed-dial'
+
+<SpeedDial
+  className="fixed end-6 bottom-6"
+  items={[
+    { id: 'note', label: 'New note', icon: <FileTextIcon /> },
+    { id: 'photo', label: 'Take a photo', icon: <CameraIcon /> },
+  ]}
+  onSelect={(id) => run(id)}
+/>
+```
+
+The actions come out one at a time, nearest first, and go back the other way. `layout="vertical"` stacks them above the button with their labels beside them. `layout="radial"` fans them out in a quarter circle and shows each label on hover and focus. It is made for the bottom end corner: the actions go up, and the labels and the fan go towards the start side, flipped on right to left pages.
+
+It closes when you pick an action, press Escape or Tab, or press anywhere outside. For the liquid version, see [Gooey Menu](/docs/motion/gooey-menu).
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `items` | | `{ id, label, icon }` for each action. |
+| `onSelect` | | Called with the `id` of the picked action. |
+| `layout` | `'vertical'` | `vertical` or `radial`. |
+| `icon` | a plus | The icon on the button. It turns into a close icon while open. |
+
+## Accessibility
+
+It is a menu button. The button reports whether it is open, Up opens it on the nearest action and Down on the farthest, and Enter or Space open it on the nearest. In the menu, Up and Left move away from the button, Down and Right come back, Home and End jump to the ends, and focus wraps around. Escape closes it and puts focus back on the button. Each action is named by its label. While closed, the actions are inert, out of the tab order and hidden from screen readers. On touch screens the small buttons still take a 44px press. With reduced motion the actions fade in place.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. `SpeedDial` takes them as `labels`. To set them for the whole app, put them under `'speed-dial'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers and names that go in the sentence.
+
+```ts
+const defaultSpeedDialLabels: SpeedDialLabels = {
+  trigger: 'Actions',
+}
+```

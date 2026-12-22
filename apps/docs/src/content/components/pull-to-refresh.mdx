@@ -1,0 +1,47 @@
+A scroll container that refreshes when you pull it down from the top, by touch or with the mouse.
+
+<ComponentPreview name="pull-to-refresh-demo" />
+
+## Installation
+
+<Install name="pull-to-refresh" />
+
+## Usage
+
+```tsx
+import { PullToRefresh } from '@/components/ui/pull-to-refresh'
+
+<PullToRefresh className="h-96" onRefresh={() => refetch()}>
+  <ul>...</ul>
+</PullToRefresh>
+```
+
+`PullToRefresh` is the scroll container itself, so give it a height. A pull only starts when the list is scrolled to the top and the finger moves down; anywhere else it scrolls as usual.
+
+## The pull
+
+The content follows the finger less the further it goes, and a ring above it fills on the way to the threshold, 72px. Let go before that and it springs back. Let go past it and `onRefresh` is called. The content holds at the threshold with a spinner until the promise settles, and pulling again does nothing in the meantime. A promise that rejects ends the refresh too and is reported to the console, so show the error yourself.
+
+On touch it uses touch events, the only ones that can stop the page from scrolling once the pull has started. With a mouse, drag it down from the top.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `onRefresh` | | Called past the threshold or from the button. Return a promise to hold the spinner until it settles. |
+
+## Accessibility
+
+A pull is a shortcut, never the only way. A Refresh button sits at the top, out of sight until it has focus, so keyboards reach it with Tab and screen readers find it in the page. While it refreshes, the container is marked busy, and "Refreshing" and then "Up to date" are announced. With reduced motion the content comes back without sliding.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. `PullToRefresh` takes them as `labels`. To set them for the whole app, put them under `'pull-to-refresh'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers and names that go in the sentence.
+
+```ts
+const defaultPullToRefreshLabels: PullToRefreshLabels = {
+  refresh: 'Refresh',
+  refreshing: 'Refreshing',
+  refreshed: 'Up to date',
+}
+```

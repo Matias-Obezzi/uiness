@@ -98,10 +98,23 @@ export const pt = {
     yearly: 'Anual',
     save: (percent: string) => `Economize ${percent}`,
   },
+  'bottom-sheet': {
+    handle: 'Altura do painel',
+    height: (percent: number) => `${percent}%`,
+  },
   breadcrumb: {
     nav: 'Trilha de navegação',
     more: 'Mais',
     showMore: (count: number) => `Mostrar mais ${count}`,
+  },
+  'bullet-chart': {
+    poor: 'Fraco',
+    ok: 'Razoável',
+    good: 'Bom',
+    target: 'Meta',
+    summary: (rows: number) => `Gráfico de bala de ${rows} ${rows === 1 ? 'medida' : 'medidas'}`,
+    row: (label: string, value: string, band: string, target?: string) =>
+      `${label}: ${value}, ${band}${target === undefined ? '' : `, meta ${target}`}`,
   },
   calendar: {
     previousMonth: 'Mês anterior',
@@ -142,6 +155,11 @@ export const pt = {
     play: 'Iniciar a rolagem automática',
     pause: 'Pausar a rolagem automática',
   },
+  cascader: {
+    placeholder: 'Selecionar…',
+    search: 'Pesquisar…',
+    empty: 'Nenhum resultado.',
+  },
   chart: {
     empty: 'Sem dados',
     summary: (series: string[], points: number, from?: string, to?: string) =>
@@ -169,6 +187,12 @@ export const pt = {
     send: 'Enviar',
     sending: 'Enviando…',
     notSent: 'Não enviada',
+  },
+  'chord-chart': {
+    largest: 'Maior fluxo',
+    summary: (groups: string[]) => `Gráfico de cordas dos fluxos entre ${groups.join(', ')}`,
+    flow: (source: string, target: string, value: string) => `${source} para ${target}: ${value}`,
+    totals: (sent: string, received: string) => `Envia ${sent}, recebe ${received}`,
   },
   'code-block': {
     wrap: 'Quebrar linhas',
@@ -453,6 +477,21 @@ export const pt = {
   'expandable-card': {
     close: 'Fechar',
   },
+  flashcards: {
+    deck: 'Flashcards',
+    question: 'Pergunta',
+    answer: 'Resposta',
+    showAnswer: 'Mostrar resposta',
+    again: 'De novo',
+    hard: 'Difícil',
+    good: 'Bom',
+    easy: 'Fácil',
+    progress: (done: number, total: number) => `${done} de ${total} concluídos`,
+    complete: 'Sessão concluída',
+    summary: (cards: number, reviews: number) =>
+      `${cards} ${cards === 1 ? 'cartão' : 'cartões'} em ${reviews} ${reviews === 1 ? 'revisão' : 'revisões'}`,
+    restart: 'Estudar de novo',
+  },
   'funnel-chart': {
     summary: (stages: number) => `Gráfico de funil, ${stages} ${stages === 1 ? 'etapa' : 'etapas'}`,
     conversion: (percent: string) => `${percent} da etapa anterior`,
@@ -571,11 +610,31 @@ export const pt = {
     chat: 'Chat do cursor',
     chatPlaceholder: 'Diga algo',
   },
+  'log-viewer': {
+    log: 'Log',
+    levels: 'Níveis',
+    debug: 'Depuração',
+    info: 'Info',
+    warn: 'Avisos',
+    error: 'Erros',
+    search: 'Pesquisar nos logs',
+    previous: 'Correspondência anterior',
+    next: 'Próxima correspondência',
+    matches: (current: number, total: number) => `${current} de ${total}`,
+    noMatches: 'Nenhuma correspondência',
+    wrap: 'Quebrar linhas',
+    jumpToLatest: 'Ir para o mais recente',
+    copyLine: 'Copiar linha',
+    empty: 'Nenhuma linha',
+  },
   map: {
     map: 'Mapa',
     zoomIn: 'Aproximar',
     zoomOut: 'Afastar',
     close: 'Fechar',
+  },
+  'mask-input': {
+    incomplete: 'Preencha todo o formato.',
   },
   'mention-input': {
     empty: 'Nenhuma correspondência',
@@ -587,6 +646,13 @@ export const pt = {
     up: 'Em alta',
     down: 'Em queda',
     noChange: 'Sem alteração',
+  },
+  'mind-map': {
+    map: 'Mapa mental',
+    newNode: 'Nova ideia',
+    rename: 'Renomear',
+    expand: (node: string) => `Expandir ${node}`,
+    collapse: (node: string) => `Recolher ${node}`,
   },
   'morph-select': {
     placeholder: 'Escolha uma opção',
@@ -610,6 +676,12 @@ export const pt = {
     more: 'Mais',
     morePages: 'Mais páginas',
   },
+  'network-graph': {
+    summary: (nodes: number, links: number) =>
+      `Rede de ${nodes} ${nodes === 1 ? 'nó' : 'nós'} e ${links} ${links === 1 ? 'ligação' : 'ligações'}`,
+    node: (name: string, value: string | undefined, neighbors: string[]) =>
+      `${name}${value === undefined ? '' : `: ${value}`}, ${neighbors.length ? `ligado a ${neighbors.join(', ')}` : 'sem ligações'}`,
+  },
   'node-graph': {
     graph: 'Diagrama de fluxo',
     node: 'nó',
@@ -630,6 +702,19 @@ export const pt = {
     caughtUpHint: 'Nada de novo desde a última vez.',
     empty: 'Nenhuma notificação',
     emptyHint: 'As novas atividades vão aparecer aqui.',
+  },
+  'nps-survey': {
+    question: 'Qual a probabilidade de você nos recomendar a um amigo ou colega?',
+    low: 'Nada provável',
+    high: 'Muito provável',
+    followUp: (score: number) =>
+      score <= 6
+        ? 'Qual é a principal coisa que devemos melhorar?'
+        : score <= 8
+          ? 'O que faria disso um 10?'
+          : 'Do que você mais gosta?',
+    submit: 'Enviar',
+    thanks: 'Obrigado pelo seu feedback!',
   },
   'number-field': {
     decrement: 'Diminuir',
@@ -658,6 +743,13 @@ export const pt = {
     morePages: 'Mais páginas',
     pageOf: (page: number, count: number) => `Página ${page} de ${count}`,
   },
+  poll: {
+    vote: 'Votar',
+    votes: (count: number) => `${count} ${count === 1 ? 'voto' : 'votos'}`,
+    endsIn: (time: string) => `Termina ${time}`,
+    closed: 'Resultados finais',
+    yourVote: 'Seu voto',
+  },
   presence: {
     group: (count: number) =>
       new Intl.PluralRules('pt').select(count) === 'one'
@@ -674,6 +766,11 @@ export const pt = {
         : names.length === 2
           ? `${names[0]} e ${names[1]} estão digitando…`
           : `${names[0]} e mais ${names.length - 1} estão digitando…`,
+  },
+  'pull-to-refresh': {
+    refresh: 'Atualizar',
+    refreshing: 'Atualizando',
+    refreshed: 'Atualizado',
   },
   'qr-scanner': {
     intro: 'Escaneie um QR code ou código de barras com a câmera, ou envie uma foto dele.',
@@ -885,11 +982,20 @@ export const pt = {
       `Tendência de ${plural(count, 'valor', 'valores')}${first !== undefined && last !== undefined ? `, de ${first} a ${last}` : ''}, mínimo ${low}, máximo ${high}`,
     empty: 'Sem dados',
   },
+  'speed-dial': {
+    trigger: 'Ações',
+  },
   spinner: {
     loading: 'Carregando',
   },
   'split-button': {
     more: 'Mais opções',
+  },
+  spreadsheet: {
+    sheet: 'Planilha',
+    formula: 'Fórmula',
+    selection: 'Células selecionadas',
+    resizeColumn: (column: string) => `Redimensionar a coluna ${column}`,
   },
   stepper: {
     complete: 'concluído',
@@ -897,6 +1003,20 @@ export const pt = {
     upcoming: 'não iniciado',
     error: 'tem um erro',
     stepOf: (step: number, count: number) => `Passo ${step} de ${count}`,
+  },
+  stopwatch: {
+    stopwatch: 'Cronômetro',
+    start: 'Iniciar',
+    stop: 'Parar',
+    lap: 'Volta',
+    reset: 'Zerar',
+    laps: 'Voltas',
+    split: 'Parcial',
+    total: 'Total',
+    fastest: 'Mais rápida',
+    slowest: 'Mais lenta',
+    lapTaken: (lap: number, split: string) => `Volta ${lap}: ${split}`,
+    stoppedAt: (time: string) => `Parado em ${time}`,
   },
   'sunburst-chart': {
     total: 'Total',
@@ -931,6 +1051,18 @@ export const pt = {
     result: (direction: 'left' | 'right' | 'up') =>
       direction === 'right' ? 'Curtido' : direction === 'left' ? 'Descartado' : 'Super like',
   },
+  timer: {
+    timer: 'Temporizador',
+    duration: 'Duração',
+    start: 'Iniciar',
+    pause: 'Pausar',
+    reset: 'Reiniciar',
+    add: (minutes: number) => `+${minutes} min`,
+    minutesLeft: (minutes: number) =>
+      minutes === 1 ? 'Falta 1 minuto' : `Faltam ${minutes} minutos`,
+    secondsLeft: (seconds: number) => `Faltam ${seconds} segundos`,
+    done: 'Tempo esgotado',
+  },
   'trace-waterfall': {
     trace: 'Rastro',
     kind: {
@@ -943,6 +1075,20 @@ export const pt = {
     error: 'Falhou',
     timing: (duration: string, offset: string) => `${duration}, começa em +${offset}`,
     total: (duration: string) => `Total ${duration}`,
+  },
+  'transfer-list': {
+    available: 'Disponíveis',
+    chosen: 'Escolhidos',
+    search: 'Pesquisar…',
+    searchIn: (list: string) => `Pesquisar em ${list}`,
+    checkAll: (list: string) => `Marcar todos em ${list}`,
+    empty: 'Nada aqui.',
+    moveSelectedRight: 'Mover marcados para escolhidos',
+    moveAllRight: 'Mover todos para escolhidos',
+    moveSelectedLeft: 'Mover marcados para disponíveis',
+    moveAllLeft: 'Mover todos para disponíveis',
+    count: (checked: number, total: number) => `${checked}/${total}`,
+    moved: (count: number, list: string) => `${count} movidos para ${list}.`,
   },
   'treemap-chart': {
     summary: (items: string[]) => `Mapa de árvore de ${items.join(', ')}`,
@@ -1400,6 +1546,9 @@ export const pt = {
     thinking: 'Assistente de voz, pensando',
     speaking: 'Assistente de voz, falando',
   },
+  'waffle-chart': {
+    summary: (parts: string[]) => `Gráfico de waffle de 100 quadrados, ${parts.join(', ')}`,
+  },
   'waterfall-chart': {
     increase: 'Aumento',
     decrease: 'Redução',
@@ -1410,6 +1559,50 @@ export const pt = {
       `Gráfico de cascata de ${steps} ${steps === 1 ? 'etapa' : 'etapas'}, de ${start} a ${end}`,
     step: (label: string, total: string, change?: string) =>
       change ? `${label}: ${change}, total acumulado ${total}` : `${label}: ${total}`,
+  },
+  whiteboard: {
+    board: 'Quadro branco',
+    empty: 'vazio',
+    select: 'Selecionar',
+    pen: 'Caneta',
+    highlighter: 'Marca-texto',
+    eraser: 'Borracha',
+    rectangle: 'Retângulo',
+    ellipse: 'Elipse',
+    arrow: 'Seta',
+    text: 'Texto',
+    style: 'Estilo',
+    color: 'Cor',
+    size: 'Tamanho',
+    ink: 'Tinta',
+    red: 'Vermelho',
+    orange: 'Laranja',
+    green: 'Verde',
+    blue: 'Azul',
+    violet: 'Violeta',
+    small: 'Pequeno',
+    medium: 'Médio',
+    large: 'Grande',
+    undo: 'Desfazer',
+    redo: 'Refazer',
+    clear: 'Limpar',
+    exportPng: 'Exportar PNG',
+    exportSvg: 'Exportar SVG',
+    shapes: (count: number) => `${count} ${count === 1 ? 'forma' : 'formas'}`,
+  },
+  'world-clock': {
+    scrubber: 'Planejar um horário',
+    now: 'Agora',
+    at: (time: string) => `${time} no seu horário`,
+    backToNow: 'Voltar para agora',
+    same: 'Mesmo horário',
+    offset: (minutes: number) => {
+      const h = Math.floor(Math.abs(minutes) / 60)
+      const m = Math.abs(minutes) % 60
+      return `${minutes < 0 ? '−' : '+'}${h}h${m ? ` ${m}min` : ''}`
+    },
+    day: 'Dia',
+    night: 'Noite',
   },
   'zoom-pan': {
     canvas: 'Tela',
