@@ -154,13 +154,17 @@ function Rating({
                 'cursor-pointer touch-manipulation transition-transform duration-(--duration-instant,100ms) hover:scale-110 motion-reduce:transition-none',
             )}
           >
-            <span className="flex text-muted-foreground/30">{icon}</span>
-            <span
-              data-slot="rating-fill"
-              className="absolute inset-y-0 start-0 flex overflow-hidden px-0.5 pointer-coarse:px-2 text-amber-400"
-              style={{ width: `${fill * 100}%` }}
-            >
-              {icon}
+            {/* The fill is measured against the icon alone: with the item's padding in it, a 0%
+                fill still kept a sliver of the colored icon in view. */}
+            <span className="relative flex">
+              <span className="flex text-muted-foreground/30">{icon}</span>
+              <span
+                data-slot="rating-fill"
+                className="absolute inset-y-0 start-0 flex overflow-hidden text-amber-400"
+                style={{ width: `${fill * 100}%` }}
+              >
+                {icon}
+              </span>
             </span>
           </span>
         )
