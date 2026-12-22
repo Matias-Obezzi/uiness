@@ -1,0 +1,191 @@
+The last step before an order: who it is for, where it goes and how it is paid. Every block takes its words, items and options through props and lays itself out by the width of its container.
+
+## Checkout 01
+
+A one-page checkout. Contact details with an optional phone, the shipping address, delivery options as cards with the dates they arrive, and the card with its brand read from the number as it is typed. The order summary stays in view beside the form when there is room; on a narrow screen it folds into a bar with the total that opens in place. A promo code shows a chip once it applies, and the pay button carries the total, stays busy while `onPay` runs, then marks the order paid. Try the code `WELCOME10` in the preview.
+
+<BlockPreview name="checkout-01" />
+
+<Install name="checkout-01" />
+
+```tsx
+import { Checkout01 } from '@/components/checkout-01'
+
+<Checkout01
+  currency="EUR"
+  locale="de-DE"
+  taxRate={19}
+  items={[{ id: 'tote', name: 'Everyday tote', variant: 'Olive', price: 4800, quantity: 1 }]}
+  deliveryOptions={[
+    { id: 'standard', name: 'Standard', price: 0, days: [3, 5] },
+    { id: 'express', name: 'Express', price: 990, days: [1, 2] },
+  ]}
+  applyPromo={(code) => fetch(`/api/promo/${code}`).then((res) => (res.ok ? res.json() : null))}
+  onPay={(order) => placeOrder(order)}
+/>
+```
+
+Amounts are integers in minor units, so `4800` is $48.00 and no float ever touches the money. Totals are written with `Intl.NumberFormat` in the currency's own decimals, and `checkoutTotals` is exported so your server can work out the same figures.
+
+Each field says what is wrong under it once you leave it, and a pay attempt checks them all and moves focus to the first one that needs work. Nothing is charged: `onPay` gets the card's brand and last four digits only. For a real charge, put your payment provider's own card fields in place of the card form.
+
+| Prop | Description |
+| --- | --- |
+| `items` | `{ id, name, variant?, image?, price, quantity }[]`, with `price` in minor units. |
+| `deliveryOptions` | `{ id, name, price, days }[]`. `days` is `[soonest, latest]` from today; a price of `0` shows as free. The first is picked. |
+| `currency`, `locale` | How money, dates and country names are written. Default `USD` and `en-US`. |
+| `taxRate` | Percent charged on the subtotal after the discount. `0`, the default, hides the line. |
+| `countries` | ISO codes the store ships to, named in the locale. The first is picked. |
+| `applyPromo` | Called with the typed code. Return `{ code, percentOff?, amountOff? }`, or `null` when it is not valid. May return a promise. |
+| `onPay` | Called with `{ email, phone, address, delivery, promo, card, totals }` once everything passes. Return a promise to keep the button busy; throw to show an error and let the buyer try again. |
+| `labels` | Every word on the page: `contact`, `shipping`, `delivery`, `payment`, `summary`, `pay`, `paid`, `required`, `invalidEmail` and more. Card field words come from the credit card's own labels. |
+
+## Checkout 02
+
+An express checkout on one screen. Wallet buttons come first for a one-tap payment, then an email, an address found as you type, and the whole card on one line with its brand read from the first digits. The bag beside it changes quantities in place, a bar shows how far the order is from free shipping, and the total rolls to each new figure. Type `main` or `london` in the address field of the preview.
+
+<BlockPreview name="checkout-02" />
+
+<Install name="checkout-02" />
+
+```tsx
+import { Checkout02 } from '@/components/checkout-02'
+
+<Checkout02
+  shipping={900}
+  freeShippingFrom={15000}
+  wallets={[{ id: 'wallet', label: 'Pay' }]}
+  searchAddress={(query) => fetch(`/api/address?q=${encodeURIComponent(query)}`).then((res) => res.json())}
+  onExpressPay={(order) => startWalletPayment(order)}
+  onPay={(order) => placeOrder(order)}
+/>
+```
+
+The address field is a combobox: the arrow keys move through the matches, Enter takes one and Escape closes the list. Answers that come back after a newer query are dropped, and "Enter it by hand" swaps in plain fields. Nothing is charged: `onPay` gets the card's brand and last four digits only, and a wallet button only calls `onExpressPay` with the order. Put your payment provider's own buttons and card fields in their place for real payments.
+
+| Prop | Description |
+| --- | --- |
+| `items` | `{ id, name, variant?, image?, price, quantity }[]`, with `price` in minor units. Quantities change in the bag. |
+| `wallets` | `{ id, label, icon? }[]`, the one-tap buttons. An empty list hides the row. |
+| `shipping`, `freeShippingFrom` | A flat shipping price and the subtotal from which it is free, in minor units. `0` turns the goal off. |
+| `taxRate` | Percent charged on the subtotal. `0`, the default, hides the line. |
+| `currency`, `locale` | How money is written. Default `USD` and `en-US`. |
+| `searchAddress` | Called with what is typed, from two characters. Return `{ line1, city, postalCode, country }[]`. May return a promise. |
+| `onExpressPay` | Called with the order when a wallet button is pressed, `method` set to its id. Return a promise to keep it busy; throw to show an error. |
+| `onPay` | Called with `{ method, email, address, card, items, totals }` once the form passes. Return a promise to keep the button busy; throw to show an error. |
+| `labels` | Every word on the page: `express`, `or`, `address`, `manual`, `freeShippingLeft`, `pay`, `paid` and more. |
+
+## Checkout 03
+
+A checkout in four steps: shipping, a delivery day and time window, the payment method, and a review. The stepper on top goes back to any finished step, and each step checks its own fields before it moves on. Delivery days run as a strip of dates, each with its price, so sooner costs more and later is free. The review lists each part with an edit button that jumps back to it; once that step passes again it returns straight to the review. The bag beside the steps stays editable the whole way.
+
+<BlockPreview name="checkout-03" />
+
+<Install name="checkout-03" />
+
+```tsx
+import { Checkout03 } from '@/components/checkout-03'
+
+<Checkout03
+  days={5}
+  deliveryPrice={(daysAway) => (daysAway === 1 ? 1200 : 0)}
+  windows={['morning', 'evening']}
+  labels={{ windows: { morning: '9–13', evening: '18–22' } }}
+  onPlaceOrder={(order) => placeOrder(order)}
+/>
+```
+
+Focus moves to each step's heading as it opens, so a screen reader hears where it landed. Delivery days skip Sundays, and `onPlaceOrder` gets the day as `YYYY-MM-DD` in local time. Pay later and bank transfer need no card; with a card, only its brand and last four digits are passed on.
+
+| Prop | Description |
+| --- | --- |
+| `items` | `{ id, name, variant?, image?, price, quantity }[]`, with `price` in minor units. Quantities change and items can be removed in the summary. |
+| `days` | How many delivery days to offer, starting tomorrow. Default `6`. |
+| `deliveryPrice` | The price in minor units for a day that many days away. Default `$15` tomorrow, `$7` the day after, then free. |
+| `windows` | Time window ids, named by `labels.windows`. The first is picked. |
+| `taxRate` | Percent charged on the subtotal. `0`, the default, hides the line. |
+| `currency`, `locale` | How money and dates are written. Default `USD` and `en-US`. |
+| `onPlaceOrder` | Called from the review with `{ contact, address, delivery, payment, items, totals }`. Return a promise to keep the button busy; throw to show an error. |
+| `labels` | Every word on the page: `steps`, `windows`, `edit`, `place`, `placed` and more. |
+
+## Checkout 04
+
+A subscription checkout. Plans come as cards with their price per seat, beside a monthly or yearly switch with its savings badge, then the seat count and a card on file or a new one. The summary breaks the price down line by line: seats times months, the yearly discount, a coupon, and the tax of the billing country, down to what is due today in digits that roll as it changes. Under it, one line says what the next payment will be and when. Try the coupon `LAUNCH25` in the preview.
+
+<BlockPreview name="checkout-04" />
+
+<Install name="checkout-04" />
+
+```tsx
+import { Checkout04 } from '@/components/checkout-04'
+
+<Checkout04
+  plans={[
+    { id: 'team', name: 'Team', price: 1200 },
+    { id: 'scale', name: 'Scale', price: 2000, minSeats: 5 },
+  ]}
+  yearlyDiscount={0.15}
+  taxRates={{ US: 0, DE: 19 }}
+  savedCards={[{ id: 'pm_1', brand: 'visa', last4: '4242', expiry: '08/29' }]}
+  applyCoupon={(code) => fetch(`/api/coupon/${code}`).then((res) => (res.ok ? res.json() : null))}
+  onSubscribe={(order) => createSubscription(order)}
+/>
+```
+
+A plan with a seat floor lifts the count to it. The coupon comes off the first payment only, so the renewal line shows the full price with its tax. `subscriptionTotals` is exported so your server can work out the same figures.
+
+| Prop | Description |
+| --- | --- |
+| `plans` | `{ id, name, description?, price, minSeats? }[]`, with `price` per seat per month in minor units. |
+| `defaultPlan`, `defaultPeriod`, `defaultSeats` | Where it starts. Default the second plan, `yearly` and `5`. |
+| `yearlyDiscount` | Fraction taken off for paying yearly: `0.2` is 20%. `0` hides the badge and the line. |
+| `taxRates` | Tax in percent by ISO country code, offered as the billing country. The first is picked. |
+| `savedCards` | `{ id, brand, last4, expiry }[]`, offered before "A new card". |
+| `currency`, `locale` | How money, dates and country names are written. Default `USD` and `en-US`. |
+| `applyCoupon` | Called with the typed code. Return `{ code, percentOff?, amountOff? }`, or `null` when it is not valid. May return a promise. |
+| `onSubscribe` | Called with `{ plan, period, seats, coupon, country, payment, totals }`. `payment` is `{ saved }` or a new card's `{ brand, last4 }`. Return a promise to keep the button busy; throw to show an error. |
+| `labels` | Every word on the page: `plan`, `seats`, `payment`, `summary`, `renews`, `subscribe` and more. |
+
+## Checkout 05
+
+The page after paying. A check draws itself in with a burst of confetti, and the order number can be copied. A small street map shows the route from the warehouse to the door, with the truck driven to where the package is now, and under it the order's steps run from placed to delivered with their dates. Beside it sit the items, totals, address and payment, to keep or print.
+
+<BlockPreview name="checkout-05" />
+
+<Install name="checkout-05" />
+
+```tsx
+import { Checkout05 } from '@/components/checkout-05'
+
+<Checkout05
+  orderNumber="UI-48213"
+  name="Alex"
+  email="alex@example.com"
+  items={order.items}
+  shipping={order.shipping}
+  address={['Alex Rivera', '350 Fifth Avenue', 'New York, NY 10118']}
+  payment="Visa ending in 4242"
+  stages={[
+    { label: 'Ordered', date: order.createdAt },
+    { label: 'Shipped', date: order.shippedAt },
+    { label: 'Delivered', date: order.eta },
+  ]}
+  current={1}
+  onTrack={() => window.open(order.trackingUrl)}
+/>
+```
+
+The page renders finished, then animates from there: the check, the trail and the truck all fill backwards, so nothing jumps. With reduced motion nothing moves and there is no confetti. The map describes where the package is to assistive tech, and the current step is marked with `aria-current`.
+
+| Prop | Description |
+| --- | --- |
+| `orderNumber`, `name`, `email` | The order's number, which can be copied, and who it is for. |
+| `items` | `{ id, name, variant?, image?, price, quantity }[]`, with `price` in minor units. |
+| `shipping`, `tax` | In minor units. Shipping of `0` shows as free; tax of `0` hides the line. |
+| `currency`, `locale` | How money and dates are written. Default `USD` and `en-US`. |
+| `address`, `payment` | The lines to print for where it ships and how it was paid. |
+| `stages` | `{ label, date? }[]` from placed to delivered. The last date is the arrival. Default five steps dated from today. |
+| `current` | Index of the step the order has reached; the truck sits that far along the route. Default `2`. |
+| `celebrate` | Fire confetti once on mount. Default `true`. |
+| `onTrack`, `continueHref` | The track button's handler and the continue link's address. |
+| `labels` | Every word on the page: `title`, `description`, `arrives`, `map`, `track`, `continue` and more. |

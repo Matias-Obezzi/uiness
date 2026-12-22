@@ -468,3 +468,17 @@ describe('useReducedMotion', () => {
     expect(screen.getByRole('status').textContent).toBe('false')
   })
 })
+
+describe('useSortable when the caller changes the items', () => {
+  function Shown({ items }: { items: string[] }) {
+    const sortable = useSortable({ items, onReorder: () => {} })
+    return <p>{sortable.items.join(',')}</p>
+  }
+
+  it('shows the new order without a drag', () => {
+    const { rerender } = render(<Shown items={['a', 'b', 'c']} />)
+    expect(screen.getByText('a,b,c')).toBeTruthy()
+    rerender(<Shown items={['c', 'a']} />)
+    expect(screen.getByText('c,a')).toBeTruthy()
+  })
+})

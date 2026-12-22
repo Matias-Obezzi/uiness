@@ -76,6 +76,10 @@ Agents can use the registry through the MCP server at `https://uiness.vercel.app
 | `mesh-gradient`, `light-rays`, `glass-card` | A WebGL mesh of drifting colors with grain, god rays with floating dust, and frosted glass with grain, a rim, a pointer highlight and a solid fallback when less transparency is asked for. |
 | `ascii-image`, `pixel-image`, `holo-card` | An image or video as live ASCII art with a lens to the real picture, an image that sharpens from big pixels, and a holographic foil card. |
 | `zoom-parallax`, `horizontal-scroll`, `image-trail`, `variable-text`, `infinite-grid` | A collage that zooms to fill the screen on scroll, panels that move sideways as the page scrolls, images left behind the pointer, letters that swell toward the pointer, and an endless wall of tiles to drag. |
+| `heatmap-chart`, `waterfall-chart`, `sunburst-chart` | A grid of values by two categories, a running total built up from gains and losses, and nested parts of a whole as rings you can drill into. |
+| `live-cursors`, `presence`, `share-dialog` | Collaboration pieces: other people's pointers with names, who is here with typing dots, and a share dialog with invites, roles and a link. |
+| `code-editor`, `qr-scanner`, `shortcuts-dialog` | A small code editor with line numbers and highlighting, a QR and barcode reader for the camera or an uploaded image on `BarcodeDetector`, and a searchable list of keyboard shortcuts on `?`. |
+| `gooey-menu`, `sticker-peel`, `marquee-3d`, `hover-image-list` | A menu whose items melt out of one button, a sticker that peels on hover or drag, a tilted wall of moving tiles, and a list of names with a picture that follows the pointer. |
 | `social-proof` | Recent activity popups that slide in at a corner one at a time, with a per-visit cap. |
 | `qr-code` | A QR code as SVG with its own encoder, no dependency: round dots, a center logo and a ripple on mount. |
 | `dissolve`, `dot-matrix-loader`, `glow-border` | Text that drifts off word by word and elements that turn to dust, a grid of dots pulsing while something loads, and an iridescent light orbiting a border while an agent works. |
@@ -128,7 +132,7 @@ Agents can use the registry through the MCP server at `https://uiness.vercel.app
 
 ### Blocks
 
-Whole page sections built from the items above, installed into `components/` to be edited: `navbar-01`, `hero-01`, `hero-02`, `logos-01`, `features-01`, `features-02`, `stats-01`, `pricing-01`, `testimonials-01`, `faq-01`, `cta-01`, `footer-01` and `auth-01`, among others. The newest are `hero-05` (a glass window over an aurora), `hero-06` (a screenshot that straightens as you scroll), `pricing-02` (usage-based pricing), `cta-02`, `waitlist-01`, `integrations-01`, `testimonials-03` (a wall of love), `footer-02` (a reveal footer), `features-03` (a bento of live demos) and `logos-02`. Each takes its copy through props and lays itself out with container queries, by the width of its container.
+Whole page sections built from the items above, installed into `components/` to be edited. Every category has at least five variants, from `hero-01` to `hero-06`, `pricing-01` to `pricing-05` and `navbar-01` to `navbar-05`. Marketing: hero, logos, features, stats, pricing, testimonials, faq, cta, footer, newsletter, waitlist, integrations, comparison, contact, team, blog, changelog, global, page-header, not-found, roadmap, careers, process and event. Application: auth, dashboard, settings, notifications, command-palette, file-upload, files, mail, ai-chat, checkout, invoice, onboarding and product. Gaming: shop, battle-pass, leaderboard, player and patch-notes. Each takes its copy through props and lays itself out with container queries, by the width of its container.
 
 Components import the unified `radix-ui` package and mark themselves `'use client'` where they hold state, so they work in Next.js App Router out of the box.
 

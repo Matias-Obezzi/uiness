@@ -1,0 +1,215 @@
+A careers page section, from the pitch to the application. Every block takes its roles, perks and words through props and lays itself out by the width of its container.
+
+## Careers 01
+
+A headline beside a collage of team photos, a grid of perks, and the open roles. Roles filter by department, location and remote, and by a search, and every department chip counts what picking it would show. A role opens in place to its description and a form: name, email, a CV dropped or picked, and links. Each field is checked, and the form turns into a confirmation once it is sent.
+
+<BlockPreview name="careers-01" />
+
+<Install name="careers-01" />
+
+```tsx
+import { Careers01 } from '@/components/careers-01'
+
+<Careers01
+  title="Join us"
+  photos={[
+    { src: '/team/offsite.jpg', alt: 'The team at the spring offsite' },
+    { src: '/team/desk.jpg', alt: 'Two engineers pairing' },
+  ]}
+  roles={[
+    {
+      id: 'frontend',
+      title: 'Frontend Engineer',
+      department: 'Engineering',
+      location: 'Lisbon',
+      remote: true,
+      type: 'Full time',
+      summary: 'Build the editor.',
+      description: <p>You will own parts of our React editor.</p>,
+    },
+  ]}
+  onApply={async (role, { name, email, cv, links }) => {
+    const body = new FormData()
+    body.set('role', role.id)
+    body.set('name', name)
+    body.set('email', email)
+    body.set('cv', cv)
+    body.set('links', links.join('\n'))
+    const res = await fetch('/api/apply', { method: 'POST', body })
+    if (!res.ok) throw new Error('Your application did not go through. Try again soon.')
+  }}
+/>
+```
+
+Opening a role closes the one before, like an accordion. A closed role keeps what was typed in its form. The CV takes PDF and Word files up to `maxCvSize`, and a file that breaks either rule shows why under the drop zone. Links are optional, but each one must be a full web address. With reduced motion the collage and the confirmation appear without moving.
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The words beside the collage. `null` hides the eyebrow or the description. |
+| `photos` | `{ src, alt }[]`, up to five. The first is the big tile. An empty list hides the collage. |
+| `perks` | `{ icon?, title, description }[]`. `icon` is a Lucide icon. An empty list hides the perks. |
+| `roles` | `{ id, title, department, location, remote?, type?, summary?, description? }[]`. The filters offer every department and location found. |
+| `onApply` | `(role, { name, email, cv, links }) => void \| Promise<void>`, called once the form passes. Throw to show an error. |
+| `maxCvSize` | Largest CV in bytes. Default 10 MB. |
+| `labels` | Every word: filters, form fields, errors, and `successDescription` with `{name}`, `{email}` and `{role}`. |
+
+## Careers 02
+
+A job post. The role's sections read in one column, and a card beside them stays in view with the pay range, the facts and the apply button. A salary band shows where the range sits, and a slider for your years of experience moves a marker to the offer you can expect. The application comes in four steps: about you, resume, questions and review. Each step is checked before the next, and the review lets you jump back to edit any answer.
+
+<BlockPreview name="careers-02" />
+
+<Install name="careers-02" />
+
+```tsx
+import { Careers02 } from '@/components/careers-02'
+
+<Careers02
+  job={{ title: 'Product Designer', department: 'Design', location: 'Berlin', remote: true }}
+  sections={[
+    { title: 'About the role', body: <p>You will shape how teams plan their work.</p> },
+    { title: 'What you bring', items: ['Four years of product design', 'A portfolio'] },
+  ]}
+  salary={{ min: 80000, max: 110000, currency: 'EUR', years: [3, 8] }}
+  questions={[{ label: 'Which product do you wish you had designed?' }]}
+  onApply={async ({ name, email, resume, answers }) => {
+    const body = new FormData()
+    body.set('name', name)
+    body.set('email', email)
+    body.set('resume', resume)
+    body.set('answers', JSON.stringify(answers))
+    const res = await fetch('/api/apply', { method: 'POST', body })
+    if (!res.ok) throw new Error('Your application did not go through. Try again soon.')
+  }}
+/>
+```
+
+The estimate climbs in a straight line from the bottom of the band at `years[0]` to the top at `years[1]`, rounded to the thousand. It is a guide, not a promise, so say so in `bandNote`. Moving between steps puts the focus on the new step's heading. Steps already done can be reopened from the stepper. With no questions the third step is skipped. The card stops following the page in a narrow container and sits under the title instead.
+
+| Prop | Description |
+| --- | --- |
+| `job` | `{ title, department, location, remote?, type?, posted? }`. |
+| `description` | The lead under the title. `null` hides it. |
+| `sections` | `{ title, body?, items? }[]`. `items` become a list with checks. |
+| `salary` | `{ min, max, currency, years? }`. `null` hides the band and the range in the card. |
+| `questions` | `{ label, hint? }[]`, each answer required. An empty list skips the step. |
+| `onApply` | `({ name, email, links, resume, answers }) => void \| Promise<void>`. Throw to show an error. |
+| `maxResumeSize` | Largest resume in bytes. Default 10 MB. |
+| `locale` | Locale of the money. Defaults to the browser's. |
+| `labels` | Every word: steps, fields, errors, `estimate` with `{years}` and `{amount}`, and `successDescription`. |
+
+## Careers 03
+
+How you get hired, as stages you step through. Each stage on the track shows when it happens and how long it takes, and a line fills up to the one you picked. Below it, a panel says what happens, who you meet and how to do well. The candidate promises sit beside it with a link to the open roles.
+
+<BlockPreview name="careers-03" />
+
+<Install name="careers-03" />
+
+```tsx
+import { Careers03 } from '@/components/careers-03'
+import { CodeIcon, SendIcon } from 'lucide-react'
+
+<Careers03
+  title="Two weeks, three conversations"
+  stages={[
+    { icon: SendIcon, title: 'Apply', duration: '5 min', description: 'Send your CV.' },
+    {
+      icon: CodeIcon,
+      title: 'Pairing',
+      duration: '90 min',
+      when: 'Week 1',
+      description: 'Fix a real bug with one of us.',
+      who: 'Two engineers',
+      tips: ['Think out loud.'],
+    },
+  ]}
+  promises={['We reply within five days.']}
+  cta={{ label: 'See open roles', href: '/careers#roles' }}
+/>
+```
+
+The stages are tabs, so the arrow keys move between them, and the panel also has previous and next buttons. In a narrow container the track turns into a column with the line down its side. With reduced motion the line jumps and the panel appears without sliding.
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The words above the track. `null` hides the eyebrow or the description. |
+| `stages` | `{ icon?, title, duration, when?, description, who?, tips? }[]`. Three to six read best. |
+| `promises` | Short lines beside the stages. An empty list hides them. |
+| `cta` | `{ label, href }` under the promises. `null` hides it. |
+| `labels` | The tab list name, headings, button names, and `stageOf` with `{index}` and `{count}`. |
+
+## Careers 04
+
+Values and benefits. The values read as a numbered list that cascades in, with its heading held in place beside it on wide containers. The benefits are cards that turn over to their fine print when pointed at, tapped or pressed with Enter, and chips filter them by category.
+
+<BlockPreview name="careers-04" />
+
+<Install name="careers-04" />
+
+```tsx
+import { Careers04 } from '@/components/careers-04'
+import { HeartPulseIcon } from 'lucide-react'
+
+<Careers04
+  values={[{ title: 'Write it down', description: 'Decisions live in documents.' }]}
+  benefits={[
+    {
+      icon: HeartPulseIcon,
+      title: 'Health, fully covered',
+      summary: 'For you and your family.',
+      category: 'Health',
+      details: ['Medical, dental and vision', 'No waiting period'],
+    },
+  ]}
+/>
+```
+
+Each card is a toggle button, so keep links off its faces. The face out of view is hidden from assistive tech. The chips show only when there are two categories or more. With reduced motion the cards cross-fade instead of turning.
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The words at the top. `null` hides the eyebrow or the description. |
+| `values` | `{ title, description }[]`. An empty list hides them. |
+| `benefits` | `{ icon?, title, summary, category, details }[]`. The filter offers every category found. An empty list hides them. |
+| `labels` | Headings, the chip group name, `all`, `flip`, and `count` with `{count}`. |
+
+## Careers 05
+
+A culture page. A silent video loops behind the headline, with a button to pause it. Figures count up under it, team stories cross-fade in as you pick a face, and a masonry of photos with captions closes the page.
+
+<BlockPreview name="careers-05" />
+
+<Install name="careers-05" />
+
+```tsx
+import { Careers05 } from '@/components/careers-05'
+
+<Careers05
+  video={{ src: '/video/office.webm', poster: '/img/office.jpg' }}
+  stats={[{ value: 64, label: 'people' }, { value: 4.8, decimals: 1, label: 'rating' }]}
+  stories={[
+    {
+      name: 'Ana Ribeiro',
+      role: 'Staff Engineer',
+      tenure: '4 years here',
+      quote: 'Nothing changed when I moved to the mountains.',
+      photo: { src: '/team/ana.jpg', alt: 'Ana at her desk' },
+    },
+  ]}
+  photos={[{ src: '/team/offsite.jpg', alt: 'The team at dinner', caption: 'Offsite, Porto' }]}
+/>
+```
+
+The video is decorative, so it is hidden from assistive tech and carries no sound. It starts after the page loads, never for someone who asked for less motion: they see the poster until they press play. The stories are tabs, so the arrow keys move between people. The masonry breaks into two columns, or three in a wide container.
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The words on the video. `null` hides the eyebrow or the description. |
+| `video` | `{ src, poster? }`. `null` leaves a plain panel. |
+| `cta` | `{ label, href }` on the hero. `null` hides it. |
+| `stats` | `{ value, decimals?, suffix?, label }[]`. An empty list hides them. |
+| `stories` | `{ name, role, tenure?, quote, photo: { src, alt } }[]`. An empty list hides them. |
+| `photos` | `{ src, alt, caption? }[]`. An empty list hides the masonry. |
+| `labels` | The play and pause names, headings, and the name of the row of people. |

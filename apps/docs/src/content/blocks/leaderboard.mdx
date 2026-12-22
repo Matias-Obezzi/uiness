@@ -26,3 +26,105 @@ import { Leaderboard01 } from '@/components/leaderboard-01'
 | `defaultBoard` | The board shown first. Default the first. |
 | `you` | The reader's player id: their row is marked. |
 | `labels` | `{ boards, rank, player, level, score, winRate, change, you, up, down }`. |
+
+## Leaderboard 02
+
+The end of a season as a ceremony. The top three's steps rise out of the stage one after the other, then the winner lands with a burst of confetti. Everyone else follows in a list with the points between them and the player one place up. It plays once when the stage scrolls into view and a button replays it. With reduced motion the podium simply stands there and the button is gone.
+
+<BlockPreview name="leaderboard-02" theme="Neon" />
+
+<Install name="leaderboard-02" />
+
+```tsx
+import { Leaderboard02 } from '@/components/leaderboard-02'
+
+<Leaderboard02
+  title="Season champions"
+  description="Season 04 · Final standings"
+  players={standings}
+  you={session.playerId}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title`, `description` | The heading and the line under it. |
+| `players` | `{ id, name, tag?, avatar?, score }[]`, in rank order. The first three take the podium. |
+| `you` | The reader's player id: their place is marked. |
+| `labels` | `{ rank, points, behind, you, replay }`. |
+
+## Leaderboard 03
+
+A live match table. Scores tick up while it is on screen and rows slide to their new place as players overtake each other. Arrows show who moved in the last update, a bar behind each row shows the distance to the leader, and screen readers hear when first place changes hands. A button pauses it. With reduced motion it starts paused and rows jump instead of sliding.
+
+<BlockPreview name="leaderboard-03" theme="Neon" />
+
+<Install name="leaderboard-03" />
+
+```tsx
+import { Leaderboard03 } from '@/components/leaderboard-03'
+
+// A made-up feed, for a demo:
+<Leaderboard03 players={players} you={session.playerId} />
+
+// A real one: new standings in, rows slide.
+<Leaderboard03 players={feed.standings} simulate={false} />
+```
+
+| Prop | Description |
+| --- | --- |
+| `title`, `description` | The heading and the line under it. |
+| `players` | `{ id, name, tag?, avatar?, score }[]`, in any order: the block sorts them. |
+| `you` | The reader's player id: their row is marked. |
+| `simulate` | Make up score updates while on screen. Default `true`. Set it to `false` and pass new `players` from a real feed. |
+| `interval` | Milliseconds between made-up updates. Default 1800. |
+| `labels` | `{ live, paused, pause, resume, rank, points, you, up, down, lead }`. `lead` is a function of the new leader's name. |
+
+## Leaderboard 04
+
+A ranked ladder from Bronze to Legend. The reader sees their emblem, tier and division, how far the next promotion is, what share of players sits above them and who is around them. A line through the emblems lights up to their tier. Every tier can be picked to see its rating range, its share of players and what it earns.
+
+<BlockPreview name="leaderboard-04" theme="Neon" />
+
+<Install name="leaderboard-04" />
+
+```tsx
+import { Leaderboard04 } from '@/components/leaderboard-04'
+
+<Leaderboard04 rating={player.rating} nearby={player.neighbors} />
+```
+
+| Prop | Description |
+| --- | --- |
+| `title`, `description` | The heading and the line under it. |
+| `tiers` | `{ id, name, min, share, color, reward? }[]`, lowest first. Each tier ends where the next begins; `share` goes 0 to 1 and `color` is any CSS color. |
+| `rating` | The reader's rating. Their tier and division come from it. |
+| `divisions` | How many divisions split each tier but the last, III to I. Default 3, 1 for none. |
+| `nearby` | `{ id, name, rating }[]`, players around the reader. The reader is placed among them by rating. |
+| `labels` | `{ tiers, yourRank, rating, promotion, toGo, top, share, range, reward, nearby, you, maxed }`. `toGo` is a function of the points left. |
+
+## Leaderboard 05
+
+A single-elimination bracket. Rounds stand in columns joined by lines, each match a card with both sides and the score, and the champion on top. Picking a player, or pointing at one, lights up every match on their way through and lists their results, so a run can be followed at a glance. It starts on the champion's run. Narrow containers scroll the bracket sideways.
+
+<BlockPreview name="leaderboard-05" theme="Neon" />
+
+<Install name="leaderboard-05" />
+
+```tsx
+import { Leaderboard05 } from '@/components/leaderboard-05'
+
+<Leaderboard05
+  title="Neon Cup Finals"
+  rounds={[
+    { name: 'Semifinals', matches: [{ id: 'sf1', a: vex, b: mira, score: [3, 2] }, sf2] },
+    { name: 'Grand final', matches: [{ id: 'f', a: vex }] },
+  ]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title`, `description` | The heading and the line under it. |
+| `rounds` | `{ name, matches }[]`, first round first, each with half the matches of the one before. Matches are `{ id, a?, b?, score? }`: a missing side shows as to be decided and a missing `score` as not played. Entrants are `{ id, name, seed?, avatar? }`. |
+| `labels` | `{ bracket, champion, winner, tbd, run, beat, lostTo, pick }`. `run`, `beat` and `lostTo` are functions of a name. |

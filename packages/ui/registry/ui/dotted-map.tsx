@@ -145,7 +145,7 @@ function DottedMap({
                 fill="none"
                 stroke={color}
                 strokeWidth="1.5"
-                className="animate-sonar motion-reduce:animate-none"
+                className="origin-center animate-[sonar_2s_cubic-bezier(0,0,0.2,1)_infinite] [transform-box:fill-box] motion-reduce:animate-none"
                 style={{ '--sonar-scale': '2.2' } as React.CSSProperties}
               />
               {/* Center point */}

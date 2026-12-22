@@ -38,3 +38,150 @@ import { Contact01 } from '@/components/contact-01'
 | `labels` | Field labels, messages and button text: `name`, `email`, `company`, `message`, `required`, `invalidEmail`, `tooShort`, `successTitle`, `successDescription`, `open`, `closed` and more. |
 
 The clocks show `--:--` until the page is running in the browser, so a server render and the first client render agree.
+
+## Contact 02
+
+A contact form that talks. A bot asks one question at a time and shows a typing indicator before each one. People answer like in a chat: in a field, or with quick-reply chips for a choice. A bar beside it fills as they go. A wrong email gets a friendly reply instead of a red field. At the end, the bot reads back a summary to send.
+
+<BlockPreview name="contact-02" />
+
+<Install name="contact-02" />
+
+```tsx
+import { Contact02 } from '@/components/contact-02'
+
+<Contact02
+  title="Tell us about your project"
+  labels={{ bot: 'Sam from Juniper' }}
+  questions={[
+    { id: 'name', label: 'Name', prompt: 'Hi! Who am I talking to?' },
+    { id: 'email', label: 'Email', type: 'email', prompt: (a) => `Thanks, ${a.name}. Your email?` },
+    { id: 'budget', label: 'Budget', type: 'choice', prompt: 'Rough budget?', options: ['Under $10k', '$10k to $50k', 'More'] },
+    { id: 'brief', label: 'Brief', type: 'long', prompt: 'What are you building?', optional: true },
+  ]}
+  onSubmit={async (answers) => {
+    await fetch('/api/contact', { method: 'POST', body: JSON.stringify(answers) })
+  }}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The words beside the chat. `null` hides the eyebrow or the description. |
+| `questions` | `{ id, label?, prompt, type?, options?, placeholder?, optional? }[]`. `prompt` can be a function of the answers so far. `type` is `text`, `email`, `long` or `choice`; a choice shows `options` as quick replies. `optional` adds a skip reply. |
+| `onSubmit` | Called with the answers by question id. Return a promise to show the pending state; throw an `Error` and the bot says its message. |
+| `avatar` | An image for the bot. Without one it shows the first letter of its name. |
+| `labels` | `bot`, `online`, `send`, `skip`, `required`, `invalidEmail`, `review`, `submit`, `done` (with `{name}`), `restart` and more. |
+
+The conversation is a live log, so screen readers hear each new message. With reduced motion the bot answers at once, with no typing indicator.
+
+## Contact 03
+
+A "book a call" section. The host and what the call covers sit on one side. On the other: a strip of working days, the free times of the picked day, and a time zone picker that starts on the visitor's own zone. A time that falls on another date in that zone says so. Picking a time slides open a short form to confirm, and the confirmation shows the time in both zones.
+
+<BlockPreview name="contact-03" />
+
+<Install name="contact-03" />
+
+```tsx
+import { Contact03 } from '@/components/contact-03'
+
+<Contact03
+  host={{ name: 'Leo Park', role: 'Account executive', avatar: '/leo.jpg' }}
+  hostTimeZone="Europe/Berlin"
+  hours={[10, 18]}
+  duration={45}
+  isBusy={(start) => busy.has(start.getTime())}
+  onBook={async (booking) => {
+    const res = await fetch('/api/book', { method: 'POST', body: JSON.stringify(booking) })
+    if (!res.ok) throw new Error('Someone just took that slot. Pick another one.')
+  }}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The words above the host. `null` hides the eyebrow or the description. |
+| `host` | `{ name, role?, avatar? }`. |
+| `agenda` | What the call covers, as a checklist. An empty list hides it. |
+| `hostTimeZone` | An IANA name. Working hours are in this zone. Default `America/New_York`. |
+| `hours` | `[start, end]` working hours. Default `[9, 17]`. |
+| `duration` | Length of a call in minutes, and the step between times. Default `30`. |
+| `days` | How many working days to offer. Default `10`. |
+| `from` | The first day offered. Defaults to today. |
+| `timeZones` | IANA names to pick from. The browser's own zone is added when missing. |
+| `isBusy` | `(start: Date) => boolean` for taken times. The default marks a steady few as taken. |
+| `onBook` | Called with `{ start, end, timeZone, name, email }`. Return a promise to wait; throw an `Error` to show its message. |
+| `locale` | Locale for dates and times. Defaults to the browser's. |
+| `labels` | `day`, `zone`, `time`, `full`, `nextDay`, `previousDay`, `confirm`, `successTitle`, `successDescription`, `hostTime`, `minutes`, `medium` and more. |
+
+Times are worked out in the host's zone, so daylight saving and half-hour offsets come out right. The days and times appear once the page runs in the browser, so a server render and the first client render agree.
+
+## Contact 04
+
+A support hub. A big search over your help articles narrows as you type and marks what matched, and topic chips filter by category. When nothing matches, it points to the channels below. Each channel card says whether someone is there right now, and until when, in the visitor's own time. A status line on top links to your status page.
+
+<BlockPreview name="contact-04" />
+
+<Install name="contact-04" />
+
+```tsx
+import { Contact04 } from '@/components/contact-04'
+
+<Contact04
+  status={{ label: 'Degraded API performance', href: '/status', tone: 'warn' }}
+  articles={[
+    { title: 'Connect your bank', excerpt: 'Supported banks and how to link one.', category: 'Payments', href: '/help/bank', keywords: ['plaid'] },
+    { title: 'Refund a customer', category: 'Payments', href: '/help/refunds' },
+  ]}
+  channels={[
+    { title: 'Chat', description: 'Talk to the support team.', label: 'Start a chat', href: '#chat', hours: [8, 22], timeZone: 'Europe/Madrid', weekends: true },
+    { title: 'Email', description: 'For the long stories.', label: 'help@juniper.app', href: 'mailto:help@juniper.app', response: 'Replies within a day' },
+  ]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The words above the search. `null` hides the eyebrow or the description. |
+| `status` | `{ label, href, tone? }` for the line on top. `tone` is `ok` (green) or `warn` (amber). `null` hides it. |
+| `articles` | `{ title, excerpt?, category, href, keywords? }[]`. The search looks at every field. The categories become the topic chips. |
+| `limit` | How many articles to list at once. Default `5`. |
+| `channels` | `{ icon?, title, description, label, href, response?, hours?, timeZone?, weekends? }[]`. Without `hours` a channel is always open. An empty list hides them. |
+| `locale` | Locale for the opening times. Defaults to the browser's. |
+| `labels` | `search`, `popular`, `results` (a function of the count), `noResults`, `askUs`, `channels`, `open`, `closed`, `until`, `opens`, `always` and more. |
+
+Press `/` anywhere on the page to jump to the search. The match count is announced as it changes.
+
+## Contact 05
+
+A quiet, editorial contact section for studios and portfolios. The email address is set huge. A click copies it, and the address rolls up to say "Copied to clipboard". Under it, a dotted world map with a pin per studio, which lights up and shows its name as you point at the city in the list. A row of links closes it.
+
+<BlockPreview name="contact-05" />
+
+<Install name="contact-05" />
+
+```tsx
+import { Contact05 } from '@/components/contact-05'
+
+<Contact05
+  title="Let’s make something"
+  email="studio@fieldnotes.co"
+  places={[
+    { city: 'Mexico City', address: 'Colima 220, Roma Nte.', lat: 19.4, lng: -99.1 },
+    { city: 'Copenhagen', address: 'Jægersborggade 12', lat: 55.7, lng: 12.6 },
+  ]}
+  links={[{ label: 'Instagram', href: 'https://instagram.com/fieldnotes' }]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title` | The heading, set small above the address. |
+| `email` | The address shown big. A click copies it; a link under it opens the mail app. |
+| `description` | A sentence under the address. `null` hides it. |
+| `places` | `{ city, address, lat, lng }[]` for the list and the pins. An empty list hides both. |
+| `links` | `{ label, href }[]` along the bottom. An empty list hides them. |
+| `labels` | `copy`, `copied`, `failed`, `compose`, `places` and `map`. |
+
+The confirmation is announced to screen readers too. The pins only echo the list, so they are hidden from assistive technology.

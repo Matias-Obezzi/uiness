@@ -1,0 +1,33 @@
+A sticker: any image or content with a white die-cut border and a soft shadow. Hover lifts a corner, and dragging peels it back to show the paper behind.
+
+<ComponentPreview name="sticker-peel-demo" />
+
+## Installation
+
+<Install name="sticker-peel" />
+
+## Usage
+
+```tsx
+import { StickerPeel } from '@/components/ui/sticker-peel'
+
+<StickerPeel className="-rotate-6">
+  <img src="/logo.png" alt="Acme" className="size-40" />
+</StickerPeel>
+```
+
+The border follows the shape of the content, transparent parts of an image included, so a PNG cut-out gets a die-cut outline and a photo gets a white frame. It is four hard white shadows stacked, and it reaches 3px past the content, so leave a little room around the sticker.
+
+Pointing at it lifts the bottom right corner a little. Dragging moves the fold: it runs at 45 degrees, halfway between the corner and the pointer, and stops halfway across. Let go and it springs back flat, with a small wobble.
+
+The back is the content drawn a second time as a white silhouette, mirrored across the fold, so it keeps the sticker's shape. Any image in the content loads once and is shown twice.
+
+On touch screens, drag from the bottom right corner. A finger anywhere else still scrolls the page. With reduced motion the sticker stays flat and only lifts a little on hover.
+
+## Props
+
+`StickerPeel` takes the props of a `div`. Rotate it with `className` to make it look stuck on by hand.
+
+## Accessibility
+
+The peel is decoration. The content keeps its own meaning, so give images their `alt` text as usual. The mirrored copy is hidden from screen readers and inert, so it is never read or focused twice. Keep links and buttons out of the sticker: a drag on them would peel instead.

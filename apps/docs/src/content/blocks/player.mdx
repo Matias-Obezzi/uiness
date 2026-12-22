@@ -26,3 +26,121 @@ import { Player01 } from '@/components/player-01'
 | `achievements` | `{ id, name, description?, icon?, unlocked, progress? }[]`; `progress` goes 0 to 1 on locked ones. |
 | `matches` | `{ id, result, mode, score, kda?, when }[]`, `result` being `win`, `loss` or `draw`. |
 | `labels` | `{ level, xp, stats, achievements, unlocked, locked, matches, win, loss, draw }`. |
+
+## Player 02
+
+Two players head to head: their playstyles laid over each other on a radar, the score of their games against each other between the two banners, and bars that meet in the middle for each figure, the winner of every row lit in their color.
+
+<BlockPreview name="player-02" theme="Neon" />
+
+<Install name="player-02" />
+
+```tsx
+import { Player02 } from '@/components/player-02'
+
+<Player02
+  players={[{ name: 'Hexa', tag: 'EU', rank: 'Diamond II' }, { name: 'Vanta', tag: 'NA', rank: 'Diamond I' }]}
+  attributes={[{ label: 'Aim', a: 86, b: 74 }, { label: 'Utility', a: 58, b: 81 }, { label: 'Clutch', a: 91, b: 62 }]}
+  stats={[{ label: 'K/D', a: 1.84, b: 1.52 }, { label: 'Deaths / round', a: 0.62, b: 0.58, lowerWins: true }]}
+  record={{ a: 7, b: 4 }}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `players` | Two `{ name, tag?, avatar?, rank?, level? }`, left and right. |
+| `attributes` | `{ label, a, b }[]`, each score 0 to 100: the corners of the radar. Empty leaves the radar out. |
+| `stats` | `{ label, a, b, unit?, lowerWins? }[]`. The bigger number wins the row, or the smaller with `lowerWins`. |
+| `record` | `{ a, b }`, games each one won against the other. |
+| `labels` | `{ versus, attributes, stats, meetings, level }`. |
+
+## Player 03
+
+A collectible player card on holographic foil that tilts toward the pointer. The rating and role sit in the corner and the art glows in the color of its rarity. A button flips it over to the stats and signature move on the back. With reduced motion the faces swap without turning.
+
+<BlockPreview name="player-03" theme="Neon" />
+
+<Install name="player-03" />
+
+```tsx
+import { Player03 } from '@/components/player-03'
+
+<Player03
+  card={{ name: 'Hexa', role: 'Duelist', rating: 91, rarity: 'legendary', number: '047/250' }}
+  stats={[{ label: 'AIM', value: 94 }, { label: 'SPD', value: 88 }]}
+  signature={{ name: 'Overclock', description: 'Reloads instantly after an elimination.' }}
+  title="Legendary pull"
+  facts={[{ label: 'Pulled by', value: '0.8% of players' }]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `card` | `{ name, role, rating, rarity, number, image? }`, `rarity` being `common`, `rare`, `epic` or `legendary`. |
+| `stats` | `{ label, value }[]` for the back, values out of 99. |
+| `signature` | `{ name, description }`, the move on the back. |
+| `title`, `description` | Beside the card. Set to `null` to leave them out. |
+| `facts` | `{ label, value }[]` beside the card, like the set and pull rate. |
+| `labels` | `{ overall, showStats, showFront, signature, facts, rarity }`, with `rarity` keyed by rarity. |
+
+## Player 04
+
+A character's loadout. Each slot shows what is equipped in it; pick one to see the items that fit. Hover or focus an item to preview it: each stat bar grows in green or gives back in red, and the power score moves with them, before anything is equipped. Screen readers hear the same changes with each item.
+
+<BlockPreview name="player-04" theme="Neon" />
+
+<Install name="player-04" />
+
+```tsx
+import { Player04 } from '@/components/player-04'
+
+<Player04
+  title="Kairo"
+  eyebrow="Vanguard"
+  stats={[{ id: 'damage', label: 'Damage', base: 20 }, { id: 'mobility', label: 'Mobility', base: 60 }]}
+  slots={[{ id: 'primary', label: 'Primary', icon: <CrosshairIcon /> }]}
+  items={[
+    { id: 'vx', slot: 'primary', name: 'VX Rifle', rarity: 'rare', mods: { damage: 28, mobility: -6 } },
+    { id: 'smg', slot: 'primary', name: 'Helix SMG', rarity: 'epic', mods: { damage: 18, mobility: 8 } },
+  ]}
+  defaultEquipped={{ primary: 'vx' }}
+  onEquip={(slot, item) => save(slot, item)}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title`, `eyebrow` | The character's name and class. |
+| `stats` | `{ id, label, base, max? }[]`. `base` is the value with nothing equipped; `max` defaults to 100. |
+| `slots` | `{ id, label, icon? }[]`, one tab each. |
+| `items` | `{ id, slot, name, rarity, description?, icon?, mods }[]`, `mods` adding to stats by `id`. |
+| `defaultEquipped` | Item `id` by slot `id` at first. |
+| `onEquip` | Called with the slot and the item when one is equipped. |
+| `labels` | `{ slots, stats, power, equipped, empty, rarity }`. |
+
+## Player 05
+
+An achievements wall. Completion sits on a ring next to the points earned, and the rarest one unlocked glows in its frame. Each achievement says how many players have it, from common to ultra rare. Locked ones show how far along they are, and secret ones keep their name until unlocked. A filter keeps all, unlocked or locked.
+
+<BlockPreview name="player-05" theme="Neon" />
+
+<Install name="player-05" />
+
+```tsx
+import { Player05 } from '@/components/player-05'
+
+<Player05
+  title="Achievements"
+  achievements={[
+    { id: 'ghost', name: 'Ghost', description: 'Win a round without being seen.', percent: 1.2, points: 100, unlockedAt: 'Nov 28' },
+    { id: 'reaper', name: 'Reaper', description: 'Reach 10,000 eliminations.', percent: 4.7, progress: { value: 6820, max: 10000 } },
+    { id: 'moon', name: 'Moonshot', description: 'A jump pad kill across the map.', percent: 0.6, secret: true },
+  ]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title`, `description` | The heading and the line under it. |
+| `achievements` | `{ id, name, description, icon?, percent, points?, unlockedAt?, progress?, secret? }[]`. `percent` is the share of players who have it and sets the rarity: under 5 is ultra rare, under 15 very rare, under 40 rare. |
+| `labels` | `{ filter, all, unlocked, locked, completion, points, rarest, secret, secretDescription, players, unlockedOn, tier }`; `players` and `unlockedOn` are functions. |

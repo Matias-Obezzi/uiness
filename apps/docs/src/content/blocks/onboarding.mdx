@@ -1,0 +1,171 @@
+The first minutes after signup, one question at a time. Every block takes its steps and words through props and lays itself out by the width of its container.
+
+## Onboarding 01
+
+A signup wizard. A [Stepper](/docs/components/stepper) rail tracks the steps: a profile with an [Avatar Picker](/docs/components/avatar-picker), a workspace whose address follows its name as you type, a role from [Radio Cards](/docs/components/radio-cards) and goals from checkbox cards, teammates to invite with a [Tag Input](/docs/components/tag-input), and an "all set" screen with a burst of [Confetti](/docs/motion/confetti).
+
+<BlockPreview name="onboarding-01" />
+
+<Install name="onboarding-01" />
+
+```tsx
+import { Onboarding01 } from '@/components/onboarding-01'
+
+<Onboarding01
+  urlPrefix="acme.app/"
+  defaultValues={{ name: 'Ana Ruiz' }}
+  onComplete={(values) => api.createWorkspace(values)}
+/>
+```
+
+Each step checks itself when you press Next. The first field with a problem takes focus and says what is wrong. Back keeps every value, and done steps in the rail are buttons that go back to them. Steps slide in from the side they come from, and only fade with reduced motion. The new step's heading takes focus, so a screen reader reads where you are.
+
+The slug follows the workspace name until someone edits it. Then it stays as typed. Emails that do not look like emails are refused in the invite field.
+
+Pick and order the steps with `steps`. The "all set" screen always comes last:
+
+```tsx
+<Onboarding01 steps={['workspace', 'invite']} onComplete={save} />
+```
+
+| Prop | Description |
+| --- | --- |
+| `steps` | `('profile' \| 'workspace' \| 'role' \| 'invite')[]`, in order. Default all four. |
+| `defaultValues` | Values to start from: `name`, `avatarSeed`, `workspace`, `slug`, `role`, `goals`, `invites`. |
+| `roles` | `{ value, label, description?, icon? }[]` for the role cards. |
+| `goals` | The same shape, for the goal cards. Any number can be picked. |
+| `urlPrefix` | Shown before the slug. Default `app.example.com/`. |
+| `onComplete` | Called with every value when the last step is done. Return a promise to keep the button busy until it settles. |
+| `labels` | Every word in the block, step titles and error messages included. |
+
+## Onboarding 02
+
+A launchpad for a new account. A big progress ring counts what is done, the setup tasks sit in an [Accordion](/docs/components/accordion), and a picture of the open task shows beside the list. Doing a task opens the next one still to do. The last one sets off [Confetti](/docs/motion/confetti) from the ring, and the finished card can be dismissed.
+
+<BlockPreview name="onboarding-02" />
+
+<Install name="onboarding-02" />
+
+```tsx
+import { Onboarding02 } from '@/components/onboarding-02'
+
+<Onboarding02
+  defaultDone={['project']}
+  onTaskAction={(id) => router.push(`/setup/${id}`)}
+  onDismiss={() => api.hideChecklist()}
+/>
+```
+
+The ring and the "minutes left" count follow the tasks as they are done. A done task can be undone from its row. On narrow screens the picture moves inside the open task. Confetti only fires when the last task is done here, not when the list loads complete, and never with reduced motion.
+
+| Prop | Description |
+| --- | --- |
+| `tasks` | `{ id, title, description?, action, minutes?, icon?, image? }[]`. Using `action` marks the task done. |
+| `defaultDone` | Ids of the tasks already done. |
+| `onTaskAction` | Called with the task's id when its button is used. Return a promise to keep the button busy until it settles. |
+| `onDismiss` | Called after the finished card is dismissed. |
+| `labels` | Every word in the block, the progress and time counts included. |
+
+## Onboarding 03
+
+A welcome carousel over a dimmed app. Each slide has a drawn illustration whose layers slide in at different depths, and the dots are joined by an indicator that stretches from one to the next. Arrow keys and swipes move it, Escape closes it, and once closed a button brings it back.
+
+<BlockPreview name="onboarding-03" />
+
+<Install name="onboarding-03" />
+
+```tsx
+import { Onboarding03 } from '@/components/onboarding-03'
+import { SparklesIcon } from 'lucide-react'
+
+<Onboarding03
+  slides={[
+    { title: 'Welcome to Acme', description: 'All your work in one place.', icon: SparklesIcon },
+  ]}
+  onComplete={() => api.markWelcomeSeen()}
+  onSkip={(index) => track('welcome_skipped', { index })}
+/>
+```
+
+The illustration is built from the slide's icon and its `accent` color, so it needs no image files. Each slide is a group named "2 of 4" and the dots are buttons with the same names. With reduced motion the slides fade and the indicator jumps.
+
+| Prop | Description |
+| --- | --- |
+| `slides` | `{ title, description, icon, accent? }[]`. `accent` is any CSS color. |
+| `onComplete` | Called when Get started is pressed on the last slide. |
+| `onSkip` | Called with the slide index when the welcome is closed early. |
+| `labels` | Every word in the block, the slide names included. |
+
+## Onboarding 04
+
+A personalization quiz beside a live preview of the workspace it builds. A [Questionnaire](/docs/components/questionnaire) asks one question at a time on big cards, and every pick adds sidebar entries and home tiles to the preview as you go. The last screen shows the finished workspace and a way in.
+
+<BlockPreview name="onboarding-04" />
+
+<Install name="onboarding-04" />
+
+```tsx
+import { Onboarding04 } from '@/components/onboarding-04'
+
+<Onboarding04
+  workspaceName="Acme"
+  onComplete={(answers) => api.savePreferences(answers)}
+  onOpen={() => router.push('/home')}
+/>
+```
+
+Each option says what it adds with `adds`. A feature added by two answers shows once. Every question needs an answer before Next, and letters pick a card from the keyboard. Start over clears the answers and the preview.
+
+```tsx
+const questions = [
+  {
+    name: 'role',
+    title: 'What best describes you?',
+    options: [
+      { value: 'eng', label: 'Engineer', adds: [{ label: 'Issues', icon: BugIcon }] },
+      { value: 'design', label: 'Designer', adds: [{ label: 'Specs', icon: FileTextIcon }] },
+    ],
+  },
+]
+```
+
+| Prop | Description |
+| --- | --- |
+| `questions` | `{ name, title, description?, multiple?, options }[]`. Options are `{ value, label, description?, icon?, adds? }`. |
+| `workspaceName` | Shown at the top of the preview. Default `Acme`. |
+| `onComplete` | Called with the answers when the last question is done. |
+| `onOpen` | Called by the Open workspace button. |
+| `labels` | The words of the preview and the last screen. The questionnaire's buttons follow its own labels. |
+
+## Onboarding 05
+
+A product tour over a sample app. A [Tour](/docs/components/tour) spotlight glides from the sidebar to search, the new button and the week's numbers, with a card beside each. One step lets you use what it shows, so search really filters the list. A banner and the help button start it again.
+
+<BlockPreview name="onboarding-05" />
+
+<Install name="onboarding-05" />
+
+```tsx
+import { Onboarding05 } from '@/components/onboarding-05'
+
+<Onboarding05
+  steps={[
+    { title: 'Welcome', content: 'A quick look around.' },
+    { target: 'search', title: 'Find anything', interactive: true },
+    { target: 'create', title: 'Start something new', side: 'bottom' },
+  ]}
+  onComplete={() => api.markTourSeen()}
+/>
+```
+
+Steps point at the parts of the sample app by name, and the tour only looks for them inside the block. A step without a target shows centered. Parts hidden at the current width, like the sidebar on a phone, are skipped. When the tour is done the banner says so and offers a replay.
+
+| Prop | Description |
+| --- | --- |
+| `steps` | `{ target?, title, content?, side?, interactive? }[]`. `target` is `'nav'`, `'search'`, `'create'`, `'insights'` or `'help'`. |
+| `nav` | `{ label, icon? }[]` for the sample sidebar. |
+| `stats` | `{ label, value, change? }[]` for the sample numbers. |
+| `projects` | `{ name, owner, status, tone? }[]` for the sample list. `tone` is `'risk'` or `'done'`. |
+| `onComplete` | Called when the last step is done. |
+| `onSkip` | Called with the step index when the tour is closed early. |
+| `labels` | Every word in the sample app and the banner. The tour card's buttons follow the Tour's labels. |

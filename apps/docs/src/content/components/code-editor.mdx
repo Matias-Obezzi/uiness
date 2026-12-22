@@ -1,0 +1,69 @@
+A light code editor for snippets, config and small files: colors, line numbers, and the keys you expect from an editor, on a plain textarea.
+
+<ComponentPreview name="code-editor-demo" />
+
+## Installation
+
+<Install name="code-editor" />
+
+## Usage
+
+```tsx
+import { CodeEditor } from '@/components/ui/code-editor'
+
+const [code, setCode] = useState('const answer = 42')
+
+<CodeEditor aria-label="Snippet" language="ts" value={code} onChange={setCode} className="max-h-80" />
+```
+
+The value is controlled: pass `value` and take each new string from `onChange`. The editor grows with its code; give it a `max-h-*` class and it scrolls instead, with the line numbers pinned on the left. Long lines scroll sideways and never wrap.
+
+Under the hood the text you type goes into a real textarea with see-through text, laid over a colored copy of the same code. So the caret, selection, spell-check off, undo, paste and phone keyboards are all the browser's own. The editing keys go through the browser's typing too, so Undo takes them back one at a time.
+
+It is not Monaco or CodeMirror. There is no autocomplete, folding, multiple cursors or search, and every keystroke colors the whole file, which is fine up to a few thousand lines. Reach for one of those when the editor is the product.
+
+## Keys
+
+| Key | Does |
+| --- | --- |
+| `Tab` | Types two spaces, or indents every selected line. |
+| `Shift` `Tab` | Takes one indent off every selected line. |
+| `Enter` | Keeps the line's indent. Between a bracket pair, like `{}`, it opens an indented line. |
+| `Cmd` `/`, `Ctrl` `/` | Comments the selected lines out, or back in when they all are. |
+| `(` `[` `{` `"` `'` `` ` `` | Types the pair, or wraps the selection. Typing the closer steps over it. |
+| `Backspace` | Between an empty pair, removes both. |
+| `Escape`, then `Tab` | Leaves the editor, so the keyboard is never trapped. |
+
+Quotes next to a word stay single, so "don't" types normally, and an opening bracket right before a word does not get a closer.
+
+## Languages
+
+`language` picks the colors and the comment style: `js`, `jsx`, `ts`, `tsx`, `json`, `css` or `html`. The colors come from a small tokenizer that knows comments, strings, keywords, numbers and keys, enough to read by. CSS and HTML have no line comments, so `Cmd` `/` wraps each line in `/* */` or `<!-- -->`. JSON has no comments at all, so it does nothing there.
+
+The editing commands are exported as functions that take and return `{ value, start, end }`, for tests or your own key bindings: `indent`, `outdent`, `toggleComment`, `autoClose`, `deletePair` and `newline`. `tokenize(code, language)` returns the colored tokens.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `value` | | The code. |
+| `onChange` | | Called with the new code on every edit. |
+| `language` | `ts` | `js`, `jsx`, `ts`, `tsx`, `json`, `css` or `html`. |
+| `className` | | Classes for the frame, which is also what scrolls. |
+
+Any other prop, like `aria-label`, `placeholder`, `readOnly` or `disabled`, goes to the textarea.
+
+## Accessibility
+
+Screen readers meet a plain multiline text field and read the code as text; the colored copy is hidden from them. Name it with `aria-label` or `aria-labelledby`, or it is called "Code editor". It is described with how to leave it, because Tab indents: press Escape, then Tab. The line numbers are hidden from screen readers.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'code-editor'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+const defaultCodeEditorLabels: CodeEditorLabels = {
+  editor: 'Code editor',
+  hint: 'Tab indents. Press Escape, then Tab, to move on.',
+}
+```

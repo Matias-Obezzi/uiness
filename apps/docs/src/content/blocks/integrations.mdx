@@ -30,3 +30,138 @@ import { Integrations01 } from '@/components/integrations-01'
 | `labels` | `orbit`, `hint`, `search`, `categories`, `all`, `results(count)` and `empty` (with `{query}`). |
 
 Each logo on the rings is a button named after the integration and described by its line, so a keyboard reaches every one and hears what it does. Screen readers hear how many integrations are left as the grid filters.
+
+## Integrations 02
+
+An app marketplace, like the integrations page inside a product. Categories run down the side with a count each, plus a filter for the installed apps, over a search and a grid of apps that each install with a switch. Opening an app slides in its details: who makes it and what it will be able to do, with a button to install or remove it.
+
+<BlockPreview name="integrations-02" />
+
+<Install name="integrations-02" />
+
+```tsx
+import { Integrations02 } from '@/components/integrations-02'
+
+<Integrations02
+  title="Apps for your workspace"
+  apps={[
+    {
+      name: 'Relay',
+      category: 'Chat',
+      description: 'Post updates to any channel.',
+      publisher: 'Relay Labs',
+      permissions: ['Read your channel list', 'Post messages as the app'],
+      installed: true,
+    },
+    { name: 'Forge', category: 'Code', description: 'Link commits to tasks.', letter: 'Fg' },
+  ]}
+  onInstalledChange={(name, installed) => save(name, installed)}
+/>
+```
+
+The block keeps which apps are installed itself and tells you through `onInstalledChange`. Each card is a button that opens the details, with the switch above it; the switch is named after the app. On narrow screens the categories become a row that scrolls sideways.
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The words above the marketplace. `null` hides the eyebrow or the description. |
+| `apps` | `{ name, description, category, publisher?, permissions?, installed?, letter?, color? }[]`. `installed` is where each app starts. |
+| `onInstalledChange` | `(name, installed) => void`, called from the switch and from the details. |
+| `labels` | `search`, `categories`, `all`, `installed`, `results(count)`, `empty` (with `{query}`), `details(name)`, `permissions`, `by` (with `{publisher}`), `install` and `uninstall`. |
+
+## Integrations 03
+
+Data in, data out: sources down the left, destinations down the right and the product in the middle. Pointing at or focusing a logo draws a beam of light between it and the product, into it for a source and out of it for a destination, and says what flows along it. While nobody points at one, the beam tours the logos by itself.
+
+<BlockPreview name="integrations-03" />
+
+<Install name="integrations-03" />
+
+```tsx
+import { Integrations03 } from '@/components/integrations-03'
+
+<Integrations03
+  product={{ name: 'Orbit', letter: 'O' }}
+  sources={[
+    { name: 'Forge', description: 'Commits come in.', href: '/integrations/forge' },
+    { name: 'Pigeon', description: 'Emails come in.', href: '/integrations/pigeon' },
+  ]}
+  destinations={[
+    { name: 'Relay', description: 'Updates go out.', href: '/integrations/relay', color: '#7c3aed' },
+  ]}
+/>
+```
+
+Each logo is a link to its integration's page, named after it and described by what flows. The tour runs only while the diagram is on screen and stops as soon as a logo is pointed at or focused. With reduced motion the tour stays put and the beam is a still line.
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The words above the diagram. `null` hides the eyebrow or the description. |
+| `product` | `{ name, letter? }` for the middle. |
+| `sources`, `destinations` | `{ name, description, href, letter?, color? }[]` for the left and the right. Four each fit best. |
+| `labels` | `sources` and `destinations`, the names of the two columns. |
+| `action` | `{ label, href }` for the link under the diagram. `null` hides it. |
+
+## Integrations 04
+
+"Connected in three steps", shown by doing it. Pick an app, read what it will be allowed to do and authorize it, then watch the first sync fill up while light runs between the two logos. It ends on a check and a button to connect another one.
+
+<BlockPreview name="integrations-04" />
+
+<Install name="integrations-04" />
+
+```tsx
+import { Integrations04 } from '@/components/integrations-04'
+
+<Integrations04
+  product={{ name: 'Orbit', letter: 'O' }}
+  apps={[
+    { name: 'Relay', permissions: ['Read your channel list', 'Post messages'] },
+    { name: 'Northstar', permissions: ['Read contacts'], records: 3400 },
+  ]}
+/>
+```
+
+Nothing is really connected: it is a demonstration for a landing page. Each step moves the focus to its heading, so a keyboard or screen reader follows along, and the stepper above marks where you are. With reduced motion the steps swap without sliding and the beam is a still line.
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The words beside the demo. `null` hides the eyebrow or the description. |
+| `product` | `{ name, letter? }`, what the apps connect to. |
+| `apps` | `{ name, permissions, records?, letter?, color? }[]`. `records` is how many the sync counts up to, 1,200 by default. |
+| `labels` | `steps` (three names), `pick`, `connect(app)`, `wants(product, app)`, `authorize`, `back`, `syncing(done, total)`, `progress`, `connected(app)`, `synced(count)` and `again`. |
+
+## Integrations 05
+
+A section for developers. The pitch, a few checks and links sit on one side; on the other, the code to subscribe in a few languages, one tab each, over a live log of webhook deliveries that keeps arriving with their status and time.
+
+<BlockPreview name="integrations-05" />
+
+<Install name="integrations-05" />
+
+```tsx
+import { Integrations05 } from '@/components/integrations-05'
+
+<Integrations05
+  title="Build on it"
+  actions={[{ label: 'API reference', href: '/docs/api' }]}
+  samples={[
+    { label: 'cURL', language: 'bash', code: 'curl https://api.example.com/v1/tasks' },
+    { label: 'Node', language: 'ts', filename: 'tasks.ts', code: 'await client.tasks.list()' },
+  ]}
+  events={[
+    { type: 'task.created', ms: 84 },
+    { type: 'task.done', status: 500, ms: 1200 },
+  ]}
+/>
+```
+
+The code is plain monospace with a copy button, or highlighted when a sample brings `html` from shiki or another highlighter. A status of 400 or more shows as failed. The log shows the last five deliveries and keeps a fixed height so the page does not jump; with reduced motion it stands still.
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The pitch. `null` hides the eyebrow or the description. |
+| `points` | Short claims, one check each. An empty list hides them. |
+| `actions` | `{ label, href }[]`; the first is filled. An empty list hides them. |
+| `samples` | `{ label, code, language?, filename?, html? }[]`, one tab each. |
+| `events` | `{ type, status?, ms? }[]`, the deliveries the log loops through. An empty list hides it. |
+| `labels` | `samples`, `events` and `live`. |

@@ -42,3 +42,146 @@ import { Comparison01 } from '@/components/comparison-01'
 | `action` | `{ label, href }` for the button under the highlighted column. `null` hides it. |
 | `maxHeight` | Height of the box the table scrolls in, so the header stays put. Default `34rem`; `null` lets it grow. |
 | `labels` | `feature`, `yes`, `no`, `partial` and `recommended`. |
+
+## Comparison 02
+
+A before and after wipe between two ways of doing the same job. The old way is drawn over yours, and a divider you drag, or move with the arrow keys, wipes from one to the other. Each side is a grid of numbered steps with what it costs in all, and a row of short facts under it sums up the gap. Both sides stay in the page for screen readers; the divider only changes what is seen.
+
+<BlockPreview name="comparison-02" />
+
+<Install name="comparison-02" />
+
+```tsx
+import { Comparison02 } from '@/components/comparison-02'
+
+<Comparison02
+  title="Invoicing, before and after"
+  before={{
+    label: 'Before',
+    title: 'Invoices by hand',
+    steps: [
+      { title: 'Count the hours', meta: 'spreadsheet' },
+      { title: 'Fill the template', meta: '20 min' },
+      { title: 'Chase the payment', meta: 'email' },
+    ],
+    total: '3 h a month',
+  }}
+  after={{
+    label: 'After',
+    title: 'Invoices on their own',
+    steps: [{ title: 'Approve and send', meta: '1 click' }],
+    total: '5 min a month',
+  }}
+  stats={[{ value: '−97%', label: 'time on invoices' }]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The words above the slider. `null` hides the eyebrow or the description. |
+| `before`, `after` | `{ label, title, steps, total? }`. `label` is the corner caption, `steps` is `{ title, meta? }[]` and `total` what the way costs in all. The box takes the height of the taller side. |
+| `initial` | Where the divider starts, 0 to 100. Default `50`. |
+| `sliderLabel` | Accessible name of the divider. |
+| `stats` | `{ value, label }[]` under the slider. An empty list hides the row. |
+
+## Comparison 03
+
+Us versus them as two cards. The usual way sits on the left, muted and tilted a little off true; yours sits on the right, lifted and level, with the main action. The rows tick in one after another as the cards scroll into view, and the yearly saving counts up under them. Every tick and cross is read out in words, and with reduced motion everything is simply there. On a narrow container the cards stack.
+
+<BlockPreview name="comparison-03" />
+
+<Install name="comparison-03" />
+
+```tsx
+import { Comparison03 } from '@/components/comparison-03'
+
+<Comparison03
+  brand={{ name: 'Plume' }}
+  them={{ name: 'Email and folders' }}
+  rows={[
+    { label: 'Everything in one place', us: true, them: false },
+    { label: 'Search', us: 'Full text', them: 'Subject only' },
+    { label: 'Works on a phone', us: true, them: true },
+  ]}
+  cost={{ us: 600, them: 1800 }}
+  action={{ label: 'Try Plume', href: '/signup' }}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `brand`, `them` | `{ name }` for your side and the alternative. Both go into the default title. |
+| `eyebrow`, `title`, `description` | The words above the cards. `null` hides the eyebrow or the description. |
+| `rows` | `{ label, us, them }[]`. Each value is `true`, `false` or a short text, which shows beside a tick. |
+| `cost` | `{ us, them }`, what each side costs over the period. The saving is the difference, counted up when positive. `null` hides the prices and the saving. |
+| `currency`, `locale` | For the prices. Default `USD` and `en-US`. |
+| `action` | `{ label, href }` for the button under your side. `null` hides it. |
+| `labels` | `yes`, `no`, `save` and `period`. |
+
+## Comparison 04
+
+A feature matrix for a crowded field. Chips pick which rivals sit next to your column, up to `max` at a time, and new columns fade in as they arrive. A switch hides the rows where everyone shown is the same, so only what sets you apart is left. The count of picks is announced as it changes. On a narrow container the table scrolls sideways with the feature names held in place.
+
+<BlockPreview name="comparison-04" />
+
+<Install name="comparison-04" />
+
+```tsx
+import { Comparison04 } from '@/components/comparison-04'
+
+<Comparison04
+  brand={{ name: 'Plume' }}
+  rivals={[
+    { id: 'a', name: 'Inkwell' },
+    { id: 'b', name: 'Quillr' },
+    { id: 'c', name: 'Paperly' },
+  ]}
+  rows={[
+    { feature: 'Offline mode', values: { us: true, a: false, b: true, c: false } },
+    { feature: 'Storage', values: { us: '1 TB', a: '100 GB', b: '1 TB', c: '50 GB' } },
+  ]}
+  defaultPicked={['a']}
+  max={2}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `brand` | `{ name }` of your column, which is always there. Its values sit under `us` in each row. |
+| `eyebrow`, `title`, `description` | The words above the matrix. `null` hides the eyebrow or the description. |
+| `rivals` | `{ id, name }[]`, one chip each. |
+| `rows` | `{ feature, values }[]`, where `values` maps `us` and each rival id to `true`, `false` or a short text. A missing value reads as `false`. |
+| `defaultPicked` | Rival ids picked at the start. Default the first two. |
+| `max` | How many rivals fit side by side. Default `3`; the other chips wait until one is let go. |
+| `labels` | `pick`, `picked` (with `{count}` and `{max}`), `differences`, `feature`, `yes`, `no` and `empty`. |
+
+## Comparison 05
+
+A switching calculator. Three sliders set the team size, the hours each person loses a week and what they pay per seat now; beside them, the yearly saving and the hours won back roll to each new value, and two bars set today's cost, tools plus time, against the cost after the switch. The sums are in `migrationSavings`, exported so you can show the same figures elsewhere. On a narrow container the result goes under the sliders.
+
+<BlockPreview name="comparison-05" />
+
+<Install name="comparison-05" />
+
+```tsx
+import { Comparison05 } from '@/components/comparison-05'
+
+<Comparison05
+  brand={{ name: 'Plume' }}
+  defaultInputs={{ seats: 40, hours: 2, price: 25 }}
+  offer={{ price: 12, timeSaved: 0.5, hourlyRate: 60 }}
+  currency="EUR"
+  locale="de-DE"
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `brand` | `{ name }`, used on the bar for the cost after the switch. |
+| `eyebrow`, `title`, `description` | The words above the calculator. `null` hides the eyebrow or the description. |
+| `defaultInputs` | `{ seats, hours, price }` where the sliders start. |
+| `offer` | `{ price, timeSaved, hourlyRate }`: your price per seat a month, the share of lost hours you win back (0 to 1) and what an hour is worth. |
+| `currency`, `locale` | For the money and numbers. Default `USD` and `en-US`. |
+| `action` | `{ label, href }` for the button under the result. `null` hides it. |
+| `note` | A line under the result. By default it states the hourly rate and share of time behind the figures; `null` hides it. |
+| `labels` | `seats`, `hours`, `price`, `saving`, `hoursBack`, `today`, `after` (with `{name}`) and `perYear`. |

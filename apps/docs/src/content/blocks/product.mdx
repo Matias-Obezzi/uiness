@@ -34,3 +34,169 @@ import { Product01 } from '@/components/product-01'
 | `details` | `{ title, content }[]` for the sections that open in place. |
 | `onAddToCart` | Called with the chosen color. Return a promise to keep the button busy until it settles. |
 | `labels` | `{ color, soldOut, addToCart, added }`. |
+
+## Product 02
+
+A product people inspect before buying: a large picture with a loupe that follows the pointer, picture cards that swap it, a frame drawn around it in the chosen color, and sizes that set the price. A rating summary with a bar per star sits under it, and once the buy button scrolls off the top, a slim bar with the choice, the price and its own button rides along the bottom.
+
+<BlockPreview name="product-02" />
+
+<Install name="product-02" />
+
+```tsx
+import { Product02 } from '@/components/product-02'
+
+<Product02
+  name="Four Hours"
+  variants={[
+    { id: 'dawn', name: 'Dawn', image: { src: '/dawn.jpg', alt: 'Hills at dawn' } },
+    { id: 'night', name: 'Night', image: { src: '/night.jpg', alt: 'A starry valley' }, inStock: false },
+  ]}
+  frames={[
+    { id: 'oak', name: 'Oak', color: '#c69c6d', price: 60 },
+    { id: 'none', name: 'No frame', color: null },
+  ]}
+  sizes={[{ id: 's', label: '30 × 40 cm', price: 85 }]}
+  reviews={{ average: 4.7, count: 312, breakdown: [241, 48, 14, 6, 3], href: '/reviews' }}
+  onAddToCart={({ variant, frame, size }) => cart.add(variant.id, frame?.id, size?.id)}
+/>
+```
+
+On a touch screen, pressing and holding the picture shows the loupe. Sold out prints and sizes stay visible but cannot be picked. The rating bars fill as they scroll into view. The bottom bar is out of reach for the keyboard and screen readers while it is hidden. With reduced motion, the picture, bars and bottom bar change without moving.
+
+| Prop | Description |
+| --- | --- |
+| `category`, `name`, `description` | The line above the name, the name and the paragraph under the price. |
+| `price`, `currency`, `locale` | The price when a size has none, and how prices are written. |
+| `variants` | `{ id, name, image: { src, alt }, inStock? }[]`. Each picks the picture. |
+| `frames` | `{ id, name, color, price? }[]`. A `null` color shows the picture unframed; `price` is added. An empty list hides it. |
+| `sizes` | `{ id, label, price?, inStock? }[]`. An empty list hides it. |
+| `reviews` | `{ average, count, breakdown, href? }`, with `breakdown` the counts for 5 down to 1 stars. `null` hides it. |
+| `onAddToCart` | Called with `{ variant, frame, size }`. Return a promise to keep the button busy until it settles. |
+| `labels` | `{ variant, frame, size, soldOut, zoom, addToCart, added, reviews, reviewCount, readReviews, stars }`. |
+
+## Product 03
+
+A quiet, editorial page that lets the pictures sell. The name is set huge across the width, with the price and one round button under it. A run of large pictures with captions follows, then a pulled quote, then the story, opening with a drop cap, beside specifications that open in place. Made for things people buy for how they look, like books, prints or furniture.
+
+<BlockPreview name="product-03" />
+
+<Install name="product-03" />
+
+```tsx
+import { Product03 } from '@/components/product-03'
+
+<Product03
+  name="Horizons"
+  byline="Photographs by Lena Ward"
+  price={64}
+  plates={[{ src: '/plate-3.jpg', alt: 'Hills at dawn', caption: 'Plate 3. First light' }]}
+  story={['Four winters on the same stretch of coast.', 'One picture to a spread.']}
+  specs={[{ title: 'Format', rows: [['Size', '30 × 24 cm'], ['Pages', '168']] }]}
+  onAddToCart={() => cart.add('horizons')}
+/>
+```
+
+The name scales with the container, so keep it to a word or two. Drag, swipe or use the arrows to move through the pictures. The quote and story fade up as they scroll into view, except with reduced motion. The first specification starts open.
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow` | The small line above the name. `null` hides it. |
+| `name` | The name, set very large. |
+| `byline` | Who made it. `null` hides it. |
+| `price`, `currency`, `locale` | The price and how it is written. |
+| `actionLabel`, `addedLabel` | The words on the button, before and after adding. |
+| `note` | A short line beside the button. `null` hides it. |
+| `plates` | `{ src, alt, caption? }[]`, the run of pictures. |
+| `platesLabel` | What screen readers call the run. Default "Plates". |
+| `quote` | `{ text, source? }`. `null` hides it. |
+| `story` | Paragraphs. The first opens with a drop cap. |
+| `specs` | `{ title, rows: [term, detail][] }[]`, the sections that open in place. |
+| `onAddToCart` | Return a promise to keep the button busy until it settles. |
+
+## Product 04
+
+One product in a few models, made to be compared. A switch between the models swaps the picture and counts the headline numbers from one model to the next. Below, a table puts every specification side by side with the chosen model's column lit, and one switch hides the rows where all models agree.
+
+<BlockPreview name="product-04" />
+
+<Install name="product-04" />
+
+```tsx
+import { Product04 } from '@/components/product-04'
+
+<Product04
+  name="Arc"
+  models={[
+    {
+      id: 'city',
+      name: 'Arc City',
+      price: 2190,
+      image: { src: '/city.jpg', alt: 'The Arc City' },
+      stats: [{ label: 'Range', value: 90, unit: 'km' }],
+    },
+    {
+      id: 'trail',
+      name: 'Arc Trail',
+      price: 2890,
+      image: { src: '/trail.jpg', alt: 'The Arc Trail' },
+      stats: [{ label: 'Range', value: 120, unit: 'km' }],
+    },
+  ]}
+  specs={[
+    { label: 'Battery', values: { city: '500 Wh', trail: '625 Wh' } },
+    { label: 'Suspension', values: { city: false, trail: true } },
+  ]}
+  onAddToCart={(model) => cart.add(model.id)}
+/>
+```
+
+Give every model the same stats in the same order, so each number counts from the last model's value. A model's name in the table header picks it too. Yes and no values show as a check and a dash, and screen readers hear "Included" or "Not included". On narrow screens the table scrolls sideways.
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `name`, `description` | The line above the name, the name and the line under it. |
+| `currency`, `locale` | How prices and numbers are written. |
+| `models` | `{ id, name, tagline?, price, image: { src, alt }, stats: { label, value, unit?, decimals? }[] }[]`. |
+| `specs` | `{ label, values }[]`, with `values` keyed by model id. An empty list hides the table. |
+| `defaultModel` | The model chosen at first. Default the first one. |
+| `onAddToCart` | Called with the chosen model. Return a promise to keep the button busy until it settles. |
+| `labels` | `{ model, compare, differences, buy, added, yes, no, spec }`. |
+
+## Product 05
+
+A page for software rather than a thing: the app's icon, name and rating, one download button for the visitor's own platform with the others beside it, and screenshots in a laptop you can step or swipe through, each with its caption. Release notes follow with the newest open and the rest folded away, beside the requirements for each platform.
+
+<BlockPreview name="product-05" />
+
+<Install name="product-05" />
+
+```tsx
+import { Product05 } from '@/components/product-05'
+
+<Product05
+  name="Lumen"
+  rating={{ average: 4.8, count: 2140 }}
+  platforms={[
+    { id: 'mac', name: 'macOS', href: '/download/mac', requirements: 'macOS 13 or later' },
+    { id: 'windows', name: 'Windows', href: '/download/win', requirements: 'Windows 10 or later' },
+  ]}
+  screenshots={[{ src: '/shot-1.png', alt: 'Lumen grading a shoot', caption: 'Grade a whole shoot at once.' }]}
+  releases={[{ version: '3.2', date: 'Dec 12, 2026', notes: ['Match color.'] }]}
+/>
+```
+
+The platform is guessed from the browser after the page loads; until then, and when nothing matches, the first one is offered. Platform ids `mac`, `windows`, `linux`, `ios` and `android` are matched. Folded releases stay in the page, so find in page still opens them.
+
+| Prop | Description |
+| --- | --- |
+| `name`, `tagline` | The app's name and the line under it. |
+| `icon` | The app icon. Defaults to a gradient tile. |
+| `price` | The line beside the rating. `null` hides it. |
+| `rating` | `{ average, count }`. `null` hides it. |
+| `locale` | How counts are written. |
+| `platforms` | `{ id, name, href, detail?, requirements? }[]`. |
+| `screenshots` | `{ src, alt, caption? }[]`, shown in the laptop. |
+| `releases` | `{ version, date, notes }[]`, newest first. |
+| `information` | `[term, detail][]`, like the developer and languages. |
+| `labels` | `{ download, otherPlatforms, screenshots, ratings, whatsNew, earlier, requirements, information }`. |

@@ -29,3 +29,132 @@ import { Settings01 } from '@/components/settings-01'
 | `onNotificationChange` | Called with the id and the new state each time a switch flips. |
 | `onDeleteAccount` | Runs once the delete button has been held. `null` hides the danger zone. |
 | `labels` | Every word on the page. |
+
+## Settings 02
+
+An appearance page: theme, accent color, density and text size. Every change shows at once on a small mock of the app beside the controls, drawn with its own colors so it can show light inside a dark page. System follows the device. Nothing is saved until you press Save on the bar that slides up while something changed, and Reset goes back to what was saved.
+
+<BlockPreview name="settings-02" />
+
+<Install name="settings-02" />
+
+```tsx
+import { Settings02 } from '@/components/settings-02'
+
+<Settings02
+  value={{ theme: 'system', accent: 'blue', density: 'comfortable', fontSize: 14 }}
+  accents={[{ value: 'blue', label: 'Blue', color: '#2563eb' }]}
+  onSave={(prefs) => api.updateAppearance(prefs)}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title` | The page heading. |
+| `value` | `{ theme, accent, density, fontSize }`, the saved preferences. Where the page starts and what Reset goes back to. |
+| `accents` | `{ value, label, color }[]`. White text sits on each color, so pick ones dark enough to read. |
+| `onSave` | Called with the new preferences. Return a promise to keep the button busy until it settles. |
+| `labels` | Every word on the page. |
+
+## Settings 03
+
+A notifications matrix: events down the side, channels across the top, a checkbox where they meet. Each channel has a switch that turns the whole column off, and Mute all pauses everything that is not required. Both keep the checkboxes as they were, so turning them back on restores your choices. Required pairs, like security alerts by email, stay checked and locked. A bar slides up while there is something to save.
+
+<BlockPreview name="settings-03" />
+
+<Install name="settings-03" />
+
+```tsx
+import { Settings03 } from '@/components/settings-03'
+
+<Settings03
+  channels={[{ id: 'email', label: 'Email' }, { id: 'push', label: 'Push' }]}
+  events={[
+    { id: 'mentions', group: 'Activity', label: 'Mentions' },
+    { id: 'security', group: 'Account', label: 'Security alerts', required: ['email'] },
+  ]}
+  value={{ matrix: { mentions: ['email'] }, off: [], muted: false }}
+  onSave={(prefs) => api.updateNotifications(prefs)}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title` | The page heading. |
+| `channels` | `{ id, label, icon? }[]`, the columns. |
+| `events` | `{ id, label, description?, group?, required? }[]`. `required` lists channel ids that stay on. Events with the same `group` are listed under it. |
+| `value` | `{ matrix, off, muted }`: event id to channel ids, the channels switched off, and Mute all. Where the page starts and what Reset goes back to. |
+| `onSave` | Called with the new preferences. Return a promise to keep the button busy until it settles. |
+| `labels` | Every word on the page. |
+
+## Settings 04
+
+A billing page laid out like a dashboard: the plan with how far into the billing period you are, a meter for each thing the plan limits, the card on file and a table of invoices you can download. Two columns when there is room, one when not. Each download button stays busy until your handler settles.
+
+<BlockPreview name="settings-04" />
+
+<Install name="settings-04" />
+
+```tsx
+import { Settings04 } from '@/components/settings-04'
+
+<Settings04
+  plan={{ name: 'Pro', price: '$24', interval: 'per seat / month', renewsOn: 'Jan 14, 2027', periodDays: 31, daysUsed: 22 }}
+  usage={[{ id: 'seats', label: 'Seats', segments: [{ key: 'members', label: 'Members', value: 11 }], limit: 15 }]}
+  card={{ number: '4242', name: 'Ana Ruiz', expiry: '08/28' }}
+  invoices={[{ id: 'inv-12', date: 'Dec 14, 2026', amount: '$264.00', status: 'paid' }]}
+  onChangePlan={() => router.push('/pricing')}
+  onUpdatePayment={() => openCardDialog()}
+  onDownloadInvoice={(id) => api.downloadInvoice(id)}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title` | The page heading. |
+| `plan` | `{ name, price, interval, renewsOn, periodDays, daysUsed, features? }`. Prices and dates arrive formatted. |
+| `usage` | `{ id, label, segments, limit, unit? }[]`, one usage meter each. |
+| `card` | `{ number, name, expiry }`, the card on file. Only the last four digits show. `null` hides it. |
+| `invoices` | `{ id, date, amount, status }[]`, where `status` is `paid`, `due` or `failed`. |
+| `onChangePlan` | Called by the Change plan button. |
+| `onUpdatePayment` | Called by the Update card button. |
+| `onDownloadInvoice` | Called with the invoice id. Return a promise to keep its button busy until it settles. |
+| `labels` | Every word on the page. |
+
+## Settings 05
+
+A security page. Two-factor setup walks from a QR code and a key you can copy to a six-digit code, and turns on only once your check accepts it. The sessions list signs out one device or all the others. API keys stay masked until you reveal them, copy in one click and ask before they are revoked. A new key shows in full until you leave, since that is when people copy it.
+
+<BlockPreview name="settings-05" />
+
+<Install name="settings-05" />
+
+```tsx
+import { Settings05 } from '@/components/settings-05'
+
+<Settings05
+  otpUri={enrollment.uri}
+  otpSecret={enrollment.secret}
+  onVerifyTwoFactor={(code) => api.verifyTotp(code)}
+  sessions={sessions}
+  onRevokeSession={(id) => api.revokeSession(id)}
+  apiKeys={keys}
+  onCreateKey={(name) => api.createKey(name)}
+  onRevokeKey={(id) => api.revokeKey(id)}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title` | The page heading. |
+| `twoFactor` | Whether two-factor sign-in is on at first. |
+| `otpUri` | The `otpauth://` URI the authenticator app scans. |
+| `otpSecret` | The same secret, for typing by hand. |
+| `onVerifyTwoFactor` | Checks the code. Resolve `false` to reject it. Accepts any code by default, for demos. |
+| `onDisableTwoFactor` | Called by Turn off. |
+| `sessions` | `{ id, device, kind?, location, lastActive, current? }[]`. The current one cannot be signed out here. |
+| `onRevokeSession` | Called with each session id that is signed out. |
+| `apiKeys` | `{ id, name, key, created }[]`. |
+| `onCreateKey` | Makes a key from a name and returns it. By default a random one is made in the browser, for demos. |
+| `onRevokeKey` | Called with the key id once the revoke is confirmed. |
+| `labels` | Every word on the page. |

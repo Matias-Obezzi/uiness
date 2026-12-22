@@ -43,3 +43,172 @@ import { PageHeader01 } from '@/components/page-header-01'
 | `stickyOffset` | Pixels from the top where the bar sticks. Default `0`. |
 | `children` | What sits under the tabs. A function gets `{ tab, counts, setCount }`, so the content can move a count. |
 | `labels` | `star`, `starred`, `breadcrumb` and `tabs`. |
+
+## Page Header 02
+
+A profile header. The cover drifts slower than the page as you scroll, and the avatar overlaps its bottom edge. Under the name and bio sit facts, counts and a Follow button whose count rolls. The tab bar sticks, scrolls sideways with faded edges when the tabs do not fit, and slides its underline to the tab you pick.
+
+<BlockPreview name="page-header-02" />
+
+<Install name="page-header-02" />
+
+Like the first header, the preview scrolls in its own box. Pass `height={null}` and the cover follows the window instead. The cover holds still when the system asks for less motion.
+
+```tsx
+import { PageHeader02 } from '@/components/page-header-02'
+
+<PageHeader02
+  height={null}
+  person={{ name: 'Sam Rivera', handle: '@sam', image: '/sam.jpg', verified: true }}
+  cover={{ src: '/covers/sam.jpg', alt: 'A harbor at dawn' }}
+  followers={2310}
+  stats={[{ label: 'following', value: 180 }]}
+  onFollowChange={(following) => save(following)}
+  tabs={[
+    { id: 'posts', label: 'Posts', count: 42 },
+    { id: 'likes', label: 'Likes' },
+  ]}
+>
+  {({ tab }) => (tab === 'posts' ? <Posts /> : <Likes />)}
+</PageHeader02>
+```
+
+| Prop | Description |
+| --- | --- |
+| `person` | `{ name, handle?, bio?, image?, verified? }`. Without an image the initials show. |
+| `cover` | `{ src, alt }` for the wide picture. `null` leaves a soft gradient. |
+| `facts` | `{ icon?, label, href? }[]`, like a place, a website and a join date. |
+| `followers`, `stats` | The follower count, which Follow moves by one, and more `{ label, value }` counts beside it. |
+| `defaultFollowing`, `onFollowChange` | Whether it starts followed, and a call on each change. |
+| `actions` | `{ label, icon?, href?, onClick? }[]`, buttons beside Follow. |
+| `tabs` | `{ id, label, count? }[]`. |
+| `value`, `defaultValue`, `onValueChange` | The open tab, controlled or not. |
+| `height` | Gives the block a scroll box of this height. Default `40rem`; `null` uses the page. |
+| `stickyOffset` | Pixels from the top where the tab bar sticks. Default `0`. |
+| `children` | What sits under the tabs. A function gets `{ tab }`. |
+| `labels` | `follow`, `following`, `followers`, `verified` and `tabs`. |
+
+## Page Header 03
+
+A dashboard header. Breadcrumbs, a title with a live badge, a period picker and actions sit over a row of metric chips. Each chip shows the value, the change against the previous period and a small line. Pick a chip to choose what the page charts below it. Pick another period and the numbers count to their new values.
+
+<BlockPreview name="page-header-03" />
+
+<Install name="page-header-03" />
+
+Pass `kpis` as a function and it gets the period, so the chips follow the picker. A change in red or green follows the metric: set `lowerIsBetter` where a fall is good news, like refunds.
+
+```tsx
+import { PageHeader03 } from '@/components/page-header-03'
+
+<PageHeader03
+  title="Revenue"
+  description="Updated every five minutes."
+  kpis={(range) => [
+    { id: 'mrr', label: 'MRR', value: mrr(range), format: { style: 'currency', currency: 'USD' } },
+    { id: 'churn', label: 'Churn', value: churn(range), delta: -0.02, lowerIsBetter: true },
+  ]}
+  onRangeChange={(range) => load(range)}
+>
+  {({ range, kpi }) => <Chart metric={kpi?.id} range={range} />}
+</PageHeader03>
+```
+
+| Prop | Description |
+| --- | --- |
+| `breadcrumbs` | `{ label, href }[]` above the title. An empty list hides them. |
+| `title`, `description` | The heading and the line under it. `null` hides the description. |
+| `status` | A badge with a pulsing dot, like `Live`. `null` hides it. |
+| `range`, `defaultRange`, `onRangeChange` | The period, controlled or not. Default the last 30 days. |
+| `kpis` | `{ id, label, value, format?, delta?, lowerIsBetter?, trend? }[]`, or a function of the period that returns them. `delta` is a fraction: `0.12` is up 12%. |
+| `metric`, `onMetricChange` | The picked chip, controlled or not. One stays picked. |
+| `actions` | `{ label, icon?, href?, onClick?, primary? }[]`. |
+| `locale` | For numbers and dates. Default the browser's. |
+| `children` | What sits under the header. A function gets `{ range, kpi }`. |
+| `labels` | `breadcrumb`, `metrics` and `vsPrevious`, which screen readers hear after each change. |
+
+## Page Header 04
+
+An article or docs header. A category, a large title and an opening line sit over the authors, the dates and the reading time, with a row to copy the link or edit the page. While you read, a pill at the bottom counts down the minutes left with a ring that fills, and says when you are done.
+
+<BlockPreview name="page-header-04" />
+
+<Install name="page-header-04" />
+
+The article goes in `children`. The countdown follows how far through the block the reader is, in its own scroll box or with `height={null}` on the page.
+
+```tsx
+import { PageHeader04 } from '@/components/page-header-04'
+
+<PageHeader04
+  height={null}
+  category={{ label: 'Changelog', href: '/changelog' }}
+  title="Faster builds in 4.2"
+  description="Cold builds are twice as fast. Here is how."
+  authors={[{ name: 'Ada Ruiz', image: '/ada.jpg' }]}
+  published="2026-12-10"
+  updated={null}
+  readingTime={4}
+  editHref="https://github.com/acme/site/edit/main/posts/builds.mdx"
+>
+  <Post />
+</PageHeader04>
+```
+
+| Prop | Description |
+| --- | --- |
+| `category` | `{ label, href }` for the eyebrow above the title. `null` hides it. |
+| `title`, `description` | The heading and the opening line. `null` hides the line. |
+| `authors` | `{ name, image? }[]`, shown as stacked avatars and a list of names. |
+| `published`, `updated` | ISO days, like `2026-11-04`. `updated={null}` hides it. |
+| `readingTime` | Minutes for the whole piece. The pill counts down from it. |
+| `image` | `{ src, alt, caption? }` for a wide picture under the header. `null` hides it. |
+| `url` | What Copy link copies. Default the page's address. |
+| `editHref` | Where Edit goes. `null` hides the button. |
+| `height` | Gives the block a scroll box of this height. Default `36rem`; `null` uses the page. |
+| `locale` | For the dates and the list of names. Default the browser's. |
+| `labels` | `by`, `copyLink`, `copied`, `edit`, `finished`, and `updated`, `readingTime` and `minutesLeft` with `{date}` or `{minutes}` in them. |
+
+## Page Header 05
+
+A shop category header. A banner carries the title and a live product count. Under it, round subcategory pictures scroll sideways with faded edges, then come filter chips, a Clear all that shows once something is picked, and a sort. Every change counts the products again, and the number rolls to the new total.
+
+<BlockPreview name="page-header-05" />
+
+<Install name="page-header-05" />
+
+The block holds the picks and hands them to you. Filter your products with them and pass the total as `count`.
+
+```tsx
+import { PageHeader05 } from '@/components/page-header-05'
+
+const [picks, setPicks] = useState({ category: '', filters: [], sort: 'featured' })
+const shown = filterProducts(products, picks)
+
+<PageHeader05
+  title="Coffee"
+  banner={{ src: '/banners/coffee.jpg', alt: 'Beans spilling from a sack' }}
+  categories={[
+    { id: 'beans', label: 'Beans', image: '/cats/beans.jpg' },
+    { id: 'gear', label: 'Gear', image: '/cats/gear.jpg' },
+  ]}
+  filters={[{ id: 'decaf', label: 'Decaf' }]}
+  count={shown.length}
+  onChange={setPicks}
+>
+  <ProductGrid products={shown} />
+</PageHeader05>
+```
+
+| Prop | Description |
+| --- | --- |
+| `breadcrumbs` | `{ label, href }[]` over the title. An empty list hides them. |
+| `title`, `description` | The heading and the line under it. `null` hides the line. |
+| `banner` | `{ src, alt }` for the picture behind the title. `null` leaves a plain panel. |
+| `categories` | `{ id, label, image? }[]`. All comes first and picks none. |
+| `filters` | `{ id, label }[]` as chips that toggle. |
+| `sorts` | `{ value, label }[]` for the sort menu. The first is the default. |
+| `count` | How many products match. It rolls when it changes. |
+| `defaultValue`, `onChange` | The starting `{ category, filters, sort }`, and a call with the whole state on each change. |
+| `children` | The products. A function gets `{ category, filters, sort }`. |
+| `labels` | `breadcrumb`, `categories`, `all`, `filters`, `clear`, `sort`, and `result` and `results` with `{count}` in them, picked by the count. |

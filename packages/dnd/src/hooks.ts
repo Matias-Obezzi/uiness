@@ -1161,7 +1161,9 @@ function useDragCollection(options: CollectionOptions): Collection {
     return ref
   }, [])
 
-  const preview = React.useMemo(() => previewOf(state), [state, previewOf])
+  // Outside a drag the preview is the caller's groups, so a change to them must recompute it.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: previewOf reads the groups through a ref.
+  const preview = React.useMemo(() => previewOf(state), [state, previewOf, options.groups])
 
   // Moving an item to another container re-renders it into a different parent, which loses the
   // focus a keyboard drag depends on. Put it back before the browser notices.

@@ -1,0 +1,59 @@
+The help that opens on "?": every keyboard shortcut in your app, grouped by section, with a search.
+
+<ComponentPreview name="shortcuts-dialog-demo" />
+
+## Installation
+
+<Install name="shortcuts-dialog" />
+
+## Usage
+
+```tsx
+import { ShortcutsDialog, useShortcutsDialog } from '@/components/ui/shortcuts-dialog'
+
+const sections = [
+  {
+    title: 'General',
+    shortcuts: [
+      { keys: 'mod+k', description: 'Open the command menu' },
+      { keys: '?', description: 'Show keyboard shortcuts' },
+    ],
+  },
+]
+
+const dialog = useShortcutsDialog()
+
+<ShortcutsDialog {...dialog} sections={sections} />
+```
+
+The shortcuts are data: a list of sections, each with a title and its shortcuts. Write `keys` the way [Kbd](/docs/components/kbd) reads them, and they show the way each platform writes them: `mod+k` is ⌘ K on a Mac and Ctrl + K elsewhere. The same strings come out of [Shortcut Recorder](/docs/components/shortcut-recorder), so shortcuts people set themselves drop straight in.
+
+`useShortcutsDialog` returns `{ open, onOpenChange }` and opens the dialog when "?" is pressed anywhere on the page, except while typing in a field or in editable text, or with Cmd, Ctrl or Alt held. Spread it on the dialog, or call `onOpenChange(true)` from a button so mouse and touch users can find it too.
+
+The search matches descriptions, keys and section titles. A section whose title matches shows whole. It starts empty each time the dialog opens.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `sections` | | `{ title, shortcuts: { keys, description }[] }[]`. |
+| `open` | | Whether it is open. |
+| `onOpenChange` | | Called to open or close it. |
+| `className` | | Classes for the dialog panel. |
+
+## Accessibility
+
+It is a [Dialog](/docs/components/dialog): focus moves to the search when it opens and goes back where it was when it closes, and Escape closes it. Each section is a region named by its heading, and each list is a description list, so a screen reader hears the action, then its keys by name, "Command K", not the symbols. When the search matches nothing, that is announced.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'shortcuts-dialog'` in a [`LabelsProvider`](/docs/localization). The key names come from [Kbd's labels](/docs/components/kbd#labels).
+
+```ts
+const defaultShortcutsDialogLabels: ShortcutsDialogLabels = {
+  title: 'Keyboard shortcuts',
+  description: 'Every shortcut on this page, by section.',
+  search: 'Search shortcuts',
+  empty: 'No shortcuts match.',
+}
+```

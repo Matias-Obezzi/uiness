@@ -41,3 +41,141 @@ import { Waitlist01 } from '@/components/waitlist-01'
 | `labels` | `countdown(days, hours, minutes, seconds)`, `days`, `hours`, `minutes`, `seconds`, `email`, `placeholder`, `submit`, `pending`, `invalid`, `error`, `ahead`, `joined`, `position` (with `{position}`), `positionDescription` (with `{email}`), `referral`, `copy`, `invite` and `inviteProgress` (with `{invited}` and `{goal}`). |
 
 Screen readers hear the countdown as one line, like "Launches in 12d 7h 42m 5s", instead of every flap. After joining, focus moves to the spot in line.
+
+## Waitlist 02
+
+A full-screen teaser for before there is anything to show: a slow mesh of color under soft beams of light, the logo fading in while the product name flies together letter by letter, one line of promise and a single email field on glass. Joining swaps the field for a short confirmation. A scrim keeps the words readable whatever the colors do. With reduced motion the background holds one frame and everything is simply there.
+
+<BlockPreview name="waitlist-02" />
+
+<Install name="waitlist-02" />
+
+```tsx
+import { Waitlist02 } from '@/components/waitlist-02'
+
+<Waitlist02
+  logo={<img src="/logo.svg" alt="" />}
+  name="Halo"
+  eyebrow="Arriving spring 2027"
+  title="Light for the work you do after dark"
+  colors={['#0f172a', '#6366f1', '#ec4899', '#f59e0b']}
+  onJoin={async (email) => {
+    const res = await fetch('/api/waitlist', { method: 'POST', body: JSON.stringify({ email }) })
+    if (!res.ok) throw new Error('We could not add you just now. Try again later.')
+  }}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `logo` | The mark that fades in first. Default a ring of light. Give it `alt=""`: the name beside it is read instead. |
+| `name` | The product name, flown together letter by letter. Screen readers hear it once. |
+| `eyebrow`, `title`, `description` | The words under the logo. `null` hides the eyebrow or the description. |
+| `colors` | Two to six CSS colors for the moving background. Default the theme chart colors. |
+| `onJoin` | Called with the address. Return a promise to show the pending state; throw an `Error` to show its message. |
+| `note` | A line under the field. `null` hides it. |
+| `labels` | `email`, `placeholder`, `submit`, `pending`, `invalid`, `error`, `joined` and `joinedDescription` (with `{email}`). |
+
+## Waitlist 03
+
+A door for an invite-only beta: a lock inside a slowly turning ring and a code field split in two halves. Codes are letters and digits, typed or pasted, and are checked as soon as the last one is in. A wrong code shakes the field and clears it for another try. The right one opens the lock in a burst of confetti and leads on to sign up. Without a code, one link swaps the door for a waitlist form and another swaps it back. With reduced motion the ring stands still and there is no burst.
+
+<BlockPreview name="waitlist-03" />
+
+<Install name="waitlist-03" />
+
+```tsx
+import { Waitlist03 } from '@/components/waitlist-03'
+
+<Waitlist03
+  title="Enter your invite code"
+  hint={null}
+  onRedeem={async (code) => {
+    const res = await fetch('/api/invites/redeem', { method: 'POST', body: JSON.stringify({ code }) })
+    if (!res.ok) throw new Error('That code was already used.')
+  }}
+  continueHref="/signup"
+  onJoin={(email) => fetch('/api/waitlist', { method: 'POST', body: JSON.stringify({ email }) })}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The words over the code field. `null` hides the eyebrow or the description. |
+| `length` | Characters in a code. Even, so it splits in two halves. Default 6. |
+| `onRedeem` | Called with the code in capitals. Resolve to unlock; throw an `Error` to show its message, or one without a message to show `labels.wrongCode`. The demo accepts `BETA42`. |
+| `continueHref` | Where the button after unlocking goes. |
+| `onJoin` | Called with the address from the waitlist form. Throw an `Error` to show its message. |
+| `hint` | A line under the code field. `null` hides it. |
+| `labels` | `code`, `redeem`, `checking`, `wrongCode`, `unlocked`, `unlockedDescription`, `continue`, `noCode`, `haveCode`, `waitlistTitle`, `waitlistDescription`, `email`, `placeholder`, `join`, `joining`, `invalid`, `error`, `joined` and `joinedDescription` (with `{email}`). |
+
+Focus follows each swap: to the email field, back to the code field, and to the heading once unlocked or joined.
+
+## Waitlist 04
+
+A referral race: a leaderboard of the top referrers with medals for the first three and a dashed line under the last seat that gets in early. Rows slide past each other as counts change, and with `live` someone gains a referral every few seconds so the board moves while you read. Once the reader signs up, their own row joins the board, and the card beside it shows their place, how many referrals it takes to cross the line and a link to share. With reduced motion rows jump to their new place instead of sliding.
+
+<BlockPreview name="waitlist-04" />
+
+<Install name="waitlist-04" />
+
+```tsx
+import { Waitlist04 } from '@/components/waitlist-04'
+
+<Waitlist04
+  title="Invite friends, skip the line"
+  entries={leaders}
+  spots={10}
+  live={false}
+  onJoin={(email) => fetch('/api/waitlist', { method: 'POST', body: JSON.stringify({ email }) })}
+  referralUrl={(email) => `https://example.com/?ref=${referralCode(email)}`}
+  invited={myReferrals}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `badge`, `title`, `description` | The words beside the board. `null` hides the badge or the description. |
+| `entries` | `{ name, referrals, src? }[]`, the top referrers in any order. Initials show without `src`. |
+| `spots` | How many of the top get early access; the line sits under the last one. Default 5. |
+| `live` | Adds a referral to someone every few seconds. Turn it off when `entries` are real. Default `true`. |
+| `onJoin` | Called with the address. Return a promise to show the pending state; throw an `Error` to show its message. |
+| `referralUrl` | `(email) => string`, the link shown and copied after joining. |
+| `invited` | Friends who joined through the reader's link. Their row moves as it changes. Default 0. |
+| `labels` | `board`, `boardDescription` (with `{spots}`), `line`, `early`, `referrals`, `you`, `email`, `placeholder`, `submit`, `pending`, `invalid`, `error`, `rank` (with `{rank}`), `toGo` (with `{count}`), `inGroup`, `referral` and `copy`. |
+
+The board is an ordered list. Screen readers hear each row as its place, the name, "early access" above the line and the count, and the board itself is not announced as it moves. After joining, focus moves to the reader's place.
+
+## Waitlist 05
+
+An application for a gated beta, in three acts. The work email comes first, so a lead is never lost to a long form. Then come four questions, one at a time, with a progress bar, letter keys for the choices and a link back to change the address without losing the answers. Last, an "in review" card shows where the application stands, from sent to in review to access, and when to expect an answer.
+
+<BlockPreview name="waitlist-05" />
+
+<Install name="waitlist-05" />
+
+```tsx
+import { Waitlist05 } from '@/components/waitlist-05'
+
+<Waitlist05
+  title="Apply to build with Atlas"
+  perks={['A private Slack channel', 'Free until launch']}
+  useCases={['Internal tools', 'Dashboards', 'Automations']}
+  reviewTime="Most teams hear back within two days."
+  onApply={async (application) => {
+    const res = await fetch('/api/apply', { method: 'POST', body: JSON.stringify(application) })
+    if (!res.ok) throw new Error('We could not send your application. Try again later.')
+  }}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `badge`, `title`, `description` | The words beside the form. `null` hides the badge or the description. |
+| `perks` | What early access brings, one check each. An empty list hides them. |
+| `roles`, `teamSizes`, `useCases` | The choices for the three required questions. Several use cases can be picked. |
+| `reviewTime` | When to expect an answer, shown under "In review". |
+| `onApply` | Called with `{ email, role, teamSize, useCases, firstProject }`. Return a promise to show the pending state; throw an `Error` to show its message. |
+| `labels` | `emailTitle`, `emailDescription`, `email`, `placeholder`, `continue`, `invalid`, `error`, `changeEmail`, `role`, `teamSize`, `useCases`, `firstProject`, `firstProjectPlaceholder`, `submit`, `pending`, `reviewTitle`, `reviewDescription` (with `{email}`), `applied`, `inReview`, `access` and `accessDescription`. |
+
+Each question is a group named by its title, and focus moves to it as the card changes. The Next and Previous buttons and the progress line come from the questionnaire's own labels.

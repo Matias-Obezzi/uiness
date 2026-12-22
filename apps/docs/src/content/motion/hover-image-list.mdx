@@ -1,0 +1,49 @@
+A list of big text rows, like a project index. Pointing at a row brings up its image, which trails the pointer and leans the way it moves.
+
+<ComponentPreview name="hover-image-list-demo" />
+
+## Installation
+
+<Install name="hover-image-list" />
+
+## Usage
+
+```tsx
+import { HoverImageList, HoverImageListItem } from '@/components/ui/hover-image-list'
+
+<HoverImageList>
+  <HoverImageListItem href="/work/northwind" image="/northwind.jpg" meta="Branding, 2025">
+    Northwind
+  </HoverImageListItem>
+  <HoverImageListItem href="/work/lumen" image="/lumen.jpg" meta="Product, 2024">
+    Lumen
+  </HoverImageListItem>
+</HoverImageList>
+```
+
+The image closes part of the gap to the pointer every frame, so it lags behind and catches up when the pointer stops. It leans into sideways moves and straightens as it slows. Moving to another row cross-fades to that row's image. The hovered row's title shifts right and gets an underline.
+
+A row reached with the keyboard shows its image beside it, at rest. On touch screens there is no pointer to follow, so every row shows its image inline under the title. With reduced motion the image sits beside the row instead of following, and swaps without fading.
+
+Size the floating image with `imageClassName`; the default is 16rem wide at 4:3. `className` goes on the box around the list, which the image floats in. Other props go on the list itself.
+
+## Props
+
+### HoverImageList
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `imageClassName` | | Classes for the floating image, for its size and shape. |
+
+### HoverImageListItem
+
+A link: it takes the props of an `a`.
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `image` | | The image shown for this row. |
+| `meta` | | Small text at the end of the row, such as a year or a client. |
+
+## Accessibility
+
+It is a list of links, named by their text. The floating image and the inline ones are decorative, with empty `alt` text, since the row text already says where the link goes. Focus shows a ring on the row as well as its image.

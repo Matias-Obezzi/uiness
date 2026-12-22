@@ -31,3 +31,124 @@ import { Shop01 } from '@/components/shop-01'
 | `owned` | Ids already owned. |
 | `onBuy` | Called with the item bought, to charge for it. |
 | `labels` | `{ resetsIn, balance, featured, daily, buy, owned, notEnough, rarity }`. |
+
+## Shop 02
+
+A credit store. Each pack is a card with a pile of coins that grows from pack to pack, its bonus and its real price. The total the player gets and the balance after roll to the new numbers as they pick. Buying waits for `onPurchase`, then rolls the balance up and throws a few coins; if the payment fails nothing changes. The packs are one radio group, so arrow keys move between them.
+
+<BlockPreview name="shop-02" theme="Neon" />
+
+<Install name="shop-02" />
+
+```tsx
+import { Shop02 } from '@/components/shop-02'
+
+<Shop02
+  balance={wallet.credits}
+  packs={[
+    { id: 'p1', amount: 500, price: '$4.99' },
+    { id: 'p3', amount: 2500, bonus: 400, price: '$19.99', tag: 'Most popular' },
+    { id: 'p5', amount: 10000, bonus: 3500, price: '$79.99', tag: 'Best value' },
+  ]}
+  onPurchase={(pack) => checkout(pack.id)}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title`, `description` | The heading and the line under it. |
+| `balance`, `currency` | Credits the player has, and their name for screen readers. |
+| `packs` | `{ id, amount, bonus?, price, tag? }[]`, smallest first. `price` is already formatted. |
+| `defaultPack` | The pack picked at first. Default the first one with a tag. |
+| `onPurchase` | Called with the pack. Return a promise to wait for payment; a rejection changes nothing. |
+| `labels` | `{ balance, youGet, after, bonus, buy, added }`. `bonus`, `buy` and `added` are functions. |
+
+## Shop 03
+
+A limited drop. The item sits on a holographic card that tilts and shimmers with the pointer, beside a split-flap clock to when the drop closes and a stock bar that turns red under a fifth left. The player holds the button down to claim, so a stray tap never spends; claiming takes the price off and numbers their edition. Sold out, ended or too expensive, the button says why and stays disabled. Reduced motion keeps the card flat and the clock changing in place.
+
+<BlockPreview name="shop-03" theme="Neon" />
+
+<Install name="shop-03" />
+
+```tsx
+import { Shop03 } from '@/components/shop-03'
+
+<Shop03
+  item={{ id: 'eclipse', name: 'Eclipse Ronin', type: 'Outfit bundle', rarity: 'legendary', price: 2400, image: '/shop/eclipse.png' }}
+  includes={['Outfit', 'Back bling', 'Blade', 'Emote']}
+  endsAt={drop.endsAt}
+  total={5000}
+  remaining={drop.remaining}
+  balance={wallet.credits}
+  onClaim={(item) => claim(item.id)}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `item` | `{ id, name, type, rarity, price, image?, icon? }`. Its name is the heading. |
+| `description` | A line or two under the name. |
+| `includes` | What the drop includes, as short names. |
+| `endsAt` | When the drop closes: a `Date`, a timestamp or an ISO string. Default two hours from now. |
+| `total`, `remaining` | How many were made, and how many are left when the block loads. |
+| `balance`, `currency` | Credits to spend, and their name for screen readers. |
+| `onClaim` | Called after the hold. Return a promise to keep the button pending; a rejection lets the player hold again. |
+| `labels` | `{ live, endsIn, includes, left, hold, claimed, edition, soldOut, ended, notEnough, onePerPlayer, rarity }`. |
+
+## Shop 04
+
+A bundle builder: pick any three items for one price. Tapping an item drops it into the next slot, which pops in; the panel shows what the picks are worth against the bundle price and how much that saves. "Fill for me" rolls the empty slots, the cross on a slot takes its item out, and once the slots are full the rest of the items are disabled. The bundle can be claimed when every slot is full and the player can afford it.
+
+<BlockPreview name="shop-04" theme="Neon" />
+
+<Install name="shop-04" />
+
+```tsx
+import { Shop04 } from '@/components/shop-04'
+
+<Shop04
+  size={3}
+  price={1500}
+  items={eligible}
+  balance={wallet.credits}
+  onClaim={(items) => claimBundle(items.map((i) => i.id))}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title` | The heading. |
+| `size`, `price` | How many items make a bundle, and what it costs. |
+| `items` | `{ id, name, type, rarity, price, image?, icon? }[]`. `price` is what each costs alone. |
+| `balance`, `currency` | Credits to spend, and their name for screen readers. |
+| `onClaim` | Called with the items picked. Return a promise to hold the button until it goes through. |
+| `labels` | `{ pick, picked, slot, remove, worth, save, surprise, claim, claimed, notEnough, balance, rarity }`. |
+
+## Shop 05
+
+The whole store. Filter by rarity, by type and by a price range drawn over how the prices spread, and sort by price. Any item opens in a quick view. Adding one throws a copy of its art into the cart button, which opens a drawer with the cart, the total and the balance after. Checkout waits for `onCheckout`, then marks the items owned. Items already owned never reach the cart.
+
+<BlockPreview name="shop-05" theme="Neon" />
+
+<Install name="shop-05" />
+
+```tsx
+import { Shop05 } from '@/components/shop-05'
+
+<Shop05
+  balance={wallet.credits}
+  owned={inventory.ids}
+  items={catalog}
+  onCheckout={(items) => purchase(items.map((i) => i.id))}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title` | The heading. |
+| `balance`, `currency` | Credits to spend, and their name for screen readers. |
+| `items` | `{ id, name, type, rarity, price, description?, image?, icon? }[]`. `type` also makes the type filter. |
+| `owned` | Ids already owned. |
+| `onCheckout` | Called with the cart. Return a promise to hold the button until it goes through. |
+| `labels` | `{ balance, filters, rarity, type, price, sort, sorts, results, clear, view, add, addToCart, inCart, owned, cart, empty, total, after, remove, checkout, notEnough, rarities }`. |

@@ -28,3 +28,126 @@ import { Global01 } from '@/components/global-01'
 | `regions` | `{ name, value, suffix?, caption? }[]`, shown two by two. |
 | `markers`, `arcs` | Places and lines on the globe, as the Globe takes them. |
 | `globeLabel` | What screen readers hear for the globe. |
+
+## Global 02
+
+A live activity view. A large [Globe](/docs/motion/globe) rises from the bottom edge and draws an arc for each of the latest events, while a feed lists them as they arrive and an [Odometer](/docs/motion/odometer) rolls up the total. It plays only while on screen. A button pauses it, and with reduced motion it starts paused.
+
+<BlockPreview name="global-02" />
+
+<Install name="global-02" />
+
+```tsx
+import { Global02 } from '@/components/global-02'
+
+<Global02
+  title="Every second, somewhere in the world"
+  activity={[
+    {
+      text: 'Order shipped',
+      from: { name: 'Frankfurt', lat: 50.1, lng: 8.7 },
+      to: { name: 'Lisbon', lat: 38.7, lng: -9.1 },
+    },
+  ]}
+  total={48_210}
+  totalLabel="Orders moved today"
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The heading. `null` hides the eyebrow. |
+| `activity` | `{ text, from, to }[]`, where `from` and `to` are `{ name, lat, lng }`. Played in turn, starting over after the last one. The feed shows the latest four; the newest three draw arcs. |
+| `total`, `totalLabel` | Where the counter starts, and what it counts. It goes up by one with every event. |
+| `interval` | Milliseconds between events. Default 2400. |
+| `feedLabel` | The feed's accessible name. Default `Latest activity`. |
+| `globeLabel` | What screen readers hear for the globe. |
+| `liveText`, `pauseLabel`, `resumeLabel` | The badge and the two names of the pause button. |
+
+## Global 03
+
+A data residency picker. The regions are [Radio Cards](/docs/components/radio-cards) with their round trip, beside a [Dotted Map](/docs/motion/dotted-map) where the chosen region pulses and a line runs to the region that keeps its backups. Its compliance badges and backup city change with it. The pins on the map pick a region too, as a shortcut for pointers; the cards are the control for the keyboard and screen readers.
+
+<BlockPreview name="global-03" />
+
+<Install name="global-03" />
+
+```tsx
+import { Global03 } from '@/components/global-03'
+
+<Global03
+  regions={[
+    { id: 'eu', name: 'European Union', city: 'Frankfurt', lat: 50.1, lng: 8.7, latency: 18, compliance: ['GDPR'], backup: 'us' },
+    { id: 'us', name: 'United States', city: 'Virginia', lat: 38.9, lng: -77.4, latency: 92, compliance: ['SOC 2'], backup: 'eu' },
+  ]}
+  defaultValue="eu"
+  onValueChange={(id) => save({ region: id })}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The heading. `null` hides the eyebrow. |
+| `regions` | `{ id, name, city, lat, lng, latency?, compliance?, backup? }[]`. `backup` is the `id` of the region that keeps the backups. |
+| `defaultValue` | The `id` picked at first. Default the first region. |
+| `onValueChange` | Called with the `id` the reader picks. |
+| `groupLabel` | The cards' accessible name. Default `Region for your data`. |
+| `latencyText`, `backupText` | Functions that word the round trip and the backup line. |
+| `mapLabel` | What screen readers hear for the map. |
+
+## Global 04
+
+Support that follows the sun. A dotted world map is lit where it is day right now, with a pin per support hub, beside the hubs on a 24 hour UTC scale. Each row shows the hub's shift, its local time and whether it is answering, and a tick marks the current minute. It updates on its own once a minute, and nothing on it moves faster than that. The map shows nothing lit until the page runs in the browser, so the server and the first render agree.
+
+<BlockPreview name="global-04" />
+
+<Install name="global-04" />
+
+```tsx
+import { Global04 } from '@/components/global-04'
+
+<Global04
+  hubs={[
+    { name: 'Lisbon', timeZone: 'Europe/Lisbon', lat: 38.7, lng: -9.1 },
+    { name: 'Tokyo', timeZone: 'Asia/Tokyo', lat: 35.7, lng: 139.7, hours: [8, 20] },
+  ]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The heading. `null` hides the eyebrow. |
+| `hubs` | `{ name, timeZone, lat, lng, hours? }[]`. `timeZone` is an IANA zone; `hours` are the local start and end on a 24 hour clock, default `[9, 17]`. A shift can run past midnight. Every day counts as a working day. |
+| `onDutyText`, `offDutyText` | The status of a hub. Defaults `Answering` and `Off for now`. |
+| `scaleText` | The note under the scale. Default `Hours in UTC`. |
+| `mapLabel` | What screen readers hear for the map. |
+
+## Global 05
+
+A localization showcase. A pricing card tours through languages, its greeting, price, date and button rising in line by line. It mirrors for right to left scripts, and a tag glides across the [Dotted Map](/docs/motion/dotted-map) behind it to the language's home, while every greeting drifts past in a [Marquee](/docs/motion/marquee). Price and date come from `Intl`, so they are formatted for real, and the card carries the language's `lang` and `dir`. Picking a language stops the tour. With reduced motion the tour never starts.
+
+<BlockPreview name="global-05" />
+
+<Install name="global-05" />
+
+```tsx
+import { Global05 } from '@/components/global-05'
+
+<Global05
+  plan="Team"
+  locales={[
+    { code: 'en-GB', label: 'English', currency: 'GBP', price: 10, greeting: 'Welcome back', renews: 'Renews on', cta: 'Upgrade', lat: 51.5, lng: -0.1 },
+    { code: 'fr-FR', label: 'Français', currency: 'EUR', price: 12, greeting: 'Bon retour', renews: 'Renouvellement le', cta: 'Passer au plan', lat: 48.9, lng: 2.35 },
+  ]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The heading. `null` hides the eyebrow. |
+| `points` | A checklist under the heading. |
+| `locales` | `{ code, label, currency, price, greeting, renews, cta, dir?, lat, lng }[]`. `code` is the BCP 47 tag that formats the price and date; `label` is the language's own name. |
+| `plan` | The plan name on the card, the same in every language. Default `Pro`. |
+| `date` | The renewal date the card formats. |
+| `pickerLabel` | The language picker's accessible name. Default `Preview language`. |
+| `interval` | Milliseconds each language shows during the tour. Default 3200. |

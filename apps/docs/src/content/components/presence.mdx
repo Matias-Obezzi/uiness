@@ -1,0 +1,87 @@
+Who is here: overlapping avatars in each person's color with an online or away dot. Click someone to follow them. A typing indicator says who is writing.
+
+<ComponentPreview name="presence-demo" />
+
+## Installation
+
+<Install name="presence" extra="Brings avatar, popover and tooltip along." />
+
+## Usage
+
+```tsx
+import { Presence, TypingIndicator } from '@/components/ui/presence'
+
+const [following, setFollowing] = React.useState<string | null>(null)
+
+<Presence
+  users={[
+    { id: 'ana', name: 'Ana Lima', color: '#7c3aed', src: '/ana.png' },
+    { id: 'ben', name: 'Ben Cho', color: '#0284c7', status: 'away' },
+    // ...
+  ]}
+  following={following}
+  onFollow={setFollowing}
+/>
+
+<TypingIndicator names={['Ana', 'Ben']} />
+```
+
+The data comes from wherever you keep it. Give each person the same `color` as their [live cursor](/docs/components/live-cursors), so the two read as one person.
+
+## Following
+
+With `onFollow`, every avatar is a toggle: a click calls `onFollow` with that person's id, and a second click with `null`. The person in `following` wears a wider halo. What following does is up to you, like scrolling your view to theirs.
+
+Past `max`, a "+N" counter opens a list of everyone here, where anyone can be followed too. A counter of one would take the room of an avatar, so the last person is shown instead.
+
+## Typing indicator
+
+`TypingIndicator` takes the names of the people typing in the order they started: "Ana is typing…", "Ana and Ben are typing…", "Ana and 2 others are typing…". It stays in the page while empty, so screen readers hear the line as soon as someone starts.
+
+## Ring
+
+The gap between each avatar and its colored ring is the page color, `--background`. On a card, set it to match:
+
+```tsx
+<Presence users={users} className="[--presence-ring:var(--card)]" />
+```
+
+## Accessibility
+
+The group is named by its count, like "7 people here". Each avatar is named with the person and their status, "Ben Cho, Away". With `onFollow`, avatars are toggle buttons, "Follow Ben Cho", pressed while you follow them. The typing indicator is a polite status region.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `users` | | `{ id, name, color, src?, status? }` per person. `status` is `online` or `away`. |
+| `max` | `4` | Avatars before the counter. |
+| `following` | `null` | Id of the person you follow. |
+| `onFollow` | | Makes avatars toggles. Gets the id to follow, or `null`. |
+
+### TypingIndicator
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `names` | | The people typing, in the order they started. |
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'presence'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers and names that go in the sentence, so each language can follow its own plural rules.
+
+```ts
+const defaultPresenceLabels: PresenceLabels = {
+  group: (count) => (count === 1 ? '1 person here' : `${count} people here`),
+  follow: (name) => `Follow ${name}`,
+  online: 'Online',
+  away: 'Away',
+  showMore: (count) => `Show ${count} more`,
+  everyone: 'Everyone here',
+  typing: (names) =>
+    names.length === 1
+      ? `${names[0]} is typing…`
+      : names.length === 2
+        ? `${names[0]} and ${names[1]} are typing…`
+        : `${names[0]} and ${names.length - 1} others are typing…`,
+}
+```

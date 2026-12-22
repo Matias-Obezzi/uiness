@@ -45,3 +45,168 @@ import { Changelog01 } from '@/components/changelog-01'
 | `subscribe` | `{ label, href }` for the link beside the heading, an RSS feed or a signup. `null` hides it. |
 | `locale` | Locale for month names and dates. Defaults to the browser's. |
 | `labels` | `all`, `filter`, `expand`, `collapse`, `empty` and `readMore`. |
+
+## Changelog 02
+
+A timeline of releases on a line that lights up as you scroll. Each release has its version, date, a summary, highlights and a screenshot or a short clip. On a wide container the version and date stay in a sticky column beside the release.
+
+<BlockPreview name="changelog-02" />
+
+<Install name="changelog-02" />
+
+```tsx
+import { Changelog02 } from '@/components/changelog-02'
+
+<Changelog02
+  title="Release notes"
+  releases={[
+    {
+      version: '3.1.0',
+      date: '2026-10-02',
+      title: 'Comments on any field',
+      summary: 'Start a thread on a single value, not just the whole record.',
+      highlights: ['Threads follow the value when it moves.', 'Resolved threads fold away.'],
+      media: { src: '/shots/comments.png', alt: 'A comment thread on a price field' },
+      href: '/changelog/3-1-0',
+    },
+    {
+      version: '3.0.0',
+      date: '2026-09-14',
+      title: 'The new editor',
+      media: { type: 'video', src: '/clips/editor.webm', poster: '/clips/editor.png', alt: 'A tour of the editor' },
+    },
+  ]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The words above the timeline. `null` hides the eyebrow or the description. |
+| `releases` | `{ version, date, title, summary?, highlights?, media?, href? }[]`, newest first. `media` is `{ src, alt, type?, poster? }`; `type: 'video'` plays it in a player with controls. |
+| `latest` | The badge on the newest release. Default "Latest"; `null` hides it. |
+| `readMore` | The text of the link on a release with `href`. |
+| `locale` | Locale for the dates. Defaults to the browser's. |
+
+## Changelog 03
+
+A "What's new" button for an app bar. A dot and a count show how many updates the viewer has not seen, and a click opens a panel of recent updates with a picture, a link and emoji reactions. Items that were new stay marked while the panel is open, so the viewer can tell which ones they missed. Pass what `onSeen` gives you back as `lastSeen` on the next visit.
+
+<BlockPreview name="changelog-03" />
+
+<Install name="changelog-03" />
+
+```tsx
+import { Changelog03 } from '@/components/changelog-03'
+
+<Changelog03
+  brand="Acme"
+  lastSeen={user.lastSeenUpdates}
+  onSeen={(date) => saveLastSeen(date)}
+  onReact={(id, emoji, added) => sendReaction(id, emoji, added)}
+  allHref="/changelog"
+  items={[
+    {
+      id: 'summaries',
+      date: '2026-12-18',
+      tag: 'New',
+      title: 'Summaries for long threads',
+      summary: 'Catch up with a five line summary at the top.',
+      image: { src: '/shots/summary.png', alt: 'A thread with a summary card' },
+      reactions: { '🎉': 24 },
+      href: '/changelog/summaries',
+    },
+  ]}
+>
+  <YourApp />
+</Changelog03>
+```
+
+| Prop | Description |
+| --- | --- |
+| `brand` | The product name at the left of the bar. |
+| `items` | `{ id, date, title, tag?, summary?, image?, reactions?, href? }[]`, newest first. `tag` words `New`, `Improved` and `Fixed` get their own colour. `reactions` counts people other than the viewer. |
+| `lastSeen`, `onSeen` | The ISO time the viewer last opened the panel, and a callback with the newest date when it opens. Items newer than `lastSeen` count as unread. |
+| `emojis`, `onReact` | The emoji under each item, and a callback with the item, the emoji and whether it was added. |
+| `allHref` | Where "View all updates" goes. `null` hides it. |
+| `children` | What sits under the bar. Defaults to a placeholder. |
+| `locale` | Locale for the dates. Defaults to the browser's. |
+| `labels` | `title`, `unread`, `unreadItem`, `learnMore`, `viewAll`, `react` and `empty`. |
+
+## Changelog 04
+
+Releases as a grid of cards, each led by its version set huge. The kind of release, major, minor or patch, is read from the version before it: majors span two columns and get a gradient. A switch narrows the grid to one kind, cards light up around the pointer, and a row of numbers counts up above them.
+
+<BlockPreview name="changelog-04" />
+
+<Install name="changelog-04" />
+
+```tsx
+import { Changelog04 } from '@/components/changelog-04'
+
+<Changelog04
+  stats={[
+    { value: 12, label: 'releases this quarter' },
+    { value: 87, label: 'fixes' },
+  ]}
+  releases={[
+    {
+      version: '2.0.0',
+      date: '2026-11-03',
+      title: 'Teams',
+      highlights: ['Shared spaces for every team.', 'Roles you can read in a sentence.'],
+      href: '/changelog/2-0-0',
+    },
+    { version: '1.4.1', date: '2026-10-12', title: 'Fixes', highlights: ['Faster sync.'] },
+  ]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The words above the grid. `null` hides the eyebrow or the description. |
+| `releases` | `{ version, date, title, highlights?, href? }[]`, newest first, with semver versions. |
+| `stats` | `{ value, label }[]` that count up above the grid. `null` hides the row. |
+| `bumps` | Words for `all`, `major`, `minor` and `patch`, on the switch and the cards. |
+| `filterLabel`, `empty`, `readMore` | The switch's accessible name, the line shown when a kind has no releases, and the link text. |
+| `locale` | Locale for the dates and numbers. Defaults to the browser's. |
+
+## Changelog 05
+
+A changelog set like a terminal. Every change is one monospace line with a sign for its kind, in the Keep a Changelog groups. Toggles show or hide each kind, a rail of versions jumps the log to a release and follows along as you scroll, and a button copies what is shown as Markdown. The panel stays dark in both themes.
+
+<BlockPreview name="changelog-05" />
+
+<Install name="changelog-05" />
+
+```tsx
+import { Changelog05 } from '@/components/changelog-05'
+
+<Changelog05
+  file="CHANGELOG.md"
+  releases={[
+    {
+      version: '1.2.0',
+      date: '2026-10-02',
+      changes: [
+        { type: 'added', text: 'A `--json` flag on every command' },
+        { type: 'fixed', text: 'A crash on empty config files' },
+      ],
+    },
+    {
+      version: '1.1.0',
+      date: '2026-09-01',
+      changes: [{ type: 'removed', text: 'Node 18 support' }],
+    },
+  ]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The words above the log. `null` hides the eyebrow or the description. |
+| `releases` | `{ version, date, changes }[]`, newest first. Each change is `{ type, text }` with `type` one of `added`, `changed`, `deprecated`, `removed`, `fixed` or `security`. |
+| `file` | The file name in the window bar. |
+| `types` | Words for each kind of change, on the toggles and in the copied Markdown. |
+| `filterLabel`, `versionsLabel`, `logLabel` | Accessible names of the toggles, the version rail and the log. |
+| `empty` | Shown under a release with nothing left after filtering. |
+| `copyLabel` | Name of the copy button. `null` hides it. |

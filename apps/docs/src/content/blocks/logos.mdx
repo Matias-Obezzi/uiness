@@ -55,3 +55,88 @@ import { Logos02 } from '@/components/logos-02'
 | --- | --- |
 | `title` | The caption above the wall. |
 | `logos` | `{ name, mark?, className? }[]`. `mark` is one or two letters in a badge before the name. `className` styles the wordmark. The wall has eight cells: with more logos they swap, with eight or fewer they stand still. |
+
+## Logos 03
+
+Customer lettermarks circling one big figure on two rings that turn opposite ways. The figure counts up as it scrolls in, the rings stop while the pointer rests on a badge, and everything stands still with reduced motion. Screen readers get the names as a plain list, not the rings.
+
+<BlockPreview name="logos-03" />
+
+<Install name="logos-03" />
+
+```tsx
+import { Logos03 } from '@/components/logos-03'
+
+<Logos03
+  title="The default for teams that ship every day"
+  stat={{ value: 4000, suffix: '+', label: 'teams on board' }}
+  logos={[
+    { name: 'Northwind' },
+    { name: 'HEXA', mark: 'Hx', className: 'font-black' },
+    { name: 'Lumen', className: 'font-serif italic' },
+    // …about ten fill both rings
+  ]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title` | The heading beside the rings. |
+| `description` | A line under the heading. |
+| `stat` | `{ value, suffix?, label }`. The figure in the middle. `value` is a number, so it can count up. |
+| `logos` | `{ name, mark?, className? }[]`. `mark` is the one or two letters on the badge, the first letter of the name by default. About two in five ride the inner ring. |
+
+## Logos 04
+
+A strip of customer wordmarks, each over the one number it moved and a link to the full story. One highlight slides from card to card as the pointer or keyboard focus moves, and the whole card is the link. Four fill one row on wide screens, two on medium ones, and they stack on phones.
+
+<BlockPreview name="logos-04" />
+
+<Install name="logos-04" />
+
+```tsx
+import { Logos04 } from '@/components/logos-04'
+
+<Logos04
+  title="Results, not logos"
+  studies={[
+    { name: 'Northwind', metric: '−42%', label: 'churn in one quarter', href: '/stories/northwind' },
+    { name: 'lumen', className: 'font-serif italic', metric: '3.1×', label: 'faster release cycle', href: '/stories/lumen' },
+  ]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title` | The caption above the strip. |
+| `linkLabel` | The words of each card's link. Screen readers hear the company name after them. Default "Read the story". |
+| `studies` | `{ name, className?, metric, label, href }[]`. `metric` is a short string, so it can carry a sign or a unit. |
+
+## Logos 05
+
+A logo cloud sorted by industry. Tabs switch between groups, each with its own line and a count on the tab, and the new logos rise in one after another. With reduced motion they simply appear. The tabs work with the arrow keys.
+
+<BlockPreview name="logos-05" />
+
+<Install name="logos-05" />
+
+```tsx
+import { Logos05 } from '@/components/logos-05'
+
+<Logos05
+  title="Trusted in every industry"
+  categories={[
+    {
+      label: 'Fintech',
+      description: 'Banks, wallets and payment apps.',
+      logos: [{ name: 'Ledgerly', mark: 'L' }, { name: 'paywise', className: 'font-mono' }],
+    },
+    { label: 'Health', logos: [{ name: 'Carewell', mark: 'C' }, { name: 'Medora' }] },
+  ]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title` | The heading above the tabs. |
+| `categories` | `{ label, description?, logos }[]`, one tab each, with unique labels. `logos` is `{ name, mark?, className? }[]` like Logos 02. |

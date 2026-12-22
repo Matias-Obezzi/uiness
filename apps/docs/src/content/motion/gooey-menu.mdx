@@ -1,0 +1,55 @@
+A round action button that opens into a few more. They pull out of it like drops of liquid, stretch apart and spring into place.
+
+<ComponentPreview name="gooey-menu-demo" />
+
+## Installation
+
+<Install name="gooey-menu" />
+
+## Usage
+
+```tsx
+import { MailIcon, PrinterIcon, Share2Icon } from 'lucide-react'
+import { GooeyMenu } from '@/components/ui/gooey-menu'
+
+<GooeyMenu
+  items={[
+    { id: 'mail', label: 'Email', icon: <MailIcon /> },
+    { id: 'share', label: 'Share', icon: <Share2Icon /> },
+    { id: 'print', label: 'Print', icon: <PrinterIcon /> },
+  ]}
+  onSelect={(id) => console.log(id)}
+/>
+```
+
+With `layout="radial"` the actions fan out in a half circle above the button, first on the left. With `layout="linear"` they stack straight up, first nearest the button. Leave room above it for them.
+
+The liquid look is an SVG filter. It blurs the circles together, then turns the blur's soft edge hard again, so circles close to each other melt into one shape. Only the plain circles go through the filter. The icons sit on a layer above it, so they stay sharp. The circles take the `primary` colour; set `text-*` on the `gooey-menu-goo` slot to change it.
+
+The actions leave one after another with a short delay and overshoot a little before they settle. They come back in reverse order. With reduced motion there is no liquid and no travel: the actions fade in where they rest.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `items` | | `id`, `label` and `icon` for each action. |
+| `onSelect` | | Called with the `id` of the action picked. The menu closes. |
+| `layout` | `'radial'` | `radial` fans the actions out over the button, `linear` stacks them up. |
+| `icon` | plus | The icon on the button. It turns an eighth of a turn while open. |
+| `labels` | | Words to use instead of the English ones. |
+
+## Accessibility
+
+The button is a menu button: it says it opens a menu and whether it is open. Enter, Space or a click opens it and moves focus to the first action; Down arrow opens on the first action and Up arrow on the last. Inside, the arrows that point the way the actions run move between them and wrap, Home and End jump to the ends, Escape closes and returns focus to the button, and Tab closes and moves on. A press outside closes it too.
+
+Each action is named by its `label`, which also shows as a tooltip. Closed, the actions are inert and hidden from screen readers. Every circle is at least 48px across, big enough for a finger.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. `GooeyMenu` takes them as `labels`. To set them for the whole app, put them under `'gooey-menu'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+export const defaultGooeyMenuLabels: GooeyMenuLabels = {
+  trigger: 'Actions',
+}
+```

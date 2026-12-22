@@ -57,3 +57,140 @@ Or return an async iterable that yields progress from 0 to 1:
 | `onUploaded` | Called with the item each time a file finishes. |
 | `defaultFiles` | `{ name, size, type?, status, progress?, error? }[]` to show from the start. Pass `[]` for an empty list. |
 | `labels` | `drop`, `browse`, `type`, `size` (with `{max}`), `count`, `failed`, `retry`, `remove`, `clear`, `done`, `summary`, `allDone`, `empty` and `files`. |
+
+## File Upload 02
+
+A profile photo you change in place. Drop an image on the avatar, or press it, and frame it in a round [Image Cropper](/docs/components/image-cropper). Saving sends the crop while a ring around the avatar fills. A failed upload keeps the crop, so Retry sends it again without cropping twice. Until you pass `upload` the transfer is simulated.
+
+<BlockPreview name="file-upload-02" />
+
+<Install name="file-upload-02" />
+
+```tsx
+import { FileUpload02 } from '@/components/file-upload-02'
+
+<FileUpload02
+  name="Ada Lovelace"
+  defaultSrc={user.avatarUrl}
+  upload={(photo, { signal, onProgress }) => sendWithProgress('/api/avatar', photo, signal, onProgress)}
+  onRemove={() => deleteAvatar()}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title`, `description` | The words beside the avatar. `null` hides the description. |
+| `name` | Whose photo it is: the alt text, and the initials when there is no photo. |
+| `defaultSrc` | The photo there is now. `null` for initials. |
+| `accept`, `maxSize` | The file rules, checked before cropping. Default PNG, JPEG and WebP up to 8 MB. |
+| `upload` | `(photo: Blob, { signal, onProgress }) => Promise \| AsyncIterable<number>`. Throw to show your message. Without it the upload is simulated. |
+| `onUploaded` | Called with the cropped photo once it is up. |
+| `onRemove` | Called when the photo is removed. |
+| `labels` | `change`, `remove`, `crop`, `save`, `cancel`, `uploading` (with `{percent}`), `done`, `failed` and `retry`. |
+
+## File Upload 03
+
+A folder that takes files dropped anywhere on the window, the way cloud drives do. While files are dragged over the page, a full-page overlay shows a pulsing target. Any other drop target under the pointer still gets its drop: the overlay steps aside for it. A panel in the corner tracks each upload with the time left, and lets you pause, resume, cancel and retry. It folds away when it is in the way. Finished files join the folder.
+
+<BlockPreview name="file-upload-03" />
+
+<Install name="file-upload-03" />
+
+Pausing aborts the signal. Resuming calls `upload` again with `from`, the share already sent, so a resumable upload can carry on from there:
+
+```tsx
+import { FileUpload03 } from '@/components/file-upload-03'
+
+<FileUpload03
+  title="Design reviews"
+  defaultFiles={files}
+  defaultQueue={[]}
+  upload={async function* (file, { signal, from }) {
+    const parts = splitIntoParts(file)
+    for (let i = Math.floor(from * parts.length); i < parts.length; i++) {
+      await sendPart(parts[i], signal)
+      yield (i + 1) / parts.length
+    }
+  }}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title` | The folder name, in the heading and on the overlay. |
+| `defaultFiles` | `{ name, size, type? }[]` already in the folder. |
+| `defaultQueue` | Files in the panel from the start, with `status` and `progress`. Pass `[]` to start empty. |
+| `upload` | `(file, { signal, onProgress, from }) => Promise \| AsyncIterable<number>`. Throw to mark the file failed. Without it uploads are simulated. |
+| `onUploaded` | Called with the item each time a file finishes. |
+| `labels` | `upload`, `hint`, `dropTo` (with `{folder}`), `left` (with `{time}`), the status words, the button names, and the count functions `dragging`, `uploading`, `stopped`, `complete`, `seconds`, `minutes` and `added`. |
+
+The panel sits in the corner of the block. To pin it to the window instead, change its `absolute` classes to `fixed`. The overlay is decorative: the Upload button is the way in for keyboards and screen readers.
+
+## File Upload 04
+
+A gallery for a listing or a post. Drop or pick images and each one uploads on its own tile. Drag tiles to set the order, or focus one and use space and the arrow keys. The first photo is the cover: it shows large beside the grid, and the star on any tile makes that photo the cover.
+
+<BlockPreview name="file-upload-04" />
+
+<Install name="file-upload-04" />
+
+```tsx
+import { FileUpload04 } from '@/components/file-upload-04'
+
+<FileUpload04
+  defaultPhotos={listing.photos}
+  maxPhotos={20}
+  upload={(file, { signal, onProgress }) => sendWithProgress('/api/photos', file, signal, onProgress)}
+  onPhotosChange={(photos) => saveOrder(photos.map((p) => p.id))}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title`, `description` | The words above the gallery. `null` hides the description. |
+| `defaultPhotos` | `{ name, src }[]` there from the start. The first is the cover. |
+| `maxPhotos` | Most photos. Default `12`. The add tile goes away at the limit. |
+| `maxSize` | Largest file in bytes. Default 10 MB. |
+| `upload` | `(file, { signal, onProgress }) => Promise \| AsyncIterable<number>`. Throw to mark the photo failed. Without it uploads are simulated. |
+| `onPhotosChange` | Called with the photos in order, the cover first, after every add, remove and move. |
+| `labels` | `add`, `count` (with `{count}` and `{max}`), `cover`, `coverHint`, `makeCover`, `remove`, `retry`, `failed`, `photo`, `coverSet` (with `{name}`) and `empty`. |
+
+## File Upload 05
+
+A CSV import wizard in four steps. Drop a file, then match its columns to your fields: the block guesses from the headers and shows a live preview. Next, review every row with the problems marked on the cells. Last, import the rows that pass while a bar follows along. The sample file lets you try it without a spreadsheet at hand.
+
+<BlockPreview name="file-upload-05" />
+
+<Install name="file-upload-05" />
+
+Describe your fields, with aliases for the headers people use and a check for each value:
+
+```tsx
+import { FileUpload05 } from '@/components/file-upload-05'
+
+<FileUpload05
+  title="Import products"
+  sample={null}
+  fields={[
+    { key: 'sku', label: 'SKU', required: true, aliases: ['code'] },
+    { key: 'price', label: 'Price', required: true, validate: (v) => (Number.isNaN(Number(v)) ? 'Not a number' : undefined) },
+  ]}
+  onImport={async (rows, { signal, onProgress }) => {
+    for (let i = 0; i < rows.length; i += 100) {
+      await saveRows(rows.slice(i, i + 100), signal)
+      onProgress((i + 100) / rows.length)
+    }
+  }}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title`, `description` | The words above the steps. `null` hides the description. |
+| `fields` | `{ key, label, required?, aliases?, validate? }[]`. `validate` returns what is wrong, or nothing. |
+| `sample` | CSV text behind "Try the sample file". `null` hides the button. |
+| `maxSize` | Largest file in bytes. Default 5 MB. |
+| `onImport` | `(rows, { signal, onProgress }) => Promise`, with only the valid rows, keyed by field. Throw to go back to the review with your message. Without it the import is simulated. |
+| `labels` | `steps`, the upload, mapping and review words, and the count functions `ready`, `problems`, `import`, `imported` and `skipped`. |
+
+The parser handles quoted cells with commas, line breaks and doubled quotes. It does not guess other separators such as semicolons.

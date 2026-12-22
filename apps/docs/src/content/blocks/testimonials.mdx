@@ -118,3 +118,84 @@ The wall shows one column when narrow, three with room and four when wide. Cards
 ### Accessibility
 
 The columns repeat their cards so the loop has no seam, but screen readers get one list with each quote once. The score and every card's stars read as "4.9 out of 5 stars". With reduced motion the columns stand still as a plain masonry that shows every card, and the pause button goes away.
+
+## Testimonials 04
+
+One quote at a time, set large, over a strip of faces. The faces are tabs: pick one to read what they said. On its own the block moves through the quotes while a ring fills around the current face, and each new quote rises in word by word.
+
+<BlockPreview name="testimonials-04" />
+
+<Install name="testimonials-04" />
+
+```tsx
+import { Testimonials04 } from '@/components/testimonials-04'
+
+<Testimonials04
+  eyebrow="Customer stories"
+  testimonials={[
+    {
+      quote: 'We replaced three internal tools in a week.',
+      name: 'Maya Lindqvist',
+      role: 'Head of Product, Cinderhouse',
+      image: { src: '/people/maya.jpg' },
+    },
+    { quote: 'I mostly delete code now.', name: 'Tomás Herrera', role: 'Staff Engineer' },
+  ]}
+/>
+```
+
+The quote is plain text, so its words can rise one at a time. The rotation pauses under the pointer, while focus is inside the block and while it is off screen. It stops for good once someone picks a face.
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow` | The small line above the quote. `null` hides it. |
+| `title` | The heading, for screen readers only: the quote is the headline. |
+| `testimonials` | `{ quote, name, role?, image? }[]`. `quote` is a string. Without `image` the face shows initials. |
+| `interval` | Milliseconds each quote stays before the next. `0` turns the rotation off. Default `7000`. |
+
+### Accessibility
+
+The faces are a tab list named by each person, and arrow keys move between them. The quote is the tab panel. With reduced motion the quotes never change on their own and the words appear without moving.
+
+## Testimonials 05
+
+Case studies in a run you can drag, swipe or step through. Each card leads with the customer's picture and wordmark, then the one number that changed, counting up as it comes into view, then a short quote and a link to the full story.
+
+<BlockPreview name="testimonials-05" />
+
+<Install name="testimonials-05" />
+
+```tsx
+import { HexagonIcon } from 'lucide-react'
+import { Testimonials05 } from '@/components/testimonials-05'
+
+<Testimonials05
+  title="Results you can put a number on"
+  stories={[
+    {
+      company: 'HEXA',
+      logo: <HexagonIcon />,
+      image: { src: '/stories/hexa.jpg', alt: 'An engineer reviewing a pull request' },
+      metric: { value: 48, prefix: '−', suffix: '%', label: 'time spent in meetings' },
+      quote: 'Planning went from an hour of talking to ten minutes of reading.',
+      name: 'Tomás Herrera',
+      role: 'Staff Engineer',
+      href: '/stories/hexa',
+    },
+  ]}
+/>
+```
+
+The run scrolls and snaps natively, so touch, the trackpad and the keyboard all move it, and the mouse can drag it. Arrows and dots under it step through the cards.
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow` | The small line above the heading. `null` hides it. |
+| `title` | The heading. It also names the carousel. |
+| `description` | The paragraph under the heading. |
+| `stories` | `{ company, logo?, image, metric, quote, name, role?, href? }[]`. `metric` is `{ value, label, prefix?, suffix?, decimals? }`. Without `href` the card has no link. |
+| `linkLabel` | The words on each card's link. Default "Read the story". |
+
+### Accessibility
+
+Each card is an article headed by the company name. The metric is read as its final value, and every link names its company for screen readers, so a list of links still makes sense.

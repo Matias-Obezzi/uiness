@@ -1,0 +1,223 @@
+Sell a webinar or a conference on one section: when it is, who speaks, what happens and a seat to take. Every block takes its data and words through props and lays itself out by the width of its container.
+
+## Event 01
+
+The date and time in the visitor's own time zone, with a button that builds a calendar file in the browser and downloads it. Before the start a split-flap countdown runs; during the event the badge turns to "Live now", and after it a short note says it has ended. Speakers show their bio over the photo on hover, or when the card is pressed. The agenda has a tab per day, grouped in the visitor's time zone, opens on today and marks the session running now, or a line where now falls between two. The registration form checks the name and address, shows the seats left on a bar and turns into a confirmation.
+
+<BlockPreview name="event-01" />
+
+<Install name="event-01" />
+
+```tsx
+import { Event01 } from '@/components/event-01'
+
+<Event01
+  title="Calm Product Summit 2027"
+  description="Two afternoons of talks on building software people enjoy using."
+  start="2027-03-09T14:00:00Z"
+  end="2027-03-10T17:00:00Z"
+  location="Online"
+  url="https://example.com/summit"
+  seats={500}
+  taken={412}
+  speakers={[
+    { name: 'Ada Okafor', role: 'CTO, Lumen', bio: 'Built the sync engine.', image: '/ada.jpg' },
+  ]}
+  agenda={[
+    {
+      title: 'Opening keynote',
+      start: '2027-03-09T14:00:00Z',
+      end: '2027-03-09T15:00:00Z',
+      speaker: 'Ada Okafor',
+    },
+  ]}
+  onRegister={async ({ name, email }) => {
+    await fetch('/api/register', { method: 'POST', body: JSON.stringify({ name, email }) })
+  }}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `badge` | The pill above the heading. `null` hides it. |
+| `title`, `description` | Plain text, because they also go into the calendar file. `null` hides the description. |
+| `start`, `end` | When it runs, as a `Date`, an ISO string or a timestamp. |
+| `location`, `url` | Shown under the date and written into the calendar file. `null` hides the location. |
+| `speakers` | `{ name, role?, bio?, image? }[]`. Without an image the initials stand in. |
+| `agenda` | `{ title, start, end, speaker? }[]`, in any order. |
+| `seats`, `taken` | Seats in all and seats already taken, for the bar. With none left the form is turned off. |
+| `onRegister` | Called with `{ name, email }` once both are checked. Throw to show an error. |
+| `locale`, `timeZone` | For dates and times. Default the browser's locale and the visitor's time zone. |
+| `labels` | Every word it shows, like `addToCalendar`, `live`, `submit` and `seatsLeft`. |
+
+The server has no visitor, so it renders times in UTC. They switch to the visitor's zone as soon as the page runs, and the countdown starts then too.
+
+The calendar file is a single event in UTC that Google Calendar, Apple Calendar and Outlook all import. Nothing leaves the browser to make it.
+
+The countdown is a timer whose label screen readers read in words. Each speaker card is a button that says whether its bio is open. The live session gets `aria-current="time"`. Errors in the form move focus to the field to fix, and the confirmation takes focus when it appears.
+
+## Event 02
+
+A multi-track schedule: rooms as columns and time running down, so sessions that run at once sit side by side. A star saves a session to the visitor's own schedule, a switch hides everything else, and two saved sessions that overlap are both flagged as a clash. A red line marks the time now and the sessions running get a "Live" badge. Each session opens a dialog with its description, its speakers and their bios. In a narrow container it becomes one list in time order, with the room on each session.
+
+<BlockPreview name="event-02" />
+
+<Install name="event-02" />
+
+```tsx
+import { Event02 } from '@/components/event-02'
+
+<Event02
+  tracks={[
+    { id: 'main', name: 'Main stage' },
+    { id: 'lab', name: 'Workshop lab' },
+  ]}
+  sessions={[
+    {
+      id: 'keynote',
+      title: 'Opening keynote',
+      track: 'main',
+      start: '2027-03-09T09:00:00Z',
+      end: '2027-03-09T10:00:00Z',
+      speakers: [{ name: 'Ada Okafor', role: 'CTO, Lumen', bio: 'Built the sync engine.' }],
+      description: 'Why the calmest products win.',
+    },
+  ]}
+  defaultSaved={saved}
+  onSavedChange={(ids) => localStorage.setItem('schedule', JSON.stringify(ids))}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The heading. `null` hides the eyebrow or the description. |
+| `tracks` | `{ id, name }[]`, the columns in order. |
+| `sessions` | `{ id, title, track, start, end, speakers?, description? }[]` in any order, grouped by day. Each speaker is `{ name, role?, bio?, image? }`. |
+| `defaultSaved`, `onSavedChange` | The ids starred when it loads, and a call with every starred id when a star changes. |
+| `locale`, `timeZone` | For days and times. Default the browser's locale and the visitor's time zone. |
+| `labels` | Every word it shows, like `mySchedule`, `save`, `clash`, `live` and `empty`. |
+
+Days get a switcher when there is more than one, and it opens on today. The grid has a row for every five minutes, so a session's height is its length. The server renders in UTC and the visitor's zone takes over as soon as the page runs.
+
+Each star is a toggle button named after its session. A clash says which session it overlaps. The running session gets `aria-current="time"`.
+
+## Event 03
+
+Tickets with a live preview. Each tier is a card with its perks, its price and a bar of what is left, red when it runs low; a sold-out tier can't be picked. The ticket beside it prints the tier, the quantity and the name as it is typed, with a QR code, a perforated stub and a holographic foil that tilts under the pointer. Booking stamps it confirmed and counts the tickets off the tier.
+
+<BlockPreview name="event-03" />
+
+<Install name="event-03" />
+
+```tsx
+import { Event03 } from '@/components/event-03'
+
+<Event03
+  title="Calm Product Summit"
+  start="2027-03-09T18:00:00Z"
+  venue="LX Factory, Lisbon"
+  currency="EUR"
+  tiers={[
+    { id: 'general', name: 'General', price: 49, perks: ['Both days'], total: 800, sold: 512 },
+    { id: 'plus', name: 'Plus', price: 129, perks: ['Workshops'], total: 200, sold: 181 },
+  ]}
+  onPurchase={async ({ tier, quantity, name }) => {
+    await checkout({ tier: tier.id, quantity, name })
+  }}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `description` | Around the heading. `null` hides them. |
+| `title`, `start`, `venue` | Printed on the ticket too. `null` hides the venue. |
+| `tiers` | `{ id, name, price, perks?, total, sold, color? }[]`. A price of 0 reads as free. Without a color, tiers take the theme's chart colors. |
+| `defaultTier` | The tier picked first. Default the first with tickets left. |
+| `currency`, `locale` | How prices and the date read. Default `USD` and the browser's locale. |
+| `maxQuantity` | Most tickets in one order. Default 8, and never more than are left. |
+| `onPurchase` | Called with `{ tier, quantity, name }` once the name is filled in. Throw to show an error. |
+| `labels` | Every word it shows, like `buy`, `left`, `admit`, `confirmed` and `success`. |
+
+The tiers are a radio group, so the arrow keys move between them. The ticket is a figure with its own caption, and the QR code is read out as the ticket code. The ticket stays flat with reduced motion.
+
+## Event 04
+
+A livestream page. The player carries a "Live" badge and a viewer count that rolls as it changes. Reactions under it count up and float over the video. The chat keeps to the latest message unless the viewer scrolls back to read, and what they send shows right away. Under it the next sessions say how soon they start, with a reminder each.
+
+<BlockPreview name="event-04" />
+
+<Install name="event-04" />
+
+```tsx
+import { Event04 } from '@/components/event-04'
+
+<Event04
+  title="Opening keynote"
+  speaker="Ada Okafor, CTO at Lumen"
+  src={stream.url}
+  poster="/keynote.jpg"
+  viewers={stream.viewers}
+  messages={chat}
+  incoming={[]}
+  reactions={{ '👏': 212, '🔥': 98 }}
+  upcoming={[{ id: 'next', title: 'Design systems', start: '2027-03-09T10:30:00Z' }]}
+  onSend={(message) => socket.send(message)}
+  onReact={(emoji) => socket.react(emoji)}
+  onRemind={(id, on) => saveReminder(id, on)}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title`, `speaker` | Under the player. `null` hides the speaker. |
+| `src`, `poster` | The stream and the picture before it plays. It starts muted, and only plays on its own without reduced motion. |
+| `viewers` | People watching. |
+| `messages` | `{ id, author, text }[]`, the chat so far. Put new ones from your server here; one with the id of a message the viewer sent replaces the local copy. |
+| `incoming` | Messages played in one by one, a few seconds apart, as a demo. Pass `[]` for a real chat. |
+| `reactions` | Emoji and their counts, one button each. |
+| `upcoming` | `{ id, title, start, speaker? }[]`, the next sessions. |
+| `onSend`, `onReact`, `onRemind` | Called with the sent message, the emoji, and the session id with whether its reminder is on. |
+| `locale`, `labels` | For times and every word it shows, like `live`, `chat`, `placeholder` and `remind`. |
+
+The chat is a log, so screen readers announce new messages, and it takes focus to scroll from the keyboard. Each reaction button is named for its emoji and each reminder is a toggle button described by its session. Floating reactions are left out with reduced motion; the counts still change.
+
+## Event 05
+
+An RSVP card for a small event like a meetup. A calendar page shows the date, beside the host, the place with a link to open it in a map, the faces of people going and the spots left. The visitor answers going, maybe or can't go, with guests to bring. When the room is full, going joins the waitlist. Once sent, the date gets a check, their face joins the others and a button downloads a calendar file made in the browser.
+
+<BlockPreview name="event-05" />
+
+<Install name="event-05" />
+
+```tsx
+import { Event05 } from '@/components/event-05'
+
+<Event05
+  title="Design & Coffee: winter meetup"
+  host={{ name: 'Lena Fischer', image: '/lena.jpg' }}
+  start="2027-01-14T17:30:00Z"
+  end="2027-01-14T20:00:00Z"
+  location={{ name: 'Fieldnote Studio', address: 'Rua das Flores 28, Lisbon' }}
+  attendees={[{ name: 'Ada Okafor', src: '/ada.jpg' }, { name: 'Mateo Rossi' }]}
+  going={18}
+  capacity={30}
+  onRsvp={async ({ response, guests, waitlist }) => {
+    await fetch('/api/rsvp', { method: 'POST', body: JSON.stringify({ response, guests, waitlist }) })
+  }}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title`, `description` | Plain text, because they also go into the calendar file. `null` hides the description. |
+| `host` | `{ name, image? }`. Without an image the first letter stands in. |
+| `start`, `end` | When it runs, as a `Date`, an ISO string or a timestamp. |
+| `location`, `url` | `{ name, address }` for the map link and the calendar file, and the event page. `null` hides the location. |
+| `attendees` | Some of the people going, `{ name, src? }[]`, for the faces. |
+| `going`, `capacity` | Everyone going so far, guests included, and the most the room holds. |
+| `maxGuests` | Most guests one person may bring. 0 hides the field. Default 2. |
+| `onRsvp` | Called with `{ response, guests, waitlist }`. Throw to show an error. |
+| `locale`, `timeZone` | For the date. Default the browser's locale and the visitor's time zone. |
+| `labels` | Every word it shows, like `question`, `yes`, `waitlist`, `doneYes` and `addToCalendar`. |
+
+The answer is a radio group named by its question. The confirmation takes focus when it appears, and the count of people going is announced as it changes.
