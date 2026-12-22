@@ -1,4 +1,4 @@
-import { act, render, screen, within } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { Waitlist02 } from './waitlist-02'
@@ -174,7 +174,10 @@ describe('Waitlist05', () => {
     await user.clear(field)
     await user.type(field, 'ada@acme.com{Enter}')
     expect(screen.getByText('Question 1 of 4')).toBeTruthy()
-    expect(document.activeElement).toBe(screen.getByRole('radio', { name: /Engineering/ }))
+    // The block moves focus a frame later, once the questions have registered.
+    await waitFor(() =>
+      expect(document.activeElement).toBe(screen.getByRole('radio', { name: /Engineering/ })),
+    )
     // Required: Next stays put until answered.
     await user.click(screen.getByRole('button', { name: 'Next' }))
     expect(screen.getByText('Please answer this question.')).toBeTruthy()
