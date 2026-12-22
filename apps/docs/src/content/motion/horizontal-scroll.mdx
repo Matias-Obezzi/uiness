@@ -1,0 +1,54 @@
+A row of panels that moves sideways as the page scrolls down, with a bar that shows how far along you are.
+
+<ComponentPreview name="horizontal-scroll-demo" />
+
+## Installation
+
+<Install name="horizontal-scroll" extra="No packages: the scroll is measured by the small listener in the use-scroll-driver hook." />
+
+## Usage
+
+```tsx
+import { HorizontalScroll, HorizontalScrollPanel } from '@/components/ui/horizontal-scroll'
+
+<HorizontalScroll labels={{ region: 'Our services' }} trackClassName="gap-6 px-6">
+  {services.map((service) => (
+    <HorizontalScrollPanel key={service.title} className="h-96 w-80 rounded-2xl border bg-card p-6">
+      {service.title}
+    </HorizontalScrollPanel>
+  ))}
+</HorizontalScroll>
+```
+
+The row sticks to the top of the viewport, and the section is made just tall enough that scrolling down its height carries the row from the first panel to the last: one screen plus however far the row reaches past the edge. It measures again when the panels or the window change size.
+
+The row is a real horizontal scroller that the page scroll moves. So it stays a named region a keyboard can focus: the arrow keys scroll it, and so does a trackpad swipe or tabbing to a link in a panel that is off screen. When that happens the page scrolls to the matching spot, so the two never drift apart.
+
+Before JavaScript runs, and with reduced motion, it is a plain row with a scrollbar that scrolls sideways and snaps to the start of each panel.
+
+It follows the window or the nearest ancestor that scrolls, as long as nothing between them clips with `overflow: hidden`, which would stop the row from sticking.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `trackClassName` | | Classes for the row, for its gap and padding. |
+| `labels` | | Words to use instead of the English ones. |
+
+`HorizontalScrollPanel` takes its size on `className`. It never shrinks and snaps to its start.
+
+## Accessibility
+
+- The row is a `section` named by the `region` label, with `tabIndex={0}` and a visible focus ring, so it can be reached and scrolled with the keyboard.
+- The panels stay in reading order in the document. Screen readers read them as they would any list of sections.
+- The progress bar is hidden from screen readers; the scroll position already says the same.
+
+## Labels
+
+Every word it reads out to screen readers, in English by default. Pass them as `labels`, or put them under `'horizontal-scroll'` in a [`LabelsProvider`](/docs/localization) to set them for the whole app.
+
+```ts
+const defaultHorizontalScrollLabels: HorizontalScrollLabels = {
+  region: 'Panels',
+}
+```

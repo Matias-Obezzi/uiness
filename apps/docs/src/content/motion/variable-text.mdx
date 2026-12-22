@@ -1,0 +1,38 @@
+Text whose letters swell toward the pointer: the closer it comes, the bolder and wider each letter grows along the font's variable axes, lifting a little off the line.
+
+<ComponentPreview name="variable-text-demo" />
+
+## Installation
+
+<Install name="variable-text" />
+
+## Usage
+
+```tsx
+import { VariableText } from '@/components/ui/variable-text'
+
+<h1 className="font-[Inter_Variable]">
+  <VariableText text="Weight of words" weight={[300, 900]} />
+</h1>
+```
+
+It takes the size and font of the text around it, and follows the pointer anywhere within `radius` of the text, not only over it. Letters of a word wrap together.
+
+## Fonts
+
+The letters move along the `wght` and `wdth` axes with `font-variation-settings`, so the effect needs a variable font. Most system fonts are, and so is any font you load with a weight range. A font without a width axis simply ignores `width`. The resting weight is `weight[0]`, so set it there rather than with a class: the axes override `font-weight` in a variable font.
+
+When the font has no weight axis, the letters scale up instead. The component tells by measuring a word at both ends of the range once the fonts have loaded, so a variable font whose letters keep one width at every weight, like Segoe UI Variable, scales up as well as thickening.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `text` | | The words. |
+| `radius` | `120` | Pixels from the pointer a letter still responds. |
+| `weight` | `[400, 900]` | The `wght` axis at rest and under the pointer. |
+| `width` | `[100, 125]` | The `wdth` axis at rest and under the pointer. |
+
+## Accessibility
+
+Screen readers read the text once, as plain words; the letters are hidden from them. With reduced motion the text stays still at its resting weight.

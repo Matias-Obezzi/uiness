@@ -475,11 +475,17 @@ export const zh = {
     hint: '长按以确认。',
     confirmed: '已确认',
   },
+  'horizontal-scroll': {
+    region: '面板',
+  },
   'image-cropper': {
     area: '裁剪区域',
     hint: '方向键移动，Shift 加方向键调整大小。',
     zoom: '缩放',
     size: (width: number, height: number) => `${width} × ${height} 像素`,
+  },
+  'infinite-grid': {
+    region: '图片网格',
   },
   'inline-edit': {
     placeholder: '空',
@@ -749,6 +755,11 @@ export const zh = {
     clear: '清除',
     replay: '回放',
     placeholder: '在此签名',
+  },
+  'social-proof': {
+    region: '最近动态',
+    close: '隐藏最近动态',
+    who: (name: string, location?: string) => (location ? `来自${location}的${name}` : name),
   },
   sortable: {
     item: '可排序项',

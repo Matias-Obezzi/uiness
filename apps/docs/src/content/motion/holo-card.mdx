@@ -1,0 +1,35 @@
+A holographic foil card: a rainbow foil, glitter and a glare that shift with the pointer while the card tilts in 3D. Put anything inside, such as a trading card or a membership card.
+
+<ComponentPreview name="holo-card-demo" />
+
+## Installation
+
+<Install name="holo-card" />
+
+## Usage
+
+```tsx
+import { HoloCard } from '@/components/ui/holo-card'
+
+<HoloCard className="w-72 p-6">
+  <p className="font-semibold">Gold member</p>
+  <p className="text-muted-foreground text-sm">Since 2021</p>
+</HoloCard>
+```
+
+The foil and the glare are layers blended over your content, drawn with CSS gradients and an inline noise texture: no image files and no canvas. The foil glows faintly at rest and lights up under the pointer. It looks best on a dark card.
+
+## Device tilt
+
+With `orientation`, it also follows the tilt of a phone. It is off unless you ask for it. On iOS, the first tap on the card asks the reader for permission; until they allow it, only touch moves the light. Other browsers send the tilt without asking.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `max` | `14` | Largest rotation in degrees. |
+| `orientation` | `false` | Also follow the device's tilt on phones. |
+
+## Accessibility
+
+The foil layers are hidden from screen readers and let the pointer through, so your content stays readable and clickable. With reduced motion the card stays flat and ignores device tilt; the light still follows the pointer. With reduced transparency the foil and glare are dropped.

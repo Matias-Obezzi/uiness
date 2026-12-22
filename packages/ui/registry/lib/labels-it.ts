@@ -485,11 +485,17 @@ export const it = {
     hint: 'Tieni premuto per confermare.',
     confirmed: 'Confermato',
   },
+  'horizontal-scroll': {
+    region: 'Pannelli',
+  },
   'image-cropper': {
     area: 'Area di ritaglio',
     hint: 'Le frecce la spostano; Maiusc con le frecce la ridimensiona.',
     zoom: 'Zoom',
     size: (width: number, height: number) => `${width} per ${height} pixel`,
+  },
+  'infinite-grid': {
+    region: 'Griglia di immagini',
   },
   'inline-edit': {
     placeholder: 'Vuoto',
@@ -762,6 +768,11 @@ export const it = {
     clear: 'Cancella',
     replay: 'Riproduci',
     placeholder: 'Firma qui',
+  },
+  'social-proof': {
+    region: 'Attività recente',
+    close: 'Nascondi attività recente',
+    who: (name: string, location?: string) => (location ? `${name} da ${location}` : name),
   },
   sortable: {
     item: 'elemento ordinabile',

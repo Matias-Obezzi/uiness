@@ -1,0 +1,43 @@
+A page for a product that is not out yet: count down to the launch and collect the people who want in first. Every block takes its words through props and lays itself out by the width of its container.
+
+## Waitlist 01
+
+A glassy card over a dotted background, with a launch countdown on split flaps, an email form and a line of faces beside the number of people already waiting, which grows every few seconds. The address is checked before anything is sent. Once it goes through, the form turns into the reader's spot in line, a referral link with a copy button and how many friends it takes to move up. With reduced motion the flaps change in place.
+
+<BlockPreview name="waitlist-01" />
+
+<Install name="waitlist-01" />
+
+```tsx
+import { Waitlist01 } from '@/components/waitlist-01'
+
+<Waitlist01
+  badge="Orbit · Early access"
+  title="Plan launches without the spreadsheet"
+  launchAt="2027-03-01T16:00:00Z"
+  count={signups}
+  live={false}
+  onJoin={async (email) => {
+    const res = await fetch('/api/waitlist', { method: 'POST', body: JSON.stringify({ email }) })
+    if (!res.ok) throw new Error('We could not add you just now. Try again later.')
+    const { position } = await res.json()
+    return position
+  }}
+  referralUrl={(position) => `https://example.com/?ref=${position}`}
+  invited={referrals}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `badge`, `title`, `description` | The words at the top of the card. `null` hides the badge or the description. |
+| `launchAt` | A date, ISO string or timestamp for the countdown. `null` hides it. The countdown starts once the page runs in the browser. |
+| `count` | People already in line. |
+| `live` | Adds one or two people every few seconds so the page feels alive. Turn it off when `count` is real. Default `true`. |
+| `avatars` | `{ name, src?, initials? }[]` for the faces beside the count. |
+| `onJoin` | Called with the address. Return the spot in line, or a promise of it, to show the pending state; throw an `Error` to show its message. |
+| `referralUrl` | `(position, email) => string`, the link shown and copied after joining. |
+| `invited`, `inviteGoal` | Friends who joined through the link and how many it takes to move up. Default 0 and 3. |
+| `labels` | `countdown(days, hours, minutes, seconds)`, `days`, `hours`, `minutes`, `seconds`, `email`, `placeholder`, `submit`, `pending`, `invalid`, `error`, `ahead`, `joined`, `position` (with `{position}`), `positionDescription` (with `{email}`), `referral`, `copy`, `invite` and `inviteProgress` (with `{invited}` and `{goal}`). |
+
+Screen readers hear the countdown as one line, like "Launches in 12d 7h 42m 5s", instead of every flap. After joining, focus moves to the spot in line.

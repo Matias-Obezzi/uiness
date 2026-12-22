@@ -70,3 +70,51 @@ import { Testimonials02 } from '@/components/testimonials-02'
 | `posts` | `{ id, author, text, createdAt, media?, metrics?, href? }[]`, as the [Tweet Card](/docs/motion/tweet-card) takes them. |
 | `initial` | How many show before "Show more". `0` shows them all. Default 6. |
 | `labels` | `{ showMore, showLess }`. |
+
+## Testimonials 03
+
+A wall of love: a big aggregate score over columns of glass quote cards drifting up and down at their own pace, every other column the other way. Each card can carry stars and a badge for where the quote came from, and one can lead with a still from a video review.
+
+<BlockPreview name="testimonials-03" />
+
+<Install name="testimonials-03" />
+
+```tsx
+import { Testimonials03 } from '@/components/testimonials-03'
+
+<Testimonials03
+  title="Teams that switched never looked back"
+  score={{ value: 4.9, label: 'from 2,000+ reviews' }}
+  testimonials={[
+    {
+      quote: 'We replaced three internal tools in a week.',
+      name: 'Maya Lindqvist',
+      role: 'Head of Product, Cinderhouse',
+      rating: 5,
+      source: { kind: 'social', label: 'X' },
+    },
+    {
+      quote: 'I mostly delete code now.',
+      name: 'Tomás Herrera',
+      rating: 5,
+      source: { kind: 'review', label: 'Verified review' },
+      video: { poster: '/reviews/tomas.jpg', alt: 'Tomás at his desk', length: '0:42' },
+    },
+  ]}
+/>
+```
+
+The wall shows one column when narrow, three with room and four when wide. Cards are dealt across the columns in turn. It pauses under the pointer, while its pause button has focus, and stays paused once the button is pressed.
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow` | The small line above the heading. `null` hides it. |
+| `title` | The heading. |
+| `score` | `{ value, label }` for the big score with its stars. `null` hides it. |
+| `testimonials` | `{ quote, name, role?, image?, rating?, source?, video? }[]`. `source` is `{ kind: 'social' \| 'review' \| 'email', label }` and gets a plain icon for its kind. `video` is `{ poster, alt, length? }` and makes that card the featured one. |
+| `duration` | Seconds for one loop of a column. The others run a little faster or slower. Default `40`. |
+| `labels` | `{ list, pause, play }`: the name of the wall and of its pause button. |
+
+### Accessibility
+
+The columns repeat their cards so the loop has no seam, but screen readers get one list with each quote once. The score and every card's stars read as "4.9 out of 5 stars". With reduced motion the columns stand still as a plain masonry that shows every card, and the pause button goes away.

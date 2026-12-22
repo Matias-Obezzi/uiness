@@ -6051,6 +6051,449 @@
       ]
     },
     {
+      "name": "features-03",
+      "type": "registry:block",
+      "title": "Features 03",
+      "description": "A bento where every tile is a tiny live demo: typing search, a drawing chart, stacking notifications, a theme flip, a pulsing globe and a lit shortcut.",
+      "categories": ["features"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/use-in-view",
+        "@uiness/use-reduced-motion",
+        "@uiness/kbd",
+        "@uiness/spotlight"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/features-03.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "logos-02",
+      "type": "registry:block",
+      "title": "Logos 02",
+      "description": "A logo wall in a hairline grid whose cells crossfade to new logos one at a time and whose lines glow near the pointer.",
+      "categories": ["logos"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/use-in-view",
+        "@uiness/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/logos-02.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "mesh-gradient",
+      "type": "registry:ui",
+      "title": "Mesh Gradient",
+      "description": "Points of color drift slowly and melt into each other under fine grain, painted by a WebGL shader with a canvas fallback.",
+      "registryDependencies": ["@uiness/utils", "@uiness/use-reduced-motion"],
+      "files": [
+        {
+          "path": "registry/ui/mesh-gradient.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "light-rays",
+      "type": "registry:ui",
+      "title": "Light Rays",
+      "description": "Soft beams of light fan out from the top, a corner or the pointer, sway slowly and carry floating dust.",
+      "registryDependencies": ["@uiness/utils", "@uiness/use-reduced-motion"],
+      "files": [
+        {
+          "path": "registry/ui/light-rays.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "glass-card",
+      "type": "registry:ui",
+      "title": "Glass Card",
+      "description": "A frosted glass card with grain, a hairline rim, a pointer highlight and three depths, solid for reduced transparency.",
+      "registryDependencies": ["@uiness/utils"],
+      "files": [
+        {
+          "path": "registry/ui/glass-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "social-proof",
+      "type": "registry:ui",
+      "title": "Social Proof",
+      "description": "Recent activity popups that slide in at a corner one at a time, with relative times, pause on hover and a per-visit cap.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/use-reduced-motion",
+        "@uiness/labels",
+        "@uiness/avatar"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/social-proof.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "variable-text",
+      "type": "registry:ui",
+      "title": "Variable Text",
+      "description": "Letters that grow bolder, wider and lift toward the pointer along a variable font's axes, scaling with static fonts.",
+      "registryDependencies": ["@uiness/utils", "@uiness/use-reduced-motion"],
+      "files": [
+        {
+          "path": "registry/ui/variable-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "infinite-grid",
+      "type": "registry:ui",
+      "title": "Infinite Grid",
+      "description": "An endless, draggable wall of repeating image tiles with inertia, wheel and keyboard panning, rendering only what is on screen.",
+      "registryDependencies": ["@uiness/utils", "@uiness/use-reduced-motion", "@uiness/labels"],
+      "files": [
+        {
+          "path": "registry/ui/infinite-grid.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hero-05",
+      "type": "registry:block",
+      "title": "Hero 05",
+      "description": "A glass hero: a frosted product window over a drifting aurora, leaning back in 3D and settling flat as the pointer nears.",
+      "categories": ["hero"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/aurora",
+        "@uiness/avatar-group",
+        "@uiness/button",
+        "@uiness/gradient-text",
+        "@uiness/liquid-glass",
+        "@uiness/pattern"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/hero-05.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "hero-06",
+      "type": "registry:block",
+      "title": "Hero 06",
+      "description": "A scroll-driven product reveal: a sticky stage where the screenshot tilts flat and grows, then feature captions appear beside it.",
+      "categories": ["hero"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/button",
+        "@uiness/safari",
+        "@uiness/use-reduced-motion",
+        "@uiness/use-scroll-driver"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/hero-06.tsx",
+          "type": "registry:block"
+        }
+      ],
+      "css": {
+        "@layer base": {
+          "@keyframes hero-06-title": {
+            "to": {
+              "opacity": "0",
+              "transform": "translateY(-10svh) scale(0.96)",
+              "pointer-events": "none"
+            }
+          },
+          "@keyframes hero-06-screenshot": {
+            "from": {
+              "transform": "perspective(1600px) translateY(24svh) rotateX(58deg) scale(0.82)"
+            }
+          },
+          "@keyframes hero-06-caption": {
+            "from": {
+              "opacity": "0",
+              "transform": "translateY(0.75rem)"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "ascii-image",
+      "type": "registry:ui",
+      "title": "ASCII Image",
+      "description": "An image or video drawn as live ASCII art, with a decode intro and a lens that shows the real picture.",
+      "registryDependencies": ["@uiness/utils", "@uiness/use-canvas", "@uiness/use-in-view"],
+      "files": [
+        {
+          "path": "registry/ui/ascii-image.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pixel-image",
+      "type": "registry:ui",
+      "title": "Pixel Image",
+      "description": "An image that sharpens from big pixels in steps when it comes into view or on hover.",
+      "registryDependencies": ["@uiness/utils", "@uiness/use-in-view", "@uiness/use-motion-ready"],
+      "files": [
+        {
+          "path": "registry/ui/pixel-image.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "holo-card",
+      "type": "registry:ui",
+      "title": "Holo Card",
+      "description": "A holographic foil card: rainbow foil, glitter and glare that shift with the pointer as it tilts in 3D.",
+      "registryDependencies": ["@uiness/utils", "@uiness/use-reduced-motion"],
+      "files": [
+        {
+          "path": "registry/ui/holo-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pricing-02",
+      "type": "registry:block",
+      "title": "Pricing 02",
+      "description": "Usage-based pricing on glass cards: a usage slider reprices every plan live, highlights the one that fits, and yearly shows the saving.",
+      "categories": ["pricing"],
+      "dependencies": ["lucide-react", "radix-ui"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/badge",
+        "@uiness/button",
+        "@uiness/gradient-text",
+        "@uiness/label",
+        "@uiness/liquid-glass",
+        "@uiness/odometer",
+        "@uiness/switch"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/pricing-02.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "cta-02",
+      "type": "registry:block",
+      "title": "Call to Action 02",
+      "description": "A closing call to action with a gradient headline caught by a light beam, sparkles, an inline email signup with confetti, and trust badges.",
+      "categories": ["cta"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/button",
+        "@uiness/confetti",
+        "@uiness/gradient-text",
+        "@uiness/input",
+        "@uiness/label",
+        "@uiness/shimmer",
+        "@uiness/sparkles"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/cta-02.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "zoom-parallax",
+      "type": "registry:ui",
+      "title": "Zoom Parallax",
+      "description": "A sticky collage whose middle image grows to fill the screen as the others fly out.",
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/use-reduced-motion",
+        "@uiness/use-scroll-driver"
+      ],
+      "css": {
+        "@layer base": {
+          "@keyframes zoom-parallax": {
+            "from": {
+              "scale": "1"
+            },
+            "to": {
+              "scale": "var(--zoom-parallax-scale)"
+            }
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "registry/ui/zoom-parallax.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "horizontal-scroll",
+      "type": "registry:ui",
+      "title": "Horizontal Scroll",
+      "description": "A sticky row of panels the page scroll moves sideways, with a progress bar.",
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/labels",
+        "@uiness/use-motion-ready",
+        "@uiness/use-scroll-driver"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/horizontal-scroll.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "image-trail",
+      "type": "registry:ui",
+      "title": "Image Trail",
+      "description": "Images that pop in behind the pointer, tilt and fade away.",
+      "registryDependencies": ["@uiness/utils", "@uiness/use-reduced-motion"],
+      "files": [
+        {
+          "path": "registry/ui/image-trail.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "testimonials-03",
+      "type": "registry:block",
+      "title": "Testimonials 03",
+      "description": "A wall of love: a big aggregate score over columns of glass quote cards drifting up and down, pausable, with stars, source badges and a featured video card.",
+      "categories": ["testimonials"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/avatar",
+        "@uiness/button",
+        "@uiness/marquee"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/testimonials-03.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "footer-02",
+      "type": "registry:block",
+      "title": "Footer 02",
+      "description": "A reveal footer the page scrolls up off, with a width-filling wordmark whose letters rise in, links, a newsletter signup, socials and back to top.",
+      "categories": ["footer"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/use-in-view",
+        "@uiness/use-motion-ready",
+        "@uiness/button",
+        "@uiness/input",
+        "@uiness/label"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/footer-02.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "waitlist-01",
+      "type": "registry:block",
+      "title": "Waitlist 01",
+      "description": "A pre-launch waitlist: a split-flap countdown, an email form and a growing line, then your spot, a referral link and invite progress.",
+      "categories": ["waitlist"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/avatar-group",
+        "@uiness/badge",
+        "@uiness/button",
+        "@uiness/copy-button",
+        "@uiness/flip-clock",
+        "@uiness/input",
+        "@uiness/label",
+        "@uiness/odometer",
+        "@uiness/progress"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/waitlist-01.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "integrations-01",
+      "type": "registry:block",
+      "title": "Integrations 01",
+      "description": "Integration logos circling the product on two rings with light running into it, over a searchable grid filtered by category.",
+      "categories": ["integrations"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/chip-group",
+        "@uiness/orbit",
+        "@uiness/search-field"
+      ],
+      "css": {
+        "@layer base": {
+          "@keyframes spin": {
+            "from": {
+              "transform": "rotate(0deg)"
+            },
+            "to": {
+              "transform": "rotate(360deg)"
+            }
+          },
+          "@keyframes animated-beam": {
+            "from": {
+              "stroke-dashoffset": "var(--beam-from)"
+            },
+            "to": {
+              "stroke-dashoffset": "var(--beam-to)"
+            }
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "registry/blocks/integrations-01.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "uiness-skill",
       "type": "registry:file",
       "title": "uiness agent skill",

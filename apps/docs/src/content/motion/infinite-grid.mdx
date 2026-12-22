@@ -1,0 +1,51 @@
+An endless wall of image tiles you drag in every direction. The images repeat seamlessly, a flick glides on and slows down, and the tiles shrink a little while you hold them.
+
+<ComponentPreview name="infinite-grid-demo" />
+
+## Installation
+
+<Install name="infinite-grid" />
+
+## Usage
+
+```tsx
+import { InfiniteGrid } from '@/components/ui/infinite-grid'
+
+<InfiniteGrid
+  items={photos.map((photo) => ({ src: photo.url, alt: photo.title }))}
+  onOpen={(item, index) => setOpen(index)}
+  className="h-[32rem]"
+/>
+```
+
+Give it a height; it fills the width it is given. Each row is shifted by three items, so the repeats do not line up in columns.
+
+- **Drag**: the grid follows the pointer, and a quick flick carries on and slows to a stop. A press that moves less than a few pixels is a click on the tile.
+- **Wheel**: a trackpad moves it both ways, and a mouse wheel up and down, or sideways with Shift. The page does not scroll while the pointer is over the grid.
+- **Keys**: with focus on the grid or a tile, the arrow keys move it one tile at a time. Tab walks the tiles in view, and a tile tabbed to at the edge is brought fully on screen.
+- **Open**: a click, Enter or Space on a tile calls `onOpen` with its item and its index in `items`. Pair it with a dialog or a lightbox.
+
+Only the tiles on screen, and one more on every side, are in the page, so the grid stays light however far it is dragged. React renders again only when tiles come or go; the movement itself is a transform.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `items` | | `{ src, alt }` for each image. |
+| `tileSize` | `200` | Side of a square tile, in pixels. |
+| `gap` | `16` | Space between tiles, in pixels. |
+| `onOpen` | | Called with the item and its index when a tile is opened. |
+
+## Accessibility
+
+The grid is a named group that takes focus, and lists the arrow keys in `aria-keyshortcuts`. Each tile is a button named by its image's `alt`. A focused tile that is about to leave the screen hands focus back to the grid, so the keys keep working. With reduced motion a flick stops where it is let go, the keys jump instead of gliding, and the tiles do not shrink.
+
+## Labels
+
+The name of the grid, in English by default. Pass a new one as `labels`, or `aria-label` for one grid. To set it for the whole app, put it under `'infinite-grid'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+const defaultInfiniteGridLabels: InfiniteGridLabels = {
+  region: 'Image grid',
+}
+```

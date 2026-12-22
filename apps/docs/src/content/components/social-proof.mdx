@@ -1,0 +1,63 @@
+Small popups of recent activity, "Ana from Lisbon started a trial · 2 min ago", that slide in at a corner of the page one at a time.
+
+<ComponentPreview name="social-proof-demo" />
+
+## Installation
+
+<Install name="social-proof" />
+
+## Usage
+
+```tsx
+import { SocialProof } from '@/components/ui/social-proof'
+
+<SocialProof
+  events={[
+    { name: 'Ana', location: 'Lisbon', flag: '🇵🇹', action: 'started a trial', time: '2026-12-01T11:58:00Z' },
+    { name: 'Kenji', action: 'upgraded to Pro', time: Date.now() - 14 * 60_000, avatar: '/kenji.jpg' },
+  ]}
+/>
+```
+
+Mount it once, near the end of the page. It sits in a fixed corner above the page, so it takes no room in the layout. Write each `action` in your page's language; the name, place and time are put together by the labels.
+
+## Timing
+
+The first popup comes after `interval`, 6 seconds by default, stays for `duration`, 5 seconds, and slides out before the next one waits its turn. The events go in order and start over at the end. A popup the pointer is over, or with focus inside, stays until it is left. With reduced motion they appear and go without sliding.
+
+## Once per visit
+
+`max` caps how many popups one visit sees, 5 by default, counted across pages. The close button stops them until the tab is closed. Both are kept in sessionStorage, under `storageKey` if a page has more than one set. Nothing shows on the server or before the first popup is due, so the markup matches when the page hydrates.
+
+## Time
+
+Each event's `time` is shown relative to when its popup appears, "2 min ago", "3 hr ago", "yesterday", with `Intl.RelativeTimeFormat` in the `locale` prop, or the one of a [`LabelsProvider`](/docs/localization), or the browser's.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `events` | | `{ name, location?, action, time, avatar?, flag? }` for each popup. |
+| `interval` | `6000` | Milliseconds before the first popup and between two. |
+| `duration` | `5000` | Milliseconds each popup stays. |
+| `max` | `5` | Most popups in one visit. |
+| `position` | `'bottom-left'` | `bottom-left`, `bottom-right`, `top-left` or `top-right`. |
+| `announce` | `false` | Read each popup out to screen readers. |
+| `storageKey` | `'default'` | Names the visit in sessionStorage. |
+| `locale` | | BCP 47 tag for the times. |
+
+## Accessibility
+
+Each popup is a group named "Recent activity", with its sentence as plain text and a `time` element. The picture, initial and flag are hidden from screen readers, since the name and place are in the sentence. Popups are not announced by default: they come by themselves and would interrupt whatever is being read. Set `announce` to make the corner a polite live region that reads each one when the reader is idle. Hover or focus keeps a popup on screen, and the close button stops them for good, which WCAG asks for on content that moves or updates by itself.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'social-proof'` in a [`LabelsProvider`](/docs/localization). `who` gets the name and the place, if there is one.
+
+```ts
+const defaultSocialProofLabels: SocialProofLabels = {
+  region: 'Recent activity',
+  close: 'Hide recent activity',
+  who: (name, location) => (location ? `${name} from ${location}` : name),
+}
+```

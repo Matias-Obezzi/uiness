@@ -126,3 +126,75 @@ import { Hero04 } from '@/components/hero-04'
 | `primaryAction`, `secondaryAction` | `{ label, href }` for the two buttons. `null` hides one. |
 | `platforms` | Where it runs, in a row. |
 | `stats` | `{ label, value, suffix? }[]`, counted up as they come into view. |
+
+## Hero 05
+
+A glass hero: a drifting aurora in the theme colors over a fine grid, and a frosted product window that leans back in 3D and settles flat as the pointer comes near. A highlight on the glass follows the pointer. The headline's last words carry a sweeping gradient, and a row of faces sits under the buttons.
+
+<BlockPreview name="hero-05" />
+
+<Install name="hero-05" />
+
+```tsx
+import { Hero05 } from '@/components/hero-05'
+
+<Hero05
+  title="Your whole stack,"
+  highlight="crystal clear"
+  description="Metrics, logs and deploys in one window."
+  primaryAction={{ label: 'Start free', href: '/signup' }}
+  secondaryAction={{ label: 'Watch the tour', href: '/tour' }}
+  trustedBy={{
+    label: 'Trusted by 12,000+ teams',
+    people: [{ name: 'Ana Ruiz', src: '/ana.jpg' }, { name: 'Ben Okafor' }],
+  }}
+  image={{ src: '/dashboard.png', alt: 'The dashboard' }}
+/>
+```
+
+The window frosts the grid behind it, so the blur shows that it floats above the page. The headline stays on the page, not on the glass, so it keeps full contrast. With reduced motion the window stays flat and the gradient holds still. When the user asks for less transparency or more contrast, the glass becomes a solid card.
+
+| Prop | Description |
+| --- | --- |
+| `title` | The headline before the highlighted words. |
+| `highlight` | The words at the end, with a gradient sweeping through them. `null` hides them. |
+| `description` | The lead paragraph. |
+| `primaryAction`, `secondaryAction` | `{ label, href }` for the two buttons. `null` hides one. |
+| `trustedBy` | `{ label, people }`: a line and the faces beside it. `people` takes `{ name, src? }`. `null` hides the row. |
+| `image` | `{ src, alt }` for a screenshot in the glass window. Without it, a drawn app made of glass panels fills it. |
+
+## Hero 06
+
+A scroll-driven product reveal. The section is three screens tall and its stage sticks while you scroll: the screenshot rises from a steep tilt to flat and grows, the headline lifts and fades, then feature captions appear beside it one by one.
+
+<BlockPreview name="hero-06" />
+
+<Install name="hero-06" />
+
+```tsx
+import { Hero06 } from '@/components/hero-06'
+
+<Hero06
+  eyebrow="Introducing Canvas"
+  title="Build the page while you see it"
+  description="Design, write and ship from one window."
+  primaryAction={{ label: 'Start building', href: '/signup' }}
+  secondaryAction={{ label: 'See pricing', href: '/pricing' }}
+  screenshot={{ url: 'canvas.example.com', src: '/editor.png', alt: 'The editor' }}
+  features={[
+    { title: 'Live in one click', description: 'Every push gets its own preview link.' },
+    { title: 'Edits in place', description: 'Change copy right on the page.' },
+    { title: 'Rolls back safely', description: 'Any version is one step away.' },
+  ]}
+/>
+```
+
+Where the browser has CSS scroll-driven animations, the reveal runs on them, without JavaScript. Elsewhere a small scroll observer drives the same animations. The stage sticks to the page's scroll, so do not put the block inside a box with `overflow: hidden`; use `overflow: clip` to crop instead. With reduced motion it is a flat, one-screen layout with everything in view.
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow` | The small line above the headline. `null` hides it. |
+| `title`, `description` | The headline and the lead paragraph. |
+| `primaryAction`, `secondaryAction` | `{ label, href }` for the two buttons. `null` hides one. |
+| `screenshot` | `{ url, src, alt }`: the address in the browser bar and its screenshot. |
+| `features` | `{ title, description? }[]`, the captions that appear beside the screenshot. Up to four fit around it. |

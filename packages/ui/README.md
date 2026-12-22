@@ -73,6 +73,10 @@ Agents can use the registry through the MCP server at `https://uiness.vercel.app
 | `emoji-picker`, `reaction-bar` | A searchable emoji grid with skin tones and recents, and the reactions under a message. |
 | `zoom-pan`, `node-graph`, `virtual-list` | An infinite canvas with a minimap, a small flow diagram on it, and long lists that draw only the rows on screen. |
 | `cover-flow`, `text-path`, `stagger-grid` | A 3D carousel, text along a curve, and grid cells that appear in rings from a corner or a click. |
+| `mesh-gradient`, `light-rays`, `glass-card` | A WebGL mesh of drifting colors with grain, god rays with floating dust, and frosted glass with grain, a rim, a pointer highlight and a solid fallback when less transparency is asked for. |
+| `ascii-image`, `pixel-image`, `holo-card` | An image or video as live ASCII art with a lens to the real picture, an image that sharpens from big pixels, and a holographic foil card. |
+| `zoom-parallax`, `horizontal-scroll`, `image-trail`, `variable-text`, `infinite-grid` | A collage that zooms to fill the screen on scroll, panels that move sideways as the page scrolls, images left behind the pointer, letters that swell toward the pointer, and an endless wall of tiles to drag. |
+| `social-proof` | Recent activity popups that slide in at a corner one at a time, with a per-visit cap. |
 | `qr-code` | A QR code as SVG with its own encoder, no dependency: round dots, a center logo and a ripple on mount. |
 | `dissolve`, `dot-matrix-loader`, `glow-border` | Text that drifts off word by word and elements that turn to dust, a grid of dots pulsing while something loads, and an iridescent light orbiting a border while an agent works. |
 | `voice-orb`, `generation-placeholder`, `agent-metro-map`, `trace-waterfall` | Agent pieces: an orb that reacts to the voice, an image slot that resolves out of noise, multi-agent work as a metro map, and a run's spans as a waterfall. |
@@ -124,7 +128,7 @@ Agents can use the registry through the MCP server at `https://uiness.vercel.app
 
 ### Blocks
 
-Whole page sections built from the items above, installed into `components/` to be edited: `navbar-01`, `hero-01`, `hero-02`, `logos-01`, `features-01`, `features-02`, `stats-01`, `pricing-01`, `testimonials-01`, `faq-01`, `cta-01`, `footer-01` and `auth-01`. Each takes its copy through props and lays itself out with container queries, by the width of its container.
+Whole page sections built from the items above, installed into `components/` to be edited: `navbar-01`, `hero-01`, `hero-02`, `logos-01`, `features-01`, `features-02`, `stats-01`, `pricing-01`, `testimonials-01`, `faq-01`, `cta-01`, `footer-01` and `auth-01`, among others. The newest are `hero-05` (a glass window over an aurora), `hero-06` (a screenshot that straightens as you scroll), `pricing-02` (usage-based pricing), `cta-02`, `waitlist-01`, `integrations-01`, `testimonials-03` (a wall of love), `footer-02` (a reveal footer), `features-03` (a bento of live demos) and `logos-02`. Each takes its copy through props and lays itself out with container queries, by the width of its container.
 
 Components import the unified `radix-ui` package and mark themselves `'use client'` where they hold state, so they work in Next.js App Router out of the box.
 

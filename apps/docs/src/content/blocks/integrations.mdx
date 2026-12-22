@@ -1,0 +1,32 @@
+Show what the product connects to. Every block takes its integrations and words through props and lays itself out by the width of its container.
+
+## Integrations 01
+
+The product sits in the middle with integration logos circling it on two rings, and pulses of light run from each logo into it. Pointing at or focusing a logo stops the rings and shows its name and what it does; pressing it finds it in the grid below. The grid filters by category chips and a search field. The default logos are letters in a color, so there is nothing to download. With reduced motion the rings stand still.
+
+<BlockPreview name="integrations-01" />
+
+<Install name="integrations-01" />
+
+```tsx
+import { Integrations01 } from '@/components/integrations-01'
+
+<Integrations01
+  title="Plays well with others"
+  product={{ name: 'Orbit', letter: 'O' }}
+  integrations={[
+    { name: 'Relay', category: 'Chat', description: 'Post updates to any channel.' },
+    { name: 'Forge', category: 'Code', description: 'Link commits and pull requests.', letter: 'Fg' },
+    { name: 'Tally', category: 'Analytics', description: 'Send events to your dashboards.', color: '#7c3aed' },
+  ]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The words above the rings. `null` hides the eyebrow or the description. |
+| `product` | `{ name, letter? }` for the hub. The letter defaults to the first one of the name. |
+| `integrations` | `{ name, description, category, letter?, color? }[]`. All of them are in the grid; the first four circle on the inner ring and the next six on the outer one. `color` is any CSS color and defaults to the chart colors in turn. |
+| `labels` | `orbit`, `hint`, `search`, `categories`, `all`, `results(count)` and `empty` (with `{query}`). |
+
+Each logo on the rings is a button named after the integration and described by its line, so a keyboard reaches every one and hears what it does. Screen readers hear how many integrations are left as the grid filters.

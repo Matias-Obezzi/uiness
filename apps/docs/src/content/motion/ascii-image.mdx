@@ -1,0 +1,42 @@
+An image or a video drawn as live ASCII art: each monospace cell gets a character as full as its spot is bright. The characters scramble before they settle, and a lens under the pointer shows the real picture through them.
+
+<ComponentPreview name="ascii-image-demo" />
+
+## Installation
+
+<Install name="ascii-image" />
+
+## Usage
+
+```tsx
+import { AsciiImage } from '@/components/ui/ascii-image'
+
+<AsciiImage src="/hero.jpg" alt="The team on stage" className="h-96 w-full" />
+```
+
+The picture covers the box, like `object-fit: cover`, so size it with `className`. The characters take the text colour, and the ramp flips with it: light characters fill the bright parts, dark ones the dark parts, so it reads in both themes. The decode plays once, when the image first comes into view.
+
+It reads the source's pixels, so the image or video has to come from the same origin or allow it with CORS. If it can't, the picture shows as it is. A video plays muted and looped and is drawn every frame. An image is drawn every frame only while it decodes, then only when the pointer moves or the box resizes. Nothing is drawn while it is off screen.
+
+## Colour
+
+With `color`, every character takes the colour of its spot in the source. A dark background suits it best.
+
+<ComponentPreview name="ascii-image-color-demo" />
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `src` | | The image, or the video with `video`. |
+| `alt` | | What the picture shows, for screen readers. |
+| `video` | `false` | Treat `src` as a video, played muted and looped. |
+| `cell` | `10` | Font size, and so row height, in pixels. |
+| `ramp` | `' .:-=+*#%@'` | Characters from emptiest to fullest. |
+| `color` | `false` | Paint characters in the source's colours instead of the text colour. |
+| `decode` | `true` | Characters scramble before settling when it first comes into view. |
+| `lens` | `80` | Radius of the window that shows the real picture, in pixels. `0` turns it off. |
+
+## Accessibility
+
+The box is one image to screen readers, named by `alt`; the canvas is hidden from them. With reduced motion there is no scramble, and a video stays on its first frame. The lens follows the pointer only, as an extra: nothing is lost without it.

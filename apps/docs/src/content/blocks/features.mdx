@@ -64,3 +64,34 @@ import { Features02 } from '@/components/features-02'
 | `title` | The heading. |
 | `description` | The paragraph under the heading. |
 | `features` | `{ icon?, title, description, visual?, wide? }[]`. `visual` is the preview at the top of the cell; `wide` takes two columns when there is room. Leave it out to get the built-in previews. |
+
+## Features 03
+
+A bento where every tile is a tiny live demo instead of an icon: a query typing into a search box, a chart line drawing itself, notifications stacking, a switch flipping a theme, a globe pulsing and a shortcut lighting up. Tiles play only while on screen, stand still at their end state with reduced motion, and lift with a lit border under the pointer.
+
+<BlockPreview name="features-03" />
+
+<Install name="features-03" />
+
+```tsx
+import { Features03 } from '@/components/features-03'
+
+<Features03
+  title="See it working, not described"
+  features={[
+    { title: 'Find anything', description: 'One box for everything.', demo: 'search', size: 'wide' },
+    { title: 'Stay in the loop', description: 'Updates as they happen.', demo: 'notifications', size: 'tall' },
+    { title: 'Live numbers', description: 'Charts that keep up.', demo: 'chart' },
+    { title: 'Keyboard first', description: 'One shortcut opens every command.', demo: 'shortcut' },
+  ]}
+/>
+```
+
+The demos are decoration: they are hidden from screen readers, so the title and description of each tile carry the meaning.
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow` | The small line above the heading. `null` hides it. |
+| `title` | The heading. |
+| `description` | The paragraph under the heading. |
+| `features` | `{ title, description, demo, size? }[]`. `demo` is `search`, `chart`, `notifications`, `theme`, `map` or `shortcut`. `size` is `wide` for two columns when there is room, or `tall` for two rows on the widest layout. |

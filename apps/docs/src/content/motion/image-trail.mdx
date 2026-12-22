@@ -1,0 +1,36 @@
+Moving the pointer over an area leaves a trail of images: each pops in at the cursor, tilted a little, then shrinks and fades away.
+
+<ComponentPreview name="image-trail-demo" />
+
+## Installation
+
+<Install name="image-trail" />
+
+## Usage
+
+```tsx
+import { ImageTrail } from '@/components/ui/image-trail'
+
+<ImageTrail images={['/a.jpg', '/b.jpg', '/c.jpg']} distance={100} className="h-96 rounded-xl border">
+  <h2 className="grid h-full place-items-center text-4xl font-semibold">Our work</h2>
+</ImageTrail>
+```
+
+A new image comes every `distance` pixels the pointer travels, not on a timer, so a fast pointer leaves a dense trail, a slow one a sparse trail and a still one none. The images take turns from `images`, round and round. Each one is animated once with the Web Animations API and removed when it is gone.
+
+The images draw over the children but never take clicks, so links and buttons underneath keep working. Size and shape them with `imageClassName`; the default is a rounded portrait card 8rem wide.
+
+On touch screens the trail follows a sideways drag, while an up and down drag still scrolls the page. With reduced motion there is no trail, only the first image sitting still in the middle of the area.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `images` | | Image sources, shown in turn. |
+| `distance` | `80` | Pixels the pointer travels between two images. |
+| `duration` | `1000` | Milliseconds an image lives, from popping in to gone. |
+| `imageClassName` | | Classes for every image, for its size and shape. |
+
+## Accessibility
+
+The images are decorative: they have empty `alt` text and sit in a layer hidden from screen readers. Put the content that matters in the children.

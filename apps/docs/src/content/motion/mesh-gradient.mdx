@@ -1,0 +1,42 @@
+A mesh gradient: five points of color drift slowly and melt into each other, under fine grain.
+
+<ComponentPreview name="mesh-gradient-demo" />
+
+## Installation
+
+<Install name="mesh-gradient" />
+
+## Usage
+
+```tsx
+import { MeshGradient } from '@/components/ui/mesh-gradient'
+
+<section className="relative isolate overflow-hidden">
+  <MeshGradient />
+  <div className="relative">...</div>
+</section>
+```
+
+It is absolutely positioned, so the parent needs `relative`, and the content needs `relative` too to sit on top.
+
+A WebGL shader paints it. Where WebGL is missing it paints a small canvas and smooths it up, which looks the same at a lower cost. Before either starts, and without JavaScript, a plain CSS gradient of the same colors fills the box.
+
+The default colors are the theme chart colors, read again when the theme changes, so it follows dark mode. Pass `colors` for your own: any CSS colors or variables, two to six of them. The grain breaks up wide blends so they do not band.
+
+## Performance
+
+- It draws at most 1.5 device pixels per CSS pixel. A soft gradient looks the same, and a phone with a 3x screen does a quarter of the work.
+- It stops drawing while it is off screen and starts again when it comes back.
+- With `prefers-reduced-motion` it draws one still frame, and draws again only when its size changes.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `colors` | `--chart-1` to `--chart-5` | Two to six CSS colors, one per drifting point. |
+| `speed` | `1` | How fast the points drift. `0` holds still. |
+| `grain` | `0.06` | Film grain over the colors, from `0` to `1`. |
+
+## Accessibility
+
+It is decoration: hidden from screen readers and it takes no pointer events. Check the contrast of the text you put on it against its lightest and darkest colors.

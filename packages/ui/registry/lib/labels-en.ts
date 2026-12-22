@@ -476,11 +476,17 @@ export const en = {
     hint: 'Press and hold to confirm.',
     confirmed: 'Confirmed',
   },
+  'horizontal-scroll': {
+    region: 'Panels',
+  },
   'image-cropper': {
     area: 'Crop area',
     hint: 'Arrow keys move it, Shift and the arrow keys resize it.',
     zoom: 'Zoom',
     size: (width: number, height: number) => `${width} by ${height} pixels`,
+  },
+  'infinite-grid': {
+    region: 'Image grid',
   },
   'inline-edit': {
     placeholder: 'Empty',
@@ -751,6 +757,11 @@ export const en = {
     clear: 'Clear',
     replay: 'Replay',
     placeholder: 'Sign here',
+  },
+  'social-proof': {
+    region: 'Recent activity',
+    close: 'Hide recent activity',
+    who: (name: string, location?: string) => (location ? `${name} from ${location}` : name),
   },
   sortable: {
     item: 'sortable item',
