@@ -41,6 +41,11 @@ export const zh = {
     less: '少',
     more: '多',
   },
+  'agent-metro-map': {
+    map: '智能体地图',
+    status: { pending: '待办', running: '进行中', done: '完成', error: '失败' },
+    handoff: (agent: string) => `交给 ${agent}`,
+  },
   'alert-dialog': {
     confirm: '继续',
     cancel: '取消',
@@ -208,6 +213,23 @@ export const zh = {
     error: '出了点问题',
     undo: '撤销',
   },
+  'cookie-consent': {
+    region: 'Cookie 同意',
+    message: '我们使用 Cookie 来维持网站运行。经你允许后，我们还会用它们统计流量并个性化广告。',
+    acceptAll: '全部接受',
+    rejectAll: '全部拒绝',
+    customize: '自定义',
+    preferencesTitle: 'Cookie 偏好设置',
+    preferencesDescription: '选择我们可以使用哪些 Cookie。你可以随时更改。',
+    save: '保存偏好',
+    necessary: '必要',
+    necessaryDescription: '网站运行所必需，例如登录和保存你的设置。',
+    alwaysOn: '始终开启',
+    analytics: '分析',
+    analyticsDescription: '帮助我们了解网站的使用情况，以便改进。',
+    marketing: '营销',
+    marketingDescription: '用于在其他网站上向你展示相关广告。',
+  },
   'copy-button': {
     copy: '复制',
     copied: '已复制',
@@ -269,6 +291,9 @@ export const zh = {
   dialog: {
     close: '关闭',
   },
+  'dot-matrix-loader': {
+    loading: '加载中',
+  },
   draggable: {
     draggable: '可拖动',
     panel: '面板',
@@ -307,6 +332,10 @@ export const zh = {
   'expandable-card': {
     close: '关闭',
   },
+  'funnel-chart': {
+    summary: (stages: number) => `漏斗图，共 ${stages} 个阶段`,
+    conversion: (percent: string) => `上一阶段的 ${percent}`,
+  },
   gallery: {
     open: (index: number, alt?: string) => (alt ? `打开 ${alt}` : `打开第 ${index} 张图片`),
     image: (index: number, count: number) => `第 ${index} 张图片，共 ${count} 张`,
@@ -316,8 +345,16 @@ export const zh = {
     next: '下一张图片',
     show: (index: number) => `显示第 ${index} 张图片`,
   },
+  'generation-placeholder': {
+    generating: '正在生成…',
+  },
   globe: {
     globe: '交互式 3D 地球仪',
+  },
+  'histogram-slider': {
+    minimum: '最小值',
+    maximum: '最大值',
+    count: (count: number) => `${count} 个结果`,
   },
   'hold-to-confirm': {
     hint: '长按以确认。',
@@ -396,6 +433,9 @@ export const zh = {
     down: '下降',
     noChange: '无变化',
   },
+  'morph-select': {
+    placeholder: '请选择一项',
+  },
   'multi-select': {
     placeholder: '请选择…',
     search: '搜索…',
@@ -433,6 +473,16 @@ export const zh = {
   },
   'og-preview': {
     preview: (title: string) => `${title} 的预览`,
+  },
+  'onboarding-checklist': {
+    title: '快速上手',
+    progress: (done: number, total: number) => `已完成 ${done}/${total}`,
+    complete: '全部完成，可以开始了。',
+    expand: '显示任务',
+    collapse: '隐藏任务',
+    dismiss: '关闭',
+    taskDone: '已完成：',
+    taskTodo: '待完成：',
   },
   pagination: {
     nav: '分页',
@@ -476,6 +526,17 @@ export const zh = {
     search: '搜索国家/地区…',
     empty: '未找到国家/地区。',
   },
+  'radar-chart': {
+    average: '平均',
+    summary: (series: string[], axes: string[]) =>
+      `雷达图：${series.join('、')}，维度为 ${axes.join('、')}`,
+  },
+  'radial-bar-chart': {
+    summary: (rings: string[]) => `径向条形图：${rings.join('、')}`,
+  },
+  rating: {
+    value: (value: number, max: number) => `${value} / ${max} 星`,
+  },
   'reorderable-grid': {
     tile: '网格项',
     ...drag,
@@ -511,6 +572,10 @@ export const zh = {
   safari: {
     search: '搜索或输入网站名称',
   },
+  'sankey-chart': {
+    summary: (nodes: string[]) => `桑基图：${nodes.join('、')} 之间的流向`,
+    link: (source: string, target: string, value: string) => `${source} 到 ${target}：${value}`,
+  },
   'scratch-reveal': {
     hint: '刮开查看',
     reveal: '显示隐藏的内容',
@@ -521,6 +586,11 @@ export const zh = {
   'search-field': {
     placeholder: '搜索…',
     clear: '清除搜索',
+  },
+  'shortcut-recorder': {
+    placeholder: '录制快捷键',
+    recording: '请按下组合键',
+    taken: '该快捷键已被占用',
   },
   sidebar: {
     menu: '菜单',
@@ -539,6 +609,9 @@ export const zh = {
   sortable: {
     item: '可排序项',
     ...drag,
+  },
+  'sound-toggle': {
+    sounds: '界面音效',
   },
   sparkline: {
     summary: ({
@@ -594,6 +667,16 @@ export const zh = {
     undo: '撤销',
     result: (direction: 'left' | 'right' | 'up') =>
       direction === 'right' ? '已喜欢' : direction === 'left' ? '已跳过' : '已超级喜欢',
+  },
+  'trace-waterfall': {
+    trace: '追踪',
+    kind: { llm: 'LLM', tool: '工具', retrieval: '检索', http: 'HTTP', custom: '自定义' },
+    error: '失败',
+    timing: (duration: string, offset: string) => `${duration}，开始于 +${offset}`,
+    total: (duration: string) => `总计 ${duration}`,
+  },
+  'treemap-chart': {
+    summary: (items: string[]) => `矩形树图：${items.join('、')}`,
   },
   'vertical-feed': {
     feed: '动态',
@@ -1023,5 +1106,11 @@ export const zh = {
     captions: '字幕',
     speed: (rate: number) => `播放速度 ${rate}×`,
     progress: (current: string, total: string) => `${current} / ${total}`,
+  },
+  'voice-orb': {
+    idle: '语音助手，空闲',
+    listening: '语音助手，正在聆听',
+    thinking: '语音助手，正在思考',
+    speaking: '语音助手，正在说话',
   },
 } satisfies LabelsPack

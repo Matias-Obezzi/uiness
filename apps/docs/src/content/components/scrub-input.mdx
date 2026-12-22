@@ -1,0 +1,49 @@
+A number field whose label you drag sideways to change the value, the way design tools do it. Typing and the arrow keys still work.
+
+<ComponentPreview name="scrub-input-demo" />
+
+## Installation
+
+<Install name="scrub-input" />
+
+## Usage
+
+```tsx
+import { ScrubInput } from '@/components/ui/scrub-input'
+
+<ScrubInput label="W" value={width} onValueChange={setWidth} min={0} max={1200} />
+```
+
+It is a [Number Field](/docs/components/number-field) without the buttons, with the same props: `value`, `min`, `max`, `step`, `formatOptions`, `name` and the rest. `label` is what you drag, a short word or an icon, and it names the field. For an icon, put the name next to it in an `sr-only` span.
+
+## Dragging
+
+Each pixel dragged is one `step`. Hold Shift for ten steps a pixel and Alt for a tenth of one. The value stays inside `min` and `max`, and turning back moves it straight away, even past the bound.
+
+With a mouse the pointer is locked while dragging, so a drag never runs out of screen; the browser shows a short notice the first time. Browsers without pointer lock, and touch, keep dragging through pointer capture. A click on the label that does not move focuses the field, so typing a number is one click away.
+
+## Keyboard
+
+| Key | Does |
+| --- | --- |
+| `↑` `↓` | One step up or down. |
+| `Shift` + `↑` `↓` | Ten steps. |
+| `Alt` + `↑` `↓` | A tenth of a step. |
+| `PageUp` `PageDown`, `Home` `End`, `Enter`, `Escape` | As in Number Field. |
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `label` | | What you drag. Also names the field. |
+| `value`, `defaultValue` | | The number, or `null`. |
+| `onValueChange` | | Called with each new value, also while dragging. |
+| `min`, `max` | | Bounds. |
+| `step` | `1` | Change per pixel and per arrow key. |
+| `formatOptions`, `locale` | | How the number is shown. |
+| `name` | | Posts the plain number with a form. |
+| `inputClassName` | | Classes for the input. `className` goes on the box. |
+
+## Accessibility
+
+The input is the Number Field `spinbutton`, named by the label through `htmlFor`, so everything the drag does can also be done from the keyboard. The drag handle itself is not a tab stop.

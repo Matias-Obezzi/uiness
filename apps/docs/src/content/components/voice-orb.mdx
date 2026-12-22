@@ -1,0 +1,45 @@
+A glowing orb for a voice agent. Idle it breathes; listening and speaking, its surface swells and ripples with the loudness; thinking, it draws in to a ring that turns slowly.
+
+<ComponentPreview name="voice-orb-demo" />
+
+## Installation
+
+<Install name="voice-orb" />
+
+## Usage
+
+```tsx
+import { VoiceOrb } from '@/components/ui/voice-orb'
+
+<VoiceOrb state="speaking" level={loudness} />
+<VoiceOrb state="listening" audio={microphoneStream} />
+```
+
+Pass the loudness from 0 to 1 as `level`, or hand it a `MediaStream` or an `AnalyserNode` as `audio` and it reads the loudness itself every frame. It measures a stream the way [`VoiceInput`](/docs/components/voice-input) does, so the same voice moves both the same amount. Loudness only shows while listening or speaking.
+
+It draws on a canvas, with no WebGL. The colors come from the theme, set per state as the CSS variables `--orb-a` and `--orb-b`, from the chart colors. Change them with a class, such as `data-[state=speaking]:[--orb-a:var(--destructive)]`. Size it with `className`; it stays square.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `state` | `'idle'` | `'idle'`, `'listening'`, `'thinking'` or `'speaking'`. |
+| `level` | `0` | Loudness from 0 to 1. Ignored when `audio` is given. |
+| `audio` | | A `MediaStream` or an `AnalyserNode` to read the loudness from. |
+
+## Accessibility
+
+The orb is an image named after its state, so a screen reader hears "Voice assistant, listening". The name changes but is not announced on its own: say what matters in your own status text. With reduced motion it is a still gradient whose colors change with the state.
+
+## Labels
+
+Every word it reads out to screen readers, in English by default. `VoiceOrb` takes them as `labels`. To set them for the whole app, put them under `'voice-orb'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+export const defaultVoiceOrbLabels: VoiceOrbLabels = {
+  idle: 'Voice assistant, idle',
+  listening: 'Voice assistant, listening',
+  thinking: 'Voice assistant, thinking',
+  speaking: 'Voice assistant, speaking',
+}
+```

@@ -1,0 +1,54 @@
+Parts of a whole as rectangles sized by value, flat or nested. Names show in the cells big enough to hold them, and hovering or focusing a cell shows its value and its share of the total. It is a ready-made [Chart](/docs/components/chart): recharts underneath, with the theme's colors.
+
+<ComponentPreview name="treemap-chart-demo" align="start" />
+
+## Installation
+
+<Install name="treemap-chart" extra="Brings the chart item and recharts along. Colors come from the --chart-1 to --chart-5 variables of the theme." />
+
+## Usage
+
+```tsx
+import { TreemapChart } from '@/components/ui/treemap-chart'
+
+<TreemapChart
+  data={[
+    {
+      label: 'Photos',
+      children: [
+        { label: '2026', value: 41 },
+        { label: '2025', value: 28 },
+      ],
+    },
+    { label: 'Apps', value: 24 },
+    { label: 'Music', value: 6, color: 'var(--primary)' },
+  ]}
+/>
+```
+
+An item with `children` is the sum of them, and its `value` is ignored. Top-level items take `--chart-1` to `--chart-5` in order, and children take their parent's color, so a group reads as one block split by thin gaps. A cell too small for its name shows nothing, and the tooltip still has it.
+
+## Accessibility
+
+The chart is a figure whose label lists each top-level item's share. Every cell takes focus with Tab and reads out its group, name, value and share, like "Photos, 2026: 41, 24.4%". Focus shows the same tooltip as hovering. With reduced motion the cells appear without sliding in.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `data` | | `{ label, value?, color?, children? }` per item. |
+| `height` | `280` | Height in pixels. |
+| `format` | | Extra `Intl.NumberFormat` options for values. |
+| `locale` | browser | Locale of the formats. |
+| `empty` | `"No data"` | Shown when every value is zero. |
+| `aria-label` | generated | Replaces the generated summary. |
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'treemap-chart'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers and names that go in the sentence.
+
+```ts
+const defaultTreemapChartLabels: TreemapChartLabels = {
+  summary: (items) => `Treemap of ${items.join(', ')}`,
+}
+```

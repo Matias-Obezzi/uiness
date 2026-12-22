@@ -47,6 +47,11 @@ export const fr = {
     less: 'Moins',
     more: 'Plus',
   },
+  'agent-metro-map': {
+    map: 'Carte des agents',
+    status: { pending: 'À faire', running: 'En cours', done: 'Terminé', error: 'Échec' },
+    handoff: (agent: string) => `transmet à ${agent}`,
+  },
   'alert-dialog': {
     confirm: 'Continuer',
     cancel: 'Annuler',
@@ -216,6 +221,26 @@ export const fr = {
     error: 'Une erreur est survenue',
     undo: 'Annuler',
   },
+  'cookie-consent': {
+    region: 'Consentement aux cookies',
+    message:
+      'Nous utilisons des cookies pour faire fonctionner ce site. Avec votre accord, nous les utilisons aussi pour mesurer l’audience et personnaliser les publicités.',
+    acceptAll: 'Tout accepter',
+    rejectAll: 'Tout refuser',
+    customize: 'Personnaliser',
+    preferencesTitle: 'Préférences de cookies',
+    preferencesDescription:
+      'Choisissez les cookies que nous pouvons utiliser. Vous pouvez changer d’avis à tout moment.',
+    save: 'Enregistrer les préférences',
+    necessary: 'Nécessaires',
+    necessaryDescription:
+      'Indispensables au fonctionnement du site, comme la connexion et la mémorisation de vos réglages.',
+    alwaysOn: 'Toujours actifs',
+    analytics: 'Mesure d’audience',
+    analyticsDescription: 'Nous aident à comprendre l’utilisation du site pour l’améliorer.',
+    marketing: 'Marketing',
+    marketingDescription: 'Servent à vous montrer des publicités pertinentes sur d’autres sites.',
+  },
   'copy-button': {
     copy: 'Copier',
     copied: 'Copié',
@@ -278,6 +303,9 @@ export const fr = {
   dialog: {
     close: 'Fermer',
   },
+  'dot-matrix-loader': {
+    loading: 'Chargement',
+  },
   draggable: {
     draggable: 'déplaçable',
     panel: 'panneau',
@@ -318,6 +346,11 @@ export const fr = {
   'expandable-card': {
     close: 'Fermer',
   },
+  'funnel-chart': {
+    summary: (stages: number) =>
+      `Graphique en entonnoir, ${stages} ${stages === 1 ? 'étape' : 'étapes'}`,
+    conversion: (percent: string) => `${percent} de l’étape précédente`,
+  },
   gallery: {
     open: (index: number, alt?: string) => (alt ? `Ouvrir ${alt}` : `Ouvrir l’image ${index}`),
     image: (index: number, count: number) => `Image ${index} sur ${count}`,
@@ -327,8 +360,16 @@ export const fr = {
     next: 'Image suivante',
     show: (index: number) => `Afficher l’image ${index}`,
   },
+  'generation-placeholder': {
+    generating: 'Génération…',
+  },
   globe: {
     globe: 'Globe 3D interactif',
+  },
+  'histogram-slider': {
+    minimum: 'Minimum',
+    maximum: 'Maximum',
+    count: (count: number) => `${count} ${count <= 1 ? 'résultat' : 'résultats'}`,
   },
   'hold-to-confirm': {
     hint: 'Maintenez appuyé pour confirmer.',
@@ -408,6 +449,9 @@ export const fr = {
     down: 'En baisse',
     noChange: 'Inchangé',
   },
+  'morph-select': {
+    placeholder: 'Choisissez une option',
+  },
   'multi-select': {
     placeholder: 'Sélectionner…',
     search: 'Rechercher…',
@@ -447,6 +491,16 @@ export const fr = {
   },
   'og-preview': {
     preview: (title: string) => `Aperçu de ${title}`,
+  },
+  'onboarding-checklist': {
+    title: 'Premiers pas',
+    progress: (done: number, total: number) => `${done} sur ${total} terminées`,
+    complete: 'Tout est prêt. Vous pouvez commencer.',
+    expand: 'Afficher les tâches',
+    collapse: 'Masquer les tâches',
+    dismiss: 'Fermer',
+    taskDone: 'Terminé :',
+    taskTodo: 'À faire :',
   },
   pagination: {
     nav: 'Pagination',
@@ -490,6 +544,17 @@ export const fr = {
     search: 'Rechercher un pays…',
     empty: 'Aucun pays trouvé.',
   },
+  'radar-chart': {
+    average: 'Moyenne',
+    summary: (series: string[], axes: string[]) =>
+      `Graphique radar de ${series.join(', ')} sur ${axes.join(', ')}`,
+  },
+  'radial-bar-chart': {
+    summary: (rings: string[]) => `Graphique à barres radiales, ${rings.join(', ')}`,
+  },
+  rating: {
+    value: (value: number, max: number) => `${value} sur ${max} étoiles`,
+  },
   'reorderable-grid': {
     tile: 'élément de la grille',
     ...drag,
@@ -525,6 +590,10 @@ export const fr = {
   safari: {
     search: 'Rechercher ou entrer le nom du site',
   },
+  'sankey-chart': {
+    summary: (nodes: string[]) => `Diagramme de Sankey des flux entre ${nodes.join(', ')}`,
+    link: (source: string, target: string, value: string) => `${source} vers ${target} : ${value}`,
+  },
   'scratch-reveal': {
     hint: 'Grattez pour découvrir',
     reveal: 'Afficher le contenu masqué',
@@ -535,6 +604,11 @@ export const fr = {
   'search-field': {
     placeholder: 'Rechercher…',
     clear: 'Effacer la recherche',
+  },
+  'shortcut-recorder': {
+    placeholder: 'Enregistrer un raccourci',
+    recording: 'Appuyez sur une combinaison de touches',
+    taken: 'Ce raccourci est déjà utilisé',
   },
   sidebar: {
     menu: 'Menu',
@@ -553,6 +627,9 @@ export const fr = {
   sortable: {
     item: 'élément triable',
     ...drag,
+  },
+  'sound-toggle': {
+    sounds: "Sons de l'interface",
   },
   sparkline: {
     summary: ({
@@ -607,6 +684,22 @@ export const fr = {
     undo: 'Annuler',
     result: (direction: 'left' | 'right' | 'up') =>
       direction === 'right' ? 'Aimée' : direction === 'left' ? 'Passée' : 'Super like',
+  },
+  'trace-waterfall': {
+    trace: 'Trace',
+    kind: {
+      llm: 'LLM',
+      tool: 'Outil',
+      retrieval: 'Recherche',
+      http: 'HTTP',
+      custom: 'Personnalisé',
+    },
+    error: 'Échec',
+    timing: (duration: string, offset: string) => `${duration}, commence à +${offset}`,
+    total: (duration: string) => `Total ${duration}`,
+  },
+  'treemap-chart': {
+    summary: (items: string[]) => `Carte proportionnelle de ${items.join(', ')}`,
   },
   'vertical-feed': {
     feed: 'Fil',
@@ -1051,5 +1144,11 @@ export const fr = {
     captions: 'Sous-titres',
     speed: (rate: number) => `Vitesse ${rate}×`,
     progress: (current: string, total: string) => `${current} sur ${total}`,
+  },
+  'voice-orb': {
+    idle: 'Assistant vocal, en veille',
+    listening: 'Assistant vocal, à l’écoute',
+    thinking: 'Assistant vocal, en réflexion',
+    speaking: 'Assistant vocal, en train de parler',
   },
 } satisfies LabelsPack

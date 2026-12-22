@@ -91,6 +91,13 @@ const features = [
       'The bank behind a card from its first digits, with its colors and mark for the credit card, and the card checks again on your server.',
   },
   {
+    title: 'Sound',
+    pkg: 'sound',
+    href: '/docs/sound',
+    description:
+      'Interface sounds synthesized with the Web Audio API, no audio files, off until visitors turn them on.',
+  },
+  {
     title: 'Motion',
     href: '/docs/motion/spotlight',
     description:

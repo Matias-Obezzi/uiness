@@ -1,0 +1,60 @@
+A trace of an agent run or a request as a waterfall. Each span is a bar on one time axis, nested under the span it ran inside. Parents fold away, errors turn red, and picking a span opens its details.
+
+<ComponentPreview name="trace-waterfall-demo" />
+
+## Installation
+
+<Install name="trace-waterfall" />
+
+## Usage
+
+```tsx
+import { TraceWaterfall } from '@/components/ui/trace-waterfall'
+
+<TraceWaterfall
+  spans={[
+    { id: 'run', name: 'agent.run', kind: 'custom', start: 0, end: 2400 },
+    { id: 'plan', parentId: 'run', name: 'plan', kind: 'llm', start: 0, end: 800 },
+    { id: 'get', parentId: 'run', name: 'GET /docs', kind: 'http', start: 900, end: 1400, status: 'error' },
+  ]}
+  onSpanSelect={(span) => console.log(span.id)}
+/>
+```
+
+Times are milliseconds on any clock the spans share; the axis starts at the earliest span. A span's `kind` is `llm`, `tool`, `retrieval`, `http` or `custom`, and sets its icon and color. `status: 'error'` paints it in the destructive color. Spans whose parent is missing show at the top level.
+
+The ruler picks round ticks, so a run of 2.4 seconds gets one every 500ms. Hovering or focusing a span reads out how long it took and when it started; otherwise the header shows the whole run's length.
+
+## Details
+
+Picking a span shows its kind, timing and `attributes` under the waterfall. Pass `renderDetails` to show your own.
+
+```tsx
+<TraceWaterfall spans={spans} renderDetails={(span) => <SpanInspector span={span} />} />
+```
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `spans` |  | Each `{ id, parentId?, name, kind, start, end, status?, attributes? }`. |
+| `onSpanSelect` |  | Called with the span that is clicked or picked with Enter or Space. |
+| `renderDetails` |  | What to show for the picked span. |
+
+## Accessibility
+
+The spans are a tree with one tab stop. Up and Down move, Right opens a span or goes into it, Left closes it or goes to its parent, Home and End jump to the ends, and Enter or Space picks. Each span is named with its kind, duration, start and failure, so the bars need not be seen.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. `TraceWaterfall` takes them as `labels`. To set them for the whole app, put them under `'trace-waterfall'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+export const defaultTraceWaterfallLabels: TraceWaterfallLabels = {
+  trace: 'Trace',
+  kind: { llm: 'LLM', tool: 'Tool', retrieval: 'Retrieval', http: 'HTTP', custom: 'Custom' },
+  error: 'Failed',
+  timing: (duration, offset) => `${duration}, starts at +${offset}`,
+  total: (duration) => `Total ${duration}`,
+}
+```

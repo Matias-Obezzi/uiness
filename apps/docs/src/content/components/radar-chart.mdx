@@ -1,0 +1,66 @@
+One or more series over the same axes, as filled shapes. A big number above the chart shows each series' value on the axis under the pointer, or its average over all axes. It is a ready-made [Chart](/docs/components/chart): recharts underneath, with the same rows, series and legend as the [Line Chart](/docs/components/line-chart).
+
+<ComponentPreview name="radar-chart-demo" align="start" />
+
+## Installation
+
+<Install name="radar-chart" extra="Brings the chart item and recharts along. Colors come from the --chart-1 to --chart-5 variables of the theme." />
+
+## Usage
+
+```tsx
+import { RadarChart } from '@/components/ui/radar-chart'
+
+const data = [
+  { axis: 'Speed', current: 82, previous: 64 },
+  { axis: 'Support', current: 68, previous: 72 },
+  { axis: 'Price', current: 55, previous: 70 },
+  // ...
+]
+
+<RadarChart
+  data={data}
+  x="axis"
+  series={[
+    { key: 'current', label: 'This quarter' },
+    { key: 'previous', label: 'Last quarter' },
+  ]}
+/>
+```
+
+Each row is one axis: its name under `x` and one number per series. Three axes is the least that makes a shape, and past eight or so the labels crowd. Series keys become CSS variables (`--color-current`), so keep them to letters, digits, `-` and `_`.
+
+## Reading values
+
+Hover anywhere over the chart for the nearest axis: the tooltip lists every series and the headline switches from the averages to that axis. The chart takes focus too, and the left and right arrow keys move from axis to axis. With more than one series visible, the headline shows a number per series with its color.
+
+## Accessibility
+
+The chart is a figure whose label names the series and the axes. The legend is a row of toggle buttons; the last visible series stays. With reduced motion the shapes appear without growing in.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `data` | | One row per axis. |
+| `x` | | Key of the axis name in each row. |
+| `series` | | `{ key, label?, color? }` per series. Colors default to `--chart-1` to `--chart-5` in order. |
+| `height` | `280` | Height of the chart, headline and legend excluded. |
+| `xFormat` | | Formats the axis names. |
+| `yFormat` | | Formats values in the headline and the tooltip. |
+| `locale` | browser | Locale of the default formats. |
+| `showGrid` | `true` | The web of rings and spokes. |
+| `showLegend` | two series or more | Legend above the chart, click to toggle a series. |
+| `empty` | `"No data"` | Shown when there is nothing to plot. |
+| `aria-label` | generated | Replaces the generated summary. |
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'radar-chart'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers and names that go in the sentence.
+
+```ts
+const defaultRadarChartLabels: RadarChartLabels = {
+  average: 'Average',
+  summary: (series, axes) => `Radar chart of ${series.join(', ')} across ${axes.join(', ')}`,
+}
+```

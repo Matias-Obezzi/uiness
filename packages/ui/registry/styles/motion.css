@@ -321,6 +321,19 @@
   }
 }
 
+@keyframes dot-matrix-loader {
+  0%,
+  60%,
+  100% {
+    opacity: 0.25;
+    scale: var(--dot-matrix-rest, 0.6);
+  }
+  20% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
 /* Theme Switch draws its own reveal over the page, so the browser's cross fade is switched off
  * while one of its view transitions runs, and only then. Color transitions are held too: the
  * new theme is a live picture, and buttons still fading from the old colors would show in it. */

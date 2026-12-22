@@ -1,0 +1,60 @@
+A range slider over a histogram of the data, the price filter of a shop. The bars show where the values cluster, the ones inside the range light up, and an optional count says how many match.
+
+<ComponentPreview name="histogram-slider-demo" />
+
+## Installation
+
+<Install name="histogram-slider" />
+
+## Usage
+
+```tsx
+import { HistogramSlider } from '@/components/ui/histogram-slider'
+
+<HistogramSlider
+  aria-label="Price"
+  data={prices}
+  formatOptions={{ style: 'currency', currency: 'USD' }}
+  showCount
+  onValueCommit={fetchResults}
+/>
+```
+
+Give it the raw values in `data` and it bins them into 24 bars from `min` to `max`, which default to the lowest and highest value. When the server has already counted, pass the counts as `bins={[12, 40, 31]}` with `min` and `max` instead.
+
+A bar lights up when its middle is inside the range. The count is exact with `data`, and the sum of the lit bars with counted `bins`. `onValueChange` fires as a thumb moves; `onValueCommit` fires when it is let go, the moment to fetch results.
+
+Values are written with `Intl.NumberFormat`, so `formatOptions` takes currency, units or compact notation, in the `locale` you pass or the one of the [`LabelsProvider`](/docs/localization).
+
+## Accessibility
+
+The thumbs are sliders named "Minimum" and "Maximum", moved with the arrow keys, Page Up, Page Down, Home and End, and they read their value formatted, "$40" rather than "40". Name the whole filter with `aria-label` or `aria-labelledby`: it goes on the group around them. The histogram is decorative and hidden from screen readers. With `showCount`, the count sits in a polite live region, so it is announced when the range changes.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `data` | | The raw values, binned into bars. |
+| `bins` | `24` | How many bars to bin `data` into, or the counts per bar. |
+| `min`, `max` | the data, else `0` and `100` | Ends of the range. |
+| `step` | `1` | Step of the thumbs. |
+| `value`, `defaultValue` | the whole span | The range, as `[low, high]`. |
+| `onValueChange` | | Called as a thumb moves. |
+| `onValueCommit` | | Called when a thumb is let go. |
+| `showCount` | `false` | Show how many values are in range. |
+| `formatOptions` | | `Intl.NumberFormat` options for the values. |
+| `locale` | provider, else browser | Locale of the format. |
+| `height` | `48` | Height of the bars in pixels. |
+| `labels` | | The words below. |
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass them as `labels`, or set them for the whole app under `'histogram-slider'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+const defaultHistogramSliderLabels: HistogramSliderLabels = {
+  minimum: 'Minimum',
+  maximum: 'Maximum',
+  count: (count) => `${count} ${count === 1 ? 'result' : 'results'}`,
+}
+```

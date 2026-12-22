@@ -1,0 +1,58 @@
+Flows from one stage to the next, as bands as wide as their size. Each band takes the color of the node it leaves. Hover or focus a node or a band to keep its whole path lit and dim the rest. It is a ready-made [Chart](/docs/components/chart): recharts underneath, with the theme's colors.
+
+<ComponentPreview name="sankey-chart-demo" align="start" />
+
+## Installation
+
+<Install name="sankey-chart" extra="Brings the chart item and recharts along. Colors come from the --chart-1 to --chart-5 variables of the theme." />
+
+## Usage
+
+```tsx
+import { SankeyChart } from '@/components/ui/sankey-chart'
+
+<SankeyChart
+  nodes={[
+    { key: 'visits', label: 'Visits' },
+    { key: 'signup', label: 'Sign-ups' },
+    { key: 'bounce', label: 'Bounced' },
+  ]}
+  links={[
+    { source: 'visits', target: 'signup', value: 4200 },
+    { source: 'visits', target: 'bounce', value: 7800 },
+  ]}
+/>
+```
+
+Links point at nodes by `key`. A link to a node that is not in the list, to itself, or with no positive value is left out, and so is a node no link touches. Flows must not loop back to a node they came from. Keys become CSS variables (`--color-visits`), so keep them to letters, digits, `-` and `_`.
+
+## Paths
+
+Hovering or focusing a node lights every flow that leads into it and every flow that leaves it, all the way to both ends. A band lights itself, everything upstream of where it starts and everything downstream of where it ends. A tooltip shows the value.
+
+## Accessibility
+
+The chart is a figure named after its nodes. Every node and every band takes focus with Tab and reads out its name and value, like "Visits to Sign-ups: 4,200". Focus lights the path the same way hovering does.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `nodes` | | `{ key, label?, color? }` per node. Colors default to `--chart-1` to `--chart-5` in order. |
+| `links` | | `{ source, target, value }` per flow, by node key. |
+| `height` | `280` | Height in pixels. |
+| `format` | | Extra `Intl.NumberFormat` options for values. |
+| `locale` | browser | Locale of the formats. |
+| `empty` | `"No data"` | Shown when there is no flow. |
+| `aria-label` | generated | Replaces the generated summary. |
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'sankey-chart'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers and names that go in the sentence.
+
+```ts
+const defaultSankeyChartLabels: SankeyChartLabels = {
+  summary: (nodes) => `Sankey chart of the flows between ${nodes.join(', ')}`,
+  link: (source, target, value) => `${source} to ${target}: ${value}`,
+}
+```

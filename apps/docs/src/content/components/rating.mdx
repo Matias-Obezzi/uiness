@@ -1,0 +1,64 @@
+A star rating to pick or to show. Hover previews, a click sets it, a second click on the same value clears it.
+
+<ComponentPreview name="rating-demo" />
+
+## Installation
+
+<Install name="rating" />
+
+## Usage
+
+```tsx
+import { Rating } from '@/components/ui/rating'
+
+<Rating aria-label="Quality" value={stars} onValueChange={setStars} />
+<Rating readOnly value={4.3} />
+```
+
+The value runs from `0`, no rating, to `max`. With `allowHalf` the first half of an icon picks the half value, and the arrow keys move in halves. `readOnly` only shows the value, and a fraction like `4.3` fills that part of an icon.
+
+Any icon works through `icon`. It is drawn filled, so outline icons from lucide fill in. The filled layer has `data-slot="rating-fill"` and is amber by default; color it with a class on the rating, `[&_[data-slot=rating-fill]]:text-rose-500` for example.
+
+On touch screens the icons grow so each one is 44px wide, and an invisible area makes them 44px tall.
+
+## Keyboard
+
+| Key | Does |
+| --- | --- |
+| `→` `↑` | One step up, a half with `allowHalf`. |
+| `←` `↓` | One step down. |
+| `Home` | Clear to 0. |
+| `End` | Jump to `max`. |
+
+In a right to left page the left and right arrows swap.
+
+## In a form
+
+Pass `name` and the rating renders a hidden input with the value.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `value`, `defaultValue` | `0` | The rating, `0` to `max`. |
+| `onValueChange` | | Called with each new value. |
+| `max` | `5` | How many icons. |
+| `allowHalf` | `false` | Allow half steps. |
+| `readOnly` | `false` | Only show the value. |
+| `disabled` | `false` | Shown faded, does not respond. |
+| `icon` | star | The icon to repeat. |
+| `name` | | Posts the value with a form. |
+
+## Accessibility
+
+It is one `slider` with a single tab stop, the pattern of the WAI-ARIA rating slider example. A radio group would need ten radios for half steps and has no clean way to say "no rating"; a slider has both. Give it a name with `aria-label` or `aria-labelledby`. Screen readers hear the value as "3 of 5 stars". The icons are hidden from them. A read only rating is an image named the same way, and is not a tab stop.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'rating'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers and names that go in the sentence.
+
+```ts
+const defaultRatingLabels: RatingLabels = {
+  value: (value, max) => `${value} of ${max} stars`,
+}
+```

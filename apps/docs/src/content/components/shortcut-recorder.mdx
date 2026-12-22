@@ -1,0 +1,61 @@
+A field that records a keyboard shortcut. Focus it, press the keys, and it shows them as key caps.
+
+<ComponentPreview name="shortcut-recorder-demo" />
+
+## Installation
+
+<Install name="shortcut-recorder" />
+
+## Usage
+
+```tsx
+import { ShortcutRecorder } from '@/components/ui/shortcut-recorder'
+
+<ShortcutRecorder
+  aria-label="Open search"
+  value={shortcut}
+  onValueChange={setShortcut}
+  reserved={['mod+s', 'mod+p']}
+/>
+```
+
+The value is the string [Kbd](/docs/components/kbd) reads, like `mod+shift+k`, so it goes straight into `<KbdGroup keys={shortcut} />` or your own key handler. `mod` is Command on a Mac and Ctrl elsewhere. On a Mac the Control key records as `ctrl`; elsewhere the Windows key records as `meta`. Modifiers come in a fixed order, `mod`, `ctrl`, `meta`, `alt`, `shift`, then the key.
+
+## Recording
+
+| Key | Does |
+| --- | --- |
+| Modifiers | Shown while held. Alone they are not a shortcut. |
+| Any other key | Completes the shortcut, with the modifiers held. |
+| `Escape` | Leaves the field without a change. |
+| `Backspace`, `Delete` | Clears the shortcut. |
+| `Tab` | Moves on, so the keyboard is never trapped. |
+
+With a modifier held, Escape and Backspace record like any other key. Letters and digits are read from the physical key when Shift or Option change what it types, so Shift + 1 records `shift+1`, not `!`.
+
+`reserved` lists shortcuts already in use. Pressing one keeps the old value, marks the field invalid and shows a message under it. The order inside a shortcut does not matter, `shift+mod+p` matches `mod+shift+p`.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `value`, `defaultValue` | `''` | The shortcut. An empty string means none. |
+| `onValueChange` | | Called with each new shortcut, or `''` when cleared. |
+| `reserved` | | Shortcuts that are taken. |
+| `disabled` | `false` | Not focusable. |
+
+## Accessibility
+
+The field is a `textbox`, so screen readers pass the keys through to it instead of using them to browse. Give it a name with `aria-label` or `aria-labelledby`. It reads out the key names, "Control Shift K", through Kbd. The conflict message is a polite live region linked with `aria-describedby`. The focus ring shows on any focus, a click too, because a focused field is listening.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'shortcut-recorder'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers and names that go in the sentence.
+
+```ts
+const defaultShortcutRecorderLabels: ShortcutRecorderLabels = {
+  placeholder: 'Record a shortcut',
+  recording: 'Press a key combination',
+  taken: 'That shortcut is already taken',
+}
+```

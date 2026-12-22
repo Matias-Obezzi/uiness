@@ -25,6 +25,8 @@ Files that break `accept`, `maxSize` or `maxFiles` go to `onRejected` with a `re
 
 `accept` works like the attribute of the same name: `image/*`, `image/png` and `.png` all match, comma separated. The box highlights itself at `[data-over]` while a file is held over it, and children replace the default prompt in the middle.
 
+While a file is dragged anywhere over the page, the box leans a little toward the pointer and its border is pulled that way, then it settles with a small spring on drop. It reads where the drag is without re-rendering. Turn it off with `magnetic={false}`; it is off with reduced motion.
+
 ## Props
 
 | Prop | Default | Description |
@@ -38,6 +40,7 @@ Files that break `accept`, `maxSize` or `maxFiles` go to `onRejected` with a `re
 | `disabled` | | Stops the drop and the picker, and dims the box. |
 | `preview` | `true` | Show thumbnails of the images that were accepted. |
 | `children` | | Shown in the middle instead of the default prompt. |
+| `magnetic` | `true` | Lean toward a file dragged over the page, and spring back on drop. |
 
 ## Labels
 

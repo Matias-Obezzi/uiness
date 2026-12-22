@@ -2230,7 +2230,7 @@
       "title": "Dropzone",
       "description": "Files dropped in from the desktop, checked by type, size and count.",
       "dependencies": ["lucide-react"],
-      "registryDependencies": ["@uiness/utils", "@uiness/labels"],
+      "registryDependencies": ["@uiness/labels", "@uiness/use-reduced-motion", "@uiness/utils"],
       "files": [
         {
           "path": "registry/ui/dropzone.tsx",
@@ -5389,6 +5389,347 @@
         {
           "path": "registry/blocks/shop-01.tsx",
           "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "agent-metro-map",
+      "type": "registry:ui",
+      "title": "Agent Metro Map",
+      "description": "Multi-agent work drawn as a transit map: a colored line per agent, a station per step, interchanges where work is handed off and a train riding to each line's current station.",
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/labels",
+        "@uiness/tooltip",
+        "@uiness/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/agent-metro-map.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "trace-waterfall",
+      "type": "registry:ui",
+      "title": "Trace Waterfall",
+      "description": "An agent run or request trace as a waterfall of nested spans on one time axis, with folding parents, kind icons, error spans, a timing readout and span details.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@uiness/utils", "@uiness/labels"],
+      "files": [
+        {
+          "path": "registry/ui/trace-waterfall.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sankey-chart",
+      "type": "registry:ui",
+      "title": "Sankey Chart",
+      "description": "Flows between nodes as bands on recharts through chart, tinted by source; hovering or focusing a node or flow lights its whole path.",
+      "dependencies": ["recharts"],
+      "registryDependencies": ["@uiness/chart", "@uiness/utils", "@uiness/labels"],
+      "files": [
+        {
+          "path": "registry/ui/sankey-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radar-chart",
+      "type": "registry:ui",
+      "title": "Radar Chart",
+      "description": "Series over shared axes on recharts through chart, with a headline of the hovered axis or the averages, arrow keys and legend toggles.",
+      "dependencies": ["recharts"],
+      "registryDependencies": [
+        "@uiness/chart",
+        "@uiness/utils",
+        "@uiness/use-reduced-motion",
+        "@uiness/labels"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/radar-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "funnel-chart",
+      "type": "registry:ui",
+      "title": "Funnel Chart",
+      "description": "Funnel stages as centred narrowing bars with the percent between stages, as an accessible HTML list.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@uiness/chart", "@uiness/utils", "@uiness/labels"],
+      "files": [
+        {
+          "path": "registry/ui/funnel-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "treemap-chart",
+      "type": "registry:ui",
+      "title": "Treemap Chart",
+      "description": "Flat or nested parts of a whole on recharts through chart, with names that hide in small cells and a tooltip of value and share.",
+      "dependencies": ["recharts"],
+      "registryDependencies": [
+        "@uiness/chart",
+        "@uiness/utils",
+        "@uiness/use-reduced-motion",
+        "@uiness/labels"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/treemap-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radial-bar-chart",
+      "type": "registry:ui",
+      "title": "Radial Bar Chart",
+      "description": "Concentric rings on recharts through chart, each named along its arc start; hovering a ring dims the others, with legend toggles.",
+      "dependencies": ["recharts"],
+      "registryDependencies": [
+        "@uiness/chart",
+        "@uiness/utils",
+        "@uiness/use-reduced-motion",
+        "@uiness/labels"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/radial-bar-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "cookie-consent",
+      "type": "registry:ui",
+      "title": "Cookie Consent",
+      "description": "A consent banner and preferences dialog that saves the choice, versioned, with a hook to read it.",
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/button",
+        "@uiness/dialog",
+        "@uiness/switch",
+        "@uiness/labels"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/cookie-consent.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "onboarding-checklist",
+      "type": "registry:ui",
+      "title": "Onboarding Checklist",
+      "description": "A get started card with tasks, a progress ring, confetti on the last one and a remembered dismissal.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/button",
+        "@uiness/collapsible",
+        "@uiness/confetti",
+        "@uiness/labels"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/onboarding-checklist.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "histogram-slider",
+      "type": "registry:ui",
+      "title": "Histogram Slider",
+      "description": "A range slider over a histogram of the data, with the bars in range lit up and an optional live count of matches. The price filter of a shop.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["@uiness/utils", "@uiness/labels"],
+      "files": [
+        {
+          "path": "registry/ui/histogram-slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "qr-code",
+      "type": "registry:ui",
+      "title": "QR Code",
+      "description": "A QR code as SVG in the text color, with a built-in zero-dependency encoder, round dots, an optional center logo and a ripple on mount.",
+      "registryDependencies": ["@uiness/utils", "@uiness/use-reduced-motion"],
+      "files": [
+        {
+          "path": "registry/ui/qr-code.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "A star rating to pick or show, with half steps, hover preview and a read only mode.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@uiness/utils", "@uiness/labels"],
+      "files": [
+        {
+          "path": "registry/ui/rating.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scrub-input",
+      "type": "registry:ui",
+      "title": "Scrub Input",
+      "description": "A number field whose label you drag sideways to change the value.",
+      "registryDependencies": ["@uiness/utils", "@uiness/number-field"],
+      "files": [
+        {
+          "path": "registry/ui/scrub-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "shortcut-recorder",
+      "type": "registry:ui",
+      "title": "Shortcut Recorder",
+      "description": "A field that records a key combination and shows it as key caps.",
+      "registryDependencies": ["@uiness/utils", "@uiness/labels", "@uiness/kbd"],
+      "files": [
+        {
+          "path": "registry/ui/shortcut-recorder.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dissolve",
+      "type": "registry:ui",
+      "title": "Dissolve",
+      "description": "Removes content with character: sent text drifts off word by word, and a removed element turns to dust.",
+      "registryDependencies": ["@uiness/use-reduced-motion"],
+      "files": [
+        {
+          "path": "registry/ui/dissolve.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dot-matrix-loader",
+      "type": "registry:ui",
+      "title": "Dot Matrix Loader",
+      "description": "A grid of dots that pulse in a wave, spiral, rain or random pattern while something loads.",
+      "registryDependencies": ["@uiness/utils", "@uiness/labels"],
+      "files": [
+        {
+          "path": "registry/ui/dot-matrix-loader.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "css": {
+        "@layer base": {
+          "@keyframes dot-matrix-loader": {
+            "0%, 60%, 100%": {
+              "opacity": "0.25",
+              "scale": "var(--dot-matrix-rest, 0.6)"
+            },
+            "20%": {
+              "opacity": "1",
+              "scale": "1"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "glow-border",
+      "type": "registry:ui",
+      "title": "Glow Border",
+      "description": "An iridescent band of light orbiting the border of its child, for while an agent works.",
+      "registryDependencies": ["@uiness/utils", "@uiness/use-reduced-motion"],
+      "files": [
+        {
+          "path": "registry/ui/glow-border.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "voice-orb",
+      "type": "registry:ui",
+      "title": "Voice Orb",
+      "description": "A glowing orb for a voice agent that breathes, swells with the voice and turns to a ring while it thinks.",
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/labels",
+        "@uiness/use-canvas",
+        "@uiness/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/voice-orb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "generation-placeholder",
+      "type": "registry:ui",
+      "title": "Generation Placeholder",
+      "description": "An image slot for AI generation: drifting noise with progress, then the image resolves out of it.",
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/labels",
+        "@uiness/image",
+        "@uiness/use-canvas",
+        "@uiness/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/generation-placeholder.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "morph-select",
+      "type": "registry:ui",
+      "title": "Morph Select",
+      "description": "A select whose trigger grows into the list in place and folds back on a choice.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@uiness/utils", "@uiness/labels", "@uiness/use-reduced-motion"],
+      "files": [
+        {
+          "path": "registry/ui/morph-select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sound-toggle",
+      "type": "registry:ui",
+      "title": "Sound Toggle",
+      "description": "A button that turns interface sounds on and off. Installs @uiness/sound.",
+      "dependencies": ["@uiness/sound"],
+      "registryDependencies": ["@uiness/button", "@uiness/labels", "@uiness/utils"],
+      "files": [
+        {
+          "path": "registry/ui/sound-toggle.tsx",
+          "type": "registry:ui"
         }
       ]
     },

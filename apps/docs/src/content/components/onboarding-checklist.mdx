@@ -1,0 +1,78 @@
+A "get started" card for new accounts: the tasks still to do, a progress ring with "2 of 4 done", and a burst of confetti when the last one is finished.
+
+<ComponentPreview name="onboarding-checklist-demo" />
+
+## Installation
+
+<Install name="onboarding-checklist" />
+
+## Usage
+
+```tsx
+import { OnboardingChecklist } from '@/components/ui/onboarding-checklist'
+
+<OnboardingChecklist
+  storageKey="onboarding"
+  tasks={[
+    { id: 'profile', title: 'Fill in your profile', done: user.hasProfile },
+    {
+      id: 'invite',
+      title: 'Invite a teammate',
+      description: 'Work is better together.',
+      done: team.size > 1,
+      action: { label: 'Invite' },
+    },
+    { id: 'guide', title: 'Read the guide', done: user.readGuide, action: { label: 'Open', href: '/guide' } },
+  ]}
+  onTaskAction={(id) => id === 'invite' && openInviteDialog()}
+/>
+```
+
+## Tasks
+
+Each task has an `id`, a `title`, an optional `description` and a `done` flag. Your app decides what is done, from its own data, and the checklist only shows it. Nothing is ticked by clicking.
+
+An unfinished task can have an `action`: a button, or a link when it has `href`. `onTaskAction` gets the task's `id` for both. Finished tasks are struck through and lose their description and action.
+
+## Finishing
+
+When the last task becomes done, confetti bursts from the progress ring and the count turns into "All done". A list that loads already complete does not celebrate. With reduced motion there is no confetti.
+
+Once every task is done a close button appears. With `storageKey` the dismissal is kept in localStorage, so the card stays gone on later visits. The stored value is read before the first paint in the browser.
+
+## Collapsing
+
+The chevron folds the list away and leaves the header with the progress. `defaultOpen={false}` starts it folded.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `tasks` | | `{ id, title, description, done, action }` for each task. |
+| `onTaskAction` | | Runs with the task's `id` when its action is used. |
+| `title` | `'Get started'` | The heading. |
+| `description` | | Shown under the header while the list is open. |
+| `defaultOpen` | `true` | Start with the list shown. |
+| `storageKey` | | Remembers the dismissal under this name. |
+| `onDismiss` | | Runs after the card is dismissed. |
+
+## Accessibility
+
+The card is a region named by its heading and the tasks are an ordered list. Each task says "Done" or "To do" before its title, so the state does not rely on the check mark. The count is a polite status, so finishing a task is read out without interrupting. The collapse button reports whether the list is expanded.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'onboarding-checklist'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers that go in the sentence.
+
+```ts
+const defaultOnboardingChecklistLabels: OnboardingChecklistLabels = {
+  title: 'Get started',
+  progress: (done, total) => `${done} of ${total} done`,
+  complete: 'All done. You are ready to go.',
+  expand: 'Show tasks',
+  collapse: 'Hide tasks',
+  dismiss: 'Dismiss',
+  taskDone: 'Done:',
+  taskTodo: 'To do:',
+}
+```

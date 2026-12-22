@@ -1,0 +1,42 @@
+A grid of dots that pulse in a pattern while something loads: a diagonal wave, a spiral, rain down the columns or random twinkles.
+
+<ComponentPreview name="dot-matrix-loader-demo" />
+
+## Installation
+
+<Install name="dot-matrix-loader" />
+
+## Usage
+
+```tsx
+import { DotMatrixLoader } from '@/components/ui/dot-matrix-loader'
+
+<DotMatrixLoader />
+<DotMatrixLoader pattern="spiral" size={5} className="text-primary" />
+<DotMatrixLoader aria-label="Generating image" />
+```
+
+The dots are `currentColor`, so they match the text around them. Make them larger with a class on the dots, `*:size-2`, and change the spacing with `gap-*`. The speed is the `--dot-matrix-period` variable, `1.4s` by default.
+
+It is pure CSS: every dot runs the same keyframes with its own delay. It moves before JavaScript loads, and renders the same on the server and the client, random pattern included.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `size` | `4` | Dots per side. |
+| `pattern` | `'wave'` | `wave`, `spiral`, `rain` or `random`. |
+
+## Accessibility
+
+It has `role="status"` and is announced as "Loading" by default; pass `aria-label` to say what is loading, or `aria-hidden="true"` when text beside it already says so. The dots are hidden from screen readers. With `prefers-reduced-motion` the dots keep their size and only brighten, at half the speed, since a still loader reads as a stuck one.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'dot-matrix-loader'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+const defaultDotMatrixLoaderLabels: DotMatrixLoaderLabels = {
+  loading: 'Loading',
+}
+```

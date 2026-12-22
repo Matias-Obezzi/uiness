@@ -305,4 +305,43 @@ describe('Dropzone', () => {
     expect(URL.createObjectURL).not.toHaveBeenCalled()
     expect(document.querySelector('[data-slot=dropzone-preview]')).toBeNull()
   })
+
+  describe('magnetic', () => {
+    /** A file dragged over the page at a point. jsdom has no DragEvent, so a MouseEvent carries it. */
+    const dragOverPage = (clientX: number, clientY: number) => {
+      const event = new MouseEvent('dragover', { clientX, clientY, bubbles: true })
+      Object.defineProperty(event, 'dataTransfer', { value: dataTransfer([IMAGE]) })
+      window.dispatchEvent(event)
+    }
+
+    beforeEach(() => {
+      vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
+        left: 0,
+        top: 0,
+        width: 200,
+        height: 100,
+      } as DOMRect)
+    })
+
+    it('leans toward a file dragged over the page and lets go on drop', () => {
+      render(<Dropzone />)
+
+      dragOverPage(400, 50)
+      expect(zone().dataset.magnet).toBe('')
+      expect(zone().style.transform).toContain('rotateY(4deg)')
+      expect(zone().style.getPropertyValue('--dropzone-x')).toBe('100%')
+
+      window.dispatchEvent(new Event('drop'))
+      expect(zone().dataset.magnet).toBeUndefined()
+      expect(zone().style.transform).toBe('')
+    })
+
+    it('stays still with magnetic off', () => {
+      render(<Dropzone magnetic={false} />)
+
+      dragOverPage(400, 50)
+      expect(zone().dataset.magnet).toBeUndefined()
+      expect(zone().style.transform).toBe('')
+    })
+  })
 })

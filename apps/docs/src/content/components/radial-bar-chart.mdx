@@ -1,0 +1,51 @@
+Values as concentric rings that sweep clockwise from the top over three quarters of a turn. Each name runs along its ring in the open quarter, ending where the ring starts. Hovering a ring or its legend entry dims the others. It is a ready-made [Chart](/docs/components/chart): recharts underneath, with the theme's colors.
+
+<ComponentPreview name="radial-bar-chart-demo" />
+
+## Installation
+
+<Install name="radial-bar-chart" extra="Brings the chart item and recharts along. Colors come from the --chart-1 to --chart-5 variables of the theme." />
+
+## Usage
+
+```tsx
+import { RadialBarChart } from '@/components/ui/radial-bar-chart'
+
+<RadialBarChart
+  max={100}
+  data={[
+    { key: 'move', label: 'Move', value: 86 },
+    { key: 'exercise', label: 'Exercise', value: 62 },
+    { key: 'stand', label: 'Stand', value: 75 },
+  ]}
+/>
+```
+
+The first ring given is the outer one. A full ring is `max`, the largest value by default, so pass `max` when the rings are progress toward a goal. Names fit in a quarter turn of their ring, so keep them short, and inner rings have less room than outer ones. Keys become CSS variables (`--color-move`), so keep them to letters, digits, `-` and `_`.
+
+## Accessibility
+
+The chart is a figure whose label lists each ring's value. It takes focus too, and the left and right arrow keys move from ring to ring with a tooltip. The legend is a row of toggle buttons with each ring's value: hovering or focusing one dims the other rings, and pressing it hides or shows its ring. The last visible ring stays. With reduced motion the rings appear without sweeping in.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `data` | | `{ key, label?, value, color? }` per ring, outermost first. |
+| `max` | largest value | Value of a full ring. |
+| `size` | `240` | Diameter in pixels. |
+| `format` | | Extra `Intl.NumberFormat` options for values. |
+| `locale` | browser | Locale of the formats. |
+| `showLegend` | `true` | The legend of toggles. |
+| `empty` | `"No data"` | Shown when every value is zero. |
+| `aria-label` | generated | Replaces the generated summary. |
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'radial-bar-chart'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers and names that go in the sentence.
+
+```ts
+const defaultRadialBarChartLabels: RadialBarChartLabels = {
+  summary: (rings) => `Radial bar chart, ${rings.join(', ')}`,
+}
+```

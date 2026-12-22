@@ -2,6 +2,7 @@
 
 import { UploadCloudIcon } from 'lucide-react'
 import * as React from 'react'
+import { useReducedMotion } from '@/hooks/use-reduced-motion'
 import { useLabels } from '@/lib/labels'
 import { cn } from '@/lib/utils'
 
@@ -127,8 +128,66 @@ export interface DropzoneProps
   preview?: boolean
   /** Shown in the middle instead of the default prompt. */
   children?: React.ReactNode
+  /**
+   * While a file is dragged anywhere over the page, lean toward the pointer and pull the border
+   * its way, then settle with a little spring on drop. Off with reduced motion. Default true.
+   */
+  magnetic?: boolean
   /** Words to use instead of the English ones. A `LabelsProvider` sets them for the whole app. */
   labels?: Partial<DropzoneLabels>
+}
+
+/** Milliseconds without a `dragover` after which the drag is taken to have left the page. */
+const DRAG_IDLE = 150
+
+/**
+ * Leans the box toward a file being dragged over the page. Browsers fire `dragover` every few
+ * dozen milliseconds while a drag is over the document, so silence means it left: `dragleave`
+ * cannot tell leaving the window from crossing into a child everywhere. Styles are written
+ * straight to the element, so the drag does not re-render anything.
+ */
+function useMagnet(zone: React.RefObject<HTMLDivElement | null>, on: boolean) {
+  React.useEffect(() => {
+    const el = zone.current
+    if (!on || !el) return
+    let idle = 0
+    const release = () => {
+      window.clearTimeout(idle)
+      if (!('magnet' in el.dataset)) return
+      delete el.dataset.magnet
+      const from = el.style.transform
+      el.style.transform = ''
+      // A spring back: a curve that overshoots a touch before it settles.
+      el.animate?.([{ transform: from }, { transform: 'none' }], {
+        duration: 500,
+        easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+      })
+    }
+    const pull = (event: DragEvent) => {
+      if (!event.dataTransfer?.types.includes('Files')) return
+      const box = el.getBoundingClientRect()
+      if (!box.width || !box.height) return
+      // Where the pointer is from the middle, in half widths and heights, held within reach.
+      const clamp = (n: number) => Math.max(-1, Math.min(1, n))
+      const x = clamp((event.clientX - box.left - box.width / 2) / box.width)
+      const y = clamp((event.clientY - box.top - box.height / 2) / box.height)
+      el.dataset.magnet = ''
+      el.style.transform = `perspective(800px) translate(${x * 6}px, ${y * 6}px) rotateX(${-y * 4}deg) rotateY(${x * 4}deg)`
+      el.style.setProperty('--dropzone-x', `${(x + 1) * 50}%`)
+      el.style.setProperty('--dropzone-y', `${(y + 1) * 50}%`)
+      window.clearTimeout(idle)
+      idle = window.setTimeout(release, DRAG_IDLE)
+    }
+    window.addEventListener('dragover', pull)
+    window.addEventListener('drop', release)
+    window.addEventListener('dragend', release)
+    return () => {
+      release()
+      window.removeEventListener('dragover', pull)
+      window.removeEventListener('drop', release)
+      window.removeEventListener('dragend', release)
+    }
+  }, [zone, on])
 }
 
 /**
@@ -149,13 +208,26 @@ function Dropzone({
   maxFiles,
   disabled,
   preview = true,
+  magnetic = true,
   labels: labelsProp,
   className,
   children,
+  ref,
   ...props
 }: DropzoneProps) {
   const labels = useLabels('dropzone', defaultDropzoneLabels, labelsProp)
   const input = React.useRef<HTMLInputElement>(null)
+  const zone = React.useRef<HTMLDivElement>(null)
+  const reduced = useReducedMotion()
+  useMagnet(zone, magnetic && !disabled && !reduced)
+  const setZone = React.useCallback(
+    (node: HTMLDivElement | null) => {
+      zone.current = node
+      if (typeof ref === 'function') ref(node)
+      else if (ref) ref.current = node
+    },
+    [ref],
+  )
   const [isOver, setIsOver] = React.useState(false)
   const [accepted, setAccepted] = React.useState<File[]>([])
   const [announcement, setAnnouncement] = React.useState('')
@@ -222,6 +294,7 @@ function Dropzone({
     <>
       {/* biome-ignore lint/a11y/useSemanticElements: a real button may not hold the previews */}
       <div
+        ref={setZone}
         data-slot="dropzone"
         role="button"
         tabIndex={disabled ? -1 : 0}
@@ -268,7 +341,9 @@ function Dropzone({
           intake(event.dataTransfer?.files ?? null)
         }}
         className={cn(
-          'flex w-full flex-col items-center justify-center gap-3 rounded-lg border border-input border-dashed bg-background p-6 text-center outline-none transition-colors',
+          'relative flex w-full flex-col items-center justify-center gap-3 rounded-lg border border-input border-dashed bg-background p-6 text-center outline-none transition-[color,background-color,border-color,transform]',
+          // The border pulled toward a dragged file: a solid edge that shows only near the pointer.
+          'before:pointer-events-none before:absolute before:-inset-px before:rounded-[inherit] before:border-2 before:border-ring before:opacity-0 before:transition-opacity before:[mask-image:radial-gradient(10rem_circle_at_var(--dropzone-x,50%)_var(--dropzone-y,50%),#000,transparent)] data-[magnet]:before:opacity-100',
           'hover:border-ring/60 hover:bg-accent/40',
           'focus-visible:ring-[3px] focus-visible:ring-ring/50',
           'data-[over]:border-ring data-[over]:bg-accent data-[over]:text-accent-foreground',

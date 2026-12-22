@@ -1,0 +1,63 @@
+A select whose trigger grows into the list in place. The same surface widens and drops open from the trigger's box to the list's, then folds back into it once a choice is made.
+
+<ComponentPreview name="morph-select-demo" align="start" />
+
+## Installation
+
+<Install name="morph-select" />
+
+## Usage
+
+```tsx
+import { MorphSelect } from '@/components/ui/morph-select'
+
+<MorphSelect
+  aria-label="Region"
+  name="region"
+  options={[
+    { value: 'us-east', label: 'US East' },
+    { value: 'eu-west', label: 'EU West' },
+    { value: 'ap-south', label: 'Asia Pacific', disabled: true },
+  ]}
+  value={region}
+  onValueChange={setRegion}
+/>
+```
+
+It opens in place, over what is below it, rather than in a layer of its own, so it always opens downward. Give it room, or use [`Select`](/docs/components/select) where space is tight. With `name` the value posts with a surrounding form. Other props go to the trigger button.
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `ArrowDown`, `ArrowUp`, `Enter`, `Space` | Open the list. |
+| `ArrowDown`, `ArrowUp` | Move the highlight, past disabled options. |
+| `Home`, `End` | First or last option. |
+| Letters | Jump to the option starting with what was typed. The same letter again moves to the next match. |
+| `Enter`, `Space` | Choose the highlighted option. |
+| `Escape`, `Tab` | Close without choosing. |
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `options` | | `{ value, label, disabled? }[]`. |
+| `value` | | The chosen value, controlled. |
+| `defaultValue` | | The value chosen at first. |
+| `onValueChange` | | `(value) => void` when a different option is chosen. |
+| `name` | | Posts the value with a form under this name. |
+| `disabled` | | Stops it from opening. |
+
+## Accessibility
+
+It follows the ARIA select-only combobox. Focus stays on the trigger, a `combobox`, which points at the highlighted option with `aria-activedescendant`; the list is a `listbox` of `option`s. Name it with `aria-label`, or with a `Label` whose `htmlFor` is its `id`. With reduced motion it opens without growing.
+
+## Labels
+
+Every word it shows, in English by default. `MorphSelect` takes them as `labels`. To set them for the whole app, put them under `'morph-select'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+export const defaultMorphSelectLabels: MorphSelectLabels = {
+  placeholder: 'Select an option',
+}
+```

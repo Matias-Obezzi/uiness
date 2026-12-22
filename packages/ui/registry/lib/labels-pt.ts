@@ -43,6 +43,11 @@ export const pt = {
     less: 'Menos',
     more: 'Mais',
   },
+  'agent-metro-map': {
+    map: 'Mapa de agentes',
+    status: { pending: 'A fazer', running: 'Em andamento', done: 'Concluído', error: 'Falhou' },
+    handoff: (agent: string) => `passa o trabalho para ${agent}`,
+  },
   'alert-dialog': {
     confirm: 'Continuar',
     cancel: 'Cancelar',
@@ -212,6 +217,26 @@ export const pt = {
     error: 'Algo deu errado',
     undo: 'Desfazer',
   },
+  'cookie-consent': {
+    region: 'Consentimento de cookies',
+    message:
+      'Usamos cookies para este site funcionar. Com sua permissão, também os usamos para medir o tráfego e personalizar anúncios.',
+    acceptAll: 'Aceitar todos',
+    rejectAll: 'Rejeitar todos',
+    customize: 'Personalizar',
+    preferencesTitle: 'Preferências de cookies',
+    preferencesDescription:
+      'Escolha quais cookies podemos usar. Você pode mudar isso a qualquer momento.',
+    save: 'Salvar preferências',
+    necessary: 'Necessários',
+    necessaryDescription:
+      'Precisos para o site funcionar, como entrar na conta e guardar suas configurações.',
+    alwaysOn: 'Sempre ativos',
+    analytics: 'Análise',
+    analyticsDescription: 'Ajudam a entender como o site é usado para podermos melhorá-lo.',
+    marketing: 'Marketing',
+    marketingDescription: 'Usados para mostrar anúncios relevantes em outros sites.',
+  },
   'copy-button': {
     copy: 'Copiar',
     copied: 'Copiado',
@@ -274,6 +299,9 @@ export const pt = {
   dialog: {
     close: 'Fechar',
   },
+  'dot-matrix-loader': {
+    loading: 'Carregando',
+  },
   draggable: {
     draggable: 'arrastável',
     panel: 'painel',
@@ -314,6 +342,10 @@ export const pt = {
   'expandable-card': {
     close: 'Fechar',
   },
+  'funnel-chart': {
+    summary: (stages: number) => `Gráfico de funil, ${stages} ${stages === 1 ? 'etapa' : 'etapas'}`,
+    conversion: (percent: string) => `${percent} da etapa anterior`,
+  },
   gallery: {
     open: (index: number, alt?: string) => (alt ? `Abrir ${alt}` : `Abrir imagem ${index}`),
     image: (index: number, count: number) => `Imagem ${index} de ${count}`,
@@ -323,8 +355,16 @@ export const pt = {
     next: 'Próxima imagem',
     show: (index: number) => `Mostrar imagem ${index}`,
   },
+  'generation-placeholder': {
+    generating: 'Gerando…',
+  },
   globe: {
     globe: 'Globo terrestre interativo',
+  },
+  'histogram-slider': {
+    minimum: 'Mínimo',
+    maximum: 'Máximo',
+    count: (count: number) => `${count} ${count === 1 ? 'resultado' : 'resultados'}`,
   },
   'hold-to-confirm': {
     hint: 'Mantenha pressionado para confirmar.',
@@ -403,6 +443,9 @@ export const pt = {
     down: 'Em queda',
     noChange: 'Sem alteração',
   },
+  'morph-select': {
+    placeholder: 'Escolha uma opção',
+  },
   'multi-select': {
     placeholder: 'Selecionar…',
     search: 'Pesquisar…',
@@ -442,6 +485,16 @@ export const pt = {
   },
   'og-preview': {
     preview: (title: string) => `Prévia de ${title}`,
+  },
+  'onboarding-checklist': {
+    title: 'Primeiros passos',
+    progress: (done: number, total: number) => `${done} de ${total} concluídas`,
+    complete: 'Tudo pronto. Você já pode começar.',
+    expand: 'Mostrar tarefas',
+    collapse: 'Ocultar tarefas',
+    dismiss: 'Dispensar',
+    taskDone: 'Concluída:',
+    taskTodo: 'Pendente:',
   },
   pagination: {
     nav: 'Paginação',
@@ -485,6 +538,17 @@ export const pt = {
     search: 'Pesquisar países…',
     empty: 'Nenhum país encontrado.',
   },
+  'radar-chart': {
+    average: 'Média',
+    summary: (series: string[], axes: string[]) =>
+      `Gráfico de radar de ${series.join(', ')} em ${axes.join(', ')}`,
+  },
+  'radial-bar-chart': {
+    summary: (rings: string[]) => `Gráfico de barras radiais, ${rings.join(', ')}`,
+  },
+  rating: {
+    value: (value: number, max: number) => `${value} de ${max} estrelas`,
+  },
   'reorderable-grid': {
     tile: 'item da grade',
     ...drag,
@@ -520,6 +584,10 @@ export const pt = {
   safari: {
     search: 'Buscar ou digitar endereço do site',
   },
+  'sankey-chart': {
+    summary: (nodes: string[]) => `Diagrama de Sankey dos fluxos entre ${nodes.join(', ')}`,
+    link: (source: string, target: string, value: string) => `${source} para ${target}: ${value}`,
+  },
   'scratch-reveal': {
     hint: 'Raspe para revelar',
     reveal: 'Mostrar o conteúdo oculto',
@@ -530,6 +598,11 @@ export const pt = {
   'search-field': {
     placeholder: 'Pesquisar…',
     clear: 'Limpar pesquisa',
+  },
+  'shortcut-recorder': {
+    placeholder: 'Gravar um atalho',
+    recording: 'Pressione uma combinação de teclas',
+    taken: 'Esse atalho já está em uso',
   },
   sidebar: {
     menu: 'Menu',
@@ -548,6 +621,9 @@ export const pt = {
   sortable: {
     item: 'item ordenável',
     ...drag,
+  },
+  'sound-toggle': {
+    sounds: 'Sons da interface',
   },
   sparkline: {
     summary: ({
@@ -602,6 +678,22 @@ export const pt = {
     undo: 'Desfazer',
     result: (direction: 'left' | 'right' | 'up') =>
       direction === 'right' ? 'Curtido' : direction === 'left' ? 'Descartado' : 'Super like',
+  },
+  'trace-waterfall': {
+    trace: 'Rastro',
+    kind: {
+      llm: 'LLM',
+      tool: 'Ferramenta',
+      retrieval: 'Recuperação',
+      http: 'HTTP',
+      custom: 'Personalizado',
+    },
+    error: 'Falhou',
+    timing: (duration: string, offset: string) => `${duration}, começa em +${offset}`,
+    total: (duration: string) => `Total ${duration}`,
+  },
+  'treemap-chart': {
+    summary: (items: string[]) => `Mapa de árvore de ${items.join(', ')}`,
   },
   'vertical-feed': {
     feed: 'Feed',
@@ -1046,5 +1138,11 @@ export const pt = {
     captions: 'Legendas',
     speed: (rate: number) => `Velocidade ${rate}×`,
     progress: (current: string, total: string) => `${current} de ${total}`,
+  },
+  'voice-orb': {
+    idle: 'Assistente de voz, em repouso',
+    listening: 'Assistente de voz, ouvindo',
+    thinking: 'Assistente de voz, pensando',
+    speaking: 'Assistente de voz, falando',
   },
 } satisfies LabelsPack
