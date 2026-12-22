@@ -1,0 +1,65 @@
+Reads QR codes and barcodes from the camera, or from a picture someone uploads.
+
+<ComponentPreview name="qr-scanner-demo" />
+
+## Installation
+
+<Install name="qr-scanner" />
+
+## Usage
+
+```tsx
+import { QrScanner } from '@/components/ui/qr-scanner'
+
+<QrScanner onScan={(result) => open(result.rawValue)} />
+```
+
+The camera starts when the person presses "Start camera", never on page load, so nobody gets a permission prompt they did not ask for. It asks for the back camera first. Once it runs, a frame with moving corners and a sweeping line shows where to aim. When a code is read the phone gives a short buzz, the value shows under the scanner, and `onScan` gets `{ rawValue, format }`, where `format` is `qr_code`, `ean_13`, `code_128` and so on. A code held in view is reported once, not on every frame.
+
+With the camera on, a flashlight toggle appears if the camera has one, and a camera picker if there is more than one. "Upload an image" reads a code from a photo or a screenshot instead. The camera stops when the person stops it or the scanner unmounts.
+
+## Browser support
+
+Reading is done by the browser's own `BarcodeDetector`, so there is no library to download. Chrome and Edge on Android, ChromeOS and macOS have it. Safari and Firefox do not yet, and the scanner says so plainly instead of showing buttons that cannot work. To cover them, load a polyfill that sets `window.BarcodeDetector`, like the `barcode-detector` package, before the scanner renders.
+
+The camera needs a secure page, `https` or `localhost`. When it is blocked or missing the scanner says why and points to the upload, which still works:
+
+| State | Shown |
+| --- | --- |
+| Permission denied | Camera access is blocked, with a hint to allow it in the site settings. |
+| No camera | No camera found. |
+| Anything else | The camera could not start. |
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `onScan` | | Called with `{ rawValue, format }` for each code read. |
+
+## Accessibility
+
+Every control is a labelled button: start and stop, upload, and the flashlight toggle with `aria-pressed`. The camera picker is a native select. The value read, and any problem with the camera, is announced through a polite live region. The video is named "Camera preview" and the viewfinder drawing is hidden from screen readers. The moving frame and line stay still when the system asks for reduced motion.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'qr-scanner'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers and names that go in the sentence.
+
+```ts
+const defaultQrScannerLabels: QrScannerLabels = {
+  intro: 'Scan a QR code or barcode with your camera, or upload a picture of one.',
+  start: 'Start camera',
+  stop: 'Stop camera',
+  upload: 'Upload an image',
+  camera: 'Camera',
+  cameraName: (n) => `Camera ${n}`,
+  torch: 'Flashlight',
+  preview: 'Camera preview',
+  aim: 'Point the camera at a code',
+  found: (value) => `Found: ${value}`,
+  notFound: 'No code found in that image.',
+  unsupported: 'This browser cannot read QR codes or barcodes. Try Chrome on Android or on a Mac.',
+  denied: 'Camera access is blocked. Allow it in the site settings, or upload an image.',
+  noCamera: 'No camera found. Upload an image instead.',
+  failed: 'The camera could not start. Upload an image instead.',
+}
+```

@@ -95,3 +95,81 @@ The demos are decoration: they are hidden from screen readers, so the title and 
 | `title` | The heading. |
 | `description` | The paragraph under the heading. |
 | `features` | `{ title, description, demo, size? }[]`. `demo` is `search`, `chart`, `notifications`, `theme`, `map` or `shortcut`. `size` is `wide` for two columns when there is room, or `tall` for two rows on the widest layout. |
+
+## Features 04
+
+A product tour: a numbered list of features beside one large frame. Picking a feature cross-fades its shot into the frame. On its own the tour moves through them while a bar under the current one fills.
+
+<BlockPreview name="features-04" />
+
+<Install name="features-04" />
+
+```tsx
+import { Features04 } from '@/components/features-04'
+
+<Features04
+  title="One tool for the whole week"
+  features={[
+    {
+      title: 'Plan the week in one view',
+      description: 'Tasks, meetings and focus time on one board.',
+      image: { src: '/shots/board.png', alt: 'The weekly board' },
+    },
+    {
+      title: 'Hand work off without a meeting',
+      description: 'Assign, add context and set a date in one move.',
+      image: { src: '/shots/assign.png', alt: 'A task being assigned' },
+    },
+  ]}
+/>
+```
+
+The features are tabs: arrow keys move between them, and the shot is the tab's panel. The tour pauses under the pointer, while focus is inside the block and while it is off screen. It stops for good once someone picks a feature, and never runs with reduced motion.
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow` | The small line above the heading. `null` hides it. |
+| `title` | The heading. |
+| `description` | The paragraph under the heading. |
+| `features` | `{ title, description, image }[]`. `image` is `{ src, alt }`, the shot shown while that feature is picked. |
+| `interval` | Milliseconds each feature stays before the tour moves on. `0` turns the tour off. Default `6000`. |
+
+## Features 05
+
+The same job done two ways. A switch flips between them: steps the product removes are struck out and fold away, new ones slide in, and the total time rolls down like an odometer.
+
+<BlockPreview name="features-05" />
+
+<Install name="features-05" />
+
+```tsx
+import { Features05 } from '@/components/features-05'
+
+<Features05
+  title="The weekly report, minus the busywork"
+  ways={['The old way', 'With us']}
+  per="per weekly report"
+  steps={[
+    { title: 'Export numbers from three dashboards', before: 45 },
+    { title: 'Numbers arrive on their own', after: 2 },
+    { title: 'Write the summary', before: 50, after: 8 },
+  ]}
+/>
+```
+
+Each step says how many minutes it takes each way. A step with only `before` is one the product removes, a step with only `after` is new, and a step with both stays with its new time. The totals and the saving are worked out from the steps. Minutes are written in the reader's language.
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow` | The small line above the heading. `null` hides it. |
+| `title` | The heading. It also names the switch. |
+| `description` | The paragraph under the heading. |
+| `steps` | `{ title, before?, after? }[]`, minutes for each way. |
+| `ways` | The two names on the switch. Default `['The old way', 'With us']`. |
+| `per` | The words beside the total. Default "per weekly report". |
+| `saved` | `(percent) => ReactNode`, the line under the total once the new way shows. `null` hides it. |
+| `defaultWay` | `before` or `after`, the way shown first. Default `before`. |
+
+### Accessibility
+
+The switch is a radio group. Steps that are not part of the shown way are hidden from screen readers, the total is read as one number, and the saving is announced when it appears. With reduced motion the steps swap and the digits change without moving.

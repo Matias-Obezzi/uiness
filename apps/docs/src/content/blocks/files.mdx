@@ -1,0 +1,194 @@
+Browsing, sorting and moving files the way a desktop does. Every block takes its data through props, reports each change through a callback, and lays itself out by the width of its container.
+
+## Files 01
+
+A file manager. A [Tree View](/docs/components/tree-view) of folders sits beside the open folder, with breadcrumbs above it. Files show as a grid or a list, sorted by name, date, size or kind, with folders first. A panel shows the details and a preview of what is selected.
+
+<BlockPreview name="files-01" />
+
+<Install name="files-01" />
+
+```tsx
+import { Files01 } from '@/components/files-01'
+
+<Files01
+  items={[
+    { id: 'docs', name: 'Documents', parentId: null, kind: 'folder' },
+    { id: 'cv', name: 'CV.pdf', parentId: 'docs', kind: 'file', size: 81920, type: 'application/pdf' },
+  ]}
+  onOpen={(file) => window.open(`/files/${file.id}`)}
+  onRename={(id, name) => api.rename(id, name)}
+  onMove={(ids, folderId) => api.move(ids, folderId)}
+  onDelete={(ids) => api.remove(ids)}
+  upload={(file, { folderId, signal, onProgress }) => api.upload(file, folderId, { signal, onProgress })}
+/>
+```
+
+Click to select, Ctrl or ⌘ click to add, and Shift click for a range. In the grid, drag over the empty space to select with a rubber band. Drag files onto a folder, in the grid or in the tree, to move them; everything selected moves along. Drop files from the desktop to upload them into the open folder, each with its own progress. A right click, a long press or Shift+F10 opens a menu to open, rename, move and delete.
+
+The keyboard does all of it. Arrows move between files, Shift extends the selection and Ctrl moves without selecting. Space selects, Enter opens, and Backspace or Alt+↑ goes up a folder. F2 renames, Delete deletes, Ctrl+A selects all and Escape clears the selection. Moving by keyboard goes through the menu's Move to.
+
+The block keeps its own copy of `items`. Delete has no undo inside the block, so ask in `onDelete` or move things to a trash folder if that matters. Without `upload`, uploads are simulated.
+
+| Prop | Description |
+| --- | --- |
+| `title` | The heading above the toolbar. |
+| `items` | `{ id, name, parentId, kind, size?, type?, modified?, preview? }[]`, flat. `parentId` is `null` at the top, `kind` is `'folder'` or `'file'`. |
+| `defaultFolder` | The folder open at first. Default the top. |
+| `defaultView` | `'grid'` or `'list'`. Default `'grid'`. |
+| `upload` | `(file, { folderId, signal, onProgress }) => Promise`. Resolve with any entry fields the server decided, like an `id` or a `preview`. Throw to mark it failed. |
+| `onOpen` | A file was opened with a double click or Enter. Folders open in place. |
+| `onRename` | `(id, name)`. |
+| `onMove` | `(ids, folderId)`, with `null` for the top. |
+| `onDelete` | `(ids)`. What was inside a deleted folder goes with it. |
+| `onUploaded` | A finished upload, as it now appears. |
+| `labels` | Every word in the block. |
+
+## Files 02
+
+A column browser, like the column view of a desktop file manager. Each folder you pick opens its contents in a new column to the right, and a file shows its preview and details in the last one, so the whole path stays in sight. A path bar under the columns jumps back to any folder.
+
+<BlockPreview name="files-02" />
+
+<Install name="files-02" />
+
+```tsx
+import { Files02 } from '@/components/files-02'
+
+<Files02
+  items={[
+    { id: 'docs', name: 'Documents', parentId: null, kind: 'folder' },
+    { id: 'cv', name: 'CV.pdf', parentId: 'docs', kind: 'file', size: 81920, type: 'application/pdf' },
+  ]}
+  defaultSelected="cv"
+  onOpen={(file) => window.open(`/files/${file.id}`)}
+/>
+```
+
+Up and down move within a column, right goes into a folder and left goes back out. Typing a letter jumps to the next name that starts with it. Enter or a double click opens a file. Tab moves from column to column. On a narrow screen each column takes most of the width, snaps in place and swipes sideways, and the newest column scrolls into view.
+
+| Prop | Description |
+| --- | --- |
+| `title` | The heading above the columns. |
+| `items` | `{ id, name, parentId, kind, size?, type?, modified?, preview? }[]`, flat, like Files 01. |
+| `defaultSelected` | The entry selected at first. Its folders open as columns up to it. |
+| `onOpen` | A file was opened with a double click, Enter or the Open button. The button shows only when this is set. |
+| `labels` | Every word in the block. |
+
+## Files 03
+
+A file viewer that opens images, PDFs, code and audio in place, one after another. Buttons, the arrow keys and a filmstrip move through the set, and the stage slides in the direction you went. Full screen opens the same viewer in a [Dialog](/docs/components/dialog).
+
+<BlockPreview name="files-03" />
+
+<Install name="files-03" />
+
+```tsx
+import { Files03 } from '@/components/files-03'
+
+<Files03
+  files={[
+    { id: 'p', name: 'Cover.png', type: 'image/png', src: '/cover.png' },
+    { id: 'r', name: 'Report.pdf', type: 'application/pdf', src: '/report.pdf' },
+    { id: 'c', name: 'index.ts', type: 'text/typescript', language: 'ts', code: source },
+    { id: 'a', name: 'Memo.m4a', type: 'audio/mp4', src: '/memo.m4a' },
+  ]}
+  onDownload={(file) => api.download(file.id)}
+/>
+```
+
+The `type` picks the viewer. Images fit the stage. Code shows in a [Code Block](/docs/components/code-block) with line numbers, whenever `code` is set. Audio plays in an [Audio Player](/docs/components/audio-player) on its waveform. A PDF with a `src` opens in a frame; without one it shows blank pages as a placeholder. Video plays with the browser's controls, and anything else offers a download.
+
+← and → move between files, Home and End jump to the ends, and the set wraps around. The waveform, fields and media keep their own arrows.
+
+| Prop | Description |
+| --- | --- |
+| `title` | The heading above the viewer. |
+| `files` | `{ id, name, type, size?, modified?, src?, code?, language?, pages?, peaks? }[]`. `pages` counts the placeholder pages of a PDF without `src`. `peaks` draws the waveform without decoding the audio. |
+| `defaultFile` | The id of the file shown at first. Default the first. |
+| `onDownload` | Shows a download button, and is called with the file shown. |
+| `labels` | Every word in the block. |
+
+## Files 04
+
+Where the space went and how to get it back. A [Usage Meter](/docs/components/usage-meter) splits the allowance by kind of file, the largest files can be picked and deleted, and cleanup suggestions each free a known amount. Every action asks in place with a [Confirm Morph](/docs/components/confirm-morph) before it runs, and the bar, the free space and the warning follow at once.
+
+<BlockPreview name="files-04" />
+
+<Install name="files-04" />
+
+```tsx
+import { Files04 } from '@/components/files-04'
+
+<Files04
+  limit={100 * 1024 ** 3}
+  categories={[
+    { key: 'video', label: 'Video', bytes: 38 * 1024 ** 3 },
+    { key: 'photos', label: 'Photos', bytes: 21 * 1024 ** 3 },
+  ]}
+  files={[{ id: 'f1', name: 'Wedding.mov', size: 12 * 1024 ** 3, category: 'video' }]}
+  suggestions={[
+    { id: 'trash', title: 'Trash', description: '214 deleted files.', bytes: 4 * 1024 ** 3, category: 'video', action: 'Empty trash' },
+  ]}
+  onDelete={(ids) => api.remove(ids)}
+  onCleanup={(id) => api.cleanUp(id)}
+/>
+```
+
+`onDelete` and `onCleanup` may return a promise: the button spins while it runs, and a rejection shows an error and keeps the files. Freed space comes off the category each file or suggestion belongs to. The big number is in GB.
+
+| Prop | Description |
+| --- | --- |
+| `title` | The heading above the number. |
+| `limit` | The allowance, in bytes. Default 100 GB. |
+| `categories` | `{ key, label, bytes, color? }[]`, what fills it. Up to five read clearly. |
+| `files` | `{ id, name, size, category }[]`, the largest files, biggest first. |
+| `suggestions` | `{ id, title, description, bytes, category, action, icon? }[]`. `action` is the button's label. |
+| `onDelete` | `(ids)`, after the user confirms. |
+| `onCleanup` | `(id)`, after the user confirms. Each suggestion runs once. |
+| `labels` | Every word in the block. `free` takes `{amount}`. |
+
+## Files 05
+
+The home of a shared drive. Folders sit up top with who can see them, pinned ones first. Below, tabs list what you opened lately grouped by day, what others shared with you and what you starred, each with its people as an [Avatar Group](/docs/components/avatar-group). A feed beside them shows what people did.
+
+<BlockPreview name="files-05" />
+
+<Install name="files-05" />
+
+```tsx
+import { Files05 } from '@/components/files-05'
+
+<Files05
+  folders={[{ id: 'launch', name: 'Launch', items: 24, members: [{ name: 'Ana Ruiz' }], pinned: true }]}
+  files={[
+    {
+      id: 'budget',
+      name: 'Budget 2027.xlsx',
+      owner: { name: 'Priya Shah' },
+      shared: true,
+      sharedAt: '2026-12-22T09:00:00Z',
+      opened: '2026-12-22T11:30:00Z',
+    },
+  ]}
+  activity={[{ id: 'a1', person: { name: 'Ana Ruiz' }, action: 'edited', target: 'Launch deck', time: '2026-12-22T11:56:00Z' }]}
+  onOpen={(file) => router.push(`/files/${file.id}`)}
+  onStar={(id, starred) => api.star(id, starred)}
+  onPin={(id, pinned) => api.pin(id, pinned)}
+/>
+```
+
+Stars and pins toggle in place and report through their callbacks; a pinned folder moves to the front. Times read relative to `now`, which defaults to the moment the block renders. On a narrow screen the folders scroll sideways and the feed moves under the list.
+
+| Prop | Description |
+| --- | --- |
+| `title` | The heading of the page. |
+| `folders` | `{ id, name, items, members?, pinned?, color? }[]`. |
+| `files` | `{ id, name, type?, owner, people?, shared?, opened?, sharedAt?, starred? }[]`. People are `{ name, src? }`. |
+| `activity` | `{ id, person, action, target, time }[]`, newest first. `action` reads between the name and the target, like `commented on`. |
+| `now` | The moment relative times are measured from. Defaults to now. |
+| `onOpen` | A file was opened. |
+| `onOpenFolder` | A folder was opened. |
+| `onStar` | `(id, starred)`. |
+| `onPin` | `(id, pinned)`. |
+| `labels` | Every word in the block. |

@@ -182,6 +182,10 @@ export const en = {
     copied: 'Copied',
     diff: 'Changes',
   },
+  'code-editor': {
+    editor: 'Code editor',
+    hint: 'Tab indents. Press Escape, then Tab, to move on.',
+  },
   'color-picker': {
     area: 'Saturation and brightness',
     areaRole: '2D slider',
@@ -467,6 +471,16 @@ export const en = {
   globe: {
     globe: 'Interactive 3D globe',
   },
+  'gooey-menu': {
+    trigger: 'Actions',
+  },
+  'heatmap-chart': {
+    highest: 'Highest',
+    none: 'No data',
+    summary: (rows: number, columns: number, min: string, max: string) =>
+      `Heatmap of ${rows} ${rows === 1 ? 'row' : 'rows'} by ${columns} ${columns === 1 ? 'column' : 'columns'}, from ${min} to ${max}`,
+    cell: (value: string, row: string, column: string) => `${row}, ${column}: ${value}`,
+  },
   'histogram-slider': {
     minimum: 'Minimum',
     maximum: 'Maximum',
@@ -543,6 +557,10 @@ export const en = {
     home: 'Home',
     end: 'End',
     plus: 'Plus',
+  },
+  'live-cursors': {
+    chat: 'Cursor chat',
+    chatPlaceholder: 'Say something',
   },
   map: {
     map: 'Map',
@@ -628,6 +646,38 @@ export const en = {
     page: (page: number) => `Page ${page}`,
     morePages: 'More pages',
     pageOf: (page: number, count: number) => `Page ${page} of ${count}`,
+  },
+  presence: {
+    group: (count: number) => (count === 1 ? '1 person here' : `${count} people here`),
+    follow: (name: string) => `Follow ${name}`,
+    online: 'Online',
+    away: 'Away',
+    showMore: (count: number) => `Show ${count} more`,
+    everyone: 'Everyone here',
+    typing: (names: string[]) =>
+      names.length === 1
+        ? `${names[0]} is typing…`
+        : names.length === 2
+          ? `${names[0]} and ${names[1]} are typing…`
+          : `${names[0]} and ${names.length - 1} others are typing…`,
+  },
+  'qr-scanner': {
+    intro: 'Scan a QR code or barcode with your camera, or upload a picture of one.',
+    start: 'Start camera',
+    stop: 'Stop camera',
+    upload: 'Upload an image',
+    camera: 'Camera',
+    cameraName: (n: number) => `Camera ${n}`,
+    torch: 'Flashlight',
+    preview: 'Camera preview',
+    aim: 'Point the camera at a code',
+    found: (value: string) => `Found: ${value}`,
+    notFound: 'No code found in that image.',
+    unsupported:
+      'This browser cannot read QR codes or barcodes. Try Chrome on Android or on a Mac.',
+    denied: 'Camera access is blocked. Allow it in the site settings, or upload an image.',
+    noCamera: 'No camera found. Upload an image instead.',
+    failed: 'The camera could not start. Upload an image instead.',
   },
   questionnaire: {
     previous: 'Previous',
@@ -739,10 +789,43 @@ export const en = {
     placeholder: 'Search…',
     clear: 'Clear search',
   },
+  'share-dialog': {
+    title: 'Share',
+    emails: 'Add people by email',
+    invalidEmail: 'Enter valid email addresses, separated by commas.',
+    inviteRole: 'Role for the people you invite',
+    invite: 'Invite',
+    people: 'People with access',
+    roleOf: (name: string) => `Role of ${name}`,
+    viewer: 'Viewer',
+    commenter: 'Commenter',
+    editor: 'Editor',
+    owner: 'Owner',
+    remove: 'Remove access',
+    generalAccess: 'General access',
+    restricted: 'Restricted',
+    anyone: 'Anyone with the link',
+    restrictedHint: 'Only people with access can open it.',
+    anyoneHint: 'Anyone on the internet with the link can open it.',
+    access: 'Who can open the link',
+    linkRole: 'Role for anyone with the link',
+    copyLink: 'Copy link',
+    share: 'Share',
+    embed: 'Embed',
+    embedCode: 'Embed code',
+    copyCode: 'Copy code',
+    done: 'Done',
+  },
   'shortcut-recorder': {
     placeholder: 'Record a shortcut',
     recording: 'Press a key combination',
     taken: 'That shortcut is already taken',
+  },
+  'shortcuts-dialog': {
+    title: 'Keyboard shortcuts',
+    description: 'Every shortcut on this page, by section.',
+    search: 'Search shortcuts',
+    empty: 'No shortcuts match.',
   },
   sidebar: {
     menu: 'Menu',
@@ -799,6 +882,15 @@ export const en = {
     upcoming: 'not started',
     error: 'has an error',
     stepOf: (step: number, count: number) => `Step ${step} of ${count}`,
+  },
+  'sunburst-chart': {
+    total: 'Total',
+    path: 'Path',
+    back: (parent: string) => `Back to ${parent}`,
+    share: (share: string, parent: string) => `${share} of ${parent}`,
+    summary: (items: string[]) => `Sunburst of ${items.join(', ')}`,
+    arc: (name: string, value: string, share: string, parent: string) =>
+      `${name}: ${value}, ${share} of ${parent}`,
   },
   'swipe-actions': {
     moreActions: (label: string) => `More actions for ${label}`,
@@ -1280,6 +1372,17 @@ export const en = {
     listening: 'Voice assistant, listening',
     thinking: 'Voice assistant, thinking',
     speaking: 'Voice assistant, speaking',
+  },
+  'waterfall-chart': {
+    increase: 'Increase',
+    decrease: 'Decrease',
+    total: 'Total',
+    change: 'Change',
+    runningTotal: 'Running total',
+    summary: (steps: number, start: string, end: string) =>
+      `Waterfall chart of ${steps} ${steps === 1 ? 'step' : 'steps'}, from ${start} to ${end}`,
+    step: (label: string, total: string, change?: string) =>
+      change ? `${label}: ${change}, running total ${total}` : `${label}: ${total}`,
   },
   'zoom-pan': {
     canvas: 'Canvas',

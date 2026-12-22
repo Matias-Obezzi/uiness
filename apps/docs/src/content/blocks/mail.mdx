@@ -1,0 +1,235 @@
+An inbox to read, sort and answer mail. Every block takes its mail and words through props and lays itself out by the width of its container.
+
+## Mail 01
+
+An email client: folders with unread counts that fold to icons, a searchable list with unread dots and labels, and a reading pane with the thread, its attachments and a reply box. Tick several threads and a toolbar acts on all of them. On a touch screen, swipe a row right to mark it read and left to archive or delete it; the menu at its end offers the same. The list and the pane trade space with a handle. In a narrow container the list opens into the thread, with a back button to return.
+
+<BlockPreview name="mail-01" />
+
+<Install name="mail-01" />
+
+```tsx
+import { Mail01 } from '@/components/mail-01'
+
+<Mail01
+  threads={threads.map((t) => ({
+    id: t.id,
+    folder: t.mailbox, // 'inbox' | 'archive' | 'trash' | any folder id
+    subject: t.subject,
+    unread: !t.seen,
+    labels: t.tags,
+    messages: t.messages.map((m) => ({
+      id: m.id,
+      from: m.sender.name,
+      email: m.sender.address,
+      date: m.sentAt, // ISO
+      body: m.text,
+      attachments: m.files, // { id, name, size?, type?, url? }[]
+    })),
+  }))}
+  onMove={(ids, folder) => api.move(ids, folder)}
+  onReadChange={(ids, read) => api.markRead(ids, read)}
+  onReply={(threadId, text) => api.reply(threadId, text)}
+/>
+```
+
+Shortcuts work while focus is inside the block, never while typing in a field:
+
+| Key | Action |
+| --- | --- |
+| `j`, `k` | Open the next or previous thread. |
+| `e` | Archive the selected threads, or the open one. |
+| `r` | Write a reply to the open thread. |
+| `/` | Search. |
+
+Archiving or deleting the open thread opens the next one, and focus moves to it, so you can work through a pile with the keyboard alone. In the reply box, Ctrl + Enter or ⌘ + Enter sends.
+
+| Prop | Description |
+| --- | --- |
+| `threads` | `{ id, folder, subject, messages, unread?, labels? }[]`, newest first, with `messages` oldest first. Read once, on mount; the block keeps moves, read state and replies after that. Give it a new `key` to load others. |
+| `folders` | `{ id, name, icon? }[]`. Defaults to Inbox, Drafts, Sent, Archive and Trash. Archive moves threads to `archive` and delete to `trash`, so keep those ids. |
+| `onMove` | Called with the ids and the folder they moved to, on archive and delete. |
+| `onReadChange` | Called with the ids and the new state whenever threads are marked read or unread, opening one included. |
+| `onReply` | Called with the thread id and the text, after the reply is added to the thread. |
+| `locale` | How dates are written. Defaults to the browser's. |
+| `labels` | Every word in the block, like `search`, `archive`, `selected` and `shortcuts`. |
+
+The default height is 40rem. Pass a `className` like `h-dvh` to fill the screen.
+
+### Accessibility
+
+Folders are a navigation landmark, with the current one marked and each count read out as unread mail. The list is a list of buttons, with unread threads announced as such, and the open thread is an article named by its subject. Every swipe action and shortcut has a button that does the same, and in a narrow container focus lands on the subject when a thread opens.
+
+## Mail 02
+
+A compose window that floats over the app. Addresses turn into chips as you type, with Cc and Bcc a click away, and the body is rich text: select words for a formatting toolbar, or type Markdown like `**bold**`. Attach files with the clip or drop them on the window. The menu next to Send schedules the message for tomorrow morning, next Monday or a date and time you pick. The window folds to its title bar, opens to full screen and closes without losing the draft. A sent message waits five seconds, so Undo can still bring it back.
+
+<BlockPreview name="mail-02" />
+
+<Install name="mail-02" />
+
+```tsx
+import { Mail02 } from '@/components/mail-02'
+
+<Mail02
+  defaultDraft={{ to: ['wei@acme.com'], subject: 'Slides for Tuesday' }}
+  onSend={(draft) =>
+    draft.sendAt ? api.schedule(draft, draft.sendAt) : api.send(draft)
+  }
+  onDiscard={() => api.deleteDraft()}
+/>
+```
+
+Ctrl + Enter or ⌘ + Enter sends, and Escape folds the window, or leaves full screen first.
+
+| Prop | Description |
+| --- | --- |
+| `defaultDraft` | `{ to?, cc?, bcc?, subject?, html? }` the window starts with. |
+| `onSend` | Called once the five seconds to undo have passed, with `{ to, cc, bcc, subject, html, markdown, attachments, sendAt? }`. `attachments` are `File`s, and `sendAt` is an ISO date when the message was scheduled. |
+| `onDiscard` | Called when the draft is thrown away. |
+| `locale` | How the scheduled dates are written. Defaults to the browser's. |
+| `labels` | Every word in the block, like `newMessage`, `scheduleSend`, `sent` and `undo`. |
+
+### Accessibility
+
+The window is a dialog named by its subject, and its title bar is a button that folds and unfolds it, with its state announced. Each recipient field says why an address was refused. Focus moves into the To field when the window opens, to the title bar when it folds and back to Compose when it closes. The sent message and its Undo button sit in a status region, so the confirmation is read out.
+
+## Mail 03
+
+A conversation laid out for reading. Earlier messages fold to one line each, and a long stretch in the middle folds further behind an "N earlier messages" button. Open messages hide the text they quote behind a small button. Under the last one, suggested replies fill the answer box in one tap, next to Reply, Reply all and Forward. A reply joins the thread as soon as it is sent.
+
+<BlockPreview name="mail-03" />
+
+<Install name="mail-03" />
+
+```tsx
+import { Mail03 } from '@/components/mail-03'
+
+<Mail03
+  thread={{
+    subject: thread.subject,
+    labels: thread.tags,
+    messages: thread.messages.map((m) => ({
+      id: m.id,
+      from: m.sender.name,
+      email: m.sender.address,
+      to: m.recipients.join(', '),
+      date: m.sentAt, // ISO
+      body: m.text,
+      quoted: m.quotedText,
+      unread: !m.seen,
+    })),
+  }}
+  suggestions={smartReplies}
+  onReply={(text, mode) => api.reply(thread.id, text, mode)} // 'reply' | 'replyAll' | 'forward'
+/>
+```
+
+The last message and any unread ones start open. In the answer box, Ctrl + Enter or ⌘ + Enter sends and Escape closes it.
+
+| Prop | Description |
+| --- | --- |
+| `thread` | `{ subject, messages, labels? }`, with `messages` oldest first as `{ id, from, date, body, email?, to?, quoted?, attachments?, unread? }`. Read once, on mount. |
+| `suggestions` | Short replies offered under the last message until you answer. Pass `[]` to hide them. |
+| `onReply` | Called with the text and `'reply'`, `'replyAll'` or `'forward'`, after it joins the thread. |
+| `locale` | How dates are written. Defaults to the browser's. |
+| `labels` | Every word in the block, like `earlier`, `showQuoted`, `suggestions` and `replyTo`. |
+
+### Accessibility
+
+The thread is an article named by its subject. Each message header is a button that says whether the message is open, and an open message is a region named by its header. The quoted text button is named for what it does and says whether the quote is showing. Suggested replies are a named list, and picking one puts focus at the end of the answer.
+
+## Mail 04
+
+One email at a time, as a card on a short pile. Swipe it right to archive it, or left to snooze it until later today, tomorrow or next week. A badge on the card says what letting go will do. Answer in place from the card, take back the last move with Undo, and watch the bar fill on the way to an empty inbox, which ends in confetti.
+
+<BlockPreview name="mail-04" />
+
+<Install name="mail-04" />
+
+```tsx
+import { Mail04 } from '@/components/mail-04'
+
+<Mail04
+  emails={inbox.map((m) => ({
+    id: m.id,
+    from: m.sender.name,
+    email: m.sender.address,
+    subject: m.subject,
+    body: m.text,
+    date: m.sentAt, // ISO
+  }))}
+  onArchive={(id) => api.archive(id)}
+  onSnooze={(id, until) => api.snooze(id, until)}
+  onReply={(id, text) => api.reply(id, text)}
+  onUndo={(id, action) => api.restore(id, action)}
+/>
+```
+
+Shortcuts work while focus is inside the block, never while typing in a field:
+
+| Key | Action |
+| --- | --- |
+| `→`, `e` | Archive. |
+| `←`, `s` | Snooze, then `1`, `2` or `3` to pick when. |
+| `r` | Answer the email. |
+| `u`, Ctrl + Z, ⌘ + Z | Undo the last move. |
+
+| Prop | Description |
+| --- | --- |
+| `emails` | `{ id, from, subject, body, date, email? }[]`, top first. Read once, on mount. |
+| `onArchive` | Called with the id of an archived email. |
+| `onSnooze` | Called with the id and the ISO date the email comes back. |
+| `onReply` | Called with the id and the text. The email then leaves the pile. |
+| `onUndo` | Called with the id and `'archive'`, `'snooze'` or `'reply'` when Undo brings an email back. |
+| `locale` | How dates are written. Defaults to the browser's. |
+| `labels` | Every word in the block, like `archive`, `snoozeUntil`, `progress` and `doneTitle`. |
+
+### Accessibility
+
+The top card is an article named by its subject, and the cards behind it are hidden from assistive technology. Every swipe has a button and a key that do the same. Each move is announced, focus stays on the next card, and once the pile is empty it moves to the message that says so. With reduced motion the cards go without flying off, and there is no confetti.
+
+## Mail 05
+
+An inbox sorted by what each email wants from you: Needs reply, FYI and Newsletters. Each email shows a one line summary from your model, and each group has buttons to archive or read it all at once. A briefing on top says where things stand. Open an email that needs an answer and ask for a draft: it arrives in an editable box, ready to send. Tick emails in any group and a toolbar acts on all of them.
+
+<BlockPreview name="mail-05" />
+
+<Install name="mail-05" />
+
+```tsx
+import { Mail05 } from '@/components/mail-05'
+
+<Mail05
+  emails={sorted.map((m) => ({
+    id: m.id,
+    from: m.sender.name,
+    subject: m.subject,
+    summary: m.ai.summary,
+    intent: m.ai.intent, // 'reply' | 'fyi' | 'newsletter', or your own group ids
+    date: m.sentAt, // ISO
+    unread: !m.seen,
+  }))}
+  onDraft={(email) => ai.draftReply(email.id)} // a string or a promise of one
+  onReply={(id, text) => api.reply(id, text)}
+  onArchive={(ids) => api.archive(ids)}
+  onReadChange={(ids, read) => api.markRead(ids, read)}
+/>
+```
+
+A shimmer says the model is writing while `onDraft` works. Sending a reply archives the email.
+
+| Prop | Description |
+| --- | --- |
+| `emails` | `{ id, from, subject, summary, intent, date, unread?, draft? }[]`. Read once, on mount. Without `onDraft`, an email's `draft` is the suggested reply. |
+| `groups` | `{ id, title, description?, icon?, reply? }[]` in display order. Defaults to Needs reply, FYI and Newsletters. Groups with `reply` offer drafts and count towards the briefing. |
+| `onDraft` | Writes a reply for an email. Returns the text or a promise of it. |
+| `onReply` | Called with the id and the text that was sent. |
+| `onArchive` | Called with the ids archived, from a row, a group or the toolbar. |
+| `onReadChange` | Called with the ids marked read, opening one included. |
+| `locale` | How dates are written. Defaults to the browser's. |
+| `labels` | Every word in the block, like `briefing`, `archiveAll`, `draftReply` and `drafting`. |
+
+### Accessibility
+
+Each group is a region named by its title, with a heading button that folds it and says whether it is open. The group checkbox shows a mixed state when only some are ticked. Group actions name their group, like "Archive all: Newsletters". An open summary is labeled as one for screen readers, and the selection count is read out as it changes.

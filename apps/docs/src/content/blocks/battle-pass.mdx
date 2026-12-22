@@ -34,3 +34,135 @@ import { BattlePass01 } from '@/components/battle-pass-01'
 | `tiers` | `{ level, free?, premium? }[]`, rewards being `{ name, rarity, icon? }` and `rarity` one of `common`, `rare`, `epic`, `legendary`. |
 | `onUnlock` | Called from the unlock button. |
 | `labels` | `{ endsIn, tier, xp, free, premium, unlock, unlocked, claimed, locked, rewards, rarity }`. |
+
+## Battle Pass 02
+
+The season as a map you climb: one stop per tier on a winding path, lit up to the tier reached, with a milestone every fifth tier. Stops left to claim pulse in their rarity. Pick one to see its reward beside the map and claim it with a burst of confetti. The arrow keys walk the path, and the map opens on the first reward left to claim.
+
+<BlockPreview name="battle-pass-02" theme="Neon" />
+
+<Install name="battle-pass-02" />
+
+```tsx
+import { BattlePass02 } from '@/components/battle-pass-02'
+
+<BattlePass02
+  season="Season 04"
+  title="The climb"
+  tier={7}
+  xp={1200}
+  xpPerTier={2000}
+  claimed={[1, 2, 3, 4, 5]}
+  onClaim={(stop) => grant(stop.level)}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `season`, `title` | The line above the name, and the name. |
+| `tier`, `xp`, `xpPerTier` | The highest tier reached and the experience towards the next. |
+| `stops` | `{ level, name, rarity, icon? }[]`, one per tier from the first. |
+| `claimed` | Levels already claimed. Default every reached tier but the last two. |
+| `onClaim` | Called with the stop when its reward is claimed. |
+| `labels` | `{ tier, xp, claim, claimed, ready, next, locked, toGo, reach, map, rarity }`. |
+
+## Battle Pass 03
+
+The upsell for the premium pass. The pass is a holographic card that tilts and catches the light under the pointer, next to a table of what the free and premium tracks each give and the offers to buy it. The buy button shows the price of the chosen offer.
+
+<BlockPreview name="battle-pass-03" theme="Neon" />
+
+<Install name="battle-pass-03" />
+
+```tsx
+import { BattlePass03 } from '@/components/battle-pass-03'
+
+<BattlePass03
+  season="Season 04"
+  title="Go premium"
+  mark="S04"
+  perks={[
+    { label: 'Tier rewards', free: '32', premium: '100' },
+    { label: 'Exclusive outfits', free: false, premium: '8' },
+    { label: 'Seasonal challenges', free: true, premium: true },
+  ]}
+  offers={[
+    { id: 'pass', name: 'Premium pass', price: '950' },
+    { id: 'bundle', name: 'Pass + 25 tiers', price: '2,800', badge: 'Save 30%' },
+  ]}
+  onBuy={(offer) => openCheckout(offer.id)}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `season`, `title`, `description` | The line above the name, the name and the line under it. |
+| `mark` | The big outlined mark on the card, like the season's number. |
+| `perks` | `{ label, free, premium }[]`: `true` for a tick, `false` for a dash, or a figure as text. |
+| `offers` | `{ id, name, price, description?, badge? }[]`, the price as text, in gems. |
+| `onBuy` | Called with the chosen offer. |
+| `labels` | `{ pass, free, premium, perk, offers, buy, included, missing }`. |
+
+## Battle Pass 04
+
+The season's challenges, daily and weekly on tabs, each tab with a clock to its reset. Every challenge has a ring for its progress. Claiming a finished one pours its experience into the tier bar above, which carries over into the next tier past the top. Screen readers hear what was added.
+
+<BlockPreview name="battle-pass-04" theme="Neon" />
+
+<Install name="battle-pass-04" />
+
+```tsx
+import { BattlePass04 } from '@/components/battle-pass-04'
+
+<BattlePass04
+  tier={12}
+  xp={1350}
+  xpPerTier={2000}
+  sets={[
+    {
+      id: 'daily',
+      label: 'Daily',
+      resetsAt: tomorrow,
+      challenges: [{ id: 'win-3', title: 'Win 3 matches', progress: 3, goal: 3, xp: 500 }],
+    },
+  ]}
+  onClaim={(challenge) => grantXp(challenge.id)}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `season`, `title` | The line above the name, and the name. Default "Challenges". |
+| `tier`, `xp`, `xpPerTier` | The tier and experience to start from. |
+| `sets` | `{ id, label, resetsAt?, challenges }[]`, a challenge being `{ id, title, progress, goal, xp }`. |
+| `claimed` | Ids of challenges already claimed. |
+| `onClaim` | Called with the challenge once its experience is added. |
+| `labels` | `{ title, tier, xp, resetsIn, claim, claimed, tierUp, gained }`. |
+
+## Battle Pass 05
+
+Rewards opened one at a time, like a loot drop. The sealed card shakes, harder for rarer rewards, then turns over on the reward glowing in its rarity, with light and confetti for the rarest. Each one joins the collection below. With reduced motion it turns over at once, without the show.
+
+<BlockPreview name="battle-pass-05" theme="Neon" />
+
+<Install name="battle-pass-05" />
+
+```tsx
+import { BattlePass05 } from '@/components/battle-pass-05'
+
+<BattlePass05
+  title="Rewards unlocked"
+  rewards={[
+    { name: 'Chrome wrap', type: 'Wrap', rarity: 'rare' },
+    { name: 'Drift car Mk 1', type: 'Vehicle', rarity: 'legendary' },
+  ]}
+  onReveal={(reward) => markSeen(reward.name)}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `season`, `title` | The line above the name, and the name. |
+| `rewards` | `{ name, type?, rarity, icon? }[]`, opened in order. |
+| `onReveal` | Called with each reward and its index as it is revealed. |
+| `labels` | `{ open, next, done, sealed, opened, got, collected, rarity }`. |

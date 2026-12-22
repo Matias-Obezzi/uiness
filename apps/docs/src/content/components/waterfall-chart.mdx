@@ -1,0 +1,66 @@
+How a start value becomes an end value, one change at a time. Each change is a bar that floats from the running total before it: green when it adds, red when it takes away. The start, subtotals and total stand on the axis in a neutral color, and dashed lines carry each running total across to the next bar. It is a ready-made [Chart](/docs/components/chart) on recharts.
+
+<ComponentPreview name="waterfall-chart-demo" align="start" />
+
+## Installation
+
+<Install name="waterfall-chart" extra="Brings the chart item and recharts along. Increases use --chart-2, decreases --destructive, totals --muted-foreground." />
+
+## Usage
+
+```tsx
+import { WaterfallChart } from '@/components/ui/waterfall-chart'
+
+const data = [
+  { step: 'Revenue', value: 420 },
+  { step: 'Refunds', value: -35 },
+  { step: 'Gross', total: true },
+  { step: 'Salaries', value: -210 },
+  { step: 'Net', total: true },
+]
+
+<WaterfallChart data={data} x="step" yFormat={(v) => `$${v}k`} />
+```
+
+The first row is the start, drawn from zero to its `value`. Every row after it adds its `value` to the running total, so a negative value goes down. A row with `total: true` shows the running total so far, for subtotals and the final total, and its `value` is ignored. A running total can go below zero, and the bars follow it.
+
+## Reading values
+
+The readout above the chart shows the change and the running total of the bar under the pointer, or of the last bar. The chart takes focus too, and the left and right arrow keys move through the bars.
+
+## Accessibility
+
+The chart is a figure whose label gives the number of steps and the start and end values. Every bar is an image with its own text, like "Refunds: -35, running total 385". Increases and decreases are told apart by the sign and the legend as well as the color. With reduced motion the bars appear without growing in.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `data` | | One row per bar, with `value` and optionally `total: true`. |
+| `x` | | Key of the bar's name in each row. Dates, ISO date strings, strings or numbers. |
+| `height` | `280` | Height of the chart, readout excluded. |
+| `xFormat` | short date | Formats names on the axis and in the readout. |
+| `yFormat` | compact number | Formats values on the axis and in the readout. |
+| `locale` | browser | Locale of the default formats. |
+| `showGrid` | `true` | Horizontal gridlines. |
+| `showLegend` | `true` | Legend of increase, decrease and total. |
+| `empty` | `"No data"` | Shown when no row has a value. |
+| `aria-label` | generated | Replaces the generated summary. |
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'waterfall-chart'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers and names that go in the sentence.
+
+```ts
+const defaultWaterfallChartLabels: WaterfallChartLabels = {
+  increase: 'Increase',
+  decrease: 'Decrease',
+  total: 'Total',
+  change: 'Change',
+  runningTotal: 'Running total',
+  summary: (steps, start, end) =>
+    `Waterfall chart of ${steps} ${steps === 1 ? 'step' : 'steps'}, from ${start} to ${end}`,
+  step: (label, total, change) =>
+    change ? `${label}: ${change}, running total ${total}` : `${label}: ${total}`,
+}
+```

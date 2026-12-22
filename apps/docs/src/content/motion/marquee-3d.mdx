@@ -1,0 +1,36 @@
+A wall of cards or images laid on a tilted plane, in columns that scroll up and down at different speeds.
+
+<ComponentPreview name="marquee-3d-demo" />
+
+## Installation
+
+<Install name="marquee-3d" />
+
+## Usage
+
+```tsx
+import { Marquee3D } from '@/components/ui/marquee-3d'
+
+<Marquee3D columns={4} className="h-[28rem]">
+  {images.map((src) => (
+    <img key={src} src={src} alt="" className="aspect-[4/3] w-full rounded-xl object-cover" />
+  ))}
+</Marquee3D>
+```
+
+The children are dealt into the columns in turn: the first to the first column, the second to the second, and so on. Each column is a vertical [Marquee](/docs/motion/marquee), so the loop has no seam. Neighbouring columns run opposite ways, and each runs at its own speed; `duration` sets the slowest.
+
+The plane is turned with CSS 3D transforms and is bigger than the box, so its edges stay out of sight. The box fades out towards its edges. Give it a height with `className`; the default is 32rem. A dozen children or more fill it best.
+
+Pointing at the wall or tabbing into it pauses every column. With reduced motion the columns stand still and the wall is a tilted grid.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `columns` | `4` | How many columns to deal the children into. |
+| `duration` | `40` | Seconds for one loop of the slowest column. |
+
+## Accessibility
+
+Each column repeats its cards to fill the loop, and the repeats are hidden from screen readers, so every card is read once. The wall is mostly decoration: give images empty `alt` text unless they carry meaning, and keep anything important somewhere that does not move.

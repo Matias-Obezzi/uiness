@@ -1,0 +1,70 @@
+A matrix of rows and columns, each cell shaded by its value, like visits per weekday and hour. A readout above the grid shows the cell under the pointer or focus, or the highest one, and a color bar below maps shades back to values. For days over a year, use the [Activity Heatmap](/docs/components/activity-heatmap) instead.
+
+<ComponentPreview name="heatmap-chart-demo" align="start" />
+
+## Installation
+
+<Install name="heatmap-chart" extra="Brings the chart item along. Shades mix --chart-2 into a muted gray; a diverging scale uses --chart-1 below the midpoint." />
+
+## Usage
+
+```tsx
+import { HeatmapChart } from '@/components/ui/heatmap-chart'
+
+const data = [
+  { day: 'Mon', '8am': 12, '12pm': 40, '6pm': 31 },
+  { day: 'Tue', '8am': 18, '12pm': 44, '6pm': 27 },
+]
+
+<HeatmapChart
+  data={data}
+  x="day"
+  columns={[{ key: '8am' }, { key: '12pm', label: 'Noon' }, { key: '6pm' }]}
+/>
+```
+
+Each item in `data` is a row, named by its `x` key. `columns` lists the keys to read from each row, in order. A cell with no number has a dashed outline and reads "No data". When column names would crowd each other, only every few show, and screen readers still get all of them.
+
+## Diverging scale
+
+Pass a `midpoint` for values that go both ways, like change against last year. Values above it shade towards `color`, values below towards `lowColor`, and the midpoint itself stays gray. Both sides use the larger distance from the midpoint, so +4 and -4 get the same strength.
+
+<ComponentPreview name="heatmap-chart-diverging" align="start" />
+
+## Values in cells
+
+`showValues` prints each value in its cell. A value too wide for its cell is left out, and the readout still has it.
+
+## Accessibility
+
+The grid follows the ARIA grid pattern on a table: rows and columns have headers, and each cell reads out its row, column and value, like "Mon, 12pm: 40". The grid is one Tab stop. The arrow keys move between cells, Home and End go to the start and end of the row, and with Ctrl or Cmd to the first and last cell. Focus shows a ring and updates the readout. The grid's label gives its size and its lowest and highest values, so the color bar is hidden from screen readers.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `data` | | One item per row. |
+| `x` | | Key of the row's name in each item. |
+| `columns` | | `{ key, label? }` per column, in order. |
+| `midpoint` | | Turns the scale diverging around this value. |
+| `color` | `var(--chart-2)` | Color of the highest values. |
+| `lowColor` | `var(--chart-1)` | Color of the values below `midpoint`. |
+| `showValues` | `false` | Print each value in its cell, where it fits. |
+| `format` | | Extra `Intl.NumberFormat` options for values. |
+| `locale` | browser | Locale of the formats. |
+| `empty` | `"No data"` | Shown when no cell has a number. |
+| `aria-label` | generated | Replaces the generated summary. |
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'heatmap-chart'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers and names that go in the sentence.
+
+```ts
+const defaultHeatmapChartLabels: HeatmapChartLabels = {
+  highest: 'Highest',
+  none: 'No data',
+  summary: (rows, columns, min, max) =>
+    `Heatmap of ${rows} ${rows === 1 ? 'row' : 'rows'} by ${columns} ${columns === 1 ? 'column' : 'columns'}, from ${min} to ${max}`,
+  cell: (value, row, column) => `${row}, ${column}: ${value}`,
+}
+```

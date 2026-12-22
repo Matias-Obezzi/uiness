@@ -32,3 +32,142 @@ import { Faq01 } from '@/components/faq-01'
 | `defaultOpen` | Index of the question that starts open. Default `0`, `null` starts with all closed. |
 | `exclusive` | Close the open question when another opens. Default `false`. |
 | `contact` | `{ text?, label, href }` for the "still have questions" link. `null` hides it. |
+
+## FAQ 02
+
+A help center page: topics on the left, their questions on the right. The topic being read is marked as the page scrolls, and a click on a topic scrolls to it and moves focus to its heading. When narrow, the topics become a row of chips stuck to the top. With `jsonLd` the questions are also printed as `FAQPage` structured data for search results.
+
+<BlockPreview name="faq-02" />
+
+<Install name="faq-02" />
+
+```tsx
+import { Faq02 } from '@/components/faq-02'
+
+<Faq02
+  jsonLd
+  categories={[
+    {
+      title: 'Billing',
+      icon: <CreditCardIcon />,
+      items: [{ question: 'Is there a free plan?', answer: 'Yes, for up to three projects.' }],
+    },
+    {
+      title: 'Security',
+      items: [{ question: 'Do you support SSO?', answer: 'Yes, on Business.' }],
+    },
+  ]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow` | The small line above the heading. `null` hides it. |
+| `title` | The heading. |
+| `description` | The lead under the heading. `null` hides it. |
+| `categories` | `{ title, icon?, items: { question, answer }[] }[]`. |
+| `navLabel` | Names the topic list for screen readers. Default `"Topics"`. |
+| `jsonLd` | Also print `FAQPage` JSON-LD. Only answers that are plain strings are included. Default `false`. |
+
+## FAQ 03
+
+A FAQ to search rather than scan. A big search field (focus it with `/`) and a few one-click searches sit above the questions. Only questions holding every word typed stay, with the words highlighted and their answers opened; case and accents do not matter. The count is announced, and when nothing matches it offers to clear the search or contact a person.
+
+<BlockPreview name="faq-03" />
+
+<Install name="faq-03" />
+
+```tsx
+import { Faq03 } from '@/components/faq-03'
+
+<Faq03
+  suggestions={['refund', 'invoice']}
+  contact={{ label: 'Email support', href: 'mailto:help@example.com' }}
+  items={[
+    { question: 'How do refunds work?', answer: 'Ask within 30 days for a full refund.' },
+    { question: 'Where are my invoices?', answer: 'On the billing page, as PDFs.' },
+  ]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title` | The heading. |
+| `description` | The lead under the heading. `null` hides it. |
+| `items` | `{ question, answer }[]`. Plain-string answers are searched and highlighted; other nodes are shown as they are and only their question is searched. |
+| `suggestions` | Searches offered under the field. `[]` hides them. |
+| `searchLabel` | Placeholder and accessible name of the field. |
+| `contact` | `{ label, href }` offered when nothing matches. `null` hides it. |
+| `resultsLabel` | `(count) => string`, shown and announced while searching. |
+| `noResultsLabel` | `(query) => string`, the title when nothing matches. |
+| `noResultsDescription` | The line under it. |
+| `clearLabel` | The button that empties the search. |
+
+## FAQ 04
+
+An FAQ you can ask in your own words. The answer streams in as markdown inside a glowing frame and lists the questions it draws on; each one jumps to its full answer in the list below and opens it. Pass `ask` to answer with your model. Without it the block quotes the closest question, so it works with no backend. Stop, or a new question, aborts the stream.
+
+<BlockPreview name="faq-04" />
+
+<Install name="faq-04" />
+
+```tsx
+import { Faq04 } from '@/components/faq-04'
+
+<Faq04
+  items={items}
+  ask={async function* (question, signal) {
+    const res = await fetch('/api/faq', { method: 'POST', body: question, signal })
+    const reader = res.body!.pipeThrough(new TextDecoderStream()).getReader()
+    for (;;) {
+      const { done, value } = await reader.read()
+      if (done) return
+      yield value
+    }
+  }}
+/>
+```
+
+The sources under an answer are picked on the page, by the words the question shares with each item, whatever `ask` returns. With reduced motion the built-in answer appears at once.
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow` | The small line above the heading. `null` hides it. |
+| `title` | The heading. |
+| `description` | The lead under the heading. `null` hides it. |
+| `items` | `{ question, answer }[]`. Plain-string answers render as markdown and can be quoted. |
+| `ask` | `(question, signal) => AsyncIterable<string>`, the answer in markdown chunks. |
+| `suggestions` | Questions offered under the field. Default the first three. |
+| `askLabel`, `sendLabel`, `stopLabel` | The field and its buttons. |
+| `thinkingLabel` | Shown until the first words arrive. |
+| `sourcesLabel`, `allLabel` | Headings of the sources and of the full list. |
+| `fallbackAnswer` | The built-in answer when no question is close, in markdown. |
+| `errorLabel` | Shown when `ask` throws. |
+
+## FAQ 05
+
+Questions as a grid of cards whose borders glow toward the pointer. A card opens its full answer in a dialog with previous and next buttons, and the arrow keys, to read on without closing. On close, focus returns to the card of the question last read.
+
+<BlockPreview name="faq-05" />
+
+<Install name="faq-05" />
+
+```tsx
+import { Faq05 } from '@/components/faq-05'
+
+<Faq05
+  items={[
+    { icon: <GiftIcon />, question: 'Is there a free plan?', answer: 'Yes. Free for three projects.' },
+    { icon: <LockIcon />, question: 'Is my data safe?', answer: 'Encrypted, backed up hourly.' },
+  ]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow` | The small line above the heading. `null` hides it. |
+| `title` | The heading. |
+| `description` | The lead under the heading. `null` hides it. |
+| `items` | `{ question, answer, teaser?, icon? }[]`. The card shows two lines of `teaser`, or of a plain-string answer. |
+| `previousLabel`, `nextLabel` | Names of the dialog's step buttons. |
+| `positionLabel` | `(index, total) => string`, like `"2 of 6"`. |

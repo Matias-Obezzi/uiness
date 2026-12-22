@@ -28,3 +28,131 @@ import { NotFound01 } from '@/components/not-found-01'
 | `links` | `{ label, description?, href }[]` for the popular pages. |
 | `home` | `{ label, href }` for the way back. `null` hides it. |
 | `labels` | `{ search, searchPlaceholder, submit, popular }`. |
+
+## Not Found 02
+
+A 404 from an arcade cabinet. The giant code glitches every few seconds over a striped sunset and a floor grid rolling towards you, with a search bar, a back button and the way home. The glitch, the scramble and the grid hold still with reduced motion.
+
+<BlockPreview name="not-found-02" />
+
+<Install name="not-found-02" />
+
+```tsx
+import { NotFound02 } from '@/components/not-found-02'
+
+<NotFound02
+  title="You drove off the map"
+  status="ERR_PAGE_NOT_FOUND"
+  searchAction="/search"
+  home={{ label: 'Home', href: '/' }}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `code` | The giant figure. Default `404`. |
+| `status` | The mono line that scrambles in under it. |
+| `title`, `description` | The heading and the paragraph under it. |
+| `searchAction` | Where the search goes, with the query as `q`. `null` hides the search. |
+| `onSearch` | Called with the query instead of navigating. |
+| `home` | `{ label, href }` for the way home. `null` hides it. |
+| `labels` | `{ search, searchPlaceholder, submit, back }`. |
+
+## Not Found 03
+
+A 404 that guesses. It compares the address with the pages that exist, puts the closest one up front with the missing letters marked, and ranks the rest. Typing re-ranks the list as you go; Enter runs a full search, a plain `GET` form that sends `q`. Without a `path` it reads the current one.
+
+<BlockPreview name="not-found-03" />
+
+<Install name="not-found-03" />
+
+```tsx
+import { NotFound03 } from '@/components/not-found-03'
+
+<NotFound03
+  path={pathname}
+  routes={[
+    { label: 'Pricing', href: '/pricing' },
+    { label: 'Installation', href: '/docs/installation' },
+  ]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `path` | The address that was not found. Defaults to the current path. |
+| `routes` | `{ label, href }[]`, every page worth suggesting. |
+| `title` | The heading. |
+| `searchAction` | Where Enter goes, with the query as `q`. `null` hides the search. |
+| `onSearch` | Called with the query instead of navigating. |
+| `home` | `{ label, href }` for the way home. `null` hides it. |
+| `labels` | `{ youAsked, didYouMean, noMatch, search, searchPlaceholder, submit, closest, results }`. `results` is a function of the count. |
+
+## Not Found 04
+
+A 404 for people who live in a shell: the code in ASCII art beside a terminal that answers. `ls` lists the pages as links, `cd docs` goes there, `cd ~` goes home, `search …` searches, `back` goes back and arrow up brings back earlier commands. The main commands are buttons too, and the way home is a plain link, so nobody has to type.
+
+<BlockPreview name="not-found-04" />
+
+<Install name="not-found-04" />
+
+```tsx
+import { NotFound04 } from '@/components/not-found-04'
+
+<NotFound04
+  routes={[
+    { label: 'Docs', href: '/docs' },
+    { label: 'Pricing', href: '/pricing' },
+  ]}
+  onNavigate={(href) => router.push(href)}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `path` | The address that was not found. Defaults to the current path. |
+| `routes` | `{ label, href }[]` that `ls` lists and `cd` reaches, by path or label. |
+| `title`, `description` | The heading and the paragraph under it. |
+| `art` | The big figure drawn in text. Hidden from screen readers. |
+| `user` | Who the prompt says you are. Default `guest`. |
+| `searchAction` | Where `search` goes, with the query as `q`. |
+| `onSearch` | Called with the query instead of navigating. |
+| `onNavigate` | Called with the address `cd` resolves to. By default the browser goes there. |
+| `home` | `{ label, href }` for the way home, also where `cd ~` goes. |
+| `labels` | `{ command, output, hint, noSuchPage, unknown, searchUsage, going, help }`. |
+
+## Not Found 05
+
+For when the fault is yours: a `500` with how each part of the product is doing, the latest note and a countdown that tries again on its own. The countdown can be paused or skipped with the button, and a search and the way home stay one click away. Pass `code="503"` and new words for planned maintenance.
+
+<BlockPreview name="not-found-05" />
+
+<Install name="not-found-05" />
+
+```tsx
+import { NotFound05 } from '@/components/not-found-05'
+
+<NotFound05
+  services={[
+    { name: 'API', status: 'down' },
+    { name: 'Dashboard', status: 'degraded' },
+  ]}
+  statusPage={{ label: 'Status page', href: 'https://status.example.com' }}
+  retryIn={30}
+  onRetry={() => router.refresh()}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `code` | The big figure. Default `500`. |
+| `title`, `description` | The heading and the paragraph under it. |
+| `services` | `{ name, status }[]` where status is `up`, `degraded` or `down`. |
+| `note` | The latest word on the incident. |
+| `statusPage` | `{ label, href }` for the full status page. `null` hides it. |
+| `retryIn` | Seconds before it tries again on its own. `0` waits for the button. Default `30`. |
+| `onRetry` | How to try again. A promise keeps the button busy until it settles. By default the page reloads. |
+| `searchAction` | Where the search goes, with the query as `q`. `null` hides the search. |
+| `onSearch` | Called with the query instead of navigating. |
+| `home` | `{ label, href }` for the way home. `null` hides it. |
+| `labels` | `{ systems, retryNow, retrying, pause, resume, countdown, paused, states, search, searchPlaceholder, submit }`. |

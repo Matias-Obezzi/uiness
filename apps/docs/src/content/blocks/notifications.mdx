@@ -35,3 +35,133 @@ import { Notifications01 } from '@/components/notifications-01'
 | `now` | The moment the day groups and relative times are measured from. Defaults to now. |
 | `locale` | Locale for relative times. Defaults to the browser's. |
 | `labels` | `markAllRead`, `markRead`, `markUnread`, `today`, `yesterday`, `earlier`, `empty` and `filters`. |
+
+## Notifications 02
+
+A social activity feed on a rail. Likes and follows on the same thing and day fold into one line, "Ana Ruiz and 3 others liked…", with a stack of faces. Comments and mentions quote what was said, and access requests carry Approve and Decline that settle in place and can be undone.
+
+<BlockPreview name="notifications-02" />
+
+<Install name="notifications-02" />
+
+```tsx
+import { Notifications02 } from '@/components/notifications-02'
+
+<Notifications02
+  events={activity.map((a) => ({
+    id: a.id,
+    kind: a.type, // 'like' | 'follow' | 'comment' | 'mention' | 'request'
+    actor: { name: a.user.name, src: a.user.avatarUrl },
+    target: a.post?.title,
+    time: a.createdAt,
+    text: a.excerpt,
+  }))}
+  onDecide={(id, decision) => fetch(`/api/requests/${id}`, { method: 'POST', body: JSON.stringify({ decision }) })}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title`, `description` | The heading and the line under it. `null` hides the description. |
+| `events` | `{ id, kind, actor: { name, src? }, target?, time, text? }[]`, newest first. `time` is ISO. Likes and follows with the same `target` on the same day merge into one line. |
+| `onDecide` | Called with a request's id and `'approve'` or `'decline'`, and with `null` when that is undone. |
+| `now` | The moment relative times count from. Defaults to now. |
+| `locale` | Locale for relative times. |
+| `verbs` | What each kind did, after the names: `{ like: 'liked', … }`. |
+| `labels` | `others(count)`, `approve`, `decline`, `approved`, `declined`, `undo` and `empty`. |
+
+## Notifications 03
+
+A full inbox. Tabs for all, mentions, assigned and snoozed sit on the side when there is room and along the top when not. Check rows, or all of them, to mark them read, snooze them until later or archive them with an undo. An unread only filter narrows the list, and an empty tab shows an inbox zero drawing.
+
+<BlockPreview name="notifications-03" />
+
+<Install name="notifications-03" />
+
+```tsx
+import { Notifications03 } from '@/components/notifications-03'
+
+<Notifications03
+  items={notifications.map((n) => ({
+    id: n.id,
+    reason: n.reason, // 'mention' | 'assigned' | 'review' | 'update'
+    title: n.subject,
+    source: n.repository,
+    actor: n.actor?.name,
+    time: n.updatedAt,
+    read: !n.unread,
+    href: n.url,
+  }))}
+  onAction={(action, ids, until) => fetch('/api/inbox', { method: 'POST', body: JSON.stringify({ action, ids, until }) })}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title`, `description` | The heading and the line under it. `null` hides the description. |
+| `items` | `{ id, reason, title, source, actor?, time, read?, href? }[]`, newest first. Opening `href` marks it read. |
+| `snoozeOptions` | `{ id, label, until(now) }[]`. Defaults to later today, tomorrow at 9 and next Monday at 9. |
+| `onAction` | Called with `'read'`, `'unread'`, `'archive'`, `'restore'`, `'snooze'` or `'wake'`, the ids, and for a snooze the date it ends. |
+| `now` | The moment times and snoozes count from. Defaults to now. |
+| `locale` | Locale for times. |
+| `labels` | Tab names, toolbar words, `selected(count)`, `archived(count)`, `until(when)`, the empty state and `reasons`. |
+
+## Notifications 04
+
+A phone lock screen over a moving gradient: the time, then notifications stacked by app the way a phone piles them. Tapping a pile fans it out into a list, and its header folds it back or clears it. The cards are frosted glass that turns solid when the system asks for less transparency, and the fanning holds still with reduced motion.
+
+<BlockPreview name="notifications-04" />
+
+<Install name="notifications-04" />
+
+```tsx
+import { MessageCircleIcon } from 'lucide-react'
+import { Notifications04 } from '@/components/notifications-04'
+
+<Notifications04
+  title="Never miss a beat"
+  notifications={[
+    { id: '1', app: 'Messages', icon: MessageCircleIcon, color: '#22c55e', title: 'Ana', body: 'On my way', time: new Date().toISOString() },
+  ]}
+  onClear={(ids) => console.log('cleared', ids)}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title`, `description` | The heading and the line next to the phone. `null` hides the description. |
+| `notifications` | `{ id, app, icon?, color?, title, body?, time }[]`, newest first. Notifications of the same `app` stack together; `icon` is a Lucide icon and `color` the tile behind it. |
+| `onClear` | Called with the ids of a pile when it is cleared. |
+| `now` | The time on the lock screen. Defaults to the clock, which moves on by itself. |
+| `locale` | Locale for the date and times. |
+| `wallpaper` | Two to six CSS colors for the gradient. Defaults to the chart colors. |
+| `labels` | `showAll(app, count)`, `showLess`, `clear(app)` and `empty`. |
+
+## Notifications 05
+
+A live toast stack with priorities. Alerts stream in while the section is on screen: low ones slip away after 4 seconds, normal ones stay 8 seconds and carry an action or an Undo, and urgent ones pin to the top and stay until someone handles them. Pointing at or focusing the stack pauses every timer, the feed can be paused, and buttons send each kind by hand.
+
+<BlockPreview name="notifications-05" />
+
+<Install name="notifications-05" />
+
+```tsx
+import { Notifications05 } from '@/components/notifications-05'
+
+<Notifications05
+  alerts={[
+    { priority: 'urgent', title: 'Error rate above 5%', action: 'Open incident' },
+    { priority: 'normal', title: '3 threads archived', undoable: true },
+    { priority: 'low', title: 'Backup completed' },
+  ]}
+  onAction={(alert, action) => console.log(alert.title, action)}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title`, `description` | The heading and the line under it. `null` hides the description. |
+| `alerts` | `{ priority, title, description?, action?, undoable? }[]`, played in turn. `priority` is `'low'`, `'normal'` or `'urgent'`. |
+| `interval` | Milliseconds between alerts. `0` stops the feed and leaves the send buttons. Default 3500. |
+| `onAction` | Called with the alert and `'action'`, `'undo'` or `'dismiss'`. |
+| `labels` | `region`, `priorities`, `rules`, `send(priority)`, `pause`, `resume`, `undo`, `dismiss` and `onScreen(count, urgent)`. |

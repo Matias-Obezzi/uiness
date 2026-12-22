@@ -1,0 +1,63 @@
+A hierarchy as rings of arcs, each sized by its share of the arc it grows from. Click an arc with children to zoom into that branch, and come back out with the center button or the breadcrumb. A readout above shows the hovered arc's value and its share of its parent.
+
+<ComponentPreview name="sunburst-chart-demo" align="start" />
+
+## Installation
+
+<Install name="sunburst-chart" extra="Brings the chart and breadcrumb items along. Colors come from the --chart-1 to --chart-5 variables of the theme." />
+
+## Usage
+
+```tsx
+import { SunburstChart } from '@/components/ui/sunburst-chart'
+
+<SunburstChart
+  data={[
+    {
+      label: 'Photos',
+      children: [
+        { label: '2026', value: 41 },
+        { label: '2025', value: 28 },
+      ],
+    },
+    { label: 'Apps', value: 24 },
+    { label: 'Music', value: 6, color: 'var(--primary)' },
+  ]}
+/>
+```
+
+An item with `children` is the sum of them, and its `value` is ignored. Top-level items take `--chart-1` to `--chart-5` in order. Children keep their parent's color, a little lighter with each ring out, so a branch reads as one block. Three rings show at a time; zooming in shows the deeper ones.
+
+## Zooming
+
+Clicking an arc with children makes it the new center: its children fill the full circle and the rings move in. The center button and the breadcrumb above the chart go back out. The zoom animates over about half a second, and with reduced motion it jumps straight there.
+
+## Accessibility
+
+The chart is a figure whose label lists each top-level item's share. Every arc takes focus with Tab and reads out its name, value and share of its parent, like "2026: 41, 59.4% of Photos". Arcs with children are buttons: Enter or Space zooms in, and Escape zooms back out. After a zoom, focus moves to the center button, or back to the arc you came from. Focus shows the same readout as hovering.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `data` | | `{ label, value?, color?, children? }` per item, nested as deep as needed. |
+| `height` | `320` | Size in pixels, as wide as it is tall. |
+| `format` | | Extra `Intl.NumberFormat` options for values. |
+| `locale` | browser | Locale of the formats. |
+| `empty` | `"No data"` | Shown when every value is zero. |
+| `aria-label` | generated | Replaces the generated summary. |
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'sunburst-chart'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers and names that go in the sentence.
+
+```ts
+const defaultSunburstChartLabels: SunburstChartLabels = {
+  total: 'Total',
+  path: 'Path',
+  back: (parent) => `Back to ${parent}`,
+  share: (share, parent) => `${share} of ${parent}`,
+  summary: (items) => `Sunburst of ${items.join(', ')}`,
+  arc: (name, value, share, parent) => `${name}: ${value}, ${share} of ${parent}`,
+}
+```

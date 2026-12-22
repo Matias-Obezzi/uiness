@@ -79,3 +79,144 @@ The reveal is plain CSS: the footer is sticky to the bottom of the screen and si
 ### Accessibility
 
 The wordmark is decoration and hidden from screen readers; the brand name is in the copyright line. Back to top scrolls smoothly, or jumps with reduced motion, and the next Tab starts from the top of the page. With reduced motion the letters are simply there.
+
+## Footer 03
+
+A mega footer for big sites: six columns of links beside the wordmark, a live status pill and app store badges, with the small print and socials in a bottom bar. On a narrow container the columns fold into an accordion, so a phone gets six headings to tap instead of a long wall of links.
+
+<BlockPreview name="footer-03" />
+
+<Install name="footer-03" />
+
+```tsx
+import { Footer03 } from '@/components/footer-03'
+
+<Footer03
+  brand={{ name: 'Harbor', href: '/', legalName: 'Harbor Labs, Inc.' }}
+  columns={[
+    { title: 'Product', links: [{ label: 'Pricing', href: '/pricing' }] },
+    { title: 'Developers', links: [{ label: 'API reference', href: '/api' }] },
+  ]}
+  status={{ label: 'All systems normal', href: 'https://status.harbor.dev', state: 'ok' }}
+  apps={[{ store: 'apple', href: '/ios', caption: 'Download on the', name: 'App Store' }]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `brand` | `{ name, href?, legalName? }` for the wordmark and the copyright. Default `Acme`. |
+| `description` | A line or two under the wordmark. |
+| `columns` | `{ title, links }` for each column. Six fit across a wide container, three across a medium one. Narrow ones show an accordion. |
+| `status` | `{ label, href, state? }` for the status pill. `state` is `ok`, `degraded` or `down` and sets the dot's color; only `ok` pulses. `null` hides it. |
+| `apps` | `{ store, href, caption, name }` for each store badge. `store` is `apple` or `google` and picks the icon. |
+| `socials` | `{ label, href, icon }` for the icon links. `label` is the accessible name. |
+| `copyright` | The line in the bottom bar. Default `© <year> <legalName or name>`. |
+| `legal` | `{ label, href }` for the links in the bottom bar. |
+
+### Accessibility
+
+Both layouts are in the page and CSS shows one, so switching needs no script and causes no layout shift. The hidden one is out of the accessibility tree too. Closed accordion items stay findable with find in page. The pulse on the status dot stops with reduced motion.
+
+## Footer 04
+
+A dark footer that shows where the team is: a dotted world map with a pin per office and arcs from headquarters, beside each office's address, its local time and whether it is open right now. Pointing at or focusing an office lights up its pin.
+
+<BlockPreview name="footer-04" />
+
+<Install name="footer-04" />
+
+```tsx
+import { Footer04 } from '@/components/footer-04'
+
+<Footer04
+  brand={{ name: 'Northwind', legalName: 'Northwind Labs, Ltd.' }}
+  heading="Two offices, one team"
+  offices={[
+    {
+      city: 'Lisbon',
+      address: 'Rua do Alecrim 12',
+      timeZone: 'Europe/Lisbon',
+      lat: 38.72,
+      lng: -9.14,
+      href: 'https://maps.google.com/?q=Rua+do+Alecrim+12+Lisbon',
+    },
+    {
+      city: 'Singapore',
+      address: '1 Raffles Pl',
+      timeZone: 'Asia/Singapore',
+      lat: 1.28,
+      lng: 103.85,
+      href: 'https://maps.google.com/?q=1+Raffles+Pl+Singapore',
+    },
+  ]}
+  hours={[9, 17]}
+/>
+```
+
+The footer sets its own `dark` class, so it stays dark on a light page and every color inside it follows. The clocks show the time in the reader's own format and tick on the minute, all from one timer. They are empty in server rendered HTML and fill in when the page hydrates, since the server cannot know the reader's time.
+
+| Prop | Description |
+| --- | --- |
+| `brand` | `{ name, legalName? }` for the copyright. Default `Northwind`. |
+| `heading` | The title above the offices. |
+| `description` | A line under the title. |
+| `offices` | `{ city, address, timeZone, lat, lng, href }` for each office. `timeZone` is an IANA name like `Europe/Lisbon`. The first office is headquarters: the arcs start there. |
+| `hours` | Opening hours as `[open, close]` in whole local hours, Monday to Friday. Default `[9, 18]`. |
+| `openLabel` | What an office shows during opening hours. Default `Open`. |
+| `closedLabel` | What it shows outside them. Default `Closed`. |
+| `mapLabel` | Accessible name of the map. Default `Map of our offices`. |
+| `links` | `{ label, href }` for one row of links above the bottom bar. |
+| `copyright` | The line in the bottom bar. Default `© <year> <legalName or name>`. |
+| `legal` | `{ label, href }` for the links in the bottom bar. |
+
+### Accessibility
+
+The map is an image with a name, and each pin has a title with its city. Every office is a list item with its city as a link and its address in an `address` element, so the map adds nothing a screen reader misses. The arcs and the pin pulse stop with reduced motion.
+
+## Footer 05
+
+A playful footer: a big call to action on a card that overlaps the top edge of the footer, with stickers slapped around it that people can drag anywhere in the footer. Under the card sit the wordmark, columns of links and the small print.
+
+<BlockPreview name="footer-05" />
+
+<Install name="footer-05" />
+
+```tsx
+import { HeartIcon } from 'lucide-react'
+import { Footer05 } from '@/components/footer-05'
+
+<Footer05
+  brand={{ name: 'Pebble', href: '/', legalName: 'Pebble Studio, Inc.' }}
+  heading="Ready when you are."
+  primaryAction={{ label: 'Start free', href: '/signup' }}
+  stickers={[
+    {
+      label: 'Made with love',
+      icon: <HeartIcon />,
+      top: '0.25rem',
+      left: '4%',
+      rotate: -8,
+      className: 'bg-amber-300 text-amber-950',
+    },
+  ]}
+/>
+```
+
+The overlap stays inside the footer: the colored band starts partway down the card, so nothing reaches into the section before it. The default sticker spots suit the default text; with other words, adjust `top` and `left`.
+
+| Prop | Description |
+| --- | --- |
+| `brand` | `{ name, href?, legalName? }` for the wordmark and the copyright. Default `Pebble`. |
+| `heading` | The big line on the card. |
+| `description` | A line under it. |
+| `primaryAction` | `{ label, href }` for the main button. `null` hides it. |
+| `secondaryAction` | `{ label, href }` for the quiet button beside it. `null` hides it. |
+| `stickers` | `{ label, icon?, top, left, rotate?, className? }` for each sticker. `top` and `left` are CSS lengths from the top left of the footer, `rotate` is in degrees and `className` sets the colors. |
+| `hint` | A small line telling people the stickers move. `null` hides it. |
+| `columns` | `{ title, links }` for each column of links. |
+| `copyright` | The line in the bottom bar. Default `© <year> <legalName or name>`. |
+| `legal` | `{ label, href }` for the links in the bottom bar. |
+
+### Accessibility
+
+Each sticker is a draggable button named by its words. Focus one, press space to pick it up, the arrow keys to move it, space to drop it and escape to put it back. Each step is announced. The layer that holds the stickers lets clicks through to the links underneath, and stickers are at least 44px tall. With reduced motion they still grow a little on hover, without animating.

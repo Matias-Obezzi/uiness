@@ -33,3 +33,124 @@ import { PatchNotes01 } from '@/components/patch-notes-01'
 | `summary` | The paragraph under the title. |
 | `sections` | `{ id, title, entries }[]`. Entries are `{ target, kind, changes }`, `kind` being `buff`, `nerf`, `fix` or `new`, and each change a string or `{ label, from, to }`. |
 | `labels` | `{ filter, all, buff, nerf, fix, new, empty }`. |
+
+## Patch Notes 02
+
+Balance changes as a grid of cards, one per hero or weapon. Each stat keeps its old value as a hatched bar, and the new value grows or shrinks out of it, green when it helps and red when it hurts, with the change in percent. Set `lowerIsBetter` on cooldowns and costs, so going down counts as a buff. Each card is tagged buffed, nerfed or adjusted from its stats, and chips keep one kind. The bars move once the card comes on screen, and jump straight to the new value under reduced motion.
+
+<BlockPreview name="patch-notes-02" theme="Neon" />
+
+<Install name="patch-notes-02" />
+
+```tsx
+import { PatchNotes02 } from '@/components/patch-notes-02'
+
+<PatchNotes02
+  version="Patch 4.3"
+  targets={[
+    {
+      id: 'vex',
+      name: 'Vex',
+      role: 'Duelist',
+      stats: [
+        { label: 'Pulse Rifle damage', from: 24, to: 28, max: 40 },
+        { label: 'Overdrive charge', from: 60, to: 52, max: 90, unit: 's', lowerIsBetter: true },
+      ],
+      note: 'Vex should win mid-range duels now.',
+    },
+  ]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `version`, `title`, `description` | The line above the title, the title and the paragraph under it. |
+| `targets` | `{ id, name, role, image?, stats, note? }[]`. Each stat is `{ label, from, to, max, unit?, lowerIsBetter? }`. `max` is the end of the bar, so a stat draws to the same scale on every card. |
+| `labels` | `{ filter, buff, nerf, mixed, note, empty }`. |
+
+## Patch Notes 03
+
+A patch launched like a premiere. The trailer plays muted in a wide letterbox frame and lights the page around it with its own colors. The patch name sits under it in huge type, the big additions slide by in a carousel, and the full notes wait below in sections that open. The trailer plays only while it is on screen and has its own pause button. Under reduced motion it never starts on its own.
+
+<BlockPreview name="patch-notes-03" theme="Neon" />
+
+<Install name="patch-notes-03" />
+
+```tsx
+import { PatchNotes03 } from '@/components/patch-notes-03'
+
+<PatchNotes03
+  version="Patch 4.3"
+  title="Eclipse"
+  trailer={{ src: '/trailer.webm', poster: '/trailer.jpg', label: 'Patch 4.3 trailer' }}
+  highlights={[{ id: 'map', kicker: 'New map', title: 'Eclipse Station', image: '/map.jpg' }]}
+  sections={[{ id: 'agents', title: 'Agents', notes: ['Nyx joins the roster.'] }]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `version`, `title`, `date`, `tagline` | The patch's number, name, release date and the line under the name. |
+| `trailer` | `{ src, poster?, label }`. `label` names the video for screen readers. `null` leaves it out. |
+| `highlights` | `{ id, kicker?, title, description?, image? }[]`, shown in the carousel. |
+| `sections` | `{ id, title, notes }[]`. The first one starts open. |
+| `labels` | `{ play, pause, highlights, notes }`. |
+
+## Patch Notes 04
+
+Known issues and hotfixes side by side, for a live game. Each issue shows its status, the platforms it affects and how many players have it. A "Me too" button adds the viewer to the count and calls `onAffected`. The three status counters on top filter the list. Beside it, the hotfix log runs newest first, with the live version marked and the date of the next hotfix.
+
+<BlockPreview name="patch-notes-04" theme="Neon" />
+
+<Install name="patch-notes-04" />
+
+```tsx
+import { PatchNotes04 } from '@/components/patch-notes-04'
+
+<PatchNotes04
+  version="4.3.2"
+  nextHotfix="Thursday, Dec 24"
+  issues={[
+    { id: 'audio', title: 'Footsteps cut out after a restart', status: 'investigating', reports: 4812 },
+    { id: 'party', title: 'Party invites expire', status: 'fixed', fixedIn: '4.3.1' },
+  ]}
+  hotfixes={[{ version: '4.3.2', date: 'Dec 21', notes: ['Server stability.'] }]}
+  onAffected={(id, affected) => report(id, affected)}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `version` | The version live on the servers. |
+| `title`, `description` | The title and the paragraph under it. |
+| `nextHotfix` | When the next hotfix is due, as written text. `null` hides it. |
+| `issues` | `{ id, title, description?, status, platforms?, fixedIn?, reports? }[]`. `status` is `investigating`, `in-progress` or `fixed`. |
+| `hotfixes` | `{ version, date, notes }[]`, newest first. The first one is marked live. |
+| `onAffected` | `(id, affected) => void`, called when the viewer marks or unmarks an issue. |
+| `labels` | `{ investigating, inProgress, fixed, filter, affected, reports, fixedIn, live, nextHotfix, hotfixes, empty }`. `reports` and `fixedIn` are functions. |
+
+## Patch Notes 05
+
+How a patch moved the meta, as a tier list from S to D. A switch flips between before and after the patch, and every pick glides to its new row, so risers and fallers stand out. After the patch, a pick that moved shows an arrow with the number of tiers, and a new pick shows a tag. Under reduced motion the picks change rows without gliding. Tier colors come from the theme's chart colors.
+
+<BlockPreview name="patch-notes-05" theme="Neon" />
+
+<Install name="patch-notes-05" />
+
+```tsx
+import { PatchNotes05 } from '@/components/patch-notes-05'
+
+<PatchNotes05
+  picks={[
+    { id: 'vex', name: 'Vex', before: 'A', after: 'S' },
+    { id: 'kairo', name: 'Kairo', before: 'S', after: 'B' },
+    { id: 'nyx', name: 'Nyx', after: 'A' },
+  ]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `version`, `title`, `description` | The line above the title, the title and the paragraph under it. |
+| `picks` | `{ id, name, image?, before?, after }[]`. Tiers are `S`, `A`, `B`, `C` or `D`. Leave `before` out for a pick the patch added. |
+| `labels` | `{ view, before, after, tier, newPick, moved }`. `tier` and `moved` are functions. |

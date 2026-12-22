@@ -1,0 +1,87 @@
+Other people's cursors over a shared canvas: an arrow and a name tag in each person's color, gliding between updates and fading out when they go quiet. Cursor chat and click ripples come with it.
+
+<ComponentPreview name="live-cursors-demo" />
+
+## Installation
+
+<Install name="live-cursors" />
+
+## Usage
+
+It brings no networking. You pass the cursors you receive, and send your own with `useLocalCursor` over whatever you already use: WebSockets, Liveblocks, Supabase Realtime, Yjs awareness.
+
+```tsx
+import { LiveCursors, useLocalCursor } from '@/components/ui/live-cursors'
+
+function Canvas({ others, send }) {
+  const ref = React.useRef<HTMLDivElement>(null)
+  useLocalCursor(ref, {
+    onMove: (point) => send({ type: 'cursor', point }),
+    onClick: () => send({ type: 'click', at: Date.now() }),
+  })
+
+  return (
+    <div ref={ref} className="relative h-[600px]">
+      {/* your content */}
+      <LiveCursors
+        cursors={others}
+        onChat={(message) => send({ type: 'chat', message })}
+      />
+    </div>
+  )
+}
+```
+
+Put `LiveCursors` last inside a positioned element. It covers it without catching the pointer.
+
+## Positions
+
+Positions go from 0 to 1 across the container, not in pixels, so a cursor at `{ x: 0.5, y: 0.5 }` sits in the middle on a phone and on a wide screen alike. `useLocalCursor` reports points in the same form, and `null` when the pointer leaves.
+
+Updates arrive sparse and uneven. Each one is reached in a straight glide that lasts as long as the gap before it, so the arrow keeps moving instead of hopping. `useLocalCursor` sends at most one point every `interval` milliseconds, 50 by default, and never drops the last one. With reduced motion, cursors jump to each point.
+
+## Idle
+
+A cursor with no news for `idleTimeout` milliseconds fades out, and comes back with the next move. Send `null` from `onMove` as a cue to drop someone from `cursors` altogether.
+
+## Cursor chat
+
+With `onChat`, pressing <kbd>/</kbd> with the pointer over the container opens a field at the pointer that rides along with it. `onChat` gets the text as it is typed, so others see it live in their `message`. Escape closes it and sends `''` at once; Enter closes it and sends `''` three seconds later, so the line stays up a moment. A cursor with a `message` shows it in a bubble under the name.
+
+## Click ripples
+
+Give a cursor a `click` that changes on every click, a timestamp or a counter. Each new value plays a ripple at the arrow's tip.
+
+## Accessibility
+
+The cursors are decoration and are hidden from screen readers. Say who is here with [Presence](/docs/components/presence), which names everyone. The chat field has a name and opens with the keyboard too: with focus inside the container, <kbd>/</kbd> opens it in the middle, and closing it puts focus back.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `cursors` | | `{ id, name, color, x, y, message?, click? }` per person. |
+| `idleTimeout` | `5000` | Milliseconds before a quiet cursor fades out. |
+| `onChat` | | Turns on cursor chat. Gets the text as it is typed, and `''` on close. |
+| `color` | primary | Your color, for your chat bubble. |
+
+### useLocalCursor
+
+`useLocalCursor(ref, options)`
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `onMove` | | Gets your pointer as a 0–1 point, throttled, and `null` when it leaves. |
+| `onClick` | | Gets the point of each press. |
+| `interval` | `50` | Milliseconds between reports. |
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'live-cursors'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+const defaultLiveCursorsLabels: LiveCursorsLabels = {
+  chat: 'Cursor chat',
+  chatPlaceholder: 'Say something',
+}
+```

@@ -75,3 +75,122 @@ import { SignIn01 } from '@/components/sign-in-01'
 | `defaultStep`, `defaultEmail` | Start on `email`, `code` or `done`, with an address, for previews and tests. |
 | `footer` | The line under the card. `null` hides it. |
 | `labels` | Titles, descriptions and button text for each step: `emailTitle` (with `{brand}`), `codeTitle`, `codeDescription` (with `{email}`), `resendIn` (with `{seconds}`), `doneTitle` and more. |
+
+## Auth 02
+
+A sign up screen. The password field shows a live strength meter and a checklist of rules, and the account waits until every rule passes and the terms box is ticked. Provider buttons sit above the form. On a wide container a panel of slowly melting color sits beside it, with the pitch and a customer quote on frosted glass so the words stay readable.
+
+<BlockPreview name="auth-02" />
+
+<Install name="auth-02" />
+
+```tsx
+import { Auth02 } from '@/components/auth-02'
+
+<Auth02
+  brand={{ name: 'Beacon', href: '/' }}
+  onSubmit={async ({ name, email, password }) => {
+    const res = await fetch('/api/signup', {
+      method: 'POST',
+      body: JSON.stringify({ name, email, password }),
+    })
+    if (!res.ok) throw new Error('That email already has an account.')
+  }}
+  onProvider={(id) => signIn(id)}
+  panel={{
+    title: 'Plan the quarter in an afternoon.',
+    benefits: ['Free for teams up to 10 people', 'No card needed to start'],
+    quote: { text: 'Nobody asked to go back.', name: 'Imani Okafor', role: 'Head of Product' },
+  }}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `brand` | `{ name, href?, logo? }` for the wordmark above the form. Default `Acme`. |
+| `title`, `description` | The heading and the line under it. |
+| `onSubmit` | Called with `{ name, email, password }` once every rule passes and the terms are accepted. Return a promise to show the pending state; throw an `Error` to show its message. |
+| `providers` | `{ id, label, icon? }` for the buttons above the form. An empty list hides them and the divider. |
+| `onProvider` | Called with a provider's `id` when its button is pressed. |
+| `termsHref`, `privacyHref` | Where the two links in the terms line go. |
+| `signIn` | `{ prompt, label, href }` for the line under the form. `null` hides it. |
+| `panel` | `{ title, benefits?, quote? }` for the side panel on wide containers. `quote` is `{ text, name, role? }`. `null` hides the panel. |
+| `colors` | Colors of the mesh gradient. Default the theme chart colors. |
+| `labels` | Field labels and button text: `name`, `email`, `password`, `terms` (with `{terms}` and `{privacy}`), `submit`, `pending`, `weakPassword`, `mustAccept` and more. |
+
+## Auth 03
+
+A passkey first sign in with no card around it. One large button starts the passkey, and while the device asks for a fingerprint or face, rings pulse out from the mark. When that fails, or the person has no passkey yet, they can get a sign in link by email instead. The last screen says to check the inbox, links to webmail, and lets them send the link again after a short wait.
+
+<BlockPreview name="auth-03" />
+
+<Install name="auth-03" />
+
+```tsx
+import { Auth03 } from '@/components/auth-03'
+import { startAuthentication } from '@simplewebauthn/browser'
+
+<Auth03
+  brand={{ name: 'Pebble', href: '/' }}
+  onPasskey={async () => {
+    const options = await fetch('/api/passkey/options').then((r) => r.json())
+    const response = await startAuthentication({ optionsJSON: options })
+    const res = await fetch('/api/passkey/verify', { method: 'POST', body: JSON.stringify(response) })
+    if (!res.ok) throw new Error('We could not check that passkey.')
+    location.assign('/app')
+  }}
+  onSendLink={async (email) => {
+    const res = await fetch('/api/magic-link', { method: 'POST', body: JSON.stringify({ email }) })
+    if (!res.ok) throw new Error('We could not send a link to that address.')
+  }}
+/>
+```
+
+The email field asks the browser for `username webauthn`, so a browser that knows a passkey for the site can offer it right in the field.
+
+| Prop | Description |
+| --- | --- |
+| `brand` | `{ name, href?, logo? }`. The name goes in the title; `logo` replaces the fingerprint in the large mark. Default `Acme`. |
+| `onPasskey` | Runs the passkey ceremony. Return a promise to show the waiting state; throw when it fails or is cancelled to show the error and the email fallback. |
+| `onSendLink` | Called with the address, and again for a resend. Throw an `Error` to show its message. |
+| `mailApps` | `{ label, href }` shortcuts on the last screen, opened in a new tab. Default Gmail and Outlook. An empty list hides them. |
+| `resendAfter` | Seconds before the link can be sent again. Default `30`. |
+| `defaultStep`, `defaultEmail` | Start on `passkey`, `email` or `sent`, for previews, tests, or devices without passkeys. |
+| `footer` | The line at the bottom. `null` hides it. |
+| `labels` | Titles and button text for each step: `title` (with `{brand}`), `passkey`, `waiting`, `useEmail`, `sendLink`, `sentDescription` (with `{email}`), `resendIn` (with `{seconds}`) and more. |
+
+## Auth 04
+
+The second step of a sign in, on a frosted glass card over a slowly drifting contour map that rises under the pointer. It asks for the code from an authenticator app, with a small ring that shows how long the current code lives, or for one of the saved backup codes. Filling the last box checks the code, and a wrong one shakes the field and clears it. The device can be trusted for later, and a verified screen ends it.
+
+<BlockPreview name="auth-04" />
+
+<Install name="auth-04" />
+
+```tsx
+import { Auth04 } from '@/components/auth-04'
+
+<Auth04
+  email={session.email}
+  switchHref="/logout"
+  recoveryHref="/recover"
+  continueHref="/app"
+  onVerify={async ({ method, code, trust }) => {
+    const res = await fetch('/api/2fa', { method: 'POST', body: JSON.stringify({ method, code, trust }) })
+    if (!res.ok) throw new Error('That code did not work.')
+  }}
+/>
+```
+
+The card turns solid when the system asks for less transparency or more contrast, and the shake is skipped with reduced motion.
+
+| Prop | Description |
+| --- | --- |
+| `email` | The account being verified, shown under the title. |
+| `switchHref` | Where "Not you?" goes. `null` hides it. |
+| `onVerify` | Called with `{ method, code, trust }`, where `method` is `app` or `backup`. Throw to reject the code: the field shakes, clears and shows the message. |
+| `continueHref` | Where the button on the verified screen goes. |
+| `recoveryHref` | Where "Lost access to your device?" goes. `null` hides it. |
+| `period` | Seconds each authenticator code lives, for the ring. `0` hides it. Default `30`. |
+| `defaultMethod`, `defaultDone` | Start on `app` or `backup`, or on the verified screen, for previews and tests. |
+| `labels` | Titles and button text: `title`, `signedInAs` (with `{email}`), `app`, `backup`, `refreshesIn` (with `{seconds}`), `trust`, `verify`, `invalid`, `doneTitle` and more. |

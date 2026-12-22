@@ -181,6 +181,10 @@ export const zh = {
     copied: '已复制',
     diff: '更改',
   },
+  'code-editor': {
+    editor: '代码编辑器',
+    hint: 'Tab 键缩进。先按 Esc，再按 Tab 可离开编辑器。',
+  },
   'color-picker': {
     area: '饱和度和亮度',
     areaRole: '二维滑块',
@@ -466,6 +470,16 @@ export const zh = {
   globe: {
     globe: '交互式 3D 地球仪',
   },
+  'gooey-menu': {
+    trigger: '操作',
+  },
+  'heatmap-chart': {
+    highest: '最高',
+    none: '无数据',
+    summary: (rows: number, columns: number, min: string, max: string) =>
+      `热力图：${rows} 行 × ${columns} 列，从 ${min} 到 ${max}`,
+    cell: (value: string, row: string, column: string) => `${row}，${column}：${value}`,
+  },
   'histogram-slider': {
     minimum: '最小值',
     maximum: '最大值',
@@ -542,6 +556,10 @@ export const zh = {
     home: 'Home',
     end: 'End',
     plus: '加',
+  },
+  'live-cursors': {
+    chat: '光标聊天',
+    chatPlaceholder: '说点什么',
   },
   map: {
     map: '地图',
@@ -627,6 +645,35 @@ export const zh = {
     page: (page: number) => `第 ${page} 页`,
     morePages: '更多页',
     pageOf: (page: number, count: number) => `第 ${page} 页，共 ${count} 页`,
+  },
+  presence: {
+    group: (count: number) => `${count} 人在此`,
+    follow: (name: string) => `关注 ${name}`,
+    online: '在线',
+    away: '离开',
+    showMore: (count: number) => `再显示 ${count} 人`,
+    everyone: '所有在场的人',
+    typing: (names: string[]) =>
+      names.length <= 2
+        ? `${names.join('和')}正在输入…`
+        : `${names[0]}等 ${names.length} 人正在输入…`,
+  },
+  'qr-scanner': {
+    intro: '用摄像头扫描二维码或条形码，或上传一张包含它的图片。',
+    start: '打开摄像头',
+    stop: '关闭摄像头',
+    upload: '上传图片',
+    camera: '摄像头',
+    cameraName: (n: number) => `摄像头 ${n}`,
+    torch: '手电筒',
+    preview: '摄像头画面',
+    aim: '将摄像头对准一个码',
+    found: (value: string) => `已识别：${value}`,
+    notFound: '这张图片中没有找到码。',
+    unsupported: '此浏览器无法识别二维码或条形码。请在 Android 或 Mac 上使用 Chrome。',
+    denied: '摄像头权限已被阻止。请在网站设置中允许，或上传图片。',
+    noCamera: '未找到摄像头。请改为上传图片。',
+    failed: '摄像头无法启动。请改为上传图片。',
   },
   questionnaire: {
     previous: '上一题',
@@ -737,10 +784,43 @@ export const zh = {
     placeholder: '搜索…',
     clear: '清除搜索',
   },
+  'share-dialog': {
+    title: '共享',
+    emails: '通过邮箱添加成员',
+    invalidEmail: '请输入有效的邮箱地址，用逗号分隔。',
+    inviteRole: '受邀成员的角色',
+    invite: '邀请',
+    people: '有权访问的成员',
+    roleOf: (name: string) => `${name} 的角色`,
+    viewer: '查看者',
+    commenter: '评论者',
+    editor: '编辑者',
+    owner: '所有者',
+    remove: '移除权限',
+    generalAccess: '常规访问权限',
+    restricted: '受限',
+    anyone: '知道链接的任何人',
+    restrictedHint: '只有有权访问的成员可以打开。',
+    anyoneHint: '互联网上知道链接的任何人都可以打开。',
+    access: '谁可以打开链接',
+    linkRole: '知道链接者的角色',
+    copyLink: '复制链接',
+    share: '共享',
+    embed: '嵌入',
+    embedCode: '嵌入代码',
+    copyCode: '复制代码',
+    done: '完成',
+  },
   'shortcut-recorder': {
     placeholder: '录制快捷键',
     recording: '请按下组合键',
     taken: '该快捷键已被占用',
+  },
+  'shortcuts-dialog': {
+    title: '键盘快捷键',
+    description: '本页所有快捷键，按分类列出。',
+    search: '搜索快捷键',
+    empty: '没有匹配的快捷键。',
   },
   sidebar: {
     menu: '菜单',
@@ -797,6 +877,15 @@ export const zh = {
     upcoming: '未开始',
     error: '有错误',
     stepOf: (step: number, count: number) => `第 ${step} 步，共 ${count} 步`,
+  },
+  'sunburst-chart': {
+    total: '总计',
+    path: '路径',
+    back: (parent: string) => `返回${parent}`,
+    share: (share: string, parent: string) => `占${parent}的 ${share}`,
+    summary: (items: string[]) => `旭日图：${items.join('、')}`,
+    arc: (name: string, value: string, share: string, parent: string) =>
+      `${name}：${value}，占${parent}的 ${share}`,
   },
   'swipe-actions': {
     moreActions: (label: string) => `${label} 的更多操作`,
@@ -1270,6 +1359,17 @@ export const zh = {
     listening: '语音助手，正在聆听',
     thinking: '语音助手，正在思考',
     speaking: '语音助手，正在说话',
+  },
+  'waterfall-chart': {
+    increase: '增加',
+    decrease: '减少',
+    total: '总计',
+    change: '变化',
+    runningTotal: '累计',
+    summary: (steps: number, start: string, end: string) =>
+      `瀑布图：${steps} 步，从 ${start} 到 ${end}`,
+    step: (label: string, total: string, change?: string) =>
+      change ? `${label}：${change}，累计 ${total}` : `${label}：${total}`,
   },
   'zoom-pan': {
     canvas: '画布',

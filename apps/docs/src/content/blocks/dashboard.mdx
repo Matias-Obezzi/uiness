@@ -33,3 +33,131 @@ The default data is made up from a formula, not random numbers, so the server an
 | `onExport` | Called with the rows in the range. Without it, the button is hidden. |
 | `currency`, `locale` | How money and dates are written. |
 | `labels` | Every word on the page, including `ranges` and `statuses`. |
+
+## Dashboard 02
+
+A sales pipeline. Deals sit on a board by stage, and everything else is worked out from where they are: each column's count and total, the open pipeline, the weighted forecast, the won amount, the funnel and the quota gauge. Drag a deal by its grip, or focus it and use Space and the arrow keys, and all of it updates at once. The board scrolls sideways; the gauge and funnel sit beside it when wide and under it when narrow.
+
+<BlockPreview name="dashboard-02" />
+
+<Install name="dashboard-02" />
+
+```tsx
+import { Dashboard02 } from '@/components/dashboard-02'
+
+<Dashboard02
+  stages={stages} // { id, label, probability }[], first contact to won
+  deals={deals} // { id, company, amount, owner, close, stage }[]
+  quota={120000}
+  onDealMove={(dealId, stageId) => save(dealId, stageId)}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title`, `description` | The heading. `null` hides the description. |
+| `stages` | The columns, in order. `probability` is the chance a deal there closes, from 0 to 1; a stage at 1 counts as won. |
+| `deals` | `{ id, company, amount, owner, close, stage }[]`. `close` is an ISO date, `stage` the id of the column it starts in. |
+| `quota` | The target for won deals, shown on the gauge. |
+| `onDealMove` | Called with the deal and stage ids when a deal is dropped in another column. |
+| `currency`, `locale` | How money and dates are written. |
+| `labels` | Every word on the page. |
+
+## Dashboard 03
+
+Personal finances. The balance rolls in over a month-long trend, the budget ring turns from calm to warning to red as the month is spent, a donut splits spending by category, bars compare six months of income and spending, and chips filter this month's transactions. Everything but the balance is added up from the transactions and months you pass.
+
+<BlockPreview name="dashboard-03" />
+
+<Install name="dashboard-03" />
+
+```tsx
+import { Dashboard03 } from '@/components/dashboard-03'
+
+<Dashboard03
+  balance={12482.36}
+  history={balances} // numbers, oldest first
+  categories={categories} // { id, label, icon? }[]
+  transactions={transactions} // { id, merchant, date, amount, category }[], newest first
+  budget={2600}
+  months={months} // { month, income, spending }[], oldest first
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title`, `description` | The heading. `null` hides the description. |
+| `balance`, `history` | The balance, and its value at the end of each recent day for the trend line. |
+| `categories` | `{ id, label, icon? }[]`: the donut slices and the filter chips. |
+| `transactions` | This month, newest first. A negative `amount` is money out. |
+| `budget` | What the month may spend. The ring shows the share spent. |
+| `months` | `{ month, income, spending }[]` for the cash flow bars. |
+| `currency`, `locale` | How money and dates are written. |
+| `labels` | Every word on the page. |
+
+## Dashboard 04
+
+An on-call view. A health grid shows every service with its status, live p95 latency, error rate and a trend line. Picking one shows its latency as it streams in, the error budget left against the target, and its incidents on a timeline, beside a heatmap of the whole day. New points arrive every two seconds while the block is on screen. The Live button pauses them, and they start paused when the reader asks for reduced motion.
+
+<BlockPreview name="dashboard-04" />
+
+<Install name="dashboard-04" />
+
+```tsx
+import { Dashboard04 } from '@/components/dashboard-04'
+
+<Dashboard04
+  services={services} // { id, name, status, latency, errorRate, hourly }[]
+  incidents={incidents} // { id, service, title, time, severity, state }[], newest first
+  hours={['0', '2', '4']} // one name per value of `hourly`
+  slo={0.999}
+/>
+```
+
+The live line is simulated: it wanders around each service's typical latency, so the block moves without a backend. Wire your own metrics in its place.
+
+| Prop | Description |
+| --- | --- |
+| `title`, `description` | The heading. `null` hides the description. |
+| `services` | `status` is `up`, `degraded` or `down`; `latency` the typical p95 in ms; `errorRate` from 0 to 1; `hourly` the heatmap row. |
+| `incidents` | `severity` is `critical`, `major` or `minor`; `state` is `investigating`, `monitoring` or `resolved`. |
+| `hours` | Names of the heatmap columns. |
+| `slo` | The availability target. The error budget is what it leaves to fail. |
+| `interval` | Milliseconds between live points. Default 2000. |
+| `locale` | How numbers are written. |
+| `labels` | Every word on the page, including `statuses`, `severities` and `states`. |
+
+## Dashboard 05
+
+An analytics home the reader arranges: visitors right now on a globe, traffic by source, top pages, a flow from sources to pages, devices and the signup funnel. Customize turns the cards into tiles that drag into a new order, or move with Space and the arrow keys, and opens a list to show, hide or widen each one. While customizing, the cards are previews only, so nothing inside them steals the drag or the focus. Save the layout from `onLayoutChange` and pass it back as `defaultLayout`.
+
+<BlockPreview name="dashboard-05" />
+
+<Install name="dashboard-05" />
+
+```tsx
+import { Dashboard05 } from '@/components/dashboard-05'
+
+<Dashboard05
+  defaultLayout={saved} // { id, size: 'small' | 'wide', hidden? }[]
+  onLayoutChange={(layout) => localStorage.setItem('layout', JSON.stringify(layout))}
+  visitors={342}
+  traffic={days} // { date, organic, direct, referral }[]
+  pages={pages} // { path, views }[]
+/>
+```
+
+The live count drifts on its own as a demo and stays still with reduced motion; the globe stops turning too.
+
+| Prop | Description |
+| --- | --- |
+| `title`, `description` | The heading. `null` hides the description. |
+| `defaultLayout` | The widgets in order: `traffic`, `live`, `pages`, `sources`, `devices`, `funnel`. Any left out are added at the end, hidden. |
+| `onLayoutChange` | Called with the whole layout after every change. |
+| `visitors`, `markers` | The live count and where those visitors are on the globe. |
+| `traffic` | `{ date, organic, direct, referral }[]`, oldest first. |
+| `pages` | `{ path, views }[]`, most viewed first. |
+| `devices`, `funnel` | Donut slices and funnel stages: `{ key, label, value }[]`. |
+| `flows` | `{ nodes, links }` for the sources to pages chart. |
+| `locale` | How numbers and dates are written. |
+| `labels` | Every word on the page, including the widget names and sizes. |

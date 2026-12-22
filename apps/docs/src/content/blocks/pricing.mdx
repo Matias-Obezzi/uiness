@@ -95,3 +95,143 @@ The fitting plan is the first one whose `limit` covers the chosen usage, so list
 | `defaultBilling` | `monthly` or `yearly`, the period shown first. |
 | `labels` | `monthly`, `yearly`, `save` (with `{percent}`), `period`, `billedMonthly`, `billedYearly` (with `{total}`), `saving` (with `{amount}`), `free`, `limit` (with `{limit}`), `recommended`, `fit`, `status` (with `{plan}` and `{price}`). Give only the ones you change. |
 | `note` | A line under the plans. `null` hides it. |
+
+## Pricing 03
+
+One plan with everything in it. A stepper sets the seats, a row of dots fills in as people are added, and the total rolls to its new value beside a grouped checklist of what every seat gets.
+
+<BlockPreview name="pricing-03" />
+
+<Install name="pricing-03" />
+
+```tsx
+import { Pricing03 } from '@/components/pricing-03'
+
+<Pricing03
+  title="One price per person"
+  currency="EUR"
+  plan={{
+    name: 'Team',
+    price: { monthly: 10, yearly: 8 },
+    seats: { min: 2, max: 200, defaultValue: 5 },
+    action: '/signup',
+  }}
+  included={[
+    { heading: 'Work', items: ['Unlimited projects', 'Version history'] },
+    { heading: 'Control', items: ['Single sign-on', 'Audit log'] },
+  ]}
+/>
+```
+
+The card is a plain form: submitting it opens `action` with `seats` and `billing` as query parameters. The total sits in a live region, so a screen reader hears it each time the seats or billing change.
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow` | The small line above the heading. `null` hides it. |
+| `title` | The heading. |
+| `description` | The lead under the heading. `null` hides it. |
+| `plan` | `{ name, description?, price: { monthly, yearly }, seats?: { min?, max?, defaultValue? }, action }`. The price is per seat per month; `yearly` is the monthly price when paid for a year. |
+| `included` | `{ heading, items }[]`, the groups of the checklist. |
+| `currency` | ISO 4217 code for the prices. Default `USD`. |
+| `locale` | Locale for the numbers. Default `en-US`. |
+| `defaultBilling` | `monthly` or `yearly`, the period shown first. Default `yearly`. |
+| `labels` | `monthly`, `yearly`, `included`, `perSeat`, `seats`, `total`, `period`, `billedMonthly`, `billedYearly` (with `{total}`), `cta`, `more` (with `{count}`). Give only the ones you change. |
+| `note` | A line under the button. `null` hides it. |
+
+## Pricing 04
+
+Plan cards that turn over in 3D: the price and a few headline facts on the front, every feature on the back. A monthly/yearly switch rolls the prices on every card.
+
+<BlockPreview name="pricing-04" />
+
+<Install name="pricing-04" />
+
+```tsx
+import { Pricing04 } from '@/components/pricing-04'
+
+<Pricing04
+  savings={0.15}
+  plans={[
+    {
+      name: 'Solo',
+      tagline: 'For one person.',
+      price: { monthly: 12, yearly: 10 },
+      highlights: ['1 seat', 'Unlimited projects'],
+      features: ['Unlimited projects', '50 GB of storage', 'Email support'],
+      cta: { label: 'Start free trial', href: '/signup?plan=solo' },
+    },
+    {
+      name: 'Team',
+      tagline: 'For the whole crew.',
+      price: { monthly: 40, yearly: 34 },
+      highlights: ['10 seats', 'Shared workspaces'],
+      features: ['Everything in Solo', 'Shared workspaces', 'Priority support'],
+      cta: { label: 'Start free trial', href: '/signup?plan=team' },
+      featured: true,
+    },
+  ]}
+/>
+```
+
+A button on each face turns the card and moves the focus to the button on the other side, so a keyboard never lands on the hidden face. With reduced motion the faces cross-fade instead of turning.
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow` | The small line above the heading. `null` hides it. |
+| `title` | The heading. |
+| `description` | The lead under the heading. `null` hides it. |
+| `plans` | `{ name, tagline?, price: { monthly, yearly }, highlights?, features, cta: { label, href }, featured? }[]`. `highlights` go on the front, `features` on the back. |
+| `currency` | ISO 4217 code for the prices. Default `USD`. |
+| `locale` | Locale for the numbers. Default `en-US`. |
+| `defaultBilling` | `monthly` or `yearly`, the period shown first. |
+| `savings` | The badge on the yearly option, as a fraction: `0.2` reads "Save 20%". `0` hides it. |
+| `labels` | `monthly`, `yearly`, `period`, `free`, `details`, `back`, `includes` (with `{plan}`), `featured`. Give only the ones you change. |
+| `note` | A line under the plans. `null` hides it. |
+
+## Pricing 05
+
+Build your own plan. Pick a base plan, switch on add-ons and set amounts, and a summary beside it lists every line and rolls the total.
+
+<BlockPreview name="pricing-05" />
+
+<Install name="pricing-05" />
+
+```tsx
+import { Pricing05 } from '@/components/pricing-05'
+
+<Pricing05
+  action="/checkout"
+  plans={[
+    { id: 'basic', name: 'Basic', price: { monthly: 20, yearly: 16 } },
+    { id: 'pro', name: 'Pro', price: { monthly: 50, yearly: 40 } },
+  ]}
+  addOns={[
+    {
+      id: 'seats',
+      name: 'Extra seats',
+      price: { monthly: 8, yearly: 6 },
+      unit: 'per seat',
+      quantity: { min: 1, max: 100, defaultValue: 3 },
+    },
+    { id: 'sso', name: 'Single sign-on', price: { monthly: 25, yearly: 20 } },
+  ]}
+/>
+```
+
+Add-ons with `quantity` show an amount field once they are on; switching one off and on again keeps its amount. It is all one plain form: submitting opens `action` with `plan`, `billing`, one `addon` per add-on that is on and `<id>-quantity` for each amount. The total sits in a live region, so a screen reader hears it as it changes.
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow` | The small line above the heading. `null` hides it. |
+| `title` | The heading. |
+| `description` | The lead under the heading. `null` hides it. |
+| `plans` | `{ id, name, description?, price: { monthly, yearly } }[]`, the base plans. |
+| `addOns` | `{ id, name, description?, price: { monthly, yearly }, unit?, quantity?: { min?, max?, step?, defaultValue? }, defaultOn? }[]`. `price` is for one unit. |
+| `defaultPlan` | The `id` of the base plan picked first. Default the first one. |
+| `action` | Where the form goes. |
+| `currency` | ISO 4217 code for the prices. Default `USD`. |
+| `locale` | Locale for the numbers. Default `en-US`. |
+| `defaultBilling` | `monthly` or `yearly`, the period shown first. |
+| `savings` | The badge on the yearly option, as a fraction. `0` hides it. |
+| `labels` | `monthly`, `yearly`, `plan`, `addOns`, `summary`, `total`, `period`, `billedMonthly`, `billedYearly` (with `{total}`), `quantity` (with `{name}`), `cta`. Give only the ones you change. |
+| `note` | A line under the button. `null` hides it. |

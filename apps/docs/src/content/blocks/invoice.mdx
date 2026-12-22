@@ -1,0 +1,186 @@
+A bill you can read, change and send. Every block takes its words and values through props and lays itself out by the width of its container.
+
+## Invoice 01
+
+An invoice with its view and its editor in one. The view shows who it is from and who it is for, the number, a status badge for draft, sent, paid or overdue, the dates, the lines with their amounts, the discount, tax and the total due, and notes. Edit turns every part into a field: lines can be added, removed and moved up or down, and the totals follow as you type. Download PDF opens the print dialog, where the invoice is laid out alone on a clean A4 page; printing while editing switches back to the view first.
+
+<BlockPreview name="invoice-01" />
+
+<Install name="invoice-01" />
+
+```tsx
+import { Invoice01 } from '@/components/invoice-01'
+
+<Invoice01
+  currency="EUR"
+  locale="pt-PT"
+  defaultValue={{
+    number: 'INV-0042',
+    status: 'draft',
+    issued: '2026-12-01',
+    due: '2026-12-31',
+    from: { name: 'Northwind Studio', details: '18 Harbour Road\nLisbon' },
+    to: { name: 'Acme Corporation', details: '75 Spring Street\nNew York' },
+    lines: [{ id: '1', description: 'Design system, hours', quantity: 42.5, price: 9500 }],
+    discountRate: 0,
+    taxRate: 23,
+  }}
+  onChange={(invoice) => save(invoice)}
+/>
+```
+
+Prices are integers in minor units, so `9500` is €95.00. Each line rounds to a whole cent once, half up, so the amounts on the page always add up to the subtotal; the discount comes off the subtotal and tax is charged on what is left. `invoiceTotals` and `lineAmount` are exported so your server can work out the same figures.
+
+| Prop | Description |
+| --- | --- |
+| `defaultValue` | Any of `{ number, status, issued, due, from, to, lines, discountRate, taxRate, notes }`. Dates are `YYYY-MM-DD`; `from` and `to` are `{ name, details }` with one detail per line; `lines` are `{ id, description, quantity, price }[]`. |
+| `onChange` | Called with the whole invoice after every edit. |
+| `currency`, `locale` | How money and dates are written. Default `USD` and `en-US`. |
+| `defaultEditing` | Open in the editor instead of the view. |
+| `labels` | Every word on the page: `invoice`, `statuses`, `billTo`, `description`, `addLine`, `moveUp`, `remove`, `total`, `download` and more. `moveUp`, `moveDown` and `remove` take `{item}`. |
+
+While it is on the page, the block sets the printed page to A4 and hides everything else when printing, so the sheet holds the invoice only.
+
+## Invoice 02
+
+Every invoice at a glance. Three figures for what is outstanding, overdue and paid, an aging bar that shows how late the money is, from not yet due to over 90 days, and a table filtered by status tabs with a count on each. Overdue is worked out from the due date and today, so a sent invoice turns overdue on its own, and each due date says how far away or how late it is. Tick sent and overdue invoices, or all of them from the header, and send them a reminder in one go; each one is then marked Reminded.
+
+<BlockPreview name="invoice-02" />
+
+<Install name="invoice-02" />
+
+```tsx
+import { Invoice02 } from '@/components/invoice-02'
+
+<Invoice02
+  invoices={[
+    { id: '1', number: 'INV-0042', client: 'Acme', due: '2026-12-31', amount: 120000, status: 'sent' },
+    { id: '2', number: 'INV-0041', client: 'Globex', due: '2026-11-15', amount: 45000, status: 'sent' },
+  ]}
+  onRemind={(invoices) => api.remind(invoices.map((i) => i.id))}
+/>
+```
+
+Amounts are integers in minor units. `agingBuckets` and `invoiceListStatus` are exported so your server can sort invoices the same way.
+
+| Prop | Description |
+| --- | --- |
+| `invoices` | `{ id, number, client, due, amount, status }[]`, where `status` is `draft`, `sent` or `paid` and `due` is `YYYY-MM-DD`. Defaults to a few invoices around today. |
+| `today` | The `YYYY-MM-DD` that decides what is overdue. Default today. |
+| `onRemind` | Called with the selected invoices. While its promise runs the button is busy; a rejected promise shows an error and keeps the selection. |
+| `currency`, `locale` | How money and dates are written. Default `USD` and `en-US`. |
+| `labels` | Every word: `title`, `summary`, `buckets`, `statuses`, `remind`, `reminded` and more. `summary` takes `{amount}` and `{count}`; `selected` and `reminded` take `{count}`. |
+
+## Invoice 03
+
+The page a customer opens to pay. The amount due in large type, who it is from and the due date, the lines folded under a toggle, and a Download PDF button. They pick card or bank transfer: a card goes through the card form, and a transfer lists the account holder, IBAN, BIC and the reference, each with a copy button. Paying by card turns the page into a receipt with a Paid badge; a transfer says it is on its way until you mark it paid.
+
+<BlockPreview name="invoice-03" />
+
+<Install name="invoice-03" />
+
+```tsx
+import { Invoice03 } from '@/components/invoice-03'
+
+<Invoice03
+  currency="EUR"
+  invoice={{
+    number: 'INV-0042',
+    from: 'Northwind Studio',
+    to: 'Acme Corporation',
+    email: 'billing@acme.com',
+    due: '2026-12-31',
+    lines: [{ id: '1', description: 'Design system, 42.5 hours', amount: 403750 }],
+    tax: 92863,
+  }}
+  bank={{ holder: 'Northwind Studio Lda.', iban: 'PT50 0002 0123 1234 5678 9015 4', bic: 'BCOMPTPL' }}
+  onDownload={() => window.open('/invoices/INV-0042.pdf')}
+  onPay={(payment) => api.pay(payment)}
+/>
+```
+
+The card form checks the number, expiry and code, but keeps them in the browser: `onPay` only gets the method, the amount and, for a card, its brand and last four digits. Take the real charge through your payment provider's own fields.
+
+| Prop | Description |
+| --- | --- |
+| `invoice` | `{ number, from, to, email, due, lines, tax }`. `lines` are `{ id, description, amount }[]`; amounts and `tax` are minor units. |
+| `bank` | `{ holder, iban, bic }` shown for a transfer. |
+| `onDownload` | Called by Download PDF. Without it the button opens the print dialog. |
+| `onPay` | Called with `{ method, amount, card? }`. While its promise runs the button is busy; a rejected promise shows an error. |
+| `currency`, `locale` | How money and dates are written. Default `USD` and `en-US`. |
+| `labels` | Every word: `heading`, `amountDue`, `payWith`, `pay`, `sentTransfer`, `paidMessage` and more. `heading` takes `{number}` and `{from}`; `pay` takes `{total}`. |
+
+## Invoice 04
+
+A till receipt on thermal paper. Monospace type on off-white paper in either theme, the shop's name and address, the receipt number, date and cashier, each line with its quantity, tax, the total in bold, how it was paid and any change, and a QR code for a digital copy. It feeds out of a printer slot when it appears, and Print again feeds it once more. Print sends only the receipt to the printer, at the 72 mm a thermal roll prints.
+
+<BlockPreview name="invoice-04" />
+
+<Install name="invoice-04" />
+
+```tsx
+import { Invoice04 } from '@/components/invoice-04'
+
+<Invoice04
+  store={{ name: 'Daybreak Coffee', details: '214 Mercer Street\nNew York, NY 10012' }}
+  number="0042-118"
+  date="2026-12-22T09:41:00"
+  items={[{ id: '1', name: 'Flat white', quantity: 2, price: 450 }]}
+  taxRate={8.875}
+  payment={{ method: 'Cash', tendered: 2000 }}
+  receiptUrl="https://example.com/r/0042-118"
+/>
+```
+
+The print rules go on the page only while the Print button's dialog is open, so several receipts, or Ctrl+P on the rest of the page, print as usual. `receiptTotals` is exported to work out the same figures elsewhere.
+
+| Prop | Description |
+| --- | --- |
+| `store` | `{ name, details }`, with one detail per line. |
+| `number`, `date`, `cashier` | The receipt's header. `date` is an ISO date and time, shown in the reader's time zone. |
+| `items` | `{ id, name, quantity, price }[]`, with `price` per unit in minor units. |
+| `taxRate` | Percent charged on the subtotal. |
+| `payment` | `{ method, detail?, tendered? }`, like `{ method: 'Visa', detail: '•••• 4242' }`. Cash `tendered` above the total prints the change. |
+| `receiptUrl` | Encoded in the QR code. Leave it out to drop the code. |
+| `footer` | A last line, like a thank you. |
+| `currency`, `locale` | How money and the date are written. Default `USD` and `en-US`. |
+| `labels` | Every word: `number`, `subtotal`, `tax`, `total`, `change`, `scan`, `print`, `reprint` and more. `items` takes `{count}`. |
+
+## Invoice 05
+
+An estimate the client accepts on the spot. The included lines, then optional add-ons they tick in and out while the total rolls to match, the terms, and a badge with the days left before it expires. To accept, they give their full name, sign by drawing or by typing their name, and agree to the terms; anything missing is named and focused. Once accepted, the estimate shows the signature, who accepted and when, under an Accepted stamp, and an expired estimate can no longer be signed.
+
+<BlockPreview name="invoice-05" />
+
+<Install name="invoice-05" />
+
+```tsx
+import { Invoice05 } from '@/components/invoice-05'
+
+<Invoice05
+  quote={{
+    number: 'EST-0318',
+    title: 'Website redesign',
+    from: 'Northwind Studio',
+    to: 'Acme Corporation',
+    validUntil: '2027-01-21',
+    lines: [
+      { id: 'design', description: 'Design, 12 templates', quantity: 12, price: 65000 },
+      { id: 'care', description: 'Care plan, 6 months', quantity: 6, price: 45000, optional: true },
+    ],
+    taxRate: 0,
+    terms: '50% on acceptance, 50% on launch.',
+  }}
+  onAccept={(acceptance) => api.accept(acceptance)}
+/>
+```
+
+`onAccept` gets the estimate number, the ids of every accepted line, the total, the name, the signature, either `{ kind: 'drawn', svg }` with an SVG document or `{ kind: 'typed', text }`, and the time. Typing is there for anyone who cannot draw with a pointer. `quoteTotals` is exported to check the total on your server.
+
+| Prop | Description |
+| --- | --- |
+| `quote` | Any of `{ number, title, from, to, validUntil, lines, taxRate, terms }`. `lines` are `{ id, description, detail?, quantity, price, optional?, selected? }[]`; `selected` starts an optional line added. |
+| `today` | The `YYYY-MM-DD` the days left count from. Default today. |
+| `onAccept` | Called with the acceptance. While its promise runs the button is busy; a rejected promise shows an error and keeps what was entered. |
+| `currency`, `locale` | How money and dates are written. Default `USD` and `en-US`. |
+| `labels` | Every word: `quote`, `daysLeft`, `optional`, `accept`, `draw`, `type`, `agree`, `submit`, `acceptedBy` and more. `daysLeft` takes `{count}`; `submit` takes `{total}`; `acceptedBy` takes `{name}` and `{date}`. |

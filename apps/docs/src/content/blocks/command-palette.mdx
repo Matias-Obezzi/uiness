@@ -59,3 +59,151 @@ import { CommandPalette01 } from '@/components/command-palette-01'
 | `labels` | `trigger`, `placeholder`, `empty`, `recent`, `home`, `back`, `ran` (with `{label}`) and the hints in the footer. |
 
 Shortcuts on items are drawn, not bound: wire them to your own key handling if they should work outside the palette.
+
+## Command Palette 02
+
+A command bar that also answers questions. It runs commands like any palette, but a search that reads like a question puts Ask AI on top, and Tab asks whatever is typed. The answer streams in as markdown with [Streaming Markdown](/docs/components/streaming-markdown), in place of the list. Stop keeps what has arrived, and Escape goes back to the commands with the question still typed. ⌘K, or Ctrl+K, focuses it.
+
+<BlockPreview name="command-palette-02" />
+
+<Install name="command-palette-02" />
+
+```tsx
+import { CommandPalette02 } from '@/components/command-palette-02'
+
+<CommandPalette02
+  groups={[{ heading: 'Actions', items: [{ id: 'new', label: 'New document', onSelect: create }] }]}
+  suggestions={['How do I invite someone?']}
+  ask={async function* (question, signal) {
+    const res = await fetch('/api/ask', { method: 'POST', body: question, signal })
+    const reader = res.body!.pipeThrough(new TextDecoderStream()).getReader()
+    while (true) {
+      const { value, done } = await reader.read()
+      if (done) return
+      yield value
+    }
+  }}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The words above the bar. `null` hides the eyebrow or the description. |
+| `groups` | `{ heading, items }[]`. Each item is `{ id, label, icon?, keywords?, shortcut?, onSelect? }`. |
+| `suggestions` | Questions offered while the search is empty. Choosing one asks it. |
+| `ask` | `(question, signal) => AsyncIterable<string>`. Yield the answer in chunks and stop when `signal` aborts. The default plays a canned reply. |
+| `hotkey` | The letter that focuses the bar with ⌘ or Ctrl. Default `k`; `null` turns it off. |
+| `onRun` | Called with the item after a command runs. |
+| `labels` | Every word it shows, like `placeholder`, `ask` (with `{question}`), `stop`, `back`, `answered` and `failed`. |
+
+A search reads as a question when it ends in a question mark or opens with a word like how, what or why. Answers are rendered as React elements, never as HTML strings, and only http, https and mailto links become links.
+
+## Command Palette 03
+
+Spotlight style search over people, files and actions together. Tabs narrow it to one kind, and Tab or Shift+Tab switch them without leaving the search. Recent searches wait under an empty search, and the search you open a result from joins them. On wide screens the result under the cursor is previewed on the right: a person's details, a file's thumbnail and facts, or what an action does.
+
+<BlockPreview name="command-palette-03" />
+
+<Install name="command-palette-03" />
+
+```tsx
+import { CommandPalette03 } from '@/components/command-palette-03'
+
+<CommandPalette03
+  items={[
+    {
+      id: 'maya',
+      kind: 'person',
+      title: 'Maya Chen',
+      subtitle: 'Product designer',
+      image: '/avatars/maya.jpg',
+      details: [['Email', 'maya@acme.co']],
+      href: '/people/maya',
+    },
+    { id: 'roadmap', kind: 'file', title: 'Q3 roadmap', icon: FileTextIcon, image: '/thumbs/roadmap.png' },
+    { id: 'invite', kind: 'action', title: 'Invite teammate', icon: UserPlusIcon, onSelect: invite },
+  ]}
+  examples={['maya', 'roadmap']}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The words above the trigger. `null` hides the eyebrow or the description. |
+| `items` | `{ id, kind, title, subtitle?, icon?, image?, keywords?, details?, shortcut?, href?, onSelect? }[]`. `kind` is `person`, `file` or `action`. `details` are `[label, value]` rows for the preview. |
+| `defaultRecent` | Searches listed under Recent before any has been made. |
+| `examples` | Searches offered under the trigger. Each opens the palette with it typed. |
+| `hotkey` | The letter that opens it with ⌘ or Ctrl. Default `k`; `null` turns the shortcut off. |
+| `onRun` | Called with the result that was opened. |
+| `defaultOpen` | Start open. |
+| `labels` | The tab names (`all`, `person`, `file`, `action`), `recent`, `clearRecent`, `empty`, `opened` (with `{title}`) and the hints in the footer. |
+
+Escape clears the search first and closes once it is empty. People without an `image` show their initials.
+
+## Command Palette 04
+
+A launcher on frosted [Glass Card](/docs/components/glass-card), floating over a picture. Apps and commands get big colored icons and a line of context under each. When the search is a sum, like `12 * 7`, a calculator answers on top and Enter copies the result. The glass turns solid for readers who ask for less transparency or more contrast.
+
+<BlockPreview name="command-palette-04" />
+
+<Install name="command-palette-04" />
+
+```tsx
+import { CommandPalette04 } from '@/components/command-palette-04'
+
+<CommandPalette04
+  background="/desktop.jpg"
+  groups={[
+    {
+      heading: 'Suggestions',
+      items: [
+        { id: 'mail', label: 'Mail', subtitle: '3 unread', icon: MailIcon, type: 'Application', onSelect: openMail },
+        { id: 'timer', label: 'Start focus timer', icon: TimerIcon, tone: 'oklch(0.7 0.18 30)' },
+      ],
+    },
+  ]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The words above the launcher. `null` hides the eyebrow or the description. |
+| `groups` | `{ heading, items }[]`. Each item is `{ id, label, icon, subtitle?, tone?, type?, keywords?, onSelect? }`. `tone` is any CSS color for the icon tile; by default tiles cycle through the chart colors. |
+| `background` | The picture behind the glass. Decorative. |
+| `hotkey` | The letter that focuses the search with ⌘ or Ctrl. Default `k`; `null` turns it off. |
+| `onRun` | Called with the item after it opens. |
+| `labels` | `placeholder`, `empty`, `calculator`, `copied` (with `{value}`), `ran` (with `{label}`) and the hints in the footer. |
+
+The calculator takes `+ - * / % ^`, parentheses, decimals and the `×` and `÷` signs. It parses the sum itself and never runs it as code. Plain numbers and words stay searches.
+
+## Command Palette 05
+
+A note editor with a slash menu. Typing / at the start of a line, or after a space, opens a menu of blocks right at the caret. The words that follow filter it, arrows choose, Enter or Tab inserts, and Escape leaves the slash as typed. It writes markdown, and Preview shows it rendered.
+
+<BlockPreview name="command-palette-05" />
+
+<Install name="command-palette-05" />
+
+```tsx
+import { CommandPalette05 } from '@/components/command-palette-05'
+
+<CommandPalette05
+  defaultValue=""
+  onValueChange={save}
+  commands={[
+    { id: 'h2', label: 'Heading', icon: Heading2Icon, insert: '## ' },
+    { id: 'code', label: 'Code block', icon: CodeIcon, insert: '```\n\n```\n', caret: 4 },
+    { id: 'me', label: 'My name', icon: UserIcon, insert: () => user.name, block: false },
+  ]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The words above the editor. `null` hides the eyebrow or the description. |
+| `commands` | `{ id, label, icon, description?, keywords?, insert, caret?, block? }[]`. `insert` is text, or a function run at insert time. `caret` is where the caret lands inside it. `block` (default `true`) starts it on its own line. |
+| `defaultValue` | The text it starts with. |
+| `onValueChange` | Called with the whole text after every change. |
+| `labels` | `write`, `preview`, `editor` (the text area's name), `placeholder`, `hint`, `menu`, `empty`, `inserted` (with `{label}`), `words` (with `{count}`) and `opened`, a function of the number of commands. |
+
+The text area keeps focus while the menu is open, and the option under the arrows is announced through `aria-activedescendant`.

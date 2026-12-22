@@ -62,3 +62,110 @@ The address is checked before `onSubmit` runs. While its promise is pending the 
 | `note` | A short line under the form. `null` hides it. |
 | `badges` | `{ icon?, label }[]`, the trust marks at the bottom. An empty list hides the row. |
 | `labels` | `email`, `placeholder`, `submit`, `pending`, `invalid`, `error`, `success` (with `{email}`). Give only the ones you change. |
+
+## Call to Action 03
+
+A split card for getting the app: store buttons and a rating beside a phone that straightens up when the pointer comes over it. On a wide screen a code to scan sits under the buttons, for readers who found the page on a computer.
+
+<BlockPreview name="cta-03" />
+
+<Install name="cta-03" />
+
+```tsx
+import { Cta03 } from '@/components/cta-03'
+
+<Cta03
+  title="Your budget, in your pocket"
+  stores={[
+    { caption: 'Download on the', name: 'App Store', href: 'https://apps.apple.com/app/id000' },
+    { caption: 'Get it on', name: 'Google Play', href: 'https://play.google.com/store/apps/details?id=app' },
+  ]}
+  qrValue="https://example.com/get-the-app"
+  screen={<img src="/app-home.png" alt="" className="h-full w-full object-cover" />}
+  screenAlt="The budget overview screen"
+/>
+```
+
+Point `qrValue` at one link that sends each phone to its own store. The code is drawn dark on white in both themes, so every scanner reads it. On a narrow screen it steps aside: the reader is already holding the phone.
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow` | The small line above the headline. `null` hides it. |
+| `title` | The headline. |
+| `description` | The line under the headline. `null` hides it. |
+| `stores` | `{ icon?, caption, name, href }[]`, the store buttons. An empty list hides them. |
+| `qrValue` | What the code opens. `null` hides it. |
+| `qrLabel` | The words beside the code, also what screen readers say for it. |
+| `rating` | The line with five stars under the buttons. `null` hides it. |
+| `screen` | What shows on the phone. Defaults to a sample home screen. |
+| `screenAlt` | What screen readers say for the phone. |
+
+## Call to Action 04
+
+Book a demo without leaving the page: the pitch and the person you will meet, the next few weekdays, a day rail to drag the meeting into a free gap, and one button that names the time it books.
+
+<BlockPreview name="cta-04" />
+
+<Install name="cta-04" />
+
+```tsx
+import { Cta04 } from '@/components/cta-04'
+
+<Cta04
+  host={{ name: 'Sam Lee', role: 'Account executive', avatar: '/sam.jpg' }}
+  hostTimeZone="Europe/Madrid"
+  getBookings={(day) => busyTimes[day.toDateString()] ?? []}
+  onBook={async ({ start, end }) => {
+    const res = await fetch('/api/demo', { method: 'POST', body: JSON.stringify({ start, end }) })
+    if (!res.ok) throw new Error('That time was just taken. Pick another one.')
+  }}
+/>
+```
+
+Weekends are skipped. Picking a day moves the meeting to the free time nearest an hour after the rail starts. On the keyboard the arrows move the meeting and hop over busy times, and Shift with the arrows changes its length. While `onBook` is pending the button shows a spinner; when it throws, its message shows under the button. Once it went through, a confirmation replaces the picker and takes focus.
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow` | The small line above the headline. `null` hides it. |
+| `title` | The headline. |
+| `description` | The line under the headline. `null` hides it. |
+| `points` | What the call covers, one check each. An empty list hides them. |
+| `host` | `{ name, role?, avatar? }`, who the reader meets. `null` hides it. |
+| `date`, `days` | The first day offered and how many weekdays from it. Default today and 5. |
+| `length` | Minutes of the meeting. Default 30. |
+| `getBookings` | `(day) => { start, end }[]`, the busy times on a day in minutes from midnight. Defaults to a sample calendar. |
+| `startHour`, `endHour` | First and last hour on the rail. Default 9 and 17. |
+| `hostTimeZone` | The host's time zone, to show the meeting in their time too. |
+| `locale` | The locale for days and times. |
+| `onBook` | Called with `{ start, end }` as dates. Return a promise to show the pending state; throw to show an error. |
+| `labels` | `day`, `time`, `book(when)`, `pending`, `error`, `success(when)`. Give only the ones you change. |
+
+## Call to Action 05
+
+A quiet, editorial last word: an oversized serif headline whose closing words get a hand drawn underline as it scrolls into view, one line, a big round button whose arrow turns on hover, and a band of benefits that keeps scrolling.
+
+<BlockPreview name="cta-05" />
+
+<Install name="cta-05" />
+
+```tsx
+import { Cta05 } from '@/components/cta-05'
+
+<Cta05
+  title="Write the thing"
+  highlight="only you can."
+  action={{ label: 'Start writing', href: '/signup' }}
+  benefits={['Free forever for one', 'Markdown in, PDF out', 'Your files, your machine']}
+/>
+```
+
+Keep `highlight` to a few words: it stays on one line so the underline can follow it. The band pauses under the pointer and reads once to screen readers as a list. With reduced motion the underline is simply there and the band stands still.
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow` | The small line above the headline. `null` hides it. |
+| `title` | The headline, set very large. |
+| `highlight` | Words after the title that get the drawn underline. `null` leaves them out. |
+| `description` | The line beside the button. `null` hides it. |
+| `action` | `{ label, href }` for the round button. `null` hides it. |
+| `benefits` | The words that scroll along the bottom. An empty list hides the band. |

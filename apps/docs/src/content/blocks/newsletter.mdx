@@ -33,3 +33,141 @@ import { Newsletter01 } from '@/components/newsletter-01'
 | `onSubscribe` | Called with the address. Return a promise to show the pending state; throw an `Error` to show its message. |
 | `note` | A line under the form. `null` hides it. |
 | `labels` | `email`, `placeholder`, `submit`, `pending`, `invalid`, `error`, `successTitle`, `successDescription` (with `{email}`), `again`, `to` and `issue`. |
+
+## Newsletter 02
+
+The smallest signup: one pill holding the field and the button, centered under a short pitch. A bad address shakes the pill. Once the address goes through, the pill fills with color and shrinks to fit a thank you while a check draws itself.
+
+<BlockPreview name="newsletter-02" />
+
+<Install name="newsletter-02" />
+
+```tsx
+import { Newsletter02 } from '@/components/newsletter-02'
+
+<Newsletter02
+  eyebrow="Issue 12 is out"
+  title="Notes on shipping small"
+  onSubscribe={async (email) => {
+    const res = await fetch('/api/subscribe', { method: 'POST', body: JSON.stringify({ email }) })
+    if (!res.ok) throw new Error('We could not add you just now. Try again later.')
+  }}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The words above the pill. `null` hides the eyebrow or the description. |
+| `onSubscribe` | Called with the address. Return a promise to show the pending state; throw an `Error` to show its message. |
+| `note` | A line under the pill. `null` hides it. |
+| `labels` | `email`, `placeholder`, `submit`, `pending`, `invalid`, `error`, `success`, `sentTo` (with `{email}`) and `again`. |
+
+## Newsletter 03
+
+A signup where readers choose what they get. Topic chips and a frequency control sit beside a live preview of the digest those choices make, with an estimate of how much mail it means. The form asks for at least one topic and a real address. Subscribing stamps the preview, and the choices stay one click away.
+
+<BlockPreview name="newsletter-03" />
+
+<Install name="newsletter-03" />
+
+```tsx
+import { Newsletter03 } from '@/components/newsletter-03'
+
+<Newsletter03
+  sender="Field Notes"
+  topics={[
+    { value: 'design', label: 'Design', teaser: 'Interfaces we keep coming back to.' },
+    { value: 'code', label: 'Code', teaser: 'How the fast teams ship.' },
+  ]}
+  frequencies={[
+    { value: 'weekly', label: 'Weekly', perMonth: 4 },
+    { value: 'monthly', label: 'Monthly', perMonth: 1 },
+  ]}
+  defaultFrequency="weekly"
+  onSubscribe={async ({ email, topics, frequency }) => {
+    await fetch('/api/subscribe', { method: 'POST', body: JSON.stringify({ email, topics, frequency }) })
+  }}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The words above the form. `null` hides the eyebrow or the description. |
+| `topics` | `{ value, label, teaser? }[]`. The teaser shows under the topic in the preview. |
+| `frequencies` | `{ value, label, perMonth }[]`. `perMonth` feeds the estimate under the preview. |
+| `defaultTopics`, `defaultFrequency` | What is picked at first. The frequency defaults to the second one. |
+| `sender` | The name on the preview's From line. |
+| `onSubscribe` | Called with `{ email, topics, frequency }`. Return a promise to show the pending state; throw an `Error` to show its message. |
+| `labels` | Field and error words, plus `successDescription(frequency, topics)`, `subject(frequency)` and `estimate(emails, minutes)` as functions. |
+
+## Newsletter 04
+
+A newsletter set like a magazine. A masthead runs across the top, the current cover tilts toward the pointer, and the archive sits beside the signup. Picking a past issue brings its cover up.
+
+<BlockPreview name="newsletter-04" />
+
+<Install name="newsletter-04" />
+
+```tsx
+import { Newsletter04 } from '@/components/newsletter-04'
+
+<Newsletter04
+  name="Margins"
+  issues={[
+    { number: 8, title: 'Rooms we work in', date: 'Oct 2026', readTime: '12 min read', cover: '/covers/8.jpg' },
+    { number: 7, title: 'The quiet launch', date: 'Sep 2026', readTime: '9 min read', cover: '/covers/7.jpg' },
+  ]}
+  onSelectIssue={(issue) => console.log('Picked', issue.number)}
+  onSubscribe={async (email) => {
+    await fetch('/api/subscribe', { method: 'POST', body: JSON.stringify({ email }) })
+  }}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `name`, `tagline` | The masthead and the line under it. `null` hides the tagline. |
+| `title`, `description` | The lede beside the cover. `null` hides the description. |
+| `issues` | `{ number, title, date?, readTime?, cover? }[]`, newest first. The first is on the cover; all of them make the archive. Cover text sits on a dark gradient, so any photo reads. |
+| `onSelectIssue` | Called with the issue picked from the archive, after its cover comes up. |
+| `onSubscribe` | Called with the address. Return a promise to show the pending state; throw an `Error` to show its message. |
+| `labels` | `email`, `placeholder`, `submit`, `pending`, `invalid`, `error`, `success` (with `{email}`), `latest`, `archive` and `issue`. |
+
+## Newsletter 05
+
+A signup card that slides up from the corner once the reader is a third of the way down the page, and stays pinned there while they read. It shows a few readers' faces and opens a sample issue in a dialog. Closing the card, with its button or Escape, or subscribing is remembered, so it does not come back. Wrap your article in it; scroll the preview to see the card arrive.
+
+<BlockPreview name="newsletter-05" />
+
+<Install name="newsletter-05" />
+
+```tsx
+import { Newsletter05 } from '@/components/newsletter-05'
+
+<Newsletter05
+  trigger="50%"
+  storageKey="blog-newsletter"
+  sample={{
+    title: 'Issue 9: Naming things',
+    meta: 'Sunday, 5 min read',
+    sections: [{ heading: 'The idea', body: 'Name the thing after what it does for people.' }],
+  }}
+  onSubscribe={async (email) => {
+    await fetch('/api/subscribe', { method: 'POST', body: JSON.stringify({ email }) })
+  }}
+>
+  <Article />
+</Newsletter05>
+```
+
+| Prop | Description |
+| --- | --- |
+| `children` | The page the card floats over, usually an article. A sample essay by default. |
+| `title`, `description` | The words on the card. `null` hides the description. |
+| `readers`, `readerCount` | `{ name, src? }[]` faces beside a line like a reader count. `null` for `readerCount` hides the row. |
+| `sample` | `{ title, meta?, sections: { heading, body }[] }` shown in the dialog. `null` hides the link. |
+| `trigger` | How far down the page the card appears, as a CSS length from the top. Default `35%`. |
+| `storageKey` | The localStorage name that remembers a dismissal or a signup. Default `newsletter-05`; `null` forgets on reload. |
+| `onSubscribe` | Called with the address. Return a promise to show the pending state; throw an `Error` to show its message. |
+| `onDismiss` | Called when the card is closed. |
+| `labels` | `email`, `placeholder`, `submit`, `pending`, `invalid`, `error`, `successTitle`, `successDescription` (with `{email}`), `sample`, `sampleSubscribe` and `dismiss`. |

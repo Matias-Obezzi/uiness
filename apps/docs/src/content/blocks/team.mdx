@@ -31,3 +31,131 @@ import { Team01 } from '@/components/team-01'
 | `eyebrow`, `title`, `description` | The heading. `null` hides the eyebrow. |
 | `members` | `{ name, role, photo?, bio?, links? }[]`. Each link is `{ label, href, kind? }`, with `kind` one of `mail`, `web` or `social` for its icon; the label is what screen readers say. |
 | `hiring` | `{ title, description, action }` for the card after the team. `null` hides it. |
+
+## Team 02
+
+A dotted world map with a photo pinned on each person's city, beside a list of everyone with their local time, a sun or moon, and whether they are inside working hours (9:00 to 18:00 where they are). A line on top counts who is at their desk now. Pointing at a person, in the list or on the map, lifts their pin and shows their name and time on it. Times refresh every half minute.
+
+<BlockPreview name="team-02" />
+
+<Install name="team-02" />
+
+```tsx
+import { Team02 } from '@/components/team-02'
+
+<Team02
+  title="Six cities, one shared week"
+  members={[
+    {
+      name: 'Tom Becker',
+      role: 'Engineering',
+      photo: '/team/tom.jpg',
+      city: 'Berlin',
+      timeZone: 'Europe/Berlin',
+      lat: 52.5,
+      lng: 13.4,
+    },
+  ]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The heading. `null` hides the eyebrow. |
+| `members` | `{ name, role, photo?, city, timeZone, lat, lng }[]`. `timeZone` is an IANA name like `Europe/Berlin`; `lat` and `lng` place the pin. |
+| `now` | The time to show. Default the real time, refreshed every 30 seconds. |
+| `locale` | Locale for the times. Default the browser's. |
+| `onlineText` | `(working, total) => string` for the line over the list. |
+| `workingLabel`, `awayLabel` | Read out after each time, since the green dot only shows it. |
+
+The map is decoration and hidden from screen readers: the list says the same. With reduced motion the lifted pin does not pulse.
+
+## Team 03
+
+An org chart on a canvas you can drag and zoom. It opens on the leaders, fitted into view. Each card with reports has a button with their count that opens or closes them, and the card you pressed stays put while the tree grows around it. Lines join each person to their lead.
+
+<BlockPreview name="team-03" />
+
+<Install name="team-03" />
+
+```tsx
+import { Team03 } from '@/components/team-03'
+
+<Team03
+  root={{
+    name: 'Ana Ruiz',
+    role: 'Chief executive',
+    reports: [
+      { name: 'Tom Becker', role: 'Engineering', reports: [{ name: 'Mei Chen', role: 'Platform' }] },
+      { name: 'Priya Natarajan', role: 'Design' },
+    ],
+  }}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The heading. `null` hides the eyebrow. |
+| `root` | `{ name, role, photo?, reports? }`, nested as deep as you like. Names must be unique: they key the cards. |
+| `expandLabel`, `collapseLabel` | `(name, count) => string`, what screen readers hear for the open and close buttons. |
+
+Drag empty space to move the chart; ctrl or ⌘ and the wheel, or a pinch, zooms. With the canvas focused, + and − zoom and the arrow keys move it. The buttons in the corner zoom and fit the chart again. The open and close buttons say whether they are expanded.
+
+## Team 04
+
+The team as an editorial index: one big name per row, with role and city at the end. Pointing at a name brings up a portrait that trails the pointer; on touch screens each row shows it inline. Segments above the list filter by team, each with its head count, and the rows of a new filter rise in.
+
+<BlockPreview name="team-04" />
+
+<Install name="team-04" />
+
+```tsx
+import { Team04 } from '@/components/team-04'
+
+<Team04
+  title="The index"
+  members={[
+    { name: 'Ana Ruiz', role: 'Co-founder', team: 'Product', photo: '/team/ana.jpg', href: '/team/ana', city: 'Buenos Aires' },
+    { name: 'Tom Becker', role: 'Co-founder', team: 'Engineering', photo: '/team/tom.jpg', href: '/team/tom' },
+  ]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The heading. `null` hides the eyebrow. |
+| `members` | `{ name, role, team, photo, href, city? }[]`. Each name links to `href`. |
+| `allLabel` | The first segment, which shows everyone. Default `Everyone`. |
+| `filterLabel` | The name of the filter for screen readers. |
+
+The filter only shows when there is more than one team. A row reached with the keyboard shows its portrait beside it. With reduced motion the portrait sits beside the row instead of following the pointer.
+
+## Team 05
+
+A "join us" section: a tilted wall of team photos drifting up and down beside the pitch, figures that count up, and the open roles with their count. Each role links to its posting, and a button leads to the rest.
+
+<BlockPreview name="team-05" />
+
+<Install name="team-05" />
+
+```tsx
+import { Team05 } from '@/components/team-05'
+
+<Team05
+  title="Do the best work of your life, from anywhere"
+  photos={['/team/offsite-1.jpg', '/team/offsite-2.jpg', '/team/desk.jpg']}
+  stats={[{ value: 48, label: 'people' }, { value: 14, label: 'countries' }]}
+  roles={[{ title: 'Product designer', team: 'Design', location: 'Remote', href: '/jobs/designer' }]}
+  action={{ label: 'See all roles', href: '/jobs' }}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The heading. `null` hides the eyebrow. |
+| `photos` | Image URLs for the wall. Decoration, hidden from screen readers. An empty list hides it. |
+| `stats` | `{ value, label }[]`, counted up when they scroll into view. |
+| `rolesTitle`, `roles` | The heading over the roles and `{ title, team, location, href }[]`. The count shows beside the heading. |
+| `action` | `{ label, href }` for the button under the roles. `null` hides it. |
+
+The wall pauses under the pointer and stands still with reduced motion; the figures show their final value at once.

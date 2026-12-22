@@ -184,6 +184,10 @@ export const es = {
     copied: 'Copiado',
     diff: 'Cambios',
   },
+  'code-editor': {
+    editor: 'Editor de código',
+    hint: 'Tab sangra. Pulsa Escape y luego Tab para salir.',
+  },
   'color-picker': {
     area: 'Saturación y brillo',
     areaRole: 'control deslizante 2D',
@@ -476,6 +480,16 @@ export const es = {
   globe: {
     globe: 'Globo terráqueo interactivo',
   },
+  'gooey-menu': {
+    trigger: 'Acciones',
+  },
+  'heatmap-chart': {
+    highest: 'Máximo',
+    none: 'Sin datos',
+    summary: (rows: number, columns: number, min: string, max: string) =>
+      `Mapa de calor de ${rows} ${rows === 1 ? 'fila' : 'filas'} por ${columns} ${columns === 1 ? 'columna' : 'columnas'}, de ${min} a ${max}`,
+    cell: (value: string, row: string, column: string) => `${row}, ${column}: ${value}`,
+  },
   'histogram-slider': {
     minimum: 'Mínimo',
     maximum: 'Máximo',
@@ -552,6 +566,10 @@ export const es = {
     home: 'Inicio',
     end: 'Fin',
     plus: 'Más',
+  },
+  'live-cursors': {
+    chat: 'Chat del cursor',
+    chatPlaceholder: 'Escribe algo',
   },
   map: {
     map: 'Mapa',
@@ -638,6 +656,39 @@ export const es = {
     page: (page: number) => `Página ${page}`,
     morePages: 'Más páginas',
     pageOf: (page: number, count: number) => `Página ${page} de ${count}`,
+  },
+  presence: {
+    group: (count: number) => (count === 1 ? '1 persona aquí' : `${count} personas aquí`),
+    follow: (name: string) => `Seguir a ${name}`,
+    online: 'En línea',
+    away: 'Ausente',
+    showMore: (count: number) => `Ver ${count} más`,
+    everyone: 'Todos aquí',
+    typing: (names: string[]) =>
+      names.length === 1
+        ? `${names[0]} está escribiendo…`
+        : names.length === 2
+          ? `${names[0]} y ${names[1]} están escribiendo…`
+          : `${names[0]} y ${names.length - 1} más están escribiendo…`,
+  },
+  'qr-scanner': {
+    intro: 'Escanea un código QR o de barras con la cámara, o sube una foto de uno.',
+    start: 'Encender cámara',
+    stop: 'Apagar cámara',
+    upload: 'Subir una imagen',
+    camera: 'Cámara',
+    cameraName: (n: number) => `Cámara ${n}`,
+    torch: 'Linterna',
+    preview: 'Vista de la cámara',
+    aim: 'Apunta la cámara a un código',
+    found: (value: string) => `Leído: ${value}`,
+    notFound: 'No se encontró ningún código en esa imagen.',
+    unsupported:
+      'Este navegador no puede leer códigos QR ni de barras. Prueba con Chrome en Android o en un Mac.',
+    denied:
+      'El acceso a la cámara está bloqueado. Permítelo en la configuración del sitio o sube una imagen.',
+    noCamera: 'No se encontró ninguna cámara. Sube una imagen.',
+    failed: 'No se pudo encender la cámara. Sube una imagen.',
   },
   questionnaire: {
     previous: 'Anterior',
@@ -749,10 +800,43 @@ export const es = {
     placeholder: 'Buscar…',
     clear: 'Borrar la búsqueda',
   },
+  'share-dialog': {
+    title: 'Compartir',
+    emails: 'Añadir personas por correo',
+    invalidEmail: 'Escribe correos válidos, separados por comas.',
+    inviteRole: 'Rol de las personas que invitas',
+    invite: 'Invitar',
+    people: 'Personas con acceso',
+    roleOf: (name: string) => `Rol de ${name}`,
+    viewer: 'Lector',
+    commenter: 'Comentador',
+    editor: 'Editor',
+    owner: 'Propietario',
+    remove: 'Quitar acceso',
+    generalAccess: 'Acceso general',
+    restricted: 'Restringido',
+    anyone: 'Cualquiera con el enlace',
+    restrictedHint: 'Solo las personas con acceso pueden abrirlo.',
+    anyoneHint: 'Cualquier persona de internet con el enlace puede abrirlo.',
+    access: 'Quién puede abrir el enlace',
+    linkRole: 'Rol de quien tenga el enlace',
+    copyLink: 'Copiar enlace',
+    share: 'Compartir',
+    embed: 'Insertar',
+    embedCode: 'Código para insertar',
+    copyCode: 'Copiar código',
+    done: 'Listo',
+  },
   'shortcut-recorder': {
     placeholder: 'Grabar un atajo',
     recording: 'Pulsa una combinación de teclas',
     taken: 'Ese atajo ya está en uso',
+  },
+  'shortcuts-dialog': {
+    title: 'Atajos de teclado',
+    description: 'Todos los atajos de esta página, por sección.',
+    search: 'Buscar atajos',
+    empty: 'Ningún atajo coincide.',
   },
   sidebar: {
     menu: 'Menú',
@@ -809,6 +893,15 @@ export const es = {
     upcoming: 'sin empezar',
     error: 'tiene un error',
     stepOf: (step: number, count: number) => `Paso ${step} de ${count}`,
+  },
+  'sunburst-chart': {
+    total: 'Total',
+    path: 'Ruta',
+    back: (parent: string) => `Volver a ${parent}`,
+    share: (share: string, parent: string) => `${share} de ${parent}`,
+    summary: (items: string[]) => `Gráfico solar de ${items.join(', ')}`,
+    arc: (name: string, value: string, share: string, parent: string) =>
+      `${name}: ${value}, ${share} de ${parent}`,
   },
   'swipe-actions': {
     moreActions: (label: string) => `Más acciones para ${label}`,
@@ -1302,6 +1395,17 @@ export const es = {
     listening: 'Asistente de voz, escuchando',
     thinking: 'Asistente de voz, pensando',
     speaking: 'Asistente de voz, hablando',
+  },
+  'waterfall-chart': {
+    increase: 'Aumento',
+    decrease: 'Disminución',
+    total: 'Total',
+    change: 'Cambio',
+    runningTotal: 'Total acumulado',
+    summary: (steps: number, start: string, end: string) =>
+      `Gráfico de cascada de ${steps} ${steps === 1 ? 'paso' : 'pasos'}, de ${start} a ${end}`,
+    step: (label: string, total: string, change?: string) =>
+      change ? `${label}: ${change}, total acumulado ${total}` : `${label}: ${total}`,
   },
   'zoom-pan': {
     canvas: 'Lienzo',

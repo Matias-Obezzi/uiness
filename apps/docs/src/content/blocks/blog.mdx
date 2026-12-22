@@ -40,3 +40,169 @@ import { Blog01 } from '@/components/blog-01'
 | `onOpenPost` | Called with the slug when a post opens in the reader. |
 | `locale` | Locale for dates. Defaults to the browser's. |
 | `labels` | `all`, `filter`, `featured`, `readingTime` (with `{minutes}`), `read`, `previous`, `next`, `page`, `pagination`, `empty` and `close`. |
+
+## Blog 02
+
+A magazine front page. A masthead with the issue date, section links and a ticker of the newest headlines, then a lead story with a big picture, a numbered list of the most read stories beside it and four more stories under thin rules. Headlines are set in a serif, like print. The ticker stands still with reduced motion, and screen readers skip it, since every headline is already on the page as a link.
+
+<BlockPreview name="blog-02" />
+
+<Install name="blog-02" />
+
+```tsx
+import { Blog02 } from '@/components/blog-02'
+
+<Blog02
+  title="The Weekly Ledger"
+  issueDate="2026-10-14"
+  edition="Vol. 12 · No. 41"
+  sections={[{ label: 'World', href: '/world' }, { label: 'Science', href: '/science' }]}
+  stories={[
+    {
+      slug: 'night-trains',
+      title: 'The night train is back',
+      dek: 'Sleeper routes across Europe doubled in three years.',
+      category: 'Travel',
+      href: '/travel/night-trains',
+      author: 'Inès Moreau',
+      date: '2026-10-14',
+      readingTime: 14,
+      reads: 48200,
+      image: { src: '/covers/train.jpg', alt: 'A sleeper carriage at dusk' },
+      lead: true,
+    },
+  ]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title` | The masthead, the name of the publication. |
+| `issueDate`, `edition` | The line over the masthead: an ISO day spelled out, and a volume or motto opposite. `null` hides either. |
+| `sections` | `{ label, href }[]` under the masthead. An empty list hides the row. |
+| `stories` | `{ slug, title, dek, category, href, author, date, readingTime?, reads?, image?, lead? }[]`, newest first. The `lead` story, or the first, leads; the next four fill the row. |
+| `mostRead` | How many stories the most read list holds, ranked by `reads`. Default `5`. |
+| `ticker` | Scroll the headlines under the masthead. Default `true`. |
+| `locale` | Locale for dates and numbers. Defaults to the browser's. |
+| `labels` | `sections`, `latest`, `mostRead`, `reads` (with `{count}`) and `readingTime` (with `{minutes}`). |
+
+## Blog 03
+
+An article page built for reading. A bar along the top fills as you read, the table of contents stays beside the text and marks the section you are in, and a click there scrolls to the section and moves focus to its heading. Footnotes open in a popover where they are cited, so readers can check a source without losing their place, and are listed again at the end with a link back. The reading time is worked out from the words unless you give it. When narrow, the contents fold into a disclosure and the share links move under the text.
+
+<BlockPreview name="blog-03" />
+
+<Install name="blog-03" />
+
+```tsx
+import { Blog03, Blog03Note } from '@/components/blog-03'
+
+<Blog03
+  category="Engineering"
+  title="Taking Postgres to the edge"
+  author={{ name: 'Tomás Rivera', role: 'Staff Engineer', bio: 'Tomás looks after the database.' }}
+  date="2026-09-17"
+  shareUrl="https://example.com/blog/postgres-edge"
+  footnotes={[{ id: 'lag', content: 'Measured over a week of production traffic.' }]}
+  sections={[
+    {
+      id: 'replicas',
+      heading: 'Replicas close to users',
+      body: (
+        <p>
+          Most reads now stay under 20 ms.
+          <Blog03Note id="lag" />
+        </p>
+      ),
+    },
+  ]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `category`, `title`, `dek` | The words at the top. `null` hides the category or the dek. |
+| `author` | `{ name, role?, image?, bio? }`, shown under the title and in a card at the end. |
+| `date` | ISO day of publication. |
+| `cover` | `{ src, alt, caption? }`, a wide picture under the title. |
+| `sections` | `{ id, heading, body }[]`. Each heading goes in the contents. |
+| `footnotes` | `{ id, content }[]`, numbered in this order. Cite one in a body with `<Blog03Note id />`. |
+| `readingTime` | Minutes to read. Left out, it is estimated at about 230 words a minute. |
+| `shareUrl` | The address the share links use. Left out, the page's own address when the reader shares. |
+| `locale` | Locale for the date. Defaults to the browser's. |
+| `labels` | `contents`, `readingTime`, `share`, `copyLink`, `copied`, `email`, `note` (with `{n}`), `notes`, `backToText` and `writtenBy`. |
+
+## Blog 04
+
+A plain archive, the kind a personal site keeps. Every post on one page, grouped under big years that stay in view while their posts scroll by. Each row is a date, the title, a dotted leader and the reading time, and one highlight slides between rows as you point or tab. A search filters by title and tag, ignoring case and accents, and `/` jumps to it from anywhere. Links at the top jump to a year.
+
+<BlockPreview name="blog-04" />
+
+<Install name="blog-04" />
+
+```tsx
+import { Blog04 } from '@/components/blog-04'
+
+<Blog04
+  title="Writing"
+  description="Essays, notes and the odd tutorial."
+  posts={[
+    { slug: 'quiet-tools', title: 'In defence of quiet tools', href: '/quiet-tools', date: '2026-10-02', category: 'essay', readingTime: 8 },
+    { slug: 'hello', title: 'Hello again, world', href: '/hello', date: '2024-01-01', category: 'note', readingTime: 2 },
+  ]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title`, `description` | The words above the archive. `null` hides the description. |
+| `posts` | `{ slug, title, href, date, category?, readingTime? }[]`, in any order. They are sorted newest first and grouped by year. |
+| `searchable` | Show the search field. Default `true`. |
+| `locale` | Locale for dates. Defaults to the browser's. |
+| `labels` | `search`, `years`, `count` (a function of the number of posts), `empty` and `readingTime` (with `{minutes}`). |
+
+## Blog 05
+
+An author's page. A banner, their picture, name and bio, a follow button and counts that tick up as they come into view, then their posts as a masonry wall that sorts by date or by likes. Cards with a picture slide their excerpt up over it on hover or focus; cards without one are set as big type on a soft tint, so the wall has rhythm. On touch screens the excerpt sits under the picture instead.
+
+<BlockPreview name="blog-05" />
+
+<Install name="blog-05" />
+
+```tsx
+import { Blog05 } from '@/components/blog-05'
+
+<Blog05
+  author={{
+    name: 'Ama Boateng',
+    handle: '@ama',
+    role: 'Writer and photographer',
+    bio: 'Cities, the people who keep them running, and the small things.',
+    location: 'Lisbon',
+    followers: 12480,
+    links: [{ label: 'Newsletter', href: '/newsletter' }],
+  }}
+  onFollowChange={(following) => save(following)}
+  posts={[
+    {
+      slug: 'tram-28',
+      title: 'A day on tram 28',
+      excerpt: 'Eight hours, forty laps.',
+      href: '/tram-28',
+      date: '2026-10-08',
+      tag: 'Cities',
+      likes: 1840,
+      image: { src: '/photos/tram.jpg', alt: 'A yellow tram on a steep street' },
+    },
+  ]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `author` | `{ name, handle?, role?, bio?, image?, location?, followers?, links? }`. |
+| `posts` | `{ slug, title, excerpt?, href, date, tag?, readingTime?, likes?, image? }[]`. |
+| `defaultFollowing` | Start as following. The button toggles it, and the follower count follows. |
+| `onFollowChange` | Called with `true` or `false` when the reader follows or unfollows. |
+| `locale` | Locale for dates and numbers. Defaults to the browser's. |
+| `labels` | `follow`, `following`, `posts`, `followers`, `likes`, `sort`, `latest`, `popular`, `readingTime` (with `{minutes}`) and `likeCount` (with `{count}`). |

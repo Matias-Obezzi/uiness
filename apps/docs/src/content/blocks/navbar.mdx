@@ -48,3 +48,152 @@ const brand = {
 | `primaryAction` | `{ label, href }` for the button. `null` hides it. |
 | `sticky` | Stick to the top of the page while it scrolls. Default `false`. |
 | `menuLabel` | Accessible name of the menu button. Default `Menu`. |
+
+## Navbar 02
+
+A floating pill of frosted glass just under the top of the page. Once the page scrolls it narrows and lifts. Scrolling down slides it away and scrolling up brings it back, and so does tabbing into it. Narrow containers fold the links into a glass panel that drops from the pill. The glass turns solid when the reader asks for less transparency or more contrast.
+
+<BlockPreview name="navbar-02" />
+
+<Install name="navbar-02" />
+
+```tsx
+import { Navbar02 } from '@/components/navbar-02'
+
+<Navbar02
+  brand={{ name: 'Lumen', href: '/' }}
+  links={[
+    { label: 'Product', href: '/', current: true },
+    { label: 'Pricing', href: '/pricing' },
+  ]}
+  primaryAction={{ label: 'Get the app', href: '/download' }}
+/>
+```
+
+It sticks to the top of its parent and shrinks once it has scrolled loose, so put it first in the page or in the box that scrolls.
+
+| Prop | Description |
+| --- | --- |
+| `brand` | `{ name, href?, logo? }` for the wordmark. Default `Lumen`. |
+| `links` | `{ label, href, current? }` for the links. `current` marks the page you are on. |
+| `primaryAction` | `{ label, href }` for the button. `null` hides it. |
+| `hideOnScroll` | Slide away while scrolling down and come back on the way up. Default `true`. |
+| `menuLabel` | Accessible name of the menu button. Default `Menu`. |
+
+## Navbar 03
+
+A header whose entries open wide panels: columns of links, each with an icon and a line, and a picture card for the one thing worth featuring. The panels share one box that resizes and slides between them, and the arrow keys move through it. Narrow containers fold everything into a drawer where each panel becomes a section that opens in place.
+
+<BlockPreview name="navbar-03" />
+
+<Install name="navbar-03" />
+
+```tsx
+import { BotIcon, WorkflowIcon } from 'lucide-react'
+import { Navbar03 } from '@/components/navbar-03'
+
+<Navbar03
+  items={[
+    {
+      label: 'Product',
+      featured: {
+        eyebrow: 'New',
+        title: 'Agents that ship',
+        href: '/agents',
+        image: '/agents.png',
+      },
+      sections: [
+        {
+          heading: 'Platform',
+          links: [
+            { label: 'Workflows', href: '/workflows', description: 'Automate any process', icon: WorkflowIcon },
+            { label: 'Agents', href: '/agents', description: 'AI that does the work', icon: BotIcon },
+          ],
+        },
+      ],
+    },
+    { label: 'Pricing', href: '/pricing' },
+  ]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `brand` | `{ name, href?, logo? }` for the wordmark. Default `Northwind`. |
+| `items` | Top level entries. With `href` an entry is a link; with `sections` (`{ heading, links }`) it opens a panel, and `featured` (`{ title, href, image, description?, eyebrow? }`) adds a picture card to it. |
+| `secondaryAction` | `{ label, href }` for the quiet button. `null` hides it. |
+| `primaryAction` | `{ label, href }` for the main button. `null` hides it. |
+| `sticky` | Stick to the top of the page while it scrolls. Default `false`. |
+| `menuLabel` | Accessible name of the menu button and title of the drawer. Default `Menu`. |
+
+## Navbar 04
+
+The top bar of an app: the mark, the sections with the current one underlined, a search button that opens a command palette, the notifications with an unread count, and the account menu. ⌘K, or Ctrl K, opens the palette from anywhere. Narrow containers keep search, the bell and the avatar in the bar and move the sections into a drawer.
+
+<BlockPreview name="navbar-04" />
+
+<Install name="navbar-04" />
+
+```tsx
+import { FolderPlusIcon } from 'lucide-react'
+import { Navbar04 } from '@/components/navbar-04'
+
+<Navbar04
+  brand={{ name: 'Atlas', href: '/' }}
+  links={[
+    { label: 'Overview', href: '/', current: true },
+    { label: 'Projects', href: '/projects' },
+  ]}
+  commands={[
+    { heading: 'Actions', items: [{ label: 'New project', href: '/new', icon: FolderPlusIcon }] },
+  ]}
+  notifications={notifications}
+  user={{ name: 'Rosa Diaz', email: 'rosa@atlas.dev', avatar: '/rosa.jpg' }}
+  onSignOut={signOut}
+/>
+```
+
+The palette lists the links first, under Pages, then your `commands`, and goes to the `href` of the one picked. Marking notifications read happens inside the bar; pass new `notifications` to show new ones.
+
+| Prop | Description |
+| --- | --- |
+| `brand` | `{ name, href?, logo? }` for the mark. Default `Atlas`. |
+| `links` | `{ label, href, current? }` for the sections. |
+| `commands` | `{ heading, items: { label, href, icon? }[] }[]` listed in the palette after the links. |
+| `notifications` | What the bell lists, in the shape of the notification center. |
+| `user` | `{ name, email, avatar? }` for the account button and menu. |
+| `userMenu` | `{ label, href, icon? }` entries of the account menu, before sign out. |
+| `onSignOut` | Called when Sign out is picked. |
+| `searchLabel`, `pagesLabel`, `emptyLabel`, `signOutLabel`, `accountLabel`, `menuLabel` | The words of the bar. |
+
+## Navbar 05
+
+A tab bar for the bottom of the screen, where thumbs reach: icon tabs on both sides of a raised round button. The current tab gets a pill that grows out from under its icon, and a count on a tab is read out after its name. The button is a link, or opens a short list of things to make above it, its plus turning into a cross. Wide containers float the bar as a rounded dock.
+
+<BlockPreview name="navbar-05" />
+
+<Install name="navbar-05" />
+
+```tsx
+import { CameraIcon, CompassIcon, HomeIcon, InboxIcon, UserIcon } from 'lucide-react'
+import { Navbar05 } from '@/components/navbar-05'
+
+<Navbar05
+  tabs={[
+    { label: 'Home', href: '/', icon: HomeIcon, current: true },
+    { label: 'Explore', href: '/explore', icon: CompassIcon },
+    { label: 'Inbox', href: '/inbox', icon: InboxIcon, badge: 3 },
+    { label: 'Profile', href: '/me', icon: UserIcon },
+  ]}
+  action={{ label: 'Create', items: [{ label: 'Photo', href: '/new/photo', icon: CameraIcon }] }}
+/>
+```
+
+It sticks to the bottom of its parent, so put it last in the page or in your app shell. It leaves room for the home indicator on phones.
+
+| Prop | Description |
+| --- | --- |
+| `tabs` | `{ label, href, icon, current?, badge? }` for the tabs, split evenly around the button. Four reads best. |
+| `action` | `{ label, icon?, href?, items? }` for the raised button. With `items` it opens them; otherwise it links to `href`. `null` hides it. |
+| `sticky` | Stick to the bottom of the page while it scrolls. Default `true`. |
+| `badgeLabel` | What a screen reader hears after a tab with a badge. Default ``(count) => `${count} new` ``. |

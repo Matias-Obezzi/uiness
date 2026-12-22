@@ -1,0 +1,185 @@
+A public roadmap people can vote on. Every block takes its items and words through props and lays itself out by the width of its container.
+
+## Roadmap 01
+
+Planned, In progress and Shipped columns of glass cards, each with its tags, a vote button and a comment count. A switch turns the board into a timeline grouped by quarter. Chips filter by tag and a toggle sorts by votes. A vote moves the count at once with a small pop, and goes back if saving fails. Shipped cards link to their changelog entry, and a dialog takes new ideas.
+
+<BlockPreview name="roadmap-01" />
+
+<Install name="roadmap-01" />
+
+```tsx
+import { Roadmap01 } from '@/components/roadmap-01'
+
+<Roadmap01
+  title="Public roadmap"
+  items={[
+    {
+      id: 'offline',
+      title: 'Offline mode',
+      description: 'Keep working on a plane.',
+      status: 'planned',
+      tags: ['Mobile'],
+      votes: 284,
+      comments: 41,
+      quarter: 'Q2 2027',
+    },
+    {
+      id: 'saved-views',
+      title: 'Saved views',
+      status: 'shipped',
+      tags: ['Workflow'],
+      votes: 410,
+      voted: true,
+      quarter: 'Q3 2026',
+      href: '/changelog#saved-views',
+    },
+  ]}
+  onVote={async (id, voted) => {
+    const res = await fetch(`/api/roadmap/${id}/vote`, { method: voted ? 'POST' : 'DELETE' })
+    if (!res.ok) throw new Error()
+  }}
+  onSuggest={async (idea) => {
+    await fetch('/api/ideas', { method: 'POST', body: JSON.stringify(idea) })
+  }}
+/>
+```
+
+The count changes before `onVote` settles. If it throws, the vote is taken back and a short message says so. The visitor's votes live in the block, so new `items` from the server keep their own counts. With reduced motion the pop, the pulse on In progress and the card entrance are off. The glass turns solid when the user asks for less transparency.
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The words above the board. `null` hides the eyebrow or the description. |
+| `items` | `{ id, title, description?, status, tags?, votes, voted?, comments?, quarter, href? }[]`. `status` is `planned`, `progress` or `shipped`. `quarter` reads like `Q1 2027`, and the timeline sorts by it. `href` links a shipped card to the changelog. |
+| `tags` | The chips to offer. Defaults to every tag found in `items`. |
+| `defaultView` | `board` or `timeline`. Default `board`. |
+| `onVote` | `(id, voted) => void \| Promise<void>`. Throw to take the vote back. |
+| `onSuggest` | `({ title, details }) => void \| Promise<void>`, called once the idea has a title. Throw to show an error. `null` hides the button. |
+| `labels` | Every word: column names, `vote` with `{title}` and `{count}`, the dialog fields and messages. |
+
+## Roadmap 02
+
+A year of quarters side by side on a row that scrolls sideways and snaps to each quarter. It opens on the current quarter, marked with a badge and a pulsing dot on the rail. Each quarter has a bar for how far along it is and a count of what is done. Each milestone shows its tag, its status and its own bar, and the bars fill in as the row comes into view.
+
+<BlockPreview name="roadmap-02" />
+
+<Install name="roadmap-02" />
+
+```tsx
+import { Roadmap02 } from '@/components/roadmap-02'
+
+<Roadmap02
+  quarters={['Q1 2027', 'Q2 2027', 'Q3 2027', 'Q4 2027']}
+  current="Q1 2027"
+  milestones={[
+    { id: 'sso', title: 'SAML single sign on', quarter: 'Q1 2027', progress: 100, tag: 'Security' },
+    { id: 'offline', title: 'Offline mode', quarter: 'Q2 2027', progress: 30, tag: 'Mobile' },
+    { id: 'webhooks', title: 'Webhooks', quarter: 'Q3 2027', progress: 0, tag: 'API' },
+  ]}
+/>
+```
+
+Drag the row with the mouse, swipe it, or focus it and use the arrow keys. The buttons move one quarter at a time. A drag lets go onto the nearest quarter, and the click that ends a drag does not open what is under the pointer. A milestone at 100 reads as done, at 0 as planned, and anything between as in progress. With reduced motion the bars are full at once, the scroll jumps instead of gliding and the dot does not pulse.
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The words above the row. `null` hides the eyebrow or the description. |
+| `quarters` | The columns, in order. |
+| `current` | The quarter we are in. It is marked and scrolled into view on load. |
+| `milestones` | `{ id, title, description?, quarter, progress, tag? }[]`. `quarter` is one of `quarters`, and `progress` goes from 0 to 100. |
+| `labels` | Every word: the row's name, the buttons, `now`, the three statuses and `summary` with `{done}` and `{total}`. |
+
+## Roadmap 03
+
+Now, Next and Later in very big type, with what each holds set like an editorial index. The further out a column, the lighter its word: solid, then muted, then only an outline, so how sure each plan is reads at a glance. Later's items get dashed rules. The columns rise in one after another as they come into view.
+
+<BlockPreview name="roadmap-03" />
+
+<Install name="roadmap-03" />
+
+```tsx
+import { Roadmap03 } from '@/components/roadmap-03'
+
+<Roadmap03
+  horizons={[
+    { label: 'Now', note: 'Committed', items: [{ id: 'a', title: 'Thread summaries', href: '/specs/summaries' }] },
+    { label: 'Next', note: 'Planned', items: [{ id: 'b', title: 'Offline mode' }] },
+    { label: 'Later', note: 'Exploring', items: [{ id: 'c', title: 'Whiteboards' }] },
+  ]}
+  footnote="Updated on December 1."
+/>
+```
+
+The columns are only hidden for their entrance once the page runs on the client, so a page rendered on the server shows them right away. With reduced motion they do not move at all, and the dot beside Now does not pulse.
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The words above the columns. `null` hides the eyebrow or the description. |
+| `horizons` | `{ label, note?, items: { id, title, description?, href? }[] }[]`, usually three. The first word is solid, the second muted, the rest outlined. An item with `href` links its title. |
+| `footnote` | A line under the columns, like when it was last updated. `null` hides it. |
+
+## Roadmap 04
+
+A feature request board ranked by votes. One field searches the ideas and, when yours is not there yet, posts it with a few optional details. Chips filter by status with their counts, and a switch sorts by votes or by date. When a vote changes the order, the rows slide to their new places. A row opens a side sheet with the whole request, its vote button and a comment thread.
+
+<BlockPreview name="roadmap-04" />
+
+<Install name="roadmap-04" />
+
+```tsx
+import { Roadmap04 } from '@/components/roadmap-04'
+
+<Roadmap04
+  requests={requests}
+  users={[{ id: 'me', name: 'Alex' }, { id: 'ana', name: 'Ana Ruiz' }]}
+  currentUserId="me"
+  onVote={async (id, voted) => {
+    const res = await fetch(`/api/requests/${id}/vote`, { method: voted ? 'POST' : 'DELETE' })
+    if (!res.ok) throw new Error()
+  }}
+  onPost={async (idea) => {
+    await fetch('/api/requests', { method: 'POST', body: JSON.stringify(idea) })
+  }}
+  onComment={(id, body, parentId) => saveComment(id, body, parentId)}
+/>
+```
+
+Typing in the field filters the list as you go, so people find an idea before they post it again. A posted idea joins the board under review with the author's vote, and the list switches to the newest first so it shows at the top. A vote moves the count at once and goes back if `onVote` throws. The visitor's votes, ideas and comments live in the block, so new `requests` from the server keep their own. With reduced motion the rows jump to their places instead of sliding.
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The words above the board. `null` hides the eyebrow or the description. |
+| `requests` | `{ id, title, description?, status, votes, voted?, authorId, createdAt, comments? }[]`. `status` is `review`, `planned`, `progress` or `shipped`. `comments` takes the comments of Comment Thread. |
+| `users`, `currentUserId` | Everyone who posted or commented, and the visitor. |
+| `onVote` | `(id, voted) => void \| Promise<void>`. Throw to take the vote back. |
+| `onPost` | `({ title, details }) => void \| Promise<void>`. Throw to keep the idea in the field and show the error. |
+| `onComment` | `(requestId, body, parentId?) => void`, for a new comment or a reply. |
+| `locale` | Locale for the dates. Default the reader's. |
+| `labels` | Every word: the statuses, the field, the chips, the sort, `vote` with `{title}` and `{count}`, and the messages. |
+
+## Roadmap 05
+
+A vision roadmap as a path down the page. A beam of light runs along it as far as the reader has scrolled, and each stage's node lights up when the beam reaches it. The last stage is the destination: its title is a gradient, and its card glows once the beam arrives. The path sits at the side on narrow screens and in the middle, with stages on alternating sides, on wide ones.
+
+<BlockPreview name="roadmap-05" />
+
+<Install name="roadmap-05" />
+
+```tsx
+import { Roadmap05 } from '@/components/roadmap-05'
+import { RocketIcon, UsersIcon } from 'lucide-react'
+
+<Roadmap05
+  stages={[
+    { id: 'together', horizon: '2026', title: 'Work together', icon: UsersIcon },
+    { id: 'north-star', horizon: 'North star', title: 'Work that runs itself', icon: RocketIcon },
+  ]}
+/>
+```
+
+The beam reaches the end of the path while it is still near the bottom of the screen, so the destination lights even when the block is the last thing on the page. With reduced motion the whole path is lit from the start and nothing moves.
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow`, `title`, `description` | The words above the path. `null` hides the eyebrow or the description. |
+| `stages` | `{ id, horizon, title, description?, icon? }[]`, in order. `horizon` is a loose when, like `2027` or `North star`. `icon` is a Lucide icon for the node; without one it shows a dot. |

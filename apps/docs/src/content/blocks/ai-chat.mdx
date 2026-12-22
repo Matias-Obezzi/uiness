@@ -1,0 +1,226 @@
+A chat with an AI model, from the first prompt to a long history. Every block takes its conversations and words through props and lays itself out by the width of its container.
+
+## AI Chat 01
+
+A full AI chat: past conversations down the side, grouped by day, each one to rename or delete from its menu; a model and effort picker on top; and replies that stream in as markdown after their reasoning, with the sources being read, cited sentences and tool calls to approve or deny. The prompt box takes files, and its Send button turns into Stop while a reply streams. A new chat offers suggested prompts. In a narrow container the history moves into a drawer.
+
+The preview makes its replies up. Send anything, or pick a suggestion from a new chat, to watch one stream.
+
+<BlockPreview name="ai-chat-01" />
+
+<Install name="ai-chat-01" />
+
+```tsx
+import { AiChat01, type AiChatRespond } from '@/components/ai-chat-01'
+
+const respond: AiChatRespond = async function* ({ messages, model, signal }) {
+  const res = await fetch('/api/chat', {
+    method: 'POST',
+    body: JSON.stringify({ messages, model }),
+    signal,
+  })
+  const reader = res.body!.pipeThrough(new TextDecoderStream()).getReader()
+  while (true) {
+    const { value, done } = await reader.read()
+    if (done) return
+    yield { text: value }
+  }
+}
+
+<AiChat01
+  conversations={saved}
+  models={[{ id: 'fast', name: 'Fast', efforts: ['low', 'high'] }]}
+  respond={respond}
+  onSend={(conversationId, message) => save(conversationId, message)}
+  onRename={(id, title) => api.rename(id, title)}
+  onDelete={(id) => api.remove(id)}
+  onToolDecision={(call, approved) => (approved ? tools.run(call) : undefined)}
+/>
+```
+
+`respond` is called for every message with the conversation so far and the chosen model. It yields pieces of the reply: `text` and `reasoning` are added to what came before, while `sources` and `citations` replace it. While reasoning arrives and no text has, the reasoning block is open and counting; it folds as soon as the answer starts. Stop aborts the `signal` and keeps what arrived.
+
+| Prop | Description |
+| --- | --- |
+| `conversations` | `{ id, title, updatedAt, messages }[]`, newest first. Read once, on mount; the block keeps new messages, renames and deletes after that. |
+| `respond` | Streams a reply, as above. The default makes one up, for demos. |
+| `models` | `{ id, name, description?, efforts? }[]` for the picker in the header. |
+| `suggestions` | Prompts offered on an empty chat. |
+| `accept` | File types the prompt box takes. Default images, PDFs and text. `null` turns attachments off. |
+| `onSend` | Called with the conversation id and `{ text, files, model, tools }`. A message on a new chat makes the conversation first. |
+| `onRename`, `onDelete` | Called from each conversation's menu. |
+| `onToolDecision` | Called when a tool call is approved or denied. Return the output, or a promise of it, to show in the trace; a rejection marks the call failed. |
+| `labels` | Every word the block adds, like `newChat`, `today` and `emptyTitle`. The pieces inside it have their own. |
+
+A message is `{ id, role, content, files?, reasoning?, thoughtFor?, sources?, citations?, toolCalls? }`, with `content` in markdown and `toolCalls` shaped like those of Tool Approval.
+
+The default height is 40rem. Pass a `className` like `h-dvh` to fill the screen.
+
+### Accessibility
+
+The history is a navigation landmark with the open conversation marked, and the conversation is a log that keeps to the bottom while you read there. Renaming puts a field where the title was; Enter saves and Escape cancels, and focus goes back to the conversation either way. The history drawer is a dialog with its own title.
+
+## AI Chat 02
+
+A chat with a canvas beside it. Code and documents the model writes open in the canvas instead of filling the conversation, and stream in there as they are written. Every reply that changes one saves a new version: step back through them with the arrows, see the lines that changed marked, and restore an old one as the newest. Each reply that wrote something leaves a card in the chat that opens that version. In a narrow container the canvas covers the chat until it is closed.
+
+The preview makes its replies up. Send anything to watch it write a new version of the hook.
+
+<BlockPreview name="ai-chat-02" />
+
+<Install name="ai-chat-02" />
+
+```tsx
+import { AiChat02, type AiCanvasRespond } from '@/components/ai-chat-02'
+
+const respond: AiCanvasRespond = async function* ({ messages, open, signal }) {
+  for await (const event of api.stream({ messages, artifact: open, signal })) {
+    if (event.type === 'text') yield { text: event.text }
+    if (event.type === 'artifact')
+      yield { artifact: { id: event.id, title: event.title, kind: 'code', language: 'ts', content: event.content } }
+  }
+}
+
+<AiChat02 respond={respond} onVersion={(id, content) => api.saveVersion(id, content)} />
+```
+
+`respond` gets the conversation, every artifact and the one open in the canvas, which is what the person most likely means. It yields `text`, added to the reply, and `artifact`, with the whole content written so far. The first `artifact` in a reply starts a new version, or a new artifact if its id is new, and opens it.
+
+| Prop | Description |
+| --- | --- |
+| `messages` | `{ id, role, content, artifact? }[]`, where `artifact` is `{ id, version }`, the version that reply wrote. Read once, on mount. |
+| `artifacts` | `{ id, title, kind, language?, versions }[]`. `kind` is `code`, shown with line numbers and the changed lines marked, or `document`, rendered as markdown. The latest one opens first. |
+| `respond` | Streams a reply, as above. The default makes one up, for demos. |
+| `onSend` | Called with each message from the prompt box. |
+| `onVersion` | Called with the artifact id and its content when a version is saved: at the end of a reply that wrote one, or on a restore. |
+| `labels` | Every word the block adds, like `canvas`, `version` and `restore`. `version` takes `{n}` and `{total}`. |
+
+### Accessibility
+
+The canvas is a region named Canvas, with the artifact's title as its heading. The version arrows are buttons with their own names, and the version they land on is announced. While a reply writes, the canvas says so instead of offering the arrows, so a version can't change under it.
+
+## AI Chat 03
+
+A voice conversation around a glowing orb. Start asks for the microphone; with one, the orb swells with your voice while it listens. Without one it carries on with the loudness the conversation sends, so it still works where the microphone is blocked. The orb draws into a turning ring while it thinks and ripples while it speaks, with the words fading in as captions under it. Mute and End stay at the bottom, and captions can be turned off.
+
+The preview plays a made up conversation. Allow the microphone to see the orb follow your voice while it listens.
+
+<BlockPreview name="ai-chat-03" />
+
+<Install name="ai-chat-03" />
+
+```tsx
+import { AiChat03, type AiVoiceConverse } from '@/components/ai-chat-03'
+
+const converse: AiVoiceConverse = async function* ({ microphone, signal }) {
+  const session = await realtime.connect({ audio: microphone, signal })
+  for await (const event of session) {
+    if (event.type === 'listening') yield { state: 'listening' }
+    if (event.type === 'transcript') yield { you: event.text }
+    if (event.type === 'thinking') yield { state: 'thinking' }
+    if (event.type === 'speech') yield { state: 'speaking', assistant: event.text, level: event.level }
+  }
+}
+
+<AiChat03 converse={converse} onEnd={(transcript) => save(transcript)} />
+```
+
+`converse` runs the whole conversation with the microphone, or `null` when it was refused. It yields what happens next: `state` for the orb, `you` and `assistant` words for the captions, added to the turn of whoever is talking, and `level`, the loudness from 0 to 1 while the assistant speaks. When it returns, or End is pressed, the conversation is over and the microphone is let go.
+
+| Prop | Description |
+| --- | --- |
+| `converse` | Runs the conversation, as above. The default plays a made up one. |
+| `onStart` | Called once it starts, with the microphone stream or `null`. |
+| `onEnd` | Called when it ends, with the transcript as `{ id, role, text }[]`. |
+| `labels` | Every word the block adds, like `start`, `end`, `listening` and `noMicrophone`. |
+
+Mute disables the microphone's tracks, so `converse` hears silence without having to know. With reduced motion the orb is a still gradient that changes color with the state.
+
+### Accessibility
+
+The orb is an image named after what it is doing, and the line under it is a status that announces each change: listening, thinking, speaking, or that the microphone is off. Mute is a toggle button with its pressed state, and so is Captions.
+
+## AI Chat 04
+
+An agent at work. Each task becomes a run: a timeline of the steps it takes, planning, searching, reading, running a command and writing a file, each with its own time, then the answer. The running step stays open and shimmers; finished ones fold away, and open again to show the pages a search found, the passage a read quoted, or the output of a command. The heading counts the time of the whole run. Wide containers list every source the latest run touched down the side.
+
+The preview makes its runs up. Give it any task to watch one, and Stop it halfway.
+
+<BlockPreview name="ai-chat-04" />
+
+<Install name="ai-chat-04" />
+
+```tsx
+import { AiChat04, type AgentRunner } from '@/components/ai-chat-04'
+
+const agent: AgentRunner = async function* ({ task, signal }) {
+  for await (const event of api.runAgent({ task, signal })) {
+    if (event.type === 'tool_start')
+      yield { step: { id: event.id, kind: 'search', title: event.title, status: 'running' } }
+    if (event.type === 'tool_end')
+      yield { step: { id: event.id, status: 'done', sources: event.sources, output: event.output } }
+    if (event.type === 'text') yield { text: event.text }
+  }
+}
+
+<AiChat04 agent={agent} />
+```
+
+`agent` gets the task and the runs before it. Each `step` it yields is merged into the step with the same id, or added after the others, so a step can start with its title and finish with what it found. `text` is added to the answer. Steps are timed from the moment they appear to the moment they are done. Stop aborts the `signal`, and a step still running is marked failed.
+
+| Prop | Description |
+| --- | --- |
+| `runs` | `{ id, task, steps, answer, status, duration? }[]`, oldest first. Read once, on mount. |
+| `agent` | Runs a task, as above. The default makes one up, for demos. |
+| `onSend` | Called with each task from the prompt box. |
+| `labels` | Every word the block adds, like `working`, `done`, `stopped` and `sources`. The four headings take `{time}`. |
+
+A step is `{ id, kind, title, status, sources?, output?, file?, duration? }`. `kind` is `think`, `search`, `read`, `run` or `write` and picks the icon; the output of `run` and `write` shows as code, under `file` for writes, and the output of a read as a quote. `duration` is in milliseconds, for steps from history.
+
+### Accessibility
+
+Each run is an article named by its task, and its steps an ordered list. A step that has more to show is a button that says whether it is open, and every step tells screen readers its status after its title. The runs sit in a log that keeps to the bottom while you read there.
+
+## AI Chat 05
+
+A support chat that floats in the corner of a page. The round button opens a panel that grows out of it; closed, the button counts unread replies and the latest one waits beside it, to open or dismiss. An assistant answers first and offers questions to start from. "Talk to a person" hands the conversation over: the chat says it is connecting, then someone from the team joins with their name and face in the header and carries on in the same thread.
+
+The preview makes its answers up. Ask anything, then hand the chat to a person.
+
+<BlockPreview name="ai-chat-05" />
+
+<Install name="ai-chat-05" />
+
+```tsx
+import { AiChat05, type SupportRespond } from '@/components/ai-chat-05'
+
+const respond: SupportRespond = async function* ({ messages, agent, signal }) {
+  if (agent) return yield* support.waitForReply({ agent, signal })
+  yield* assistant.stream({ messages, signal })
+}
+
+<AiChat05
+  className="pointer-events-none fixed inset-0 h-auto bg-transparent bg-none"
+  respond={respond}
+  onHandoff={(messages) => support.assign(messages)}
+  onSend={(text, agent) => support.log(text, agent)}
+/>
+```
+
+On its own the block fills its box with the button in the bottom corner. Over a whole site, pin it to the screen as above: only the button and the panel take clicks, so the page under it keeps working.
+
+| Prop | Description |
+| --- | --- |
+| `respond` | Streams the answer to a message, as text, from the assistant or, once `agent` is set, from the person who took over. The default makes one up. |
+| `onHandoff` | Finds a person. Called with the conversation; resolve with `{ id, name, avatar?, role? }`. The default waits a moment and sends the first of `team`. |
+| `team` | People shown in the header before anyone joins. |
+| `suggestions` | Questions offered under the greeting, until the first message. |
+| `onSend` | Called with each message and the person it went to, or `null` for the assistant. |
+| `labels` | Every word the block adds, like `greeting`, `handoff` and `joined`. `joined` takes `{name}`. |
+| `children` | The page the widget floats over. |
+
+Messages sent while a person is being found wait for them; they get the whole conversation when they join.
+
+### Accessibility
+
+The button says whether the panel is open and how many replies are unread. The panel is a dialog named after the team, or after the person once they join, and opening it puts focus in the message field. Escape closes it and puts focus back on the button. Replies arrive in a log, with the typing dots announced as a status.
