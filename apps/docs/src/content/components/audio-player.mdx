@@ -1,0 +1,55 @@
+A compact audio player whose seek bar is the waveform. The played part takes the primary color, the pointer shows the time under it, and a click or a drag seeks.
+
+<ComponentPreview name="audio-player-demo" />
+
+## Installation
+
+<Install name="audio-player" />
+
+## Usage
+
+```tsx
+import { AudioPlayer } from '@/components/ui/audio-player'
+
+<AudioPlayer src="/episode-12.mp3" />
+```
+
+It takes every attribute an `<audio>` does (`src`, `autoPlay`, `loop`, `preload`, events) and passes them on. `className` goes on the player.
+
+## Waveform
+
+Give the heights yourself with `peaks`, numbers from 0 to 1, one per bar. Work them out once on the server for long files, so the browser does not download the whole file to draw them:
+
+```tsx
+<AudioPlayer src="/episode-12.mp3" peaks={episode.peaks} />
+```
+
+Without `peaks` the player fetches `src` and decodes it with Web Audio to draw 72 bars. That needs the file on the same origin, or served with CORS. If it cannot be read or decoded, the player shows a plain bar instead, and it still plays and seeks. `downsamplePeaks(channels, bars)` is exported too, to compute peaks from decoded audio yourself.
+
+## Accessibility
+
+The waveform is a slider named Seek, and it reads the time out as "0:42 of 3:10". On it the arrows seek 5 seconds, Home and End jump to the start and the end, and Space plays or pauses. The play and speed buttons say what they do, and the speed button steps through 1×, 1.5× and 2×.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `src` |  | The audio file. |
+| `peaks` | decoded from `src` | Bar heights from 0 to 1. |
+| `audioClassName` |  | Classes for the `<audio>` element. |
+| `labels` |  | The words it shows and reads out, below. |
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. `AudioPlayer` takes them as `labels`. To set them for the whole app, put them under `'audio-player'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+export const defaultAudioPlayerLabels: AudioPlayerLabels = {
+  player: 'Audio player',
+  play: 'Play',
+  pause: 'Pause',
+  seek: 'Seek',
+  speed: (rate) => `Playback speed ${rate}×`,
+  progress: (current, total) => `${current} of ${total}`,
+}
+```

@@ -1,0 +1,133 @@
+A list that draws only the rows on screen, so ten thousand rows scroll like ten. Rows can have a fixed height or be measured, and it can load more when you reach the end.
+
+<ComponentPreview name="virtual-list-demo" />
+
+## Installation
+
+<Install name="virtual-list" />
+
+## Usage
+
+```tsx
+import { VirtualList } from '@/components/ui/virtual-list'
+
+<VirtualList
+  items={people}
+  itemSize={40}
+  aria-label="People"
+  className="h-80"
+  renderItem={(person) => person.name}
+/>
+```
+
+Give the list a height, with a class like `h-80`, since it scrolls inside itself. Each row sits at its place in a box as tall as the whole list, so the scrollbar is the right size from the start. Only the rows in view, plus `overscan` more on each side, are in the page.
+
+## Row heights
+
+With `itemSize` alone every row is that many pixels tall. That is the fastest case, and the right one for rows of one line.
+
+Add `measure` when rows wrap or vary. `itemSize` then becomes the first guess, and each row's real height is read with a `ResizeObserver` once it is drawn, and again whenever it changes. When a row above the viewport turns out taller or shorter than the guess, the list scrolls by the difference, so what you are reading does not jump.
+
+## Loading more
+
+`onEndReached` is called when the last row comes into view, once for each length of `items`. Set `loading` while you fetch: a loading row shows under the list, and the list is marked busy. When the fetch adds rows, the next time the end is reached calls it again. If it adds nothing, it is not called again for the same length.
+
+<ComponentPreview name="virtual-list-infinite" />
+
+```tsx
+<VirtualList
+  items={notes}
+  measure
+  itemSize={56}
+  loading={loading}
+  onEndReached={loadMore}
+  renderItem={(note) => <p>{note.text}</p>}
+/>
+```
+
+## Scrolling to a row
+
+`apiRef` gets `scrollToIndex(index, align)`. `align` is `start`, `center`, `end`, or `auto`, the least scroll that shows the row whole.
+
+```tsx
+const api = React.useRef<VirtualListApi>(null)
+
+<VirtualList apiRef={api} … />
+<Button onClick={() => api.current?.scrollToIndex(4999, 'center')}>Row 5,000</Button>
+```
+
+## Selecting rows
+
+With `onSelect` the list becomes a listbox and its rows options. Enter, Space or a click calls `onSelect` with the row and its index, and `isSelected` marks the selected ones. Without it the list is a plain list, and rows can hold links and buttons of their own.
+
+## The hook
+
+`useVirtualizer` is the math without the markup, for a grid of cards, a table body or anything else that scrolls.
+
+```tsx
+import { useVirtualizer } from '@/components/ui/virtual-list'
+
+const { scrollRef, measureRef, items, totalSize, scrollToIndex } = useVirtualizer({
+  count: rows.length,
+  itemSize: 40,
+})
+
+<div ref={scrollRef} className="h-80 overflow-auto">
+  <div className="relative" style={{ height: totalSize }}>
+    {items.map(({ index, start }) => (
+      <div
+        key={index}
+        className="absolute inset-x-0 top-0"
+        style={{ transform: `translateY(${start}px)` }}
+      >
+        {rows[index].name}
+      </div>
+    ))}
+  </div>
+</div>
+```
+
+Put `measureRef` and `data-index={index}` on rows whose height varies. `keepMounted` takes an index to draw even when it is scrolled away, such as the focused row. `getOffsets`, `getRange` and `getScrollTop` are exported too, the plain functions it is built on.
+
+## Accessibility
+
+- The rows are a `list` of `listitem`s, or a `listbox` of `option`s with `onSelect`. Name the list with `aria-label` or `aria-labelledby`.
+- Each row has `aria-setsize` and `aria-posinset`, so a screen reader says "row 5,000 of 10,000" even though only a few rows exist in the page.
+- One row is in the tab order. Arrow keys, Page Up, Page Down, Home and End move focus between rows and scroll to them. The focused row stays drawn when you scroll away with the mouse, so focus is never lost.
+- The loading row is a `status`, so it is announced, and the list has `aria-busy` while it shows.
+- For options people tap on a phone, use an `itemSize` of 44 or more.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `items` | | The rows. |
+| `renderItem` | | `(item, index) => ReactNode`, draws one row. |
+| `getKey` | index | Stable key of a row. |
+| `itemSize` | `36` | Height of a row in pixels, or the first guess with `measure`. |
+| `measure` | `false` | Measure each row's real height. |
+| `overscan` | `5` | Rows drawn past each edge of the viewport. |
+| `onEndReached` | | Called when the last row comes into view, once per length of `items`. |
+| `loading` | `false` | Show a loading row under the last one. |
+| `onSelect` | | Makes it a listbox. Called with the row and its index. |
+| `isSelected` | | `(item, index) => boolean`, with `onSelect`. |
+| `apiRef` | | Ref that receives `{ scrollToIndex }`. |
+
+### useVirtualizer
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `count` | | Number of rows. |
+| `itemSize` | | Height of a row, or the first guess for measured rows. |
+| `overscan` | `5` | Rows drawn past each edge. |
+| `keepMounted` | | An index to draw even when scrolled away. |
+
+## Labels
+
+Every word it shows, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'virtual-list'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+const defaultVirtualListLabels: VirtualListLabels = {
+  loading: 'Loading more…',
+}
+```

@@ -1,0 +1,48 @@
+The thinking of a reasoning model, shown before its answer. While the model thinks the block is open, the heading shimmers and counts the seconds. When it is done it folds to “Thought for 12s”, still there to open.
+
+<ComponentPreview name="reasoning-demo" />
+
+## Installation
+
+<Install name="reasoning" />
+
+## Usage
+
+```tsx
+import { Reasoning } from '@/components/ui/reasoning'
+import { StreamingMarkdown } from '@/components/ui/streaming-markdown'
+
+<Reasoning streaming={thinking}>
+  <StreamingMarkdown streaming={thinking}>{reasoningText}</StreamingMarkdown>
+</Reasoning>
+```
+
+Turn `streaming` on when the reasoning starts and off when the answer begins. The block opens and starts timing when it turns on, and folds with the time it took when it turns off. Opening or closing it by hand works at any time; the next thought opens it again.
+
+For a message loaded from history, pass `duration` in seconds, and it shows closed with that time. Without either, the heading just says “Thought”.
+
+It is built on the [Collapsible](/docs/components/collapsible), so the folded text stays in the page and the browser’s find in page opens it on a match.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `streaming` | `false` | The model is thinking: open, shimmering and timing. |
+| `duration` |  | How long it thought, in seconds, when you already know it. |
+| `children` |  | The reasoning, like a `StreamingMarkdown`. |
+
+## Accessibility
+
+The heading is a button that says whether the block is open. A polite live region announces how long it thought when it is done; the seconds counting up are not announced. With reduced motion the heading does not shimmer.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. `Reasoning` takes them as `labels`. To set them for the whole app, put them under `'reasoning'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+export const defaultReasoningLabels: ReasoningLabels = {
+  thinking: 'Thinking…',
+  thoughtFor: (seconds) => `Thought for ${seconds}s`,
+  thought: 'Thought',
+}
+```

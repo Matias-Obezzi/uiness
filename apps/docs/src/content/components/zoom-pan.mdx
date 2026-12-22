@@ -1,0 +1,99 @@
+A canvas bigger than its box, for boards, maps of ideas and diagrams. Drag to move it, pinch or ctrl and the wheel to zoom toward the pointer, and keep your place with the minimap.
+
+<ComponentPreview name="zoom-pan-demo" />
+
+## Installation
+
+<Install name="zoom-pan" />
+
+## Usage
+
+```tsx
+import { ZoomPan } from '@/components/ui/zoom-pan'
+
+<ZoomPan minimap className="h-96">
+  <div className="absolute" style={{ left: 40, top: 40 }}>A card</div>
+  <div className="absolute" style={{ left: 400, top: 200 }}>Another card</div>
+</ZoomPan>
+```
+
+Children are laid out in canvas pixels inside one layer that moves with a CSS transform, so place them with `absolute` and `left` / `top`. The box takes its size from `className`, `h-96` by default.
+
+## Moving around
+
+| Input | Does |
+| --- | --- |
+| Drag on empty space | Moves the canvas. |
+| Space + drag, or middle button drag | Moves it from anywhere, even over a card. |
+| Ctrl or ⌘ + wheel, or a pinch | Zooms toward the pointer. |
+| Wheel, or two fingers on a trackpad | Scrolls the canvas. |
+| Two fingers on a touch screen | Pinch to zoom and move at once. |
+
+Focused, the canvas takes the keyboard:
+
+| Key | Does |
+| --- | --- |
+| <kbd>+</kbd> <kbd>−</kbd> | Zooms in and out around the center. |
+| <kbd>0</kbd> | Back to 100%. |
+| <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> | Moves the canvas 50 pixels. |
+
+Zooming stops at `minZoom` and `maxZoom`. The buttons in the corner zoom out, go back to 100% (they show the current zoom), zoom in and fit everything in view. Turn them off with `controls={false}`.
+
+## The minimap
+
+`minimap` adds a small map in the corner with a box for each child and a frame for what is on screen. Press or drag in it to go there. It reads each child's `left`, `top` and size, so a child moved with its own transform shows where it was laid out.
+
+## Moving it from code
+
+`useZoomPan` works anywhere inside the canvas: in a toolbar you render as a child, or in what the cards draw.
+
+```tsx
+import { useZoomPan } from '@/components/ui/zoom-pan'
+
+function FocusButton() {
+  const { zoomTo, fitBounds, fit } = useZoomPan()
+  return <button onClick={() => fitBounds({ x: 400, y: 200, width: 200, height: 100 })}>Show it</button>
+}
+```
+
+| Returns | Description |
+| --- | --- |
+| `viewport` | `{ x, y, zoom }` right now. |
+| `zoomTo(zoom, point?)` | Zooms to a scale around a spot in the box's pixels, the center by default. |
+| `panBy(dx, dy)` | Moves by screen pixels. |
+| `fitBounds(rect, padding?)` | Shows a box of canvas pixels, centered. |
+| `fit()` | Shows all the children. |
+| `toWorld(clientX, clientY)` | Turns a pointer position into canvas pixels. |
+
+To own the viewport outside, pass `viewport` and `onViewportChange`. `zoomAt` and `fitView` are exported too: the plain math, for your own gestures.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `viewport` | | Controlled `{ x, y, zoom }`. |
+| `defaultViewport` | `{ x: 0, y: 0, zoom: 1 }` | Where it starts when it owns the viewport. |
+| `onViewportChange` | | Every change, also during a gesture. |
+| `minZoom` | `0.25` | Smallest scale. |
+| `maxZoom` | `4` | Largest scale. |
+| `controls` | `true` | Shows the zoom buttons. |
+| `minimap` | `false` | Shows the minimap. |
+
+## Accessibility
+
+The canvas is a focusable group named "Canvas", and lists its keys in `aria-keyshortcuts`. Keys typed into a field inside it are left alone. The zoom buttons have names, and the 100% button says the current zoom. The minimap is pointer only and hidden from screen readers, since the arrow keys do the same job.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. `ZoomPan` takes them as `labels`. To set them for the whole app, put them under `'zoom-pan'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+const defaultZoomPanLabels: ZoomPanLabels = {
+  canvas: 'Canvas',
+  controls: 'Zoom controls',
+  zoomIn: 'Zoom in',
+  zoomOut: 'Zoom out',
+  fit: 'Fit to view',
+  reset: 'Reset zoom',
+}
+```

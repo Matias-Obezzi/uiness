@@ -1,0 +1,63 @@
+The row of files above or below a prompt. Images show a thumbnail and other files an icon for their kind, with the name and size. A ring fills while a file uploads, a failed one says why and offers a retry, and each can be removed.
+
+<ComponentPreview name="attachments-demo" />
+
+## Installation
+
+<Install name="attachments" />
+
+## Usage
+
+```tsx
+import { Attachments } from '@/components/ui/attachments'
+
+<Attachments
+  items={[
+    { id: '1', file: photo },
+    { id: '2', file: report, progress: 40 },
+    { id: '3', name: 'data.csv', size: 86000, error: 'Upload failed' },
+  ]}
+  onRemove={(id) => remove(id)}
+  onRetry={(id) => upload(id)}
+/>
+```
+
+The list is yours: it shows the items you pass and calls back, and you update them as uploads move, fail or finish. Give each item a `file`, or a `name`, `size` and `type` for a file that is already on a server, with `url` for its thumbnail.
+
+A thumbnail made from a `File` uses an object URL, revoked when the item goes away, so the file is not held in memory. The icon follows the MIME type, then the extension: images, video, audio, archives, spreadsheets, code and documents each have their own.
+
+## Item
+
+| Field | Description |
+| --- | --- |
+| `id` | Passed back to `onRemove` and `onRetry`. |
+| `file` | A `File` picked, dropped or pasted. Images show a thumbnail from it. |
+| `name`, `size`, `type` | Name, size in bytes and MIME type, when there is no `file` or to show other ones. |
+| `url` | Thumbnail of an image already uploaded. |
+| `progress` | From 0 to 100. A ring shows until it reaches 100. |
+| `error` | Why it failed, shown in place of the size with a retry button. |
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `items` |  | The files, in order. Nothing renders for an empty list. |
+| `onRemove` |  | Called with the id to take off. Leave out for no remove buttons. |
+| `onRetry` |  | Called with the id of a failed file. Leave out for no retry buttons. |
+
+## Accessibility
+
+The row is a named list. The progress ring is a progress bar named after its file, and an error is announced as it appears. The remove and retry buttons say which file they act on, and they reach 44px on touch screens. Thumbnails have empty alt text because the name sits next to them.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. `Attachments` takes them as `labels`. To set them for the whole app, put them under `'attachments'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+export const defaultAttachmentsLabels: AttachmentsLabels = {
+  attachments: 'Attachments',
+  remove: (name) => `Remove ${name}`,
+  retry: (name) => `Retry ${name}`,
+  uploading: (name) => `Uploading ${name}`,
+}
+```

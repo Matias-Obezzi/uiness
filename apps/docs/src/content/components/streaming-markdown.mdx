@@ -1,0 +1,50 @@
+Markdown that arrives in chunks from a model. Half written syntax renders as what it is becoming, so the reply never flashes raw asterisks or backticks, and new words fade in.
+
+<ComponentPreview name="streaming-markdown-demo" />
+
+## Installation
+
+<Install name="streaming-markdown" />
+
+## Usage
+
+```tsx
+import { StreamingMarkdown } from '@/components/ui/streaming-markdown'
+
+<StreamingMarkdown streaming={!done}>{text}</StreamingMarkdown>
+```
+
+Pass the whole text so far each time a chunk arrives, not only the chunk, and turn `streaming` off when the reply is done.
+
+It reads headings, paragraphs, bold, italic, inline code, links, bullet and numbered lists (nested too), quotes, code fences, tables and rules. Code fences render in a [Code Block](/docs/components/code-block) with its copy and wrap buttons.
+
+## While it streams
+
+With `streaming` on, the end of the text is taken to be cut off:
+
+- An unclosed `**` or `*` already styles what follows it, and an unclosed backtick is already code.
+- An unclosed code fence is already a code block, and it stays open as it grows.
+- A link shows its text while its address is still being written, and becomes a link when the address closes.
+- A table shows its header row before the separator row arrives.
+- A last line that is only the start of a marker, like `-`, `##` or two backticks, waits for the next chunk.
+
+Only the end is treated this way. Once `streaming` is off, unclosed markers are plain characters, as they are in finished markdown.
+
+Words already on screen keep their elements, so only new ones fade in, and nothing flickers as the text grows. With reduced motion they appear at once.
+
+## Safety
+
+It builds React elements and never sets HTML, so HTML in the text shows as text. Only `http`, `https` and `mailto` addresses become links, and they open in a new tab with `rel="noopener noreferrer"`. Anything else, like `javascript:`, keeps its text without a link.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `children` |  | The markdown so far, as a string. |
+| `streaming` | `false` | The text is still arriving: half written syntax at the end renders as what it is becoming, and new words fade in. |
+
+The parser is exported too: `parseMarkdown(text, partial)` returns the blocks and `parseInline(text, partial)` the pieces of a line, for rendering them your own way.
+
+## Accessibility
+
+While it streams, the container has `aria-busy`, so screen readers wait for the reply to settle. Headings, lists, quotes and tables are the real elements, with column headers marked. A table wider than the space scrolls sideways and can be focused to scroll it by keyboard.

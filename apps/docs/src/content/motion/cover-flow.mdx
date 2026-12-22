@@ -1,0 +1,58 @@
+A row of items where the centered one faces forward and its neighbors turn away in perspective. Drag it, flick it, scroll it sideways or click an item to bring it to the center.
+
+<ComponentPreview name="cover-flow-demo" />
+
+## Installation
+
+<Install name="cover-flow" />
+
+## Usage
+
+```tsx
+import { CoverFlow } from '@/components/ui/cover-flow'
+
+<CoverFlow aria-label="Albums" onIndexChange={setCurrent} className="w-full">
+  {albums.map((album) => (
+    <img key={album.id} src={album.cover} alt={album.title} className="w-44 rounded-lg" />
+  ))}
+</CoverFlow>
+```
+
+Each child is one item, so give them the same size. The carousel takes the width it is given and hides what spills past its edges.
+
+- **Drag**: a drag moves the row and snaps to the nearest item when let go. A quick flick carries on past it. Past either end the row gives a little and springs back.
+- **Wheel**: a sideways scroll on a trackpad, or Shift with a mouse wheel, steps through the items. A plain vertical wheel keeps scrolling the page.
+- **Keys**: with focus on the carousel, the arrow keys step through the items, Home and End jump to the first and the last.
+- **Click**: an item off center comes to the center. The centered item keeps its own clicks and links.
+- **Reflection**: `reflection` mirrors each item on the floor below it. Give the carousel bottom padding for it. It uses `-webkit-box-reflect`, so Firefox shows no reflection.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `angle` | `50` | Degrees the items beside the center turn away. |
+| `depth` | `120` | Pixels they sink back. |
+| `spacing` | `30` | Percent of an item's width between neighbors. |
+| `visible` | `3` | Items shown on each side. |
+| `reflection` | `false` | Mirror each item below it. |
+| `duration` | `500` | Milliseconds an item takes to move into place. |
+| `onIndexChange` | | Called with the index of the new centered item. |
+
+## Accessibility
+
+The carousel is a region announced as a carousel, and each item is a group named by its position, "3 of 7". Only the centered item is exposed to assistive tech: the others are hidden and inert, so their links and buttons are out of the tab order. When the reader moves it, the new position is read out politely.
+
+With `prefers-reduced-motion` the items lie flat side by side and simply slide, with no turn or depth.
+
+## Labels
+
+Every word it reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'cover-flow'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers that go in the sentence.
+
+```ts
+const defaultCoverFlowLabels: CoverFlowLabels = {
+  region: 'Cover flow',
+  carousel: 'carousel',
+  slide: 'slide',
+  position: (index, count) => `${index} of ${count}`,
+}
+```

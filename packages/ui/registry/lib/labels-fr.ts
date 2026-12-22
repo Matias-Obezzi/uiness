@@ -68,6 +68,23 @@ export const fr = {
       `Se termine dans ${[days > 0 && plural(days, 'jour', 'jours'), hours > 0 && plural(hours, 'heure', 'heures'), plural(minutes, 'minute', 'minutes')].filter(Boolean).join(' ')}`,
     days: (days: number) => `${days} j`,
   },
+  'area-chart': {
+    areaChart: (summary: string) => `Graphique en aires de ${summary}`,
+  },
+  attachments: {
+    attachments: 'Pièces jointes',
+    remove: (name: string) => `Retirer ${name}`,
+    retry: (name: string) => `Réessayer ${name}`,
+    uploading: (name: string) => `Envoi de ${name}`,
+  },
+  'audio-player': {
+    player: 'Lecteur audio',
+    play: 'Lire',
+    pause: 'Pause',
+    seek: 'Position',
+    speed: (rate: number) => `Vitesse ${rate}×`,
+    progress: (current: string, total: string) => `${current} sur ${total}`,
+  },
   'avatar-group': {
     group: (names: string[], more: number) =>
       more > 0
@@ -93,6 +110,25 @@ export const fr = {
   calendar: {
     previousMonth: 'Mois précédent',
     nextMonth: 'Mois suivant',
+  },
+  'candlestick-chart': {
+    open: 'Ouverture',
+    high: 'Plus haut',
+    low: 'Plus bas',
+    close: 'Clôture',
+    volume: 'Volume',
+    summary: (candles: number, from: string, to: string, first: string, last: string) =>
+      `Graphique en chandeliers de ${candles} ${candles === 1 ? 'bougie' : 'bougies'} du ${from} au ${to}, ouverture à ${first} et clôture à ${last}`,
+    candle: (
+      date: string,
+      open: string,
+      high: string,
+      low: string,
+      close: string,
+      up: boolean,
+      volume?: string,
+    ) =>
+      `${date} : ${up ? 'hausse' : 'baisse'}, ouverture ${open}, plus haut ${high}, plus bas ${low}, clôture ${close}${volume ? `, volume ${volume}` : ''}`,
   },
   'card-stack': {
     region: 'Cartes',
@@ -246,6 +282,12 @@ export const fr = {
     copied: 'Copié',
     failed: 'Échec de la copie',
   },
+  'cover-flow': {
+    region: 'Carrousel de pochettes',
+    carousel: 'carrousel',
+    slide: 'diapositive',
+    position: (index: number, count: number) => `${index} sur ${count}`,
+  },
   'credit-card': {
     summary: (brand: string, last4: string) =>
       last4 ? `Carte ${brand} se terminant par ${last4}` : `Carte ${brand}`,
@@ -263,6 +305,37 @@ export const fr = {
     invalidExpiry: 'Utilisez le MM/AA de la carte',
     expired: 'Cette carte a expiré',
     invalidCvc: (digits: number) => `Saisissez le code à ${digits} chiffres`,
+  },
+  'cron-input': {
+    frequency: 'Fréquence',
+    minutely: 'Chaque minute',
+    hourly: 'Chaque heure',
+    daily: 'Chaque jour',
+    weekly: 'Chaque semaine',
+    monthly: 'Chaque mois',
+    custom: 'Personnalisé',
+    minute: 'Minute',
+    time: 'Heure',
+    weekdays: 'Jours de la semaine',
+    dayOfMonth: 'Jour du mois',
+    expression: 'Expression cron',
+    invalid: 'Cinq champs : minute, heure, jour du mois, mois et jour de la semaine.',
+    nextRuns: 'Prochaines exécutions',
+    never: 'Ne s’exécute jamais.',
+    everyMinute: 'chaque minute',
+    everyHourAt: (minute: number) => `Chaque heure à la minute ${minute}`,
+    everyDayAt: (time: string) => `Chaque jour à ${time}`,
+    everyWeekAt: (days: string, time: string) => `Chaque ${days} à ${time}`,
+    everyMonthAt: (day: number, time: string) => `Chaque mois le ${day} à ${time}`,
+    everyNMinutes: (n: number) => `toutes les ${n} minutes`,
+    atMinutes: (minutes: string) => `à la minute ${minutes}`,
+    everyNHours: (n: number) => `toutes les ${n} heures`,
+    duringHours: (hours: string) => `pendant les heures ${hours}`,
+    atTimes: (times: string) => `à ${times}`,
+    everyNDays: (n: number) => `tous les ${n} jours`,
+    onDays: (days: string) => `le ${days} du mois`,
+    onWeekdays: (days: string) => `le ${days}`,
+    inMonths: (months: string) => `en ${months}`,
   },
   'data-table': {
     search: 'Rechercher…',
@@ -343,6 +416,40 @@ export const fr = {
   'dotted-map': {
     map: 'Carte du monde',
   },
+  'emoji-picker': {
+    search: 'Rechercher un emoji',
+    categories: 'Catégories d’emoji',
+    results: 'Résultats de la recherche',
+    noResults: 'Aucun emoji trouvé',
+    recent: 'Utilisés récemment',
+    smileys: 'Smileys',
+    people: 'Personnes',
+    nature: 'Animaux et nature',
+    food: 'Nourriture et boissons',
+    travel: 'Voyages et lieux',
+    activities: 'Activités',
+    objects: 'Objets',
+    symbols: 'Symboles',
+    flags: 'Drapeaux',
+    skinTone: 'Teint',
+    toneDefault: 'Par défaut',
+    toneLight: 'Clair',
+    toneMediumLight: 'Moyennement clair',
+    toneMedium: 'Moyen',
+    toneMediumDark: 'Moyennement foncé',
+    toneDark: 'Foncé',
+  },
+  'event-calendar': {
+    today: 'Aujourd’hui',
+    month: 'Mois',
+    week: 'Semaine',
+    view: 'Vue',
+    previousMonth: 'Mois précédent',
+    nextMonth: 'Mois suivant',
+    previousWeek: 'Semaine précédente',
+    nextWeek: 'Semaine suivante',
+    more: (count: number) => `+${count} de plus`,
+  },
   'expandable-card': {
     close: 'Fermer',
   },
@@ -360,6 +467,14 @@ export const fr = {
     next: 'Image suivante',
     show: (index: number) => `Afficher l’image ${index}`,
   },
+  'gantt-chart': {
+    chart: 'Planning',
+    task: 'Tâche',
+    start: 'Début',
+    end: 'Fin',
+    progress: 'Avancement',
+    dependsOn: 'Dépend de',
+  },
   'generation-placeholder': {
     generating: 'Génération…',
   },
@@ -374,6 +489,12 @@ export const fr = {
   'hold-to-confirm': {
     hint: 'Maintenez appuyé pour confirmer.',
     confirmed: 'Confirmé',
+  },
+  'image-cropper': {
+    area: 'Zone de recadrage',
+    hint: 'Les flèches la déplacent ; Maj avec les flèches la redimensionne.',
+    zoom: 'Zoom',
+    size: (width: number, height: number) => `${width} sur ${height} pixels`,
   },
   'inline-edit': {
     placeholder: 'Vide',
@@ -471,6 +592,13 @@ export const fr = {
     more: 'Plus',
     morePages: 'Plus de pages',
   },
+  'node-graph': {
+    graph: 'Diagramme de flux',
+    node: 'nœud',
+    input: (port: string, node: string) => `Entrée ${port} de ${node}`,
+    output: (port: string, node: string) => `Sortie ${port} de ${node}`,
+    edge: (source: string, target: string) => `Connexion de ${source} à ${target}`,
+  },
   'notification-center': {
     title: 'Notifications',
     unread: (label: string, count: number) =>
@@ -555,6 +683,17 @@ export const fr = {
   rating: {
     value: (value: number, max: number) => `${value} sur ${max} étoiles`,
   },
+  'reaction-bar': {
+    reactions: 'Réactions',
+    addReaction: 'Ajouter une réaction',
+    you: 'vous',
+    reactedBy: (names: string, emoji: string) => `${emoji} de ${names}`,
+  },
+  reasoning: {
+    thinking: 'Réflexion…',
+    thoughtFor: (seconds: number) => `A réfléchi ${seconds} s`,
+    thought: 'Réflexion',
+  },
   'reorderable-grid': {
     tile: 'élément de la grille',
     ...drag,
@@ -593,6 +732,12 @@ export const fr = {
   'sankey-chart': {
     summary: (nodes: string[]) => `Diagramme de Sankey des flux entre ${nodes.join(', ')}`,
     link: (source: string, target: string, value: string) => `${source} vers ${target} : ${value}`,
+  },
+  'scatter-chart': {
+    points: 'Points',
+    summary: (series: string[], points: number) =>
+      `Nuage de points de ${series.join(', ')}, ${points} ${points === 1 ? 'point' : 'points'}`,
+    trend: (series: string, slope: string) => `Pente de la tendance de ${series} : ${slope}`,
   },
   'scratch-reveal': {
     hint: 'Grattez pour découvrir',
@@ -719,6 +864,9 @@ export const fr = {
     stop: 'Arrêter',
     tools: 'Outils',
     commands: 'Commandes',
+  },
+  'virtual-list': {
+    loading: 'Chargement…',
   },
   'voice-input': {
     record: 'Enregistrer un message vocal',
@@ -1150,5 +1298,13 @@ export const fr = {
     listening: 'Assistant vocal, à l’écoute',
     thinking: 'Assistant vocal, en réflexion',
     speaking: 'Assistant vocal, en train de parler',
+  },
+  'zoom-pan': {
+    canvas: 'Canevas',
+    controls: 'Commandes de zoom',
+    zoomIn: 'Zoom avant',
+    zoomOut: 'Zoom arrière',
+    fit: 'Ajuster à la vue',
+    reset: 'Réinitialiser le zoom',
   },
 } satisfies LabelsPack

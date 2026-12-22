@@ -62,6 +62,23 @@ export const zh = {
       `距结束还有 ${[days > 0 && `${days} 天`, hours > 0 && `${hours} 小时`, `${minutes} 分钟`].filter(Boolean).join(' ')}`,
     days: (days: number) => `${days} 天`,
   },
+  'area-chart': {
+    areaChart: (summary: string) => `面积图：${summary}`,
+  },
+  attachments: {
+    attachments: '附件',
+    remove: (name: string) => `移除 ${name}`,
+    retry: (name: string) => `重试 ${name}`,
+    uploading: (name: string) => `正在上传 ${name}`,
+  },
+  'audio-player': {
+    player: '音频播放器',
+    play: '播放',
+    pause: '暂停',
+    seek: '进度',
+    speed: (rate: number) => `播放速度 ${rate}×`,
+    progress: (current: string, total: string) => `${current} / ${total}`,
+  },
   'avatar-group': {
     group: (names: string[], more: number) =>
       more > 0
@@ -87,6 +104,25 @@ export const zh = {
   calendar: {
     previousMonth: '上个月',
     nextMonth: '下个月',
+  },
+  'candlestick-chart': {
+    open: '开盘',
+    high: '最高',
+    low: '最低',
+    close: '收盘',
+    volume: '成交量',
+    summary: (candles: number, from: string, to: string, first: string, last: string) =>
+      `K 线图：${candles} 根 K 线，从 ${from} 到 ${to}，开盘 ${first}，收盘 ${last}`,
+    candle: (
+      date: string,
+      open: string,
+      high: string,
+      low: string,
+      close: string,
+      up: boolean,
+      volume?: string,
+    ) =>
+      `${date}：${up ? '上涨' : '下跌'}，开盘 ${open}，最高 ${high}，最低 ${low}，收盘 ${close}${volume ? `，成交量 ${volume}` : ''}`,
   },
   'card-stack': {
     region: '卡片',
@@ -235,6 +271,12 @@ export const zh = {
     copied: '已复制',
     failed: '复制失败',
   },
+  'cover-flow': {
+    region: '封面流',
+    carousel: '轮播',
+    slide: '幻灯片',
+    position: (index: number, count: number) => `第 ${index} 张，共 ${count} 张`,
+  },
   'credit-card': {
     summary: (brand: string, last4: string) =>
       last4 ? `尾号 ${last4} 的 ${brand} 卡` : `${brand} 卡`,
@@ -252,6 +294,37 @@ export const zh = {
     invalidExpiry: '请按卡上的 MM/YY 填写',
     expired: '此卡已过期',
     invalidCvc: (digits: number) => `请输入 ${digits} 位安全码`,
+  },
+  'cron-input': {
+    frequency: '频率',
+    minutely: '每分钟',
+    hourly: '每小时',
+    daily: '每天',
+    weekly: '每周',
+    monthly: '每月',
+    custom: '自定义',
+    minute: '分钟',
+    time: '时间',
+    weekdays: '星期',
+    dayOfMonth: '日期',
+    expression: 'Cron 表达式',
+    invalid: '五个字段：分钟、小时、日、月和星期。',
+    nextRuns: '接下来的运行',
+    never: '永远不会运行。',
+    everyMinute: '每分钟',
+    everyHourAt: (minute: number) => `每小时第 ${minute} 分钟`,
+    everyDayAt: (time: string) => `每天 ${time}`,
+    everyWeekAt: (days: string, time: string) => `每${days} ${time}`,
+    everyMonthAt: (day: number, time: string) => `每月 ${day} 日 ${time}`,
+    everyNMinutes: (n: number) => `每 ${n} 分钟`,
+    atMinutes: (minutes: string) => `第 ${minutes} 分钟`,
+    everyNHours: (n: number) => `每 ${n} 小时`,
+    duringHours: (hours: string) => `${hours} 点`,
+    atTimes: (times: string) => `${times}`,
+    everyNDays: (n: number) => `每 ${n} 天`,
+    onDays: (days: string) => `每月 ${days} 日`,
+    onWeekdays: (days: string) => `${days}`,
+    inMonths: (months: string) => `${months}`,
   },
   'data-table': {
     search: '搜索…',
@@ -329,6 +402,40 @@ export const zh = {
   'dotted-map': {
     map: '世界地图',
   },
+  'emoji-picker': {
+    search: '搜索表情',
+    categories: '表情类别',
+    results: '搜索结果',
+    noResults: '未找到表情',
+    recent: '最近使用',
+    smileys: '笑脸',
+    people: '人物',
+    nature: '动物与自然',
+    food: '食物与饮料',
+    travel: '旅行与地点',
+    activities: '活动',
+    objects: '物品',
+    symbols: '符号',
+    flags: '旗帜',
+    skinTone: '肤色',
+    toneDefault: '默认',
+    toneLight: '浅色',
+    toneMediumLight: '中浅色',
+    toneMedium: '中等',
+    toneMediumDark: '中深色',
+    toneDark: '深色',
+  },
+  'event-calendar': {
+    today: '今天',
+    month: '月',
+    week: '周',
+    view: '视图',
+    previousMonth: '上个月',
+    nextMonth: '下个月',
+    previousWeek: '上一周',
+    nextWeek: '下一周',
+    more: (count: number) => `还有 ${count} 项`,
+  },
   'expandable-card': {
     close: '关闭',
   },
@@ -345,6 +452,14 @@ export const zh = {
     next: '下一张图片',
     show: (index: number) => `显示第 ${index} 张图片`,
   },
+  'gantt-chart': {
+    chart: '进度表',
+    task: '任务',
+    start: '开始',
+    end: '结束',
+    progress: '进度',
+    dependsOn: '依赖于',
+  },
   'generation-placeholder': {
     generating: '正在生成…',
   },
@@ -359,6 +474,12 @@ export const zh = {
   'hold-to-confirm': {
     hint: '长按以确认。',
     confirmed: '已确认',
+  },
+  'image-cropper': {
+    area: '裁剪区域',
+    hint: '方向键移动，Shift 加方向键调整大小。',
+    zoom: '缩放',
+    size: (width: number, height: number) => `${width} × ${height} 像素`,
   },
   'inline-edit': {
     placeholder: '空',
@@ -454,6 +575,13 @@ export const zh = {
     more: '更多',
     morePages: '更多页面',
   },
+  'node-graph': {
+    graph: '流程图',
+    node: '节点',
+    input: (port: string, node: string) => `${node} 的输入 ${port}`,
+    output: (port: string, node: string) => `${node} 的输出 ${port}`,
+    edge: (source: string, target: string) => `从 ${source} 到 ${target} 的连接`,
+  },
   'notification-center': {
     title: '通知',
     unread: (label: string, count: number) => `${label}，${count} 条未读`,
@@ -537,6 +665,17 @@ export const zh = {
   rating: {
     value: (value: number, max: number) => `${value} / ${max} 星`,
   },
+  'reaction-bar': {
+    reactions: '回应',
+    addReaction: '添加回应',
+    you: '你',
+    reactedBy: (names: string, emoji: string) => `${names} 回应了 ${emoji}`,
+  },
+  reasoning: {
+    thinking: '思考中…',
+    thoughtFor: (seconds: number) => `已思考 ${seconds} 秒`,
+    thought: '思考过程',
+  },
   'reorderable-grid': {
     tile: '网格项',
     ...drag,
@@ -575,6 +714,11 @@ export const zh = {
   'sankey-chart': {
     summary: (nodes: string[]) => `桑基图：${nodes.join('、')} 之间的流向`,
     link: (source: string, target: string, value: string) => `${source} 到 ${target}：${value}`,
+  },
+  'scatter-chart': {
+    points: '点数',
+    summary: (series: string[], points: number) => `散点图：${series.join('、')}，${points} 个点`,
+    trend: (series: string, slope: string) => `${series} 趋势斜率 ${slope}`,
   },
   'scratch-reveal': {
     hint: '刮开查看',
@@ -696,6 +840,9 @@ export const zh = {
     stop: '停止',
     tools: '工具',
     commands: '命令',
+  },
+  'virtual-list': {
+    loading: '正在加载更多…',
   },
   'voice-input': {
     record: '录制语音消息',
@@ -1112,5 +1259,13 @@ export const zh = {
     listening: '语音助手，正在聆听',
     thinking: '语音助手，正在思考',
     speaking: '语音助手，正在说话',
+  },
+  'zoom-pan': {
+    canvas: '画布',
+    controls: '缩放控件',
+    zoomIn: '放大',
+    zoomOut: '缩小',
+    fit: '适应视图',
+    reset: '重置缩放',
   },
 } satisfies LabelsPack

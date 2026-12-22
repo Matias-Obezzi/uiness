@@ -1,0 +1,114 @@
+A searchable grid of emoji in category tabs, with a skin tone menu and the ones used last. Use it on its own or inside a popover.
+
+<ComponentPreview name="emoji-picker-demo" />
+
+## Installation
+
+<Install name="emoji-picker" />
+
+## Usage
+
+```tsx
+import { EmojiPicker } from '@/components/ui/emoji-picker'
+
+<EmojiPicker onEmojiSelect={(emoji) => insert(emoji)} />
+```
+
+`onEmojiSelect` gets the emoji as text, skin tone applied, and its data: name, keywords and whether it takes a skin tone.
+
+### In a popover
+
+Put it in a `PopoverContent` with no padding. Inside a popover the picker drops its own border. Close the popover from `onEmojiSelect`.
+
+```tsx
+<Popover open={open} onOpenChange={setOpen}>
+  <PopoverTrigger asChild>
+    <Button variant="outline">Emoji</Button>
+  </PopoverTrigger>
+  <PopoverContent className="w-auto p-0">
+    <EmojiPicker
+      onEmojiSelect={(emoji) => {
+        insert(emoji)
+        setOpen(false)
+      }}
+    />
+  </PopoverContent>
+</Popover>
+```
+
+### Searching
+
+The search matches the English names of the emoji, and keywords by their start. "party" finds 🥳, 🎉, 🎈 and more. Enter in the search picks the first result.
+
+### Recently used and skin tone
+
+The last 24 emoji picked show in a first tab, and the skin tone stays as chosen. Both live in localStorage under `uiness-emoji`, shared by every picker on the page and across tabs. They are read after hydration, so the server and the first render agree.
+
+### Your own emoji
+
+About 570 common emoji come built in, not the whole Unicode set. Pass `categories` for more or fewer. `emojiCategories` is the built in set, so you can add to it:
+
+```tsx
+import { type EmojiCategory, EmojiPicker, emojiCategories } from '@/components/ui/emoji-picker'
+
+const team: EmojiCategory = {
+  id: 'team',
+  label: 'Team',
+  emojis: [{ emoji: '🦜', name: 'parrot', keywords: ['party'] }],
+}
+
+<EmojiPicker categories={[...emojiCategories, team]} />
+```
+
+A category with a built in id (`smileys`, `people`, `nature`, `food`, `travel`, `activities`, `objects`, `symbols`, `flags`) takes its name from the labels. Others use `label`. Without an `icon`, the tab shows the first emoji.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `onEmojiSelect` | | Called with the emoji, skin tone applied, and its data. |
+| `categories` | `emojiCategories` | The emoji offered, by category. |
+| `labels` | | Words to use instead of the English ones. |
+
+### EmojiData
+
+| Field | Description |
+| --- | --- |
+| `emoji` | The emoji as text. |
+| `name` | Read out and searched. |
+| `keywords` | More words the search matches. |
+| `skinTones` | Takes the skin tone picked. |
+
+## Accessibility
+
+The categories are Radix tabs. The emoji are a grid with one cell in the tab order: arrow keys move through it, Home and End go to the start and end of the row, Ctrl with them to the first and last emoji, and Enter or Space picks. Up from the first row goes back to the search, and Down from the search into the grid. Typing a letter in the grid goes to the search. Every emoji is named for screen readers, and an empty search says so in a status message. The skin tone menu is a Radix dropdown with radio items.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass them as `labels`, or put them under `'emoji-picker'` in a [`LabelsProvider`](/docs/localization). The names and keywords of the emoji stay in English.
+
+```ts
+const defaultEmojiPickerLabels: EmojiPickerLabels = {
+  search: 'Search emoji',
+  categories: 'Emoji categories',
+  results: 'Search results',
+  noResults: 'No emoji found',
+  recent: 'Recently used',
+  smileys: 'Smileys',
+  people: 'People',
+  nature: 'Animals and nature',
+  food: 'Food and drink',
+  travel: 'Travel and places',
+  activities: 'Activities',
+  objects: 'Objects',
+  symbols: 'Symbols',
+  flags: 'Flags',
+  skinTone: 'Skin tone',
+  toneDefault: 'Default',
+  toneLight: 'Light',
+  toneMediumLight: 'Medium light',
+  toneMedium: 'Medium',
+  toneMediumDark: 'Medium dark',
+  toneDark: 'Dark',
+}
+```

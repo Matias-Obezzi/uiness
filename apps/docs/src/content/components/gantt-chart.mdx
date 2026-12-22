@@ -1,0 +1,57 @@
+Tasks as bars on a timeline of days, with their progress, arrows between the tasks that wait for each other, and a line on today. The task names stay put while the timeline scrolls sideways.
+
+<ComponentPreview name="gantt-chart-demo" align="start" />
+
+## Installation
+
+<Install name="gantt-chart" />
+
+## Usage
+
+```tsx
+import { GanttChart, type GanttTask } from '@/components/ui/gantt-chart'
+
+const tasks: GanttTask[] = [
+  { id: 'design', name: 'Design', start: new Date(2026, 11, 1), end: new Date(2026, 11, 4), progress: 1 },
+  { id: 'build', name: 'Build', start: new Date(2026, 11, 7), end: new Date(2026, 11, 18), progress: 0.4, dependsOn: ['design'] },
+]
+
+<GanttChart tasks={tasks} />
+```
+
+Each task has an `id`, a `name`, a `start` and an `end` day. The end day is included, so a task from the 1st to the 4th fills four days. `progress`, from 0 to 1, fills that part of the bar. `color` takes any CSS color, `--chart-1` by default.
+
+## Dependencies
+
+`dependsOn` lists the ids of the tasks that have to finish first, and each one gets an arrow from its end to the start of the task. With room between them the arrow turns into the left end of the bar; when the task starts right after, it drops onto the bar; when it starts before the other ends, it goes round between the rows. Ids that are not in `tasks` are left out.
+
+## Timeline
+
+The timeline runs from a day before the first task to a day after the last, 32 pixels a day, with weekends shaded and the month names above the days. It scrolls sideways when it does not fit, and the task names stay in view. The today line is placed by the hour, and left out when today is off the timeline. The chart is read only.
+
+## Accessibility
+
+The bars are a picture, hidden from screen readers. They read a table instead, one row per task with its start, end, progress and the tasks it depends on. The scrolling region is named, and takes focus so it can be scrolled with the arrow keys.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `tasks` | | `{ id, name, start, end, progress?, dependsOn?, color? }[]`. |
+| `today` | now | Where the today line goes. |
+| `locale` | browser | Locale of the dates and month names. |
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'gantt-chart'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+const defaultGanttChartLabels: GanttChartLabels = {
+  chart: 'Schedule',
+  task: 'Task',
+  start: 'Start',
+  end: 'End',
+  progress: 'Progress',
+  dependsOn: 'Depends on',
+}
+```

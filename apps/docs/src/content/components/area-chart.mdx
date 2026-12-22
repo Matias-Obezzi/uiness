@@ -1,0 +1,67 @@
+One or more series as filled areas over days or categories, overlapping, stacked or as shares of the whole. A big number above the chart shows each series' value at the point under the pointer, or at the last point. It is a ready-made [Chart](/docs/components/chart): recharts underneath, with the same rows, series and legend as the [Line Chart](/docs/components/line-chart).
+
+<ComponentPreview name="area-chart-demo" align="start" />
+
+## Installation
+
+<Install name="area-chart" extra="Brings the chart item and recharts along. Colors come from the --chart-1 to --chart-5 variables of the theme." />
+
+## Usage
+
+```tsx
+import { AreaChart } from '@/components/ui/area-chart'
+
+<AreaChart
+  data={data}
+  x="date"
+  series={[
+    { key: 'desktop', label: 'Desktop' },
+    { key: 'mobile', label: 'Mobile' },
+  ]}
+/>
+```
+
+Each area fades from its series color at the top to almost nothing at the axis. Series keys become CSS variables (`--color-desktop`), so keep them to letters, digits, `-` and `_`. A missing value breaks the area, like a gap in the line chart.
+
+## Stacked and percent
+
+`stacked` piles the series on top of each other, so the top edge is their total. `percent` stacks them as shares of each row's total, with the y axis from 0 to 100%. The headline and the tooltip still show the real values.
+
+<ComponentPreview name="area-chart-percent" align="start" />
+
+## Reading values
+
+Hover anywhere over the chart for the nearest row: the tooltip lists every series and the headline switches from the last row to that one. The chart takes focus too, and the left and right arrow keys move through the rows.
+
+## Accessibility
+
+The chart is a figure whose label names the series, the number of points and the date range. The legend is a row of toggle buttons; the last visible series stays. With reduced motion the areas appear without growing in.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `data` | | Rows to plot, in order. |
+| `x` | | Key of the x value in each row. Dates, ISO date strings, strings or numbers. |
+| `series` | | `{ key, label?, color? }` per series. Colors default to `--chart-1` to `--chart-5` in order. |
+| `curve` | `'monotone'` | `'linear'` or `'monotone'`. |
+| `stacked` | `false` | Pile the series on top of each other. |
+| `percent` | `false` | Stack the series as shares of 100%. |
+| `height` | `240` | Height of the chart, headline and legend excluded. |
+| `xFormat` | short date | Formats x values on the axis, the tooltip and the headline. |
+| `yFormat` | compact number | Formats values on the axis, the tooltip and the headline. |
+| `locale` | browser | Locale of the default formats. |
+| `showGrid` | `true` | Horizontal gridlines. |
+| `showLegend` | two series or more | Legend above the chart, click to toggle a series. |
+| `empty` | `"No data"` | Shown when there is nothing to plot. |
+| `aria-label` | generated | Replaces the generated summary. |
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'area-chart'` in a [`LabelsProvider`](/docs/localization). The summary inside comes from the shared `chart` labels.
+
+```ts
+const defaultAreaChartLabels: AreaChartLabels = {
+  areaChart: (summary) => `Area chart of ${summary}`,
+}
+```

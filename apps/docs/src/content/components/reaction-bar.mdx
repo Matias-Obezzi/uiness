@@ -1,0 +1,55 @@
+The row of reactions under a message. Each shows an emoji and a count, pressed when the viewer reacted, with who reacted in a tooltip. The last button adds one from an emoji picker.
+
+<ComponentPreview name="reaction-bar-demo" />
+
+## Installation
+
+<Install name="reaction-bar" />
+
+## Usage
+
+```tsx
+import { ReactionBar } from '@/components/ui/reaction-bar'
+
+<ReactionBar
+  reactions={[{ emoji: '👍', userIds: ['ada', 'me'] }]}
+  users={users}
+  currentUserId="me"
+  onToggle={(emoji, added) => save(emoji, added)}
+/>
+```
+
+The bar is controlled. `onToggle` gets the emoji and whether the viewer's reaction is added or taken away, and you update `reactions`. Pressing a reaction toggles it. Picking an emoji the viewer already has keeps it. Reactions with no one left are hidden.
+
+Adding a reaction gives its emoji a small pop. With reduced motion it does not move. Without `onToggle` the bar only shows the reactions, with no add button.
+
+The tooltip joins the names for the `locale`, "Ada, Grace and You". The viewer shows as "You", and ids missing from `users` show as they are. `pickerProps` goes to the [emoji picker](/docs/components/emoji-picker), to pass your own `categories` for example.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `reactions` | | `{ emoji, userIds }` for each reaction. The count is the number of ids. |
+| `currentUserId` | | The viewer, whose reactions show pressed. |
+| `users` | | `{ id, name }` for the names in the tooltip. |
+| `onToggle` | | Called with the emoji and `added`. Without it the bar is read only. |
+| `pickerProps` | | Props for the emoji picker. |
+| `locale` | the browser's | For joining names. |
+| `labels` | | Words to use instead of the English ones. |
+
+## Accessibility
+
+The bar is a group named "Reactions". Each reaction is a toggle button with `aria-pressed`, named by its emoji and count, and its tooltip opens on focus as well as hover. A read only bar uses `aria-disabled`, so the tooltip still opens. The add button opens a Radix popover that moves focus to the picker's search and returns it on close.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass them as `labels`, or put them under `'reaction-bar'` in a [`LabelsProvider`](/docs/localization). Functions get the names and emoji that go in the sentence. The picker has its own labels under `'emoji-picker'`.
+
+```ts
+const defaultReactionBarLabels: ReactionBarLabels = {
+  reactions: 'Reactions',
+  addReaction: 'Add reaction',
+  you: 'You',
+  reactedBy: (names, emoji) => `${names} reacted with ${emoji}`,
+}
+```

@@ -1,0 +1,78 @@
+A small flow diagram: boxes with ports, joined by curves, on a canvas you can zoom and move. For a pipeline, an automation or a state machine with a handful of steps. It is not a full diagram editor; see the end of the page for what it leaves out.
+
+<ComponentPreview name="node-graph-demo" />
+
+## Installation
+
+<Install name="node-graph" />
+
+## Usage
+
+```tsx
+import { type GraphEdge, type GraphNode, NodeGraph } from '@/components/ui/node-graph'
+
+const [nodes, setNodes] = useState<GraphNode[]>([
+  { id: 'a', label: 'Fetch', position: { x: 0, y: 0 }, inputs: [] },
+  { id: 'b', label: 'Parse', position: { x: 240, y: 0 } },
+])
+const [edges, setEdges] = useState<GraphEdge[]>([{ id: 'a-b', source: 'a', target: 'b' }])
+
+<NodeGraph
+  nodes={nodes}
+  edges={edges}
+  onNodesChange={setNodes}
+  onEdgesChange={setEdges}
+  onConnect={(c) => setEdges((e) => [...e, { id: `${c.source}-${c.target}`, ...c }])}
+  className="h-96"
+/>
+```
+
+The graph is controlled: it draws `nodes` and `edges` and asks for changes. Moving or deleting a node calls `onNodesChange`. Deleting an edge, or a node with edges, calls `onEdgesChange`. Joining two ports calls `onConnect`; add the edge yourself, or refuse it, a duplicate for example.
+
+Each node has inputs on the left and outputs on the right, one of each by default, named `in` and `out`. Pass `inputs: []` or `outputs: []` for none, or several names for more ports. An edge goes from the first port unless it names `sourcePort` and `targetPort`.
+
+## Pointer and keyboard
+
+| Action | Pointer | Keyboard |
+| --- | --- | --- |
+| Move a node | Drag it. | Tab to it, then the arrow keys, 10 pixels a press. |
+| Connect | Drag from an output to an input. | Enter on an output, then Enter on an input. Escape cancels. |
+| Select | Click a node or an edge. | Tab to it. |
+| Delete | Select it, then Delete or Backspace. | The same. |
+
+Everything else is [Zoom Pan](/docs/components/zoom-pan): drag empty space to move, ctrl or ⌘ and the wheel to zoom, the zoom buttons and the canvas keys.
+
+## Props
+
+It takes every `ZoomPan` prop, `minimap` and `defaultViewport` included, plus:
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `nodes` | | `{ id, position, label, content?, inputs?, outputs? }[]`. |
+| `edges` | | `{ id, source, target, sourcePort?, targetPort? }[]`. |
+| `onNodesChange` | | The new list after a move or a delete. |
+| `onEdgesChange` | | The new list after a delete. |
+| `onConnect` | | `{ source, sourcePort, target, targetPort }` when two ports are joined. |
+| `keyboardStep` | `10` | Pixels an arrow key moves a node. |
+
+## Accessibility
+
+Nodes are focusable groups announced as "node", named by their `label`. Ports are buttons, named like "Output yes of Check stock", and a picked output is pressed. Edges are focusable too, named "Connection from Webhook to Check stock", so they can be deleted without a pointer. After a delete the focus goes back to the canvas.
+
+## What it leaves out
+
+No auto layout, edge routing around nodes, multiple selection, undo, custom node types or edge labels. It is a few hundred lines to copy and change; when a diagram needs those, use a dedicated library.
+
+## Labels
+
+Every word it reads out to screen readers, in English by default. `NodeGraph` takes them as `labels`, together with the [Zoom Pan labels](/docs/components/zoom-pan#labels). To set them for the whole app, put them under `'node-graph'` in a [`LabelsProvider`](/docs/localization). Functions get the names that go in the sentence.
+
+```ts
+const defaultNodeGraphLabels: NodeGraphLabels = {
+  graph: 'Flow diagram',
+  node: 'node',
+  input: (port: string, node: string) => `Input ${port} of ${node}`,
+  output: (port: string, node: string) => `Output ${port} of ${node}`,
+  edge: (source: string, target: string) => `Connection from ${source} to ${target}`,
+}
+```

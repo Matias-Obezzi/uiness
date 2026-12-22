@@ -5734,6 +5734,323 @@
       ]
     },
     {
+      "name": "streaming-markdown",
+      "type": "registry:ui",
+      "title": "Streaming Markdown",
+      "description": "Markdown streamed from a model, rendered without flicker or raw half-written syntax, with new words fading in and only safe links.",
+      "registryDependencies": ["@uiness/utils", "@uiness/code-block"],
+      "files": [
+        {
+          "path": "registry/ui/streaming-markdown.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "reasoning",
+      "type": "registry:ui",
+      "title": "Reasoning",
+      "description": "A reasoning model’s thinking: open with a shimmer and a live timer while it streams, folded to “Thought for 12s” when done.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/labels",
+        "@uiness/collapsible",
+        "@uiness/shimmer"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/reasoning.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "attachments",
+      "type": "registry:ui",
+      "title": "Attachments",
+      "description": "The row of files by a prompt: thumbnails or file-type icons with name and size, an upload ring, errors with retry and remove buttons.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@uiness/utils", "@uiness/labels"],
+      "files": [
+        {
+          "path": "registry/ui/attachments.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "event-calendar",
+      "type": "registry:ui",
+      "title": "Event Calendar",
+      "description": "A scheduling calendar with month and week views, events placed by day and time.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/labels",
+        "@uiness/button",
+        "@uiness/calendar",
+        "@uiness/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/event-calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "gantt-chart",
+      "type": "registry:ui",
+      "title": "Gantt Chart",
+      "description": "Tasks as bars on a timeline of days, with progress, dependency arrows and a today line.",
+      "registryDependencies": ["@uiness/utils", "@uiness/labels"],
+      "files": [
+        {
+          "path": "registry/ui/gantt-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "zoom-pan",
+      "type": "registry:ui",
+      "title": "Zoom Pan",
+      "description": "An infinite canvas: drag to pan, pinch or ctrl + wheel to zoom toward the pointer, zoom buttons, keyboard and a minimap.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@uiness/utils", "@uiness/labels", "@uiness/button"],
+      "files": [
+        {
+          "path": "registry/ui/zoom-pan.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "node-graph",
+      "type": "registry:ui",
+      "title": "Node Graph",
+      "description": "A small flow diagram on a zoomable canvas: nodes with ports, bezier edges, drag to move and connect, keyboard operable.",
+      "dependencies": [],
+      "registryDependencies": ["@uiness/utils", "@uiness/labels", "@uiness/zoom-pan"],
+      "files": [
+        {
+          "path": "registry/ui/node-graph.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "area-chart",
+      "type": "registry:ui",
+      "title": "Area Chart",
+      "description": "Series as gradient-filled areas on recharts through chart, overlapping, stacked or 100%, with a headline of the hovered point, arrow keys and legend toggles.",
+      "dependencies": ["recharts"],
+      "registryDependencies": [
+        "@uiness/chart",
+        "@uiness/utils",
+        "@uiness/use-reduced-motion",
+        "@uiness/labels"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/area-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scatter-chart",
+      "type": "registry:ui",
+      "title": "Scatter Chart",
+      "description": "Points or bubbles by x, y and size on recharts through chart, with least squares trend lines, a readout of the hovered point and arrow keys.",
+      "dependencies": ["recharts"],
+      "registryDependencies": [
+        "@uiness/chart",
+        "@uiness/utils",
+        "@uiness/use-reduced-motion",
+        "@uiness/labels"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/scatter-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "candlestick-chart",
+      "type": "registry:ui",
+      "title": "Candlestick Chart",
+      "description": "Open, high, low and close candles with volume bars on recharts through chart, a readout of the hovered candle, arrow keys and text per candle.",
+      "dependencies": ["recharts"],
+      "registryDependencies": [
+        "@uiness/chart",
+        "@uiness/utils",
+        "@uiness/use-reduced-motion",
+        "@uiness/labels"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/candlestick-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "virtual-list",
+      "type": "registry:ui",
+      "title": "Virtual List",
+      "description": "A list that draws only the rows on screen, with measured heights, scroll to row and loading more at the end.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@uiness/utils", "@uiness/labels"],
+      "files": [
+        {
+          "path": "registry/ui/virtual-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "cron-input",
+      "type": "registry:ui",
+      "title": "Cron Input",
+      "description": "Builds a cron schedule from plain pickers, with the expression, a sentence and the next runs.",
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/labels",
+        "@uiness/input",
+        "@uiness/number-field",
+        "@uiness/select",
+        "@uiness/time-picker",
+        "@uiness/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/cron-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "audio-player",
+      "type": "registry:ui",
+      "title": "Audio Player",
+      "description": "A compact audio player whose seek bar is the waveform: the played part tinted, the time under the pointer, click or drag to seek, and speed steps.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@uiness/utils", "@uiness/labels"],
+      "files": [
+        {
+          "path": "registry/ui/audio-player.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "image-cropper",
+      "type": "registry:ui",
+      "title": "Image Cropper",
+      "description": "Crop an image with a box you drag and resize, an optional aspect ratio, wheel, pinch and slider zoom, a round mask for avatars and the crop in image pixels.",
+      "registryDependencies": ["@uiness/utils", "@uiness/labels", "@uiness/slider"],
+      "files": [
+        {
+          "path": "registry/ui/image-cropper.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "cover-flow",
+      "type": "registry:ui",
+      "title": "Cover Flow",
+      "description": "A 3D carousel where the centered item faces forward and the rest turn away.",
+      "registryDependencies": ["@uiness/utils", "@uiness/use-reduced-motion", "@uiness/labels"],
+      "files": [
+        {
+          "path": "registry/ui/cover-flow.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "text-path",
+      "type": "registry:ui",
+      "title": "Text Path",
+      "description": "Text along an SVG path that sits still, loops or follows the scroll.",
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/use-reduced-motion",
+        "@uiness/use-scroll-driver"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/text-path.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stagger-grid",
+      "type": "registry:ui",
+      "title": "Stagger Grid",
+      "description": "Grid cells that appear in rings spreading out from a corner, the center or a click.",
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/use-in-view",
+        "@uiness/use-motion-ready",
+        "@uiness/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/stagger-grid.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "emoji-picker",
+      "type": "registry:ui",
+      "title": "Emoji Picker",
+      "description": "A searchable emoji grid in category tabs, with skin tones, recently used and arrow key navigation.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/button",
+        "@uiness/dropdown-menu",
+        "@uiness/input",
+        "@uiness/tabs",
+        "@uiness/labels"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/emoji-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "reaction-bar",
+      "type": "registry:ui",
+      "title": "Reaction Bar",
+      "description": "The reactions under a message: emoji and counts that toggle with a pop, who reacted in a tooltip, and an emoji picker to add more.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/button",
+        "@uiness/emoji-picker",
+        "@uiness/popover",
+        "@uiness/tooltip",
+        "@uiness/use-reduced-motion",
+        "@uiness/labels"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/reaction-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "uiness-skill",
       "type": "registry:file",
       "title": "uiness agent skill",
