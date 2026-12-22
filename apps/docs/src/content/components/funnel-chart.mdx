@@ -1,0 +1,48 @@
+Stages of a funnel as centred bars that narrow with each drop, with the share that made it from one stage to the next between them. Built from plain HTML rather than SVG: it reads as a list in order and its text never clips.
+
+<ComponentPreview name="funnel-chart-demo" />
+
+## Installation
+
+<Install name="funnel-chart" extra="Brings the chart item along for its empty state. The bars use --chart-1 unless you pass a color." />
+
+## Usage
+
+```tsx
+import { FunnelChart } from '@/components/ui/funnel-chart'
+
+<FunnelChart
+  data={[
+    { key: 'visits', label: 'Visits', value: 12400 },
+    { key: 'cart', label: 'Added to cart', value: 2910 },
+    { key: 'paid', label: 'Paid', value: 1120 },
+  ]}
+/>
+```
+
+Bars are sized against the largest stage, usually the first. The percent between two stages is the later one over the earlier one. When values change the bars slide to their new width; with reduced motion they jump.
+
+## Accessibility
+
+The chart is a figure holding an ordered list, one item per stage with its name and value. Each percent is read out as "39.2% of the previous stage". Every value is on screen, so there is no tooltip to reach.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `data` | | `{ key, label?, value }` per stage, widest first. |
+| `color` | `var(--chart-1)` | Any CSS color for the bars. |
+| `format` | | Extra `Intl.NumberFormat` options for values. |
+| `locale` | browser | Locale of the formats. |
+| `empty` | `"No data"` | Shown when every value is zero. |
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'funnel-chart'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers and names that go in the sentence.
+
+```ts
+const defaultFunnelChartLabels: FunnelChartLabels = {
+  summary: (stages) => `Funnel chart, ${stages} ${stages === 1 ? 'stage' : 'stages'}`,
+  conversion: (percent) => `${percent} of the previous stage`,
+}
+```

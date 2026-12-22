@@ -1,0 +1,46 @@
+A button that turns interface sounds on and off for the whole page. Sounds start off, so this is where visitors opt in. It drives [`@uiness/sound`](/docs/sound) and keeps the choice for the next visit.
+
+<ComponentPreview name="sound-toggle-demo" />
+
+## Installation
+
+<Install name="sound-toggle" extra="Installs @uiness/sound." />
+
+## Usage
+
+```tsx
+import { SoundToggle } from '@/components/ui/sound-toggle'
+import { play } from '@uiness/sound'
+
+<SoundToggle />
+
+// anywhere else
+play('success')
+```
+
+Pressing it to turn sounds on answers with a short sound. That first sound comes from the press itself, which is what lets the browser start audio. Every toggle on the page, and `useSoundEnabled` from `@uiness/sound/react`, stays in step.
+
+Sound must never be the only feedback: anything a sound says, the interface should also show.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `buttonVariant` | `'ghost'` | The Button variant. |
+| `children` | | A visible label. Without it, it is an icon button. |
+
+Other Button props pass through.
+
+## Accessibility
+
+It is a toggle button: `aria-pressed` is true while sounds are on, and its name, "Interface sounds", stays the same either way. With children, the children name it. The icon is hidden from assistive technology.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'sound-toggle'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+const defaultSoundToggleLabels: SoundToggleLabels = {
+  sounds: 'Interface sounds',
+}
+```

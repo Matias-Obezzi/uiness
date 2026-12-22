@@ -42,6 +42,11 @@ export const en = {
     less: 'Less',
     more: 'More',
   },
+  'agent-metro-map': {
+    map: 'Agent map',
+    status: { pending: 'To do', running: 'In progress', done: 'Done', error: 'Failed' },
+    handoff: (agent: string) => `hands off to ${agent}`,
+  },
   'alert-dialog': {
     confirm: 'Continue',
     cancel: 'Cancel',
@@ -209,6 +214,24 @@ export const en = {
     error: 'Something went wrong',
     undo: 'Undo',
   },
+  'cookie-consent': {
+    region: 'Cookie consent',
+    message:
+      'We use cookies to run this site. With your permission we also use them to measure traffic and personalize ads.',
+    acceptAll: 'Accept all',
+    rejectAll: 'Reject all',
+    customize: 'Customize',
+    preferencesTitle: 'Cookie preferences',
+    preferencesDescription: 'Choose which cookies we may use. You can change this at any time.',
+    save: 'Save preferences',
+    necessary: 'Necessary',
+    necessaryDescription: 'Needed for the site to work, like signing in and keeping your settings.',
+    alwaysOn: 'Always on',
+    analytics: 'Analytics',
+    analyticsDescription: 'Help us understand how the site is used so we can improve it.',
+    marketing: 'Marketing',
+    marketingDescription: 'Used to show you relevant ads on other sites.',
+  },
   'copy-button': {
     copy: 'Copy',
     copied: 'Copied',
@@ -270,6 +293,9 @@ export const en = {
   dialog: {
     close: 'Close',
   },
+  'dot-matrix-loader': {
+    loading: 'Loading',
+  },
   draggable: {
     draggable: 'draggable',
     panel: 'panel',
@@ -307,6 +333,10 @@ export const en = {
   'expandable-card': {
     close: 'Close',
   },
+  'funnel-chart': {
+    summary: (stages: number) => `Funnel chart, ${stages} ${stages === 1 ? 'stage' : 'stages'}`,
+    conversion: (percent: string) => `${percent} of the previous stage`,
+  },
   gallery: {
     open: (index: number, alt?: string) => (alt ? `Open ${alt}` : `Open image ${index}`),
     image: (index: number, count: number) => `Image ${index} of ${count}`,
@@ -316,8 +346,16 @@ export const en = {
     next: 'Next image',
     show: (index: number) => `Show image ${index}`,
   },
+  'generation-placeholder': {
+    generating: 'Generating…',
+  },
   globe: {
     globe: 'Interactive 3D globe',
+  },
+  'histogram-slider': {
+    minimum: 'Minimum',
+    maximum: 'Maximum',
+    count: (count: number) => `${count} ${count === 1 ? 'result' : 'results'}`,
   },
   'hold-to-confirm': {
     hint: 'Press and hold to confirm.',
@@ -396,6 +434,9 @@ export const en = {
     down: 'Down',
     noChange: 'No change',
   },
+  'morph-select': {
+    placeholder: 'Select an option',
+  },
   'multi-select': {
     placeholder: 'Select…',
     search: 'Search…',
@@ -433,6 +474,16 @@ export const en = {
   },
   'og-preview': {
     preview: (title: string) => `Preview of ${title}`,
+  },
+  'onboarding-checklist': {
+    title: 'Get started',
+    progress: (done: number, total: number) => `${done} of ${total} done`,
+    complete: 'All done. You are ready to go.',
+    expand: 'Show tasks',
+    collapse: 'Hide tasks',
+    dismiss: 'Dismiss',
+    taskDone: 'Done:',
+    taskTodo: 'To do:',
   },
   pagination: {
     nav: 'Pagination',
@@ -476,6 +527,17 @@ export const en = {
     search: 'Search countries…',
     empty: 'No country found.',
   },
+  'radar-chart': {
+    average: 'Average',
+    summary: (series: string[], axes: string[]) =>
+      `Radar chart of ${series.join(', ')} across ${axes.join(', ')}`,
+  },
+  'radial-bar-chart': {
+    summary: (rings: string[]) => `Radial bar chart, ${rings.join(', ')}`,
+  },
+  rating: {
+    value: (value: number, max: number) => `${value} of ${max} stars`,
+  },
   'reorderable-grid': {
     tile: 'grid item',
     ...drag,
@@ -511,6 +573,10 @@ export const en = {
   safari: {
     search: 'Search or enter website name',
   },
+  'sankey-chart': {
+    summary: (nodes: string[]) => `Sankey chart of the flows between ${nodes.join(', ')}`,
+    link: (source: string, target: string, value: string) => `${source} to ${target}: ${value}`,
+  },
   'scratch-reveal': {
     hint: 'Scratch to reveal',
     reveal: 'Reveal the hidden content',
@@ -521,6 +587,11 @@ export const en = {
   'search-field': {
     placeholder: 'Search…',
     clear: 'Clear search',
+  },
+  'shortcut-recorder': {
+    placeholder: 'Record a shortcut',
+    recording: 'Press a key combination',
+    taken: 'That shortcut is already taken',
   },
   sidebar: {
     menu: 'Menu',
@@ -539,6 +610,9 @@ export const en = {
   sortable: {
     item: 'sortable item',
     ...drag,
+  },
+  'sound-toggle': {
+    sounds: 'Interface sounds',
   },
   sparkline: {
     summary: ({
@@ -593,6 +667,16 @@ export const en = {
     undo: 'Undo',
     result: (direction: 'left' | 'right' | 'up') =>
       direction === 'right' ? 'Liked' : direction === 'left' ? 'Passed' : 'Super liked',
+  },
+  'trace-waterfall': {
+    trace: 'Trace',
+    kind: { llm: 'LLM', tool: 'Tool', retrieval: 'Retrieval', http: 'HTTP', custom: 'Custom' },
+    error: 'Failed',
+    timing: (duration: string, offset: string) => `${duration}, starts at +${offset}`,
+    total: (duration: string) => `Total ${duration}`,
+  },
+  'treemap-chart': {
+    summary: (items: string[]) => `Treemap of ${items.join(', ')}`,
   },
   'vertical-feed': {
     feed: 'Feed',
@@ -1031,5 +1115,11 @@ export const en = {
     captions: 'Captions',
     speed: (rate: number) => `Playback speed ${rate}×`,
     progress: (current: string, total: string) => `${current} of ${total}`,
+  },
+  'voice-orb': {
+    idle: 'Voice assistant, idle',
+    listening: 'Voice assistant, listening',
+    thinking: 'Voice assistant, thinking',
+    speaking: 'Voice assistant, speaking',
   },
 } satisfies LabelsPack

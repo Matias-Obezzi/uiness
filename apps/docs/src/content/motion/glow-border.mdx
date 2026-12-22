@@ -1,0 +1,39 @@
+An iridescent band of light that orbits the border of its child, with a soft glow spilling outside. Turn it on while an agent works on the composer.
+
+<ComponentPreview name="glow-border-demo" />
+
+## Installation
+
+<Install name="glow-border" />
+
+## Usage
+
+```tsx
+import { GlowBorder } from '@/components/ui/glow-border'
+
+<GlowBorder active={working} className="grid w-full">
+  <PromptInput onSubmit={send} />
+</GlowBorder>
+```
+
+The band is drawn over the child's own border, and the glow sits behind it, so the child keeps its size and look. It takes the corner radius of its child, read once on mount. Give the child its radius on its outermost element.
+
+It hugs its child. When the child should stretch, a composer across a column for example, give it `className="grid w-full"`.
+
+`active` fades the light in and out. While on it orbits; after it fades out it rests where it was, so turning it back on carries on from there.
+
+### Glow Border or Moving Border
+
+[Moving Border](/docs/motion/moving-border) frames its child with a ring of its own and a single color light that always runs. Glow Border adds nothing around the child: it lights the child's own border with a band of shifting colors and a soft outer glow, and comes and goes with `active`. Use Moving Border for a call to action, Glow Border for something that is busy.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `active` | `true` | Light on. It fades in and out. |
+| `thickness` | `2` | Width of the band in pixels. |
+| `duration` | `3` | Seconds per lap. |
+
+## Accessibility
+
+The light is decoration and hidden from screen readers. Say that work is going on in words as well, in a live region or with a [Spinner](/docs/components/spinner) label. With reduced motion the band stays still and only fades in and out.

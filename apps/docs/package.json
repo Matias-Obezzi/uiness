@@ -25,6 +25,7 @@
     "@uiness/card-validator": "workspace:*",
     "@uiness/map": "workspace:*",
     "@uiness/scroll": "workspace:*",
+    "@uiness/sound": "workspace:*",
     "@uiness/three": "workspace:*",
     "@uiness/toast": "workspace:*",
     "@vercel/functions": "^3.9.11",

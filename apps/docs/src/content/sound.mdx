@@ -1,0 +1,111 @@
+Small sounds for an interface: taps, clicks, toggles, success and error. Each one is made on the spot with the Web Audio API from a few oscillators and some noise, so there are no audio files to load. Sounds are off until the visitor turns them on.
+
+<ComponentPreview name="sound-demo" />
+
+## Installation
+
+<InstallPackage name="@uiness/sound" />
+
+No dependencies. React is only needed for the hooks, from `@uiness/sound/react`. The [Sound Toggle](/docs/components/sound-toggle) component adds a ready on and off button.
+
+## Usage
+
+```ts
+import { play } from '@uiness/sound'
+
+play('success')
+play('tap', { volume: 0.5, pitch: 1.2 })
+```
+
+`volume` goes from 0 to 1 and multiplies the master volume. `pitch` multiplies every frequency: `2` is an octave up.
+
+| Sound | For |
+| --- | --- |
+| `tap` | A soft press. |
+| `click` | A sharp, dry press. |
+| `toggle-on`, `toggle-off` | A switch going up or down. |
+| `success` | Something finished well. |
+| `error` | Something failed. |
+| `notify` | Something arrived. |
+| `pop` | Something appeared. |
+| `swipe` | Something moved away. |
+| `keypress` | A key typed. |
+| `hover` | A faint tick under the pointer. Use it sparingly. |
+
+## On, off and volume
+
+Sounds start **off**, and nothing plays until the visitor turns them on. Many people work in quiet places, use screen readers that speak, or simply find interface sounds tiring, so the choice is theirs. It is kept in localStorage for the next visit.
+
+```ts
+import { getSoundVolume, isSoundEnabled, setSoundEnabled, setSoundVolume } from '@uiness/sound'
+
+setSoundEnabled(true)
+setSoundVolume(0.6) // master volume, 0 to 1
+```
+
+`play` does nothing while sounds are off, on the server, and before the visitor has interacted with the page: browsers refuse to start audio until then. The audio context is made on the first sound after that, so a page that never plays one never makes it.
+
+**Sound must never be the only feedback.** Anything a sound says, the interface also shows, with text, an icon or a change of state.
+
+## Your own sounds
+
+A sound is a list of layers played together. Each layer is an oscillator, or a burst of noise through a band filter, with a quick rise and a fall.
+
+```ts
+import { createSoundscape, play } from '@uiness/sound'
+
+play([{ type: 'square', freq: 988, to: 1319, duration: 0.08, gain: 0.15 }])
+
+const playSound = createSoundscape({
+  coin: [
+    { type: 'square', freq: 988, duration: 0.06 },
+    { type: 'square', freq: 1319, at: 0.06, duration: 0.2 },
+  ],
+})
+
+playSound('coin')
+playSound('tap') // the built-in ones too
+```
+
+| Field | Default | Description |
+| --- | --- | --- |
+| `type` | `'sine'` | `sine`, `square`, `sawtooth`, `triangle`, or `noise`. |
+| `freq` | | Hz. The pitch, or the center of the band for noise. |
+| `to` | | Hz to glide to by the end. |
+| `at` | `0` | Seconds after the sound starts. |
+| `duration` | | Seconds to silence. |
+| `gain` | `0.2` | Loudest point, 0 to 1. |
+| `attack` | `0.005` | Seconds to reach the loudest point. |
+
+The built-in sounds are exported as `sounds`, to start from one: `[...sounds.pop, { freq: 1200, at: 0.05, duration: 0.05 }]`.
+
+## React
+
+```tsx
+import { SoundProvider, useSound, useSoundEnabled } from '@uiness/sound/react'
+
+function Save() {
+  const playSaved = useSound('success')
+  return <Button onClick={() => save().then(() => playSaved())}>Save</Button>
+}
+
+function SoundSetting() {
+  const [enabled, setEnabled] = useSoundEnabled()
+  return <Switch checked={enabled} onCheckedChange={setEnabled} />
+}
+```
+
+`useSound(sound, { volume, pitch })` returns a function that plays it; options passed to that function win. `useSoundEnabled()` returns whether sounds are on and the setter, kept in step across the page. It reads off on the server and while hydrating, then the stored choice.
+
+`<SoundProvider enabled volume>` sets both from props, for apps that keep the setting in their own user preferences. Leave `enabled` out to keep the visitor's choice.
+
+## API
+
+| Export | Description |
+| --- | --- |
+| `play(sound, options?)` | Plays a built-in sound by name, or your own layers. |
+| `createSoundscape(sounds)` | A `play` that knows your sounds by name, next to the built-in ones. |
+| `setSoundEnabled(on)`, `isSoundEnabled()` | Turn sounds on or off, kept in localStorage. Off by default. |
+| `setSoundVolume(v)`, `getSoundVolume()` | Master volume, 0 to 1. Default 1. |
+| `subscribeSound(listener)` | Called when either changes. Returns the unsubscribe. |
+| `sounds` | The built-in sounds. |

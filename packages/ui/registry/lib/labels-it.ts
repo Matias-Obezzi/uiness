@@ -42,6 +42,11 @@ export const it = {
     less: 'Meno',
     more: 'Più',
   },
+  'agent-metro-map': {
+    map: 'Mappa degli agenti',
+    status: { pending: 'Da fare', running: 'In corso', done: 'Fatto', error: 'Non riuscito' },
+    handoff: (agent: string) => `passa il lavoro a ${agent}`,
+  },
   'alert-dialog': {
     confirm: 'Continua',
     cancel: 'Annulla',
@@ -212,6 +217,26 @@ export const it = {
     error: 'Qualcosa è andato storto',
     undo: 'Annulla',
   },
+  'cookie-consent': {
+    region: 'Consenso ai cookie',
+    message:
+      'Usiamo i cookie per far funzionare questo sito. Con il tuo permesso li usiamo anche per misurare il traffico e personalizzare gli annunci.',
+    acceptAll: 'Accetta tutti',
+    rejectAll: 'Rifiuta tutti',
+    customize: 'Personalizza',
+    preferencesTitle: 'Preferenze dei cookie',
+    preferencesDescription:
+      'Scegli quali cookie possiamo usare. Puoi cambiare idea in qualsiasi momento.',
+    save: 'Salva preferenze',
+    necessary: 'Necessari',
+    necessaryDescription:
+      'Servono al funzionamento del sito, come l’accesso e il salvataggio delle impostazioni.',
+    alwaysOn: 'Sempre attivi',
+    analytics: 'Statistiche',
+    analyticsDescription: 'Ci aiutano a capire come viene usato il sito per migliorarlo.',
+    marketing: 'Marketing',
+    marketingDescription: 'Usati per mostrarti annunci pertinenti su altri siti.',
+  },
   'copy-button': {
     copy: 'Copia',
     copied: 'Copiato',
@@ -274,6 +299,9 @@ export const it = {
   dialog: {
     close: 'Chiudi',
   },
+  'dot-matrix-loader': {
+    loading: 'Caricamento',
+  },
   draggable: {
     draggable: 'trascinabile',
     panel: 'pannello',
@@ -314,6 +342,10 @@ export const it = {
   'expandable-card': {
     close: 'Chiudi',
   },
+  'funnel-chart': {
+    summary: (stages: number) => `Grafico a imbuto, ${stages} ${stages === 1 ? 'fase' : 'fasi'}`,
+    conversion: (percent: string) => `${percent} della fase precedente`,
+  },
   gallery: {
     open: (index: number, alt?: string) => (alt ? `Apri ${alt}` : `Apri l'immagine ${index}`),
     image: (index: number, count: number) => `Immagine ${index} di ${count}`,
@@ -323,8 +355,16 @@ export const it = {
     next: 'Immagine successiva',
     show: (index: number) => `Mostra l'immagine ${index}`,
   },
+  'generation-placeholder': {
+    generating: 'Generazione…',
+  },
   globe: {
     globe: 'Mappamondo 3D interattivo',
+  },
+  'histogram-slider': {
+    minimum: 'Minimo',
+    maximum: 'Massimo',
+    count: (count: number) => `${count} ${count === 1 ? 'risultato' : 'risultati'}`,
   },
   'hold-to-confirm': {
     hint: 'Tieni premuto per confermare.',
@@ -403,6 +443,9 @@ export const it = {
     down: 'In calo',
     noChange: 'Invariato',
   },
+  'morph-select': {
+    placeholder: 'Scegli un’opzione',
+  },
   'multi-select': {
     placeholder: 'Seleziona…',
     search: 'Cerca…',
@@ -442,6 +485,16 @@ export const it = {
   },
   'og-preview': {
     preview: (title: string) => `Anteprima di ${title}`,
+  },
+  'onboarding-checklist': {
+    title: 'Per iniziare',
+    progress: (done: number, total: number) => `${done} di ${total} completate`,
+    complete: 'Tutto fatto. Sei pronto per iniziare.',
+    expand: 'Mostra attività',
+    collapse: 'Nascondi attività',
+    dismiss: 'Chiudi',
+    taskDone: 'Fatto:',
+    taskTodo: 'Da fare:',
   },
   pagination: {
     nav: 'Paginazione',
@@ -485,6 +538,17 @@ export const it = {
     search: 'Cerca un paese…',
     empty: 'Nessun paese trovato.',
   },
+  'radar-chart': {
+    average: 'Media',
+    summary: (series: string[], axes: string[]) =>
+      `Grafico radar di ${series.join(', ')} su ${axes.join(', ')}`,
+  },
+  'radial-bar-chart': {
+    summary: (rings: string[]) => `Grafico a barre radiali, ${rings.join(', ')}`,
+  },
+  rating: {
+    value: (value: number, max: number) => `${value} su ${max} stelle`,
+  },
   'reorderable-grid': {
     tile: 'elemento della griglia',
     ...drag,
@@ -520,6 +584,10 @@ export const it = {
   safari: {
     search: 'Cerca o inserisci nome del sito web',
   },
+  'sankey-chart': {
+    summary: (nodes: string[]) => `Diagramma di Sankey dei flussi tra ${nodes.join(', ')}`,
+    link: (source: string, target: string, value: string) => `${source} verso ${target}: ${value}`,
+  },
   'scratch-reveal': {
     hint: 'Gratta per scoprire',
     reveal: 'Mostra il contenuto nascosto',
@@ -530,6 +598,11 @@ export const it = {
   'search-field': {
     placeholder: 'Cerca…',
     clear: 'Cancella la ricerca',
+  },
+  'shortcut-recorder': {
+    placeholder: 'Registra una scorciatoia',
+    recording: 'Premi una combinazione di tasti',
+    taken: 'Questa scorciatoia è già in uso',
   },
   sidebar: {
     menu: 'Menu',
@@ -548,6 +621,9 @@ export const it = {
   sortable: {
     item: 'elemento ordinabile',
     ...drag,
+  },
+  'sound-toggle': {
+    sounds: "Suoni dell'interfaccia",
   },
   sparkline: {
     summary: ({
@@ -602,6 +678,22 @@ export const it = {
     undo: 'Annulla',
     result: (direction: 'left' | 'right' | 'up') =>
       direction === 'right' ? 'Piaciuta' : direction === 'left' ? 'Scartata' : 'Super like',
+  },
+  'trace-waterfall': {
+    trace: 'Traccia',
+    kind: {
+      llm: 'LLM',
+      tool: 'Strumento',
+      retrieval: 'Recupero',
+      http: 'HTTP',
+      custom: 'Personalizzato',
+    },
+    error: 'Non riuscito',
+    timing: (duration: string, offset: string) => `${duration}, inizia a +${offset}`,
+    total: (duration: string) => `Totale ${duration}`,
+  },
+  'treemap-chart': {
+    summary: (items: string[]) => `Mappa ad albero di ${items.join(', ')}`,
   },
   'vertical-feed': {
     feed: 'Feed',
@@ -1044,5 +1136,11 @@ export const it = {
     captions: 'Sottotitoli',
     speed: (rate: number) => `Velocità ${rate}×`,
     progress: (current: string, total: string) => `${current} di ${total}`,
+  },
+  'voice-orb': {
+    idle: 'Assistente vocale, inattivo',
+    listening: 'Assistente vocale, in ascolto',
+    thinking: 'Assistente vocale, sta pensando',
+    speaking: 'Assistente vocale, sta parlando',
   },
 } satisfies LabelsPack

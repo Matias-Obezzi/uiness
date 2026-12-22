@@ -1,0 +1,40 @@
+A QR code for a link or any text, drawn as SVG in the current text color. The encoder is built in, with no dependencies: square or round dots, an optional logo in the middle, and a ripple from the center on mount.
+
+<ComponentPreview name="qr-code-demo" />
+
+## Installation
+
+<Install name="qr-code" />
+
+## Usage
+
+```tsx
+import { QRCode } from '@/components/ui/qr-code'
+
+<QRCode value="https://example.com" />
+<QRCode value="https://example.com" rounded logo="/logo.svg" />
+```
+
+The text is encoded as UTF-8 in the smallest of the 40 QR versions it fits, with the mask that scores best by the rules of the standard. `level` sets how much of the code can be damaged and still scan: `L` about 7%, `M` (the default) 15%, `Q` 25% and `H` 30%. A `logo` covers the middle, so the level goes to `H` to make up for it.
+
+Leave empty space around the code, about four modules wide: scanners need that quiet zone to find it. The code takes the text color and has no background of its own. Dark on light scans everywhere; most phone cameras also read light on dark, but some scanners do not, so put it on a light surface when in doubt.
+
+`encodeQR(text, level)` is exported too. It returns the modules as rows of booleans, `true` for dark, for drawing the code some other way.
+
+The ripple fades the dots in ring by ring from the center, once, and is off with reduced motion.
+
+## Accessibility
+
+The code is an image named by its value. Pass `label` to say what it is instead, "Link to our menu", when the value is a long URL nobody wants read out.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `value` | | The text or URL to encode. |
+| `level` | `M` | Error correction: `L`, `M`, `Q` or `H`. `H` with a logo. |
+| `size` | `160` | Width and height in pixels. |
+| `rounded` | `false` | Round dots and rounded finder squares. |
+| `logo` | | An image drawn in the middle. |
+| `label` | the value | What screen readers say. |
+| `animate` | `true` | Ripple in on mount. Off with reduced motion. |

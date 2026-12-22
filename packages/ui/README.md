@@ -64,6 +64,13 @@ Agents can use the registry through the MCP server at `https://uiness.vercel.app
 | `questionnaire` | A survey or onboarding flow, one question at a time: required checks, letter shortcuts, skips, conditional questions and progress. |
 | `aspect-ratio`, `item` | A box that keeps its shape on the CSS `aspect-ratio` property, and a row of media, text and actions. |
 | `liquid-glass` | A glass surface that frosts and bends what is behind it (bending in Chromium, frosted elsewhere), opaque under reduced transparency or more contrast. |
+| `rating`, `scrub-input`, `shortcut-recorder`, `histogram-slider`, `morph-select` | A star rating with half steps, a number you change by dragging its label, a field that records a key combination, a range slider over a histogram of the data, and a select whose trigger grows into the list. |
+| `sankey-chart`, `radar-chart`, `funnel-chart`, `treemap-chart`, `radial-bar-chart` | More charts on `chart`: flows with the hovered path lit, shared axes with a hovered-axis headline, conversion between stages, parts of a whole, and named rings. |
+| `qr-code` | A QR code as SVG with its own encoder, no dependency: round dots, a center logo and a ripple on mount. |
+| `dissolve`, `dot-matrix-loader`, `glow-border` | Text that drifts off word by word and elements that turn to dust, a grid of dots pulsing while something loads, and an iridescent light orbiting a border while an agent works. |
+| `voice-orb`, `generation-placeholder`, `agent-metro-map`, `trace-waterfall` | Agent pieces: an orb that reacts to the voice, an image slot that resolves out of noise, multi-agent work as a metro map, and a run's spans as a waterfall. |
+| `cookie-consent`, `onboarding-checklist` | A consent banner with preferences that remembers a versioned choice, and a get started checklist with progress. |
+| `sound-toggle` | Turns interface sounds from `@uiness/sound` on and off. Sound is off until visitors opt in. |
 | `menubar`, `navigation-menu` | Desktop style File, Edit, View menus, and site header links whose panels slide in a viewport that resizes to fit. |
 | `split-button`, `button-group`, `expanding-button-group`, `copy-button` | Buttons that do more: a main action with a menu, a joined row with a gliding highlight, icons that grow to show their label, a copy with instant confirmation. |
 | `hold-to-confirm`, `confirm-morph` | Confirmation without a dialog: press and hold, or "Are you sure?" in place with a spinner, a result and Undo. |

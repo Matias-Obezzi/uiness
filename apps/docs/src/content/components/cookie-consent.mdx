@@ -1,0 +1,102 @@
+A cookie banner and a preferences dialog. People accept everything, reject everything or pick categories one by one, and the choice is saved so they are not asked again.
+
+<ComponentPreview name="cookie-consent-demo" />
+
+## Installation
+
+<Install name="cookie-consent" />
+
+## Usage
+
+```tsx
+import { CookieConsent, openConsentPreferences, useConsent } from '@/components/ui/cookie-consent'
+
+<CookieConsent
+  categories={[
+    { id: 'analytics', title: 'Analytics', description: 'Traffic and usage numbers.' },
+    { id: 'marketing', title: 'Marketing', description: 'Ads on other sites.' },
+  ]}
+  message={<>We use cookies. <a href="/privacy">Privacy policy</a></>}
+/>
+```
+
+Mount it once, near the root of the app. Until someone decides, a banner sits at the bottom of the screen. Once they decide it does not show again.
+
+## It only records the choice
+
+The component does not load, block or delete any script or cookie. It tells you what the person allowed, and acting on it is your job: load your analytics only when `analytics` is true, and leave it out otherwise.
+
+```tsx
+function Analytics() {
+  const consent = useConsent()
+  useEffect(() => {
+    if (consent?.analytics) loadAnalytics()
+  }, [consent])
+  return null
+}
+```
+
+`useConsent()` returns the saved choice, or `null` before the person decides and on the server. It updates in every component when the choice changes, in other tabs too. `onConsentChange` runs at the moment someone decides, with the same object: `{ necessary: true, analytics: false, marketing: true }`.
+
+## Categories
+
+`necessary` always comes first, switched on and disabled, because the site cannot work without it. The other categories come from `categories` and start switched off. Without `categories` you get analytics and marketing, with translated titles.
+
+## Accept and reject are equal
+
+"Reject all" sits next to "Accept all" and looks exactly the same. GDPR guidance from European regulators asks that refusing is as easy and as visible as accepting, so neither one is styled as the main action. "Customize" opens the preferences dialog.
+
+## Saving and asking again
+
+The choice is saved in localStorage under `storageKey`, with the `version` it was made under and the date. When your policy changes, raise `version`: a choice saved under another version no longer counts, the banner shows again and `useConsent` returns `null` until the person decides.
+
+Nothing renders on the server or before the page hydrates, because the saved choice lives in the browser. A banner never flashes for someone who already decided.
+
+## Reopening the preferences
+
+People must be able to change their mind. Call `openConsentPreferences()` from a link in your footer to open the dialog with the saved choice.
+
+```tsx
+<button type="button" onClick={openConsentPreferences}>
+  Cookie settings
+</button>
+```
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `categories` | analytics, marketing | `{ id, title, description }` for each category that needs consent. |
+| `storageKey` | `'uiness-consent'` | Where the choice is saved. Pass the same key to `useConsent`. |
+| `version` | `1` | Raise it to ask everyone again. |
+| `onConsentChange` | | Runs when the person decides, with the consent object. |
+| `message` | | Banner text in place of the default, with a link to your policy. |
+
+## Accessibility
+
+The banner is a region named "Cookie consent". It does not trap focus or block the page, so people can read the site and come back to it. The preferences are a dialog: focus moves in, stays there and returns when it closes. Each switch is labelled by its category title and described by its description.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'cookie-consent'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+const defaultCookieConsentLabels: CookieConsentLabels = {
+  region: 'Cookie consent',
+  message:
+    'We use cookies to run this site. With your permission we also use them to measure traffic and personalize ads.',
+  acceptAll: 'Accept all',
+  rejectAll: 'Reject all',
+  customize: 'Customize',
+  preferencesTitle: 'Cookie preferences',
+  preferencesDescription: 'Choose which cookies we may use. You can change this at any time.',
+  save: 'Save preferences',
+  necessary: 'Necessary',
+  necessaryDescription: 'Needed for the site to work, like signing in and keeping your settings.',
+  alwaysOn: 'Always on',
+  analytics: 'Analytics',
+  analyticsDescription: 'Help us understand how the site is used so we can improve it.',
+  marketing: 'Marketing',
+  marketingDescription: 'Used to show you relevant ads on other sites.',
+}
+```

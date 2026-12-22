@@ -1,0 +1,68 @@
+Several agents working together, drawn as a transit map. Each agent is a colored line and each step a station on it. Where one agent hands work to another their lines meet at an interchange, and a small train rides each line to the station it is working on.
+
+<ComponentPreview name="agent-metro-map-demo" />
+
+## Installation
+
+<Install name="agent-metro-map" />
+
+## Usage
+
+```tsx
+import { AgentMetroMap } from '@/components/ui/agent-metro-map'
+
+<AgentMetroMap
+  agents={[
+    {
+      id: 'lead',
+      name: 'Lead',
+      steps: [
+        { id: 'plan', label: 'Plan', status: 'done', handoffTo: 'search' },
+        { id: 'merge', label: 'Merge', status: 'pending' },
+      ],
+    },
+    {
+      id: 'research',
+      name: 'Research',
+      steps: [
+        { id: 'search', label: 'Search', status: 'running' },
+        { id: 'report', label: 'Report', status: 'pending', handoffTo: 'merge' },
+      ],
+    },
+  ]}
+  onStationSelect={(step, agent) => open(agent.id, step.id)}
+/>
+```
+
+A step's `status` is `pending`, `running`, `done` or `error`. Done stations are filled, the running one pulses, pending ones are hollow and failed ones turn red.
+
+`handoffTo` is the id of the step on another line that picks up the work. A handoff to a line's first step starts that line at the giver's station, so sub-agents branch off their lead. Any other handoff runs the giver's line on into the receiver's station, so results flow back in. Either way that station becomes an interchange, drawn with a dark ring.
+
+## Layout
+
+Each agent gets a row and each step a column. Columns move right until every line runs left to right, and lines change rows with a 45° bend. The map keeps its size and scrolls sideways on narrow screens.
+
+The layout is simple on purpose. It does not untangle crossings, lines that share a run are drawn over each other, and a jump across many rows gets a steeper bend. It reads best with up to five agents, one color each.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `agents` |  | Each `{ id, name, steps }`; a step is `{ id, label, status, handoffTo? }`. |
+| `onStationSelect` |  | Called with the step and its agent when a station is picked. |
+
+## Accessibility
+
+Every station is a button named with its agent, step, status and handoff, and a tooltip shows the same on hover and focus. A visually hidden list reads out every agent and its steps in order. The drawing itself is hidden from screen readers. With reduced motion the trains stand still at their stations and the running station does not pulse.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. `AgentMetroMap` takes them as `labels`. To set them for the whole app, put them under `'agent-metro-map'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+export const defaultAgentMetroMapLabels: AgentMetroMapLabels = {
+  map: 'Agent map',
+  status: { pending: 'To do', running: 'In progress', done: 'Done', error: 'Failed' },
+  handoff: (agent) => `hands off to ${agent}`,
+}
+```

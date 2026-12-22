@@ -97,6 +97,8 @@ export default defineConfig({
       '@uiness/map': `${root}../../packages/map/src/index.ts`,
       '@uiness/card-validator/react': `${root}../../packages/card-validator/src/react.ts`,
       '@uiness/card-validator': `${root}../../packages/card-validator/src/index.ts`,
+      '@uiness/sound/react': `${root}../../packages/sound/src/react.tsx`,
+      '@uiness/sound': `${root}../../packages/sound/src/index.ts`,
       '@uiness/three/core': `${root}../../packages/three/src/core.ts`,
       '@uiness/three': `${root}../../packages/three/src/index.ts`,
       '@/components/ui': `${root}../../packages/ui/registry/ui`,

@@ -1,0 +1,60 @@
+Makes things leave with character. Sent text drifts off word by word, and a removed card, row or image turns into dust that blows away.
+
+<ComponentPreview name="dissolve-demo" />
+
+## Installation
+
+<Install name="dissolve" />
+
+## Usage
+
+```tsx
+import { Dissolve, useDissolve } from '@/components/ui/dissolve'
+
+const dissolve = useDissolve()
+
+<form
+  onSubmit={() => {
+    dissolve(fieldRef.current)
+    send(text)
+    setText('')
+  }}
+>
+  …
+</form>
+
+<Dissolve dissolving={removing} onDone={() => removeItem(id)}>
+  <Card>…</Card>
+</Dissolve>
+```
+
+### Text fields
+
+`useDissolve` returns a function. Call it with an input or a textarea just before you clear it, on send or on clear. It copies the text into a ghost laid exactly over the field, and each word fades, blurs and drifts up, one after another. The field itself is empty straight away, so the next message can be typed while the words are still leaving. It works the same whether the field is controlled or not. Pass the text as a second argument when the field no longer holds it.
+
+### Removing an element
+
+Wrap the element in `Dissolve` and set `dissolving` when it should go. A soft edge sweeps across it from left to right and leaves dust behind, which drifts up and to the right and fades. When the dust has settled, `onDone` runs: remove the item from your list there. Until then it keeps its place, so nothing jumps while it goes.
+
+The dust takes the element's background color, and the pixels of an image inside it. Text and borders become dust of the surface color rather than letters. Images from another origin without CORS cannot be read, and their area takes the surface color too.
+
+## Props
+
+### Dissolve
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `dissolving` | `false` | Turns the content into dust. It stays hidden afterwards until you unmount it. |
+| `onDone` | | Called once the dust has settled. Unmount the element here. |
+
+### useDissolve
+
+`useDissolve()` returns `dissolve(field, text?)`. `field` is an input or a textarea, `text` defaults to its value.
+
+## Accessibility
+
+The ghost text and the dust are hidden from screen readers. Announce the removal yourself, in a live region or a toast, since only you know what was removed.
+
+While it dissolves, the element is `inert`: it cannot be clicked or focused again. If focus was inside it, on its own remove button for example, move focus somewhere that stays, such as the next item or the list, in `onDone`. Otherwise focus falls back to the page when the element unmounts.
+
+With reduced motion, text and elements fade out instead.

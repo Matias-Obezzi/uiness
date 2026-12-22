@@ -20,7 +20,9 @@
       "@uiness/transitions": ["../../packages/transitions/src/index.ts"],
       "@uiness/map": ["../../packages/map/src/index.ts"],
       "@uiness/card-validator": ["../../packages/card-validator/src/index.ts"],
-      "@uiness/card-validator/react": ["../../packages/card-validator/src/react.ts"]
+      "@uiness/card-validator/react": ["../../packages/card-validator/src/react.ts"],
+      "@uiness/sound": ["../../packages/sound/src/index.ts"],
+      "@uiness/sound/react": ["../../packages/sound/src/react.tsx"]
     }
   },
   "include": ["src", "api", "test", "scripts/**/*.ts", "vite.config.ts", "vitest.config.ts"]

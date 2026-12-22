@@ -1,0 +1,47 @@
+The slot for an image a model is making. While it works, a soft field of noise drifts under a sweeping light, its grain getting finer as the progress rises. When the image arrives it does not pop in: it resolves out of the noise.
+
+<ComponentPreview name="generation-placeholder-demo" />
+
+## Installation
+
+<Install name="generation-placeholder" />
+
+## Usage
+
+```tsx
+import { GenerationPlaceholder } from '@/components/ui/generation-placeholder'
+
+<GenerationPlaceholder
+  alt="A lighthouse at dusk"
+  loading={status === 'generating'}
+  progress={progress}
+  src={result?.url}
+  ratio={16 / 9}
+/>
+```
+
+Set `loading` while the model works, and `progress` from 0 to 1 if you know it. Without `progress` the caption shows no percentage. Once `src` is set the image loads behind the noise; when it is ready the noise fades while the image refines from coarse blocks to sharp. That is the `pixelate` reveal of [`Image`](/docs/image), which it is built on. The box keeps its `ratio` the whole time, so nothing around it moves.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `alt` | | Describes the image once it is there. |
+| `src` | | The finished image. |
+| `loading` | `false` | The image is being made: the noise moves and the caption shows. |
+| `progress` | | How far along, from 0 to 1. |
+| `ratio` | `1` | Width over height, like `16 / 9` or `'4 / 3'`. |
+
+## Accessibility
+
+While it generates the slot is marked `aria-busy`, and with a `progress` it holds a progress bar named "Generating…". The image gets its `alt`. The noise is decoration. With reduced motion the noise holds still and the image simply appears.
+
+## Labels
+
+Every word it shows, in English by default. `GenerationPlaceholder` takes them as `labels`. To set them for the whole app, put them under `'generation-placeholder'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+export const defaultGenerationPlaceholderLabels: GenerationPlaceholderLabels = {
+  generating: 'Generating…',
+}
+```

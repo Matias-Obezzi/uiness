@@ -18,6 +18,7 @@
     "@uiness/island": "workspace:*",
     "@uiness/map": "workspace:*",
     "@uiness/scroll": "workspace:*",
+    "@uiness/sound": "workspace:*",
     "@uiness/three": "workspace:*",
     "@uiness/toast": "workspace:*",
     "class-variance-authority": "^0.7.1",

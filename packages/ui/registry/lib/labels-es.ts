@@ -42,6 +42,11 @@ export const es = {
     less: 'Menos',
     more: 'Más',
   },
+  'agent-metro-map': {
+    map: 'Mapa de agentes',
+    status: { pending: 'Pendiente', running: 'En curso', done: 'Hecho', error: 'Falló' },
+    handoff: (agent: string) => `pasa el trabajo a ${agent}`,
+  },
   'alert-dialog': {
     confirm: 'Continuar',
     cancel: 'Cancelar',
@@ -211,6 +216,26 @@ export const es = {
     error: 'Algo salió mal',
     undo: 'Deshacer',
   },
+  'cookie-consent': {
+    region: 'Consentimiento de cookies',
+    message:
+      'Usamos cookies para que este sitio funcione. Con tu permiso, también las usamos para medir el tráfico y personalizar anuncios.',
+    acceptAll: 'Aceptar todas',
+    rejectAll: 'Rechazar todas',
+    customize: 'Personalizar',
+    preferencesTitle: 'Preferencias de cookies',
+    preferencesDescription:
+      'Elige qué cookies podemos usar. Puedes cambiarlo en cualquier momento.',
+    save: 'Guardar preferencias',
+    necessary: 'Necesarias',
+    necessaryDescription:
+      'Hacen falta para que el sitio funcione, como iniciar sesión y guardar tus ajustes.',
+    alwaysOn: 'Siempre activas',
+    analytics: 'Analíticas',
+    analyticsDescription: 'Nos ayudan a entender cómo se usa el sitio para mejorarlo.',
+    marketing: 'Marketing',
+    marketingDescription: 'Se usan para mostrarte anuncios relevantes en otros sitios.',
+  },
   'copy-button': {
     copy: 'Copiar',
     copied: 'Copiado',
@@ -273,6 +298,9 @@ export const es = {
   dialog: {
     close: 'Cerrar',
   },
+  'dot-matrix-loader': {
+    loading: 'Cargando',
+  },
   draggable: {
     draggable: 'arrastrable',
     panel: 'panel',
@@ -313,6 +341,11 @@ export const es = {
   'expandable-card': {
     close: 'Cerrar',
   },
+  'funnel-chart': {
+    summary: (stages: number) =>
+      `Gráfico de embudo, ${stages} ${stages === 1 ? 'etapa' : 'etapas'}`,
+    conversion: (percent: string) => `${percent} de la etapa anterior`,
+  },
   gallery: {
     open: (index: number, alt?: string) => (alt ? `Abrir ${alt}` : `Abrir la imagen ${index}`),
     image: (index: number, count: number) => `Imagen ${index} de ${count}`,
@@ -322,8 +355,16 @@ export const es = {
     next: 'Imagen siguiente',
     show: (index: number) => `Mostrar la imagen ${index}`,
   },
+  'generation-placeholder': {
+    generating: 'Generando…',
+  },
   globe: {
     globe: 'Globo terráqueo interactivo',
+  },
+  'histogram-slider': {
+    minimum: 'Mínimo',
+    maximum: 'Máximo',
+    count: (count: number) => `${count} ${count === 1 ? 'resultado' : 'resultados'}`,
   },
   'hold-to-confirm': {
     hint: 'Mantén presionado para confirmar.',
@@ -402,6 +443,9 @@ export const es = {
     down: 'Baja',
     noChange: 'Sin cambios',
   },
+  'morph-select': {
+    placeholder: 'Elige una opción',
+  },
   'multi-select': {
     placeholder: 'Seleccionar…',
     search: 'Buscar…',
@@ -440,6 +484,16 @@ export const es = {
   },
   'og-preview': {
     preview: (title: string) => `Vista previa de ${title}`,
+  },
+  'onboarding-checklist': {
+    title: 'Primeros pasos',
+    progress: (done: number, total: number) => `${done} de ${total} completadas`,
+    complete: 'Todo listo. Ya puedes empezar.',
+    expand: 'Mostrar tareas',
+    collapse: 'Ocultar tareas',
+    dismiss: 'Descartar',
+    taskDone: 'Hecha:',
+    taskTodo: 'Pendiente:',
   },
   pagination: {
     nav: 'Paginación',
@@ -483,6 +537,17 @@ export const es = {
     search: 'Buscar países…',
     empty: 'No se encontró ningún país.',
   },
+  'radar-chart': {
+    average: 'Promedio',
+    summary: (series: string[], axes: string[]) =>
+      `Gráfico de radar de ${series.join(', ')} en ${axes.join(', ')}`,
+  },
+  'radial-bar-chart': {
+    summary: (rings: string[]) => `Gráfico de barras radiales, ${rings.join(', ')}`,
+  },
+  rating: {
+    value: (value: number, max: number) => `${value} de ${max} estrellas`,
+  },
   'reorderable-grid': {
     tile: 'elemento de la cuadrícula',
     ...drag,
@@ -518,6 +583,10 @@ export const es = {
   safari: {
     search: 'Buscar o ingresar dirección web',
   },
+  'sankey-chart': {
+    summary: (nodes: string[]) => `Diagrama de Sankey de los flujos entre ${nodes.join(', ')}`,
+    link: (source: string, target: string, value: string) => `${source} a ${target}: ${value}`,
+  },
   'scratch-reveal': {
     hint: 'Raspá para descubrir',
     reveal: 'Mostrar el contenido oculto',
@@ -528,6 +597,11 @@ export const es = {
   'search-field': {
     placeholder: 'Buscar…',
     clear: 'Borrar la búsqueda',
+  },
+  'shortcut-recorder': {
+    placeholder: 'Grabar un atajo',
+    recording: 'Pulsa una combinación de teclas',
+    taken: 'Ese atajo ya está en uso',
   },
   sidebar: {
     menu: 'Menú',
@@ -546,6 +620,9 @@ export const es = {
   sortable: {
     item: 'elemento ordenable',
     ...drag,
+  },
+  'sound-toggle': {
+    sounds: 'Sonidos de la interfaz',
   },
   sparkline: {
     summary: ({
@@ -600,6 +677,22 @@ export const es = {
     undo: 'Deshacer',
     result: (direction: 'left' | 'right' | 'up') =>
       direction === 'right' ? 'Te gusta' : direction === 'left' ? 'Descartada' : 'Súper like',
+  },
+  'trace-waterfall': {
+    trace: 'Traza',
+    kind: {
+      llm: 'LLM',
+      tool: 'Herramienta',
+      retrieval: 'Recuperación',
+      http: 'HTTP',
+      custom: 'Personalizado',
+    },
+    error: 'Falló',
+    timing: (duration: string, offset: string) => `${duration}, empieza en +${offset}`,
+    total: (duration: string) => `Total ${duration}`,
+  },
+  'treemap-chart': {
+    summary: (items: string[]) => `Mapa de árbol de ${items.join(', ')}`,
   },
   'vertical-feed': {
     feed: 'Feed',
@@ -1044,5 +1137,11 @@ export const es = {
     captions: 'Subtítulos',
     speed: (rate: number) => `Velocidad ${rate}×`,
     progress: (current: string, total: string) => `${current} de ${total}`,
+  },
+  'voice-orb': {
+    idle: 'Asistente de voz, en reposo',
+    listening: 'Asistente de voz, escuchando',
+    thinking: 'Asistente de voz, pensando',
+    speaking: 'Asistente de voz, hablando',
   },
 } satisfies LabelsPack
