@@ -155,6 +155,22 @@ const instant: AiChatRespond = async function* () {
 }
 
 describe('AiChat01', () => {
+  it('keeps the default history in the right day groups just after midnight', () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date(2026, 11, 23, 0, 10))
+    try {
+      render(<AiChat01 />)
+      const history = screen.getByRole('navigation', { name: 'Chat history' })
+      expect(
+        within(history)
+          .getAllByRole('heading')
+          .map((h) => h.textContent),
+      ).toEqual(['Today', 'Yesterday', 'Previous 7 days', 'Older'])
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('shows the history by day and a conversation with reasoning, citations and a tool call', async () => {
     const onToolDecision = vi.fn(() => 'Created 3 events')
     render(<AiChat01 onToolDecision={onToolDecision} />)

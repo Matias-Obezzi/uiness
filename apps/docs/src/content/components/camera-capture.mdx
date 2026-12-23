@@ -1,0 +1,102 @@
+Takes photos and short clips with the webcam or the phone's camera, with a timer, a grid, filters and a strip of shots to review.
+
+<ComponentPreview name="camera-capture-demo" />
+
+## Installation
+
+<Install name="camera-capture" />
+
+## Usage
+
+```tsx
+import { CameraCapture } from '@/components/ui/camera-capture'
+
+<CameraCapture onCapture={(blob) => upload(blob)} />
+```
+
+The camera starts when the person presses "Turn on camera", never on page load, so nobody gets a permission prompt they did not ask for. While the browser asks, the viewfinder says to answer its prompt. The camera stops when the person turns it off, when the component unmounts, and while the tab is hidden, so the camera light goes out when nobody is looking. It comes back by itself when the tab is shown again.
+
+Switch between **Photo** and **Video** under the viewfinder. In photo mode the round button takes a picture with a short white flash. In video mode it records a clip with the time in the corner, and stops on a second press or after `maxClipSeconds`. The microphone is asked for only when a clip starts, so taking photos never prompts for it. If the microphone is refused, the clip records without sound.
+
+The other controls:
+
+- **Timer** steps through off, 3 seconds and 10 seconds. With a timer on, the round button counts down first, and a press during the countdown cancels it.
+- **Grid** lays a rule-of-thirds grid over the preview. It is not in the photo.
+- **Mirror** flips the preview and the photo. It is on for a front camera and off for a back camera, like the phone's own camera app.
+- **Filter** picks Normal, Mono, Sepia, Vivid or Fade. Photos keep the filter.
+- On a phone with a front and back camera, a button switches between them. On a computer with several webcams, a picker lists them by name.
+
+Each shot goes to `onCapture` as a `Blob`: a JPEG for a photo, and WebM or MP4 for a clip, depending on the browser. It also joins the strip under the camera. Pick one to see it large, then download it or delete it. Escape goes back to the camera.
+
+Clips record the camera as it is, without the mirror or the filter. Browsers without canvas filters, like older Safari, save photos without the filter too.
+
+## Permissions
+
+The camera needs a secure page, `https` or `localhost`. When it cannot start, the viewfinder says why in plain words, with a button to try again:
+
+| State | Shown |
+| --- | --- |
+| Asking | Allow camera access in the prompt from your browser. |
+| Permission denied | Camera access is blocked, with how to allow it from the address bar. |
+| No camera | No camera found. |
+| Anything else | The camera could not start, as when another app is using it. |
+| No camera API | This browser cannot use a camera here, with a hint to use https. |
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `onCapture` | | Called with each photo or clip as a `Blob`. |
+| `maxClipSeconds` | `30` | The longest clip, in seconds. |
+
+## Accessibility
+
+Every control is labelled. Grid and Mirror are toggle buttons with `aria-pressed`, Photo and Video are a radio group, and the filter and camera pickers are native selects. The round button says what it will do: "Take photo", "Record clip", "Stop recording" or "Cancel timer". The countdown, "Photo taken" and "Clip saved" are announced through a polite live region, and the recording time is a timer. Shots in the strip are buttons named "Photo 1", "Clip 2" and so on. Opening one moves focus to "Back to camera", and closing it returns focus to the round button. The flash is skipped when the system asks for reduced motion.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'camera-capture'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers that go in the sentence.
+
+```ts
+const defaultCameraCaptureLabels: CameraCaptureLabels = {
+  intro: 'Take photos and short clips with your camera.',
+  start: 'Turn on camera',
+  stop: 'Turn off camera',
+  asking: 'Allow camera access in the prompt from your browser.',
+  denied:
+    'Camera access is blocked. Click the camera or lock icon in the address bar, allow the camera, then try again.',
+  noCamera: 'No camera found. Connect one, then try again.',
+  failed: 'The camera could not start. Another app may be using it.',
+  unsupported: 'This browser cannot use a camera here. Open the page over https.',
+  preview: 'Camera preview',
+  camera: 'Camera',
+  cameraName: (n) => `Camera ${n}`,
+  flip: 'Switch camera',
+  mirror: 'Mirror',
+  grid: 'Grid',
+  timer: (seconds) => (seconds ? `Timer, ${seconds} seconds` : 'Timer, off'),
+  filter: 'Filter',
+  filterNone: 'Normal',
+  filterMono: 'Mono',
+  filterSepia: 'Sepia',
+  filterVivid: 'Vivid',
+  filterFade: 'Fade',
+  mode: 'Capture mode',
+  photo: 'Photo',
+  video: 'Video',
+  takePhoto: 'Take photo',
+  record: 'Record clip',
+  stopRecording: 'Stop recording',
+  cancelTimer: 'Cancel timer',
+  countdown: (seconds) => `${seconds}`,
+  recording: (time) => `Recording, ${time}`,
+  photoTaken: 'Photo taken',
+  clipSaved: 'Clip saved',
+  shots: 'Captured shots',
+  photoNumber: (n) => `Photo ${n}`,
+  clipNumber: (n) => `Clip ${n}`,
+  back: 'Back to camera',
+  delete: 'Delete',
+  download: 'Download',
+}
+```

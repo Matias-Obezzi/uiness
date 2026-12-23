@@ -11039,6 +11039,900 @@
       ]
     },
     {
+      "name": "decision-inbox",
+      "type": "registry:ui",
+      "title": "Decision Inbox",
+      "description": "A queue of decisions agents left for a person, with risk, previews and choices, filters by agent and risk, keyboard triage, batch approval and an undo strip.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/labels",
+        "@uiness/button",
+        "@uiness/checkbox",
+        "@uiness/kbd",
+        "@uiness/toggle-group",
+        "@uiness/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/decision-inbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "change-summary",
+      "type": "registry:ui",
+      "title": "Change Summary",
+      "description": "The card at the end of an agent run: a headline, rolling stats, grouped changes with small diffs or before and after values, warnings, and accept, review or revert.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/labels",
+        "@uiness/button",
+        "@uiness/code-comparison",
+        "@uiness/number-ticker",
+        "@uiness/use-motion-ready"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/change-summary.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "svg-draw",
+      "type": "registry:ui",
+      "title": "SVG Draw",
+      "description": "Draws the strokes of any SVG like a pen, on mount, in view or with the scroll.",
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/use-in-view",
+        "@uiness/use-motion-ready",
+        "@uiness/use-scroll-driver"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/svg-draw.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "motion-path",
+      "type": "registry:ui",
+      "title": "Motion Path",
+      "description": "Moves any element along an SVG path with CSS offset-path, timed or by progress.",
+      "registryDependencies": ["@uiness/utils", "@uiness/use-reduced-motion"],
+      "files": [
+        {
+          "path": "registry/ui/motion-path.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "easing-editor",
+      "type": "registry:ui",
+      "title": "Easing Editor",
+      "description": "Edit a cubic bezier by its handles or a spring by stiffness, damping and mass, with a live preview and CSS out.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/button",
+        "@uiness/copy-button",
+        "@uiness/segmented-control",
+        "@uiness/slider",
+        "@uiness/use-reduced-motion",
+        "@uiness/labels"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/easing-editor.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "motion-timeline",
+      "type": "registry:ui",
+      "title": "Motion Timeline",
+      "description": "A keyframe timeline editor from plain data: tracks by layer, a frame ruler, a playhead, drag, snap, nudge and zoom.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@uiness/utils", "@uiness/labels", "@uiness/slider"],
+      "files": [
+        {
+          "path": "registry/ui/motion-timeline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "animation-scrubber",
+      "type": "registry:ui",
+      "title": "Animation Scrubber",
+      "description": "A floating bar to pause, slow down and scrub every CSS and Web Animation inside what it wraps.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@uiness/utils", "@uiness/labels"],
+      "files": [
+        {
+          "path": "registry/ui/animation-scrubber.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "transform-box",
+      "type": "registry:ui",
+      "title": "Transform Box",
+      "description": "Wrap any element in a frame to move, resize and rotate it, with handles that follow its turn, Shift and Alt modifiers, bounds and keyboard control.",
+      "registryDependencies": ["@uiness/utils", "@uiness/labels", "@uiness/use-click-outside"],
+      "files": [
+        {
+          "path": "registry/ui/transform-box.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "gif-recorder",
+      "type": "registry:ui",
+      "title": "GIF Recorder",
+      "description": "Record a canvas to an animated GIF in the browser, with a timer, a time limit, encoding progress, a preview, its size and download.",
+      "dependencies": ["gifenc", "lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/labels",
+        "@uiness/button",
+        "@uiness/progress"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/gif-recorder.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "editor-01",
+      "type": "registry:block",
+      "title": "Editor 01",
+      "description": "A motion design editor: layers on a stage you move, resize and turn, a properties panel, a keyframe timeline and a per-key easing editor.",
+      "categories": ["editor"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/button",
+        "@uiness/easing-editor",
+        "@uiness/motion-timeline",
+        "@uiness/number-field",
+        "@uiness/popover",
+        "@uiness/transform-box"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/editor-01.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "editor-02",
+      "type": "registry:block",
+      "title": "Editor 02",
+      "description": "A video editor: preview with captions, a multi-track timeline with trim, split and move, a media bin and an export dialog with progress.",
+      "categories": ["editor"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/button",
+        "@uiness/dialog",
+        "@uiness/progress",
+        "@uiness/segmented-control",
+        "@uiness/slider"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/editor-02.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "editor-03",
+      "type": "registry:block",
+      "title": "Editor 03",
+      "description": "A photo editor: adjustment sliders with a before and after divider, crop, straighten, flip, filter presets and a History panel.",
+      "categories": ["editor"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/button",
+        "@uiness/compare",
+        "@uiness/image-cropper",
+        "@uiness/photo-straighten",
+        "@uiness/segmented-control",
+        "@uiness/slider"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/editor-03.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "editor-04",
+      "type": "registry:block",
+      "title": "Editor 04",
+      "description": "A podcast editor: waveform lanes with gain, mute, solo and fades, level meters, chapters, a synced transcript and ripple cuts.",
+      "categories": ["editor"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/button",
+        "@uiness/input",
+        "@uiness/slider",
+        "@uiness/synced-transcript"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/editor-04.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "editor-05",
+      "type": "registry:block",
+      "title": "Editor 05",
+      "description": "A slides editor: sortable thumbnails, text and shapes to transform, a format bar, presenter notes, entrance animations and a present mode.",
+      "categories": ["editor"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/button",
+        "@uiness/dialog",
+        "@uiness/motion-path",
+        "@uiness/number-field",
+        "@uiness/select",
+        "@uiness/sortable",
+        "@uiness/svg-draw",
+        "@uiness/textarea",
+        "@uiness/toggle-group",
+        "@uiness/transform-box",
+        "@uiness/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/editor-05.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "order-tracker",
+      "type": "registry:ui",
+      "title": "Order Tracker",
+      "description": "Where a parcel is: five stages with the current one pulsing, times and places, the delivery window, problems with a reason, the history and a route map.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/labels",
+        "@uiness/collapsible",
+        "@uiness/copy-button",
+        "@uiness/map"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/order-tracker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "review-summary",
+      "type": "registry:ui",
+      "title": "Review Summary",
+      "description": "Product reviews: the average, a histogram that filters by stars, aspect scores, filters and sort, photos in a lightbox, helpful votes and merchant replies.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/labels",
+        "@uiness/button",
+        "@uiness/gallery",
+        "@uiness/native-select",
+        "@uiness/rating"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/review-summary.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "crm-01",
+      "type": "registry:block",
+      "title": "CRM 01",
+      "description": "A contacts list: saved views in tabs, stage and owner filters, a column picker, bulk actions and a preview drawer.",
+      "categories": ["crm"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/avatar",
+        "@uiness/badge",
+        "@uiness/button",
+        "@uiness/data-table",
+        "@uiness/drawer",
+        "@uiness/dropdown-menu",
+        "@uiness/tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/crm-01.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "crm-02",
+      "type": "registry:block",
+      "title": "CRM 02",
+      "description": "A contact record: key fields, an activity feed with a composer and filters, editable properties, related deals and people.",
+      "categories": ["crm"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/avatar",
+        "@uiness/badge",
+        "@uiness/button",
+        "@uiness/chip-group",
+        "@uiness/inline-edit",
+        "@uiness/segmented-control",
+        "@uiness/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/crm-02.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "crm-03",
+      "type": "registry:block",
+      "title": "CRM 03",
+      "description": "A deal page: a stage bar, product lines that add up the amount, stakeholders by role, next steps and a win or loss reason dialog.",
+      "categories": ["crm"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/avatar",
+        "@uiness/button",
+        "@uiness/checkbox",
+        "@uiness/dialog",
+        "@uiness/input",
+        "@uiness/label",
+        "@uiness/number-field",
+        "@uiness/radio-group",
+        "@uiness/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/crm-03.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "crm-04",
+      "type": "registry:block",
+      "title": "CRM 04",
+      "description": "A sales forecast: quota attainment, closed, commit, best case and pipeline per rep, coverage and a stage funnel, by period.",
+      "categories": ["crm"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/avatar",
+        "@uiness/funnel-chart",
+        "@uiness/metric-card",
+        "@uiness/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/crm-04.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "crm-05",
+      "type": "registry:block",
+      "title": "CRM 05",
+      "description": "An outreach sequence builder: email, wait, call and task steps by day, A/B variants with open and reply rates, and the enrolled people.",
+      "categories": ["crm"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/avatar",
+        "@uiness/badge",
+        "@uiness/button",
+        "@uiness/chip-group",
+        "@uiness/dropdown-menu",
+        "@uiness/number-field",
+        "@uiness/switch"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/crm-05.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "word-cloud",
+      "type": "registry:ui",
+      "title": "Word Cloud",
+      "description": "Words sized by weight, packed in a seeded spiral without overlaps as SVG text, with rotation, group or weight colors, selection and a count of words that did not fit.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@uiness/chart",
+        "@uiness/utils",
+        "@uiness/use-in-view",
+        "@uiness/use-reduced-motion",
+        "@uiness/labels"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/word-cloud.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "org-chart",
+      "type": "registry:ui",
+      "title": "Org Chart",
+      "description": "An organization chart from nested data: a tidy top-down tree of people cards in department colors, fold teams, search that lights the path, compact mode, pan and zoom.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/avatar",
+        "@uiness/chart",
+        "@uiness/input",
+        "@uiness/zoom-pan",
+        "@uiness/utils",
+        "@uiness/labels"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/org-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "gradient-picker",
+      "type": "registry:ui",
+      "title": "Gradient Picker",
+      "description": "Edit a linear, radial or conic CSS gradient: stops on a bar, angle, center, color space, presets and CSS out.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/button",
+        "@uiness/color-picker",
+        "@uiness/copy-button",
+        "@uiness/number-field",
+        "@uiness/segmented-control",
+        "@uiness/labels"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/gradient-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "color-palette",
+      "type": "registry:ui",
+      "title": "Color Palette",
+      "description": "Grow a palette from one color: OKLCH harmonies, a 50 to 950 scale, lock and shuffle, a WCAG contrast check and export.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/button",
+        "@uiness/color-picker",
+        "@uiness/copy-button",
+        "@uiness/kbd",
+        "@uiness/segmented-control",
+        "@uiness/select",
+        "@uiness/labels"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/color-palette.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "docs-01",
+      "type": "registry:block",
+      "title": "Docs 01",
+      "description": "A docs article: a folding nav tree, callouts, code tabs that share the chosen language, an On this page list that follows the scroll, feedback, an edit link and previous and next pages.",
+      "categories": ["docs"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/alert",
+        "@uiness/code-block",
+        "@uiness/tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/docs-01.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "docs-02",
+      "type": "registry:block",
+      "title": "Docs 02",
+      "description": "An API reference: endpoints by resource with method badges, a parameters table, cURL, JavaScript and Python requests fed by a Try it form, and the response in a JSON viewer.",
+      "categories": ["docs"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/button",
+        "@uiness/code-block",
+        "@uiness/input",
+        "@uiness/json-viewer",
+        "@uiness/native-select",
+        "@uiness/tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/docs-02.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "docs-03",
+      "type": "registry:block",
+      "title": "Docs 03",
+      "description": "A quickstart: a framework picker that swaps every snippet, numbered steps with commands to copy, and a remembered checklist with a progress bar.",
+      "categories": ["docs"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/checkbox",
+        "@uiness/code-block",
+        "@uiness/copy-button",
+        "@uiness/progress",
+        "@uiness/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/docs-03.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "docs-04",
+      "type": "registry:block",
+      "title": "Docs 04",
+      "description": "A help center home: a big search that filters articles as you type, topic cards with article counts that open in place, popular articles and a contact support card.",
+      "categories": ["docs"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@uiness/utils", "@uiness/button", "@uiness/search-field"],
+      "files": [
+        {
+          "path": "registry/blocks/docs-04.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "docs-05",
+      "type": "registry:block",
+      "title": "Docs 05",
+      "description": "A component playground: a live preview sized to desktop, tablet or phone, switches, selects and fields for each prop, and the JSX for the current values to copy.",
+      "categories": ["docs"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/button",
+        "@uiness/code-block",
+        "@uiness/input",
+        "@uiness/native-select",
+        "@uiness/segmented-control",
+        "@uiness/switch"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/docs-05.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "learning-01",
+      "type": "registry:block",
+      "title": "Learning 01",
+      "description": "A course player: video with chapters, lessons by module with checks and lengths, timed notes, a synced transcript and next lesson.",
+      "categories": ["learning"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/button",
+        "@uiness/progress",
+        "@uiness/synced-transcript",
+        "@uiness/tabs",
+        "@uiness/textarea",
+        "@uiness/video-player"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/learning-01.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "learning-02",
+      "type": "registry:block",
+      "title": "Learning 02",
+      "description": "A quiz: one question at a time or all on a page, four answer kinds, a timer, flags, a review screen and scored results.",
+      "categories": ["learning"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/button",
+        "@uiness/checkbox",
+        "@uiness/input",
+        "@uiness/progress",
+        "@uiness/radio-group",
+        "@uiness/segmented-control",
+        "@uiness/sortable"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/learning-02.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "learning-03",
+      "type": "registry:block",
+      "title": "Learning 03",
+      "description": "A learner dashboard: continue learning, streak, weekly goal rings, a study heatmap, courses by progress, picks and certificates.",
+      "categories": ["learning"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/activity-heatmap",
+        "@uiness/activity-rings",
+        "@uiness/button",
+        "@uiness/progress",
+        "@uiness/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/learning-03.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "learning-04",
+      "type": "registry:block",
+      "title": "Learning 04",
+      "description": "A course page: pitch with rating, what you'll learn, a curriculum with free previews, instructor, reviews and a sticky price card.",
+      "categories": ["learning"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/accordion",
+        "@uiness/avatar",
+        "@uiness/badge",
+        "@uiness/button",
+        "@uiness/dialog",
+        "@uiness/rating",
+        "@uiness/video-player"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/learning-04.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "learning-05",
+      "type": "registry:block",
+      "title": "Learning 05",
+      "description": "A printable certificate with a seal and a QR code to verify it, badges earned and locked with progress, and skill levels.",
+      "categories": ["learning"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/button",
+        "@uiness/progress",
+        "@uiness/qr-code"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/learning-05.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "audio-visualizer",
+      "type": "registry:ui",
+      "title": "Audio Visualizer",
+      "description": "Draws live audio from a media element, microphone or audio node on a canvas as bars with falling peaks, a mirrored wave, an oscilloscope line, radial bars or dots.",
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/labels",
+        "@uiness/use-canvas",
+        "@uiness/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/audio-visualizer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "camera-capture",
+      "type": "registry:ui",
+      "title": "Camera Capture",
+      "description": "Takes photos and short clips from the camera, with permission states in words, camera switch, mirror, timer, grid, filters and a strip of shots to review.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/labels",
+        "@uiness/button",
+        "@uiness/native-select",
+        "@uiness/segmented-control",
+        "@uiness/toggle",
+        "@uiness/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/camera-capture.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "query-builder",
+      "type": "registry:ui",
+      "title": "Query Builder",
+      "description": "A visual filter builder: typed fields, operators by type, matching value editors, nested and/or groups, a panel or a chips bar, plus toPredicate and toText helpers.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/button",
+        "@uiness/calendar",
+        "@uiness/date-picker",
+        "@uiness/input",
+        "@uiness/multi-select",
+        "@uiness/number-field",
+        "@uiness/popover",
+        "@uiness/select",
+        "@uiness/switch",
+        "@uiness/labels"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/query-builder.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "status-01",
+      "type": "registry:block",
+      "title": "Status 01",
+      "description": "A public status page: an overall banner, components in folding groups with 90-day uptime bars, and past incidents by day.",
+      "categories": ["status"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@uiness/utils", "@uiness/accordion", "@uiness/uptime-card"],
+      "files": [
+        {
+          "path": "registry/blocks/status-01.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "status-02",
+      "type": "registry:block",
+      "title": "Status 02",
+      "description": "An active incident: a phase track, updates on a timeline, affected components and a form to follow it by email, RSS or webhook.",
+      "categories": ["status"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/badge",
+        "@uiness/button",
+        "@uiness/input",
+        "@uiness/label",
+        "@uiness/segmented-control",
+        "@uiness/timeline"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/status-02.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "status-03",
+      "type": "registry:block",
+      "title": "Status 03",
+      "description": "Scheduled maintenance: a split-flap countdown to the next window, region filters and a calendar that narrows the list to a day.",
+      "categories": ["status"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/badge",
+        "@uiness/button",
+        "@uiness/calendar",
+        "@uiness/chip-group",
+        "@uiness/flip-clock"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/status-03.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "status-04",
+      "type": "registry:block",
+      "title": "Status 04",
+      "description": "Status by region: a dotted map with a pin per region in its status color, region cards with latency and a response time chart.",
+      "categories": ["status"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/dotted-map",
+        "@uiness/line-chart",
+        "@uiness/radio-cards"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/status-04.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "status-05",
+      "type": "registry:block",
+      "title": "Status 05",
+      "description": "Status inside the product: a closable incident banner and a footer pill that opens every service's status and the status page.",
+      "categories": ["status"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@uiness/utils", "@uiness/button", "@uiness/popover"],
+      "files": [
+        {
+          "path": "registry/blocks/status-05.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "uiness-skill",
       "type": "registry:file",
       "title": "uiness agent skill",

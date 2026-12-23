@@ -1,0 +1,99 @@
+Record a canvas to an animated GIF, right in the browser. Press record, let it run, press stop, and download the GIF or discard it.
+
+<ComponentPreview name="gif-recorder-demo" />
+
+## Installation
+
+<Install name="gif-recorder" extra="Installs gifenc, Button and Progress along with it." />
+
+## Usage
+
+Wrap the canvas, and the recorder finds the first one inside:
+
+```tsx
+import { GifRecorder } from '@/components/ui/gif-recorder'
+
+<GifRecorder fps={12} maxDuration={6} scale={0.6}>
+  <FlowField className="h-56 w-full" />
+</GifRecorder>
+```
+
+Or pass it by ref when it lives somewhere else:
+
+```tsx
+const canvas = React.useRef<HTMLCanvasElement>(null)
+
+<GifRecorder canvasRef={canvas} fileName="drawing.gif" />
+```
+
+<ComponentPreview name="gif-recorder-drawing-demo" />
+
+## How it works
+
+While it records, it copies the canvas into a frame `fps` times a second and shows the time and the frame count. It stops by itself after `maxDuration` seconds. Each frame keeps the real time to the next one, so a busy tab that skips frames still plays at the right speed.
+
+Then it encodes the frames with [gifenc](https://github.com/mattdesl/gifenc). It hands the page back after each frame, so the page keeps working while a progress bar fills. The finished GIF shows as an image, with its size and buttons to download or discard it.
+
+The GIF is the canvas's width on screen, times `scale`, unless `width` sets it. A smaller GIF records and encodes faster and weighs much less. Clear pixels come out the color of the first background behind the canvas, since a GIF has no soft transparency.
+
+`palette="shared"` picks one set of 256 colors from a sample of frames: the file is smaller and colors do not flicker. `palette="frame"` picks a set for each frame, better for clips whose colors change a lot.
+
+### Encoding yourself
+
+The encoder is exported for frames you collect another way, like from `getImageData`:
+
+```ts
+import { encodeGif } from '@/components/ui/gif-recorder'
+
+const bytes = await encodeGif(frames, { palette: 'shared', onProgress: (done) => {} })
+const blob = new Blob([bytes], { type: 'image/gif' })
+```
+
+Each frame is `{ data, width, height, delay }`, with the RGBA pixels of an `ImageData` and its delay in milliseconds. Browsers play delays under 20 milliseconds slowly, so it never writes less than 20.
+
+## Errors
+
+It says what went wrong in words, in an alert:
+
+- No canvas was passed or found inside.
+- Nothing was recorded.
+- The canvas shows an image from another site without CORS headers. The browser does not let a page read such a canvas, so it cannot be recorded. Load the image with `crossOrigin="anonymous"` from a server that allows it.
+
+## Accessibility
+
+Record, Stop, Download and Discard are buttons with their names in words. The elapsed time is a timer, the encoding has a labelled progress bar, and the start of a recording, the encoding and the finished size are announced politely. The GIF has a text alternative.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `canvasRef` |  | The canvas to record. Without it, the first canvas inside the children. |
+| `fps` | `15` | Frames a second. |
+| `maxDuration` | `10` | Seconds before it stops by itself. |
+| `width` |  | Width of the GIF in pixels. |
+| `scale` | `1` | Size of the GIF against the canvas on screen, when `width` is not set. |
+| `palette` | `'shared'` | One palette for the whole clip, or `'frame'` for one per frame. |
+| `fileName` | `'recording.gif'` | Name of the downloaded file. |
+| `labels` |  | The words it shows and reads out, below. |
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. `GifRecorder` takes them as `labels`. To set them for the whole app, put them under `'gif-recorder'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+export const defaultGifRecorderLabels: GifRecorderLabels = {
+  record: 'Record',
+  stop: 'Stop',
+  recording: 'Recording',
+  encoding: 'Encoding',
+  ready: 'GIF ready',
+  frames: (count) => `${count} ${count === 1 ? 'frame' : 'frames'}`,
+  preview: 'The recorded GIF',
+  download: 'Download',
+  discard: 'Discard',
+  noCanvas: 'There is no canvas to record.',
+  empty: 'Nothing was recorded. Record for a little longer.',
+  tainted: 'This canvas shows images from another site, so the browser does not let it be recorded.',
+  failed: 'The GIF could not be made.',
+}
+```

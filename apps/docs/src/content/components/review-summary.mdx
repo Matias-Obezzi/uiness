@@ -1,0 +1,113 @@
+A product's reviews: the average, a histogram whose bars filter by star level, aspect scores, filters and sort, and the list with photos, helpful votes, merchant replies and "Load more".
+
+<ComponentPreview name="review-summary-demo" />
+
+## Installation
+
+<Install name="review-summary" />
+
+## Usage
+
+```tsx
+import { ReviewSummary } from '@/components/ui/review-summary'
+
+<ReviewSummary
+  reviews={reviews}
+  aspects={[
+    { label: 'Quality', value: 4.6 },
+    { label: 'Value', value: 4.2 },
+    { label: 'Fit', value: 3.4 },
+  ]}
+/>
+```
+
+Each review has an `id`, `author`, `rating`, `date` and `body`, and optionally a `title`, `verified`, `photos`, `helpful` and `unhelpful` counts and a merchant `reply` with its `author`, `body` and `date`.
+
+Given every review, it works on its own: the average, the count and the histogram are worked out from them, and filters, sort and paging happen in the browser.
+
+## Filters and sort
+
+Each histogram bar is a button that shows only that star level; press it again, or the chip that appears, to clear it. The chips filter to reviews with photos and to verified purchases. Sort by newest, most helpful, highest or lowest rated.
+
+## From a server
+
+Control `filters` and `sort` and fetch on `onFiltersChange` and `onSortChange`. Pass the totals the server knows as `average`, `total` and `histogram`, and page with `onLoadMore` and `hasMore`. The reviews you pass are still filtered and sorted here, which changes nothing once the server has done it.
+
+```tsx
+const [filters, setFilters] = useState<ReviewFilters>({})
+const [sort, setSort] = useState<ReviewSort>('newest')
+const { reviews, stats, hasMore, next } = useReviews(productId, filters, sort)
+
+<ReviewSummary
+  reviews={reviews}
+  average={stats.average}
+  total={stats.total}
+  histogram={stats.histogram}
+  filters={filters}
+  onFiltersChange={setFilters}
+  sort={sort}
+  onSortChange={setSort}
+  onLoadMore={next}
+  hasMore={hasMore}
+  onVote={(id, vote) => saveVote(id, vote)}
+/>
+```
+
+## Votes and photos
+
+"Yes" and "No" count a person's vote at once and call `onVote`; pressing the same one again takes it back, with `null`. Photos open in the [Gallery](/docs/components/gallery) lightbox, flying from their thumbnail. Reviews are cut to four lines, and "Read more" appears only where that hides some of the text.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `reviews` | | The reviews loaded so far. |
+| `average` | the mean | The average rating. |
+| `total` | `reviews.length` | How many reviews there are in all. |
+| `histogram` | counted | Reviews per star level, 5 down to 1. |
+| `aspects` | | `{ label, value }` scores from 0 to 5. |
+| `filters`, `defaultFilters` | `{}` | `{ stars, photos, verified }`. |
+| `onFiltersChange` | | Called with the new filters. |
+| `sort`, `defaultSort` | `'newest'` | `newest`, `helpful`, `highest` or `lowest`. |
+| `onSortChange` | | Called with the new sort. |
+| `onVote` | | Called with a review id and `'yes'`, `'no'` or `null`. |
+| `pageSize` | `5` | Reviews shown at first and added by "Load more". |
+| `onLoadMore`, `hasMore` | | Fetch more from a server. |
+| `locale` | the provider's | Locale for dates and numbers. |
+
+## Accessibility
+
+The section is named by its heading. The average is an image read as "3.7 of 5 stars", and each review's stars the same way. Histogram bars, filter chips and votes are toggle buttons with `aria-pressed`, and each bar is named by its star level and count. The sort is the browser's own select, so phones show their picker. A polite status line says how many reviews show after every change. "Read more" has `aria-expanded`. Photos are buttons named by their number and alt text.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'review-summary'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers and names that go in the sentence. The lightbox takes its words from `'gallery'`.
+
+```ts
+const defaultReviewSummaryLabels: ReviewSummaryLabels = {
+  heading: 'Customer reviews',
+  reviewCount: (count) => (count === 1 ? '1 review' : `${count} reviews`),
+  stars: (stars) => (stars === 1 ? '1 star' : `${stars} stars`),
+  starFilter: (stars, count) => `${stars} stars: ${count} reviews`,
+  outOf: (value) => `${value} out of 5`,
+  filters: 'Filters',
+  withPhotos: 'With photos',
+  verified: 'Verified purchase',
+  clearFilters: 'Clear filters',
+  sortBy: 'Sort by',
+  newest: 'Newest',
+  helpful: 'Most helpful',
+  highest: 'Highest rated',
+  lowest: 'Lowest rated',
+  showing: (shown, total) => `Showing ${shown} of ${total}`,
+  noResults: 'No reviews match these filters.',
+  readMore: 'Read more',
+  readLess: 'Show less',
+  photo: (index) => `Open photo ${index}`,
+  wasHelpful: 'Helpful?',
+  yes: 'Yes',
+  no: 'No',
+  reply: (author) => `Response from ${author}`,
+  loadMore: 'Load more reviews',
+}
+```

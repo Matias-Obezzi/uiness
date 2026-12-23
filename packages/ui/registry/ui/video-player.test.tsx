@@ -54,6 +54,14 @@ describe('VideoPlayer', () => {
     expect(video.pause).toHaveBeenCalled()
   })
 
+  it('shares the video with a ref the caller passes, and keeps its own controls working', () => {
+    const ref = { current: null as HTMLVideoElement | null }
+    const { video } = setup(<VideoPlayer src="/clip.webm" ref={ref} />)
+    expect(ref.current).toBe(video)
+    fireEvent.click(screen.getByRole('button', { name: 'Play' }))
+    expect(video.play).toHaveBeenCalled()
+  })
+
   it('answers the keyboard anywhere in the frame', () => {
     const { video, player, time } = setup()
     fireEvent.keyDown(player, { key: 'k' })

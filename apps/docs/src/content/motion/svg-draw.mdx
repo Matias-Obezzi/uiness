@@ -1,0 +1,50 @@
+Draws the strokes of any SVG, like a pen tracing it: icons, signatures, illustrations and logos. Put the SVG inside and pick when it draws: on mount, when it scrolls into view, or along with the scroll.
+
+<ComponentPreview name="svg-draw-demo" />
+
+## Installation
+
+<Install name="svg-draw" />
+
+## Usage
+
+```tsx
+import { Heart } from 'lucide-react'
+import { SvgDraw } from '@/components/ui/svg-draw'
+
+<SvgDraw>
+  <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" strokeWidth={2}>
+    <path d="M8 70L38 30L52 48L72 20L112 70" />
+    <circle cx="96" cy="22" r="8" fill="currentColor" fillOpacity={0.25} />
+  </svg>
+</SvgDraw>
+
+<SvgDraw trigger="mount" stagger={0.1}>
+  <Heart />
+</SvgDraw>
+```
+
+Every path, line, polyline, polygon, circle, rect and ellipse inside is measured and drawn, one after another in the order they appear. Shapes in `<defs>`, masks and clip paths are left alone. A shape with a fill fades it in once its stroke is drawn, so give filled shapes a stroke too, or they only fade.
+
+To draw it again on demand, give it a new `key`, as the Replay button in the demo does. With `trigger="view"` and `replay`, it draws again every time it comes back into view.
+
+## Follow the scroll
+
+With `trigger="scroll"` the drawing follows the scroll: it starts as its top comes up from the bottom of the screen and is finished when its middle reaches the middle. Scroll back and it undraws.
+
+<ComponentPreview name="svg-draw-scroll-demo" />
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `trigger` | `'view'` | `mount`, `view` or `scroll`. |
+| `duration` | `1.5` | Seconds each shape takes to draw. |
+| `stagger` | `0.15` | Seconds between one shape starting and the next. |
+| `easing` | `'ease-in-out'` | Any CSS easing. |
+| `reverse` | `false` | Draw each shape from its end back to its start. |
+| `replay` | `false` | With `trigger="view"`, draw again every time it comes into view. |
+
+## Accessibility
+
+The SVG keeps its own role and name, so label it as you would anyway: `role="img"` and `aria-label` for a picture, `aria-hidden` for decoration. The drawing is finished in the server HTML and is only hidden after mount to draw it, so it is never missing without JavaScript. With `prefers-reduced-motion` it shows the finished drawing.

@@ -1,0 +1,97 @@
+A palette generator. Start from one color and get a harmony around the OKLCH hue wheel and a tonal scale from 50 to 950. Lock the swatches you like and shuffle the rest with `Space`, check the contrast of any two colors against WCAG, and export it all as CSS variables, a Tailwind theme or JSON.
+
+<ComponentPreview name="color-palette-demo" />
+
+## Installation
+
+<Install name="color-palette" extra="Installs the Color Picker, Select, Segmented Control, Kbd, Button and Copy Button along with it." />
+
+## Usage
+
+```tsx
+import { ColorPalette } from '@/components/ui/color-palette'
+
+<ColorPalette defaultBase="#6d28d9" defaultHarmony="triadic" onValueChange={setPalette} />
+```
+
+`onValueChange` gets the palette as hex strings whenever it changes. Each swatch shows its hex and OKLCH values, each with a copy button.
+
+## Harmonies
+
+The base color is turned around the OKLCH hue wheel, with its lightness and chroma kept, so the colors carry the same weight. Complementary adds the opposite hue, analogous the neighbors 30 degrees each side, triadic thirds, split complementary the two hues next to the opposite one, and tetradic quarters. Monochrome gives five lightnesses of the base hue instead. The base is always in the palette as you gave it. A color that would fall outside sRGB loses chroma until it fits, which keeps its lightness and hue.
+
+## Lock and shuffle
+
+The lock on a swatch keeps its color through every change: a new base, a new harmony or a shuffle. Shuffle picks a random base and builds the harmony again. Press the button, or click into the swatches and press `Space`. The shortcut only works there, so `Space` still scrolls the rest of the page.
+
+## Tonal scale
+
+The scale sets the lightness of each step in OKLCH, close to the ones Tailwind uses, and keeps the hue. Chroma peaks in the middle and thins toward white and black. The step nearest the base's own lightness is the base itself, so your brand color sits in its scale.
+
+## Contrast
+
+Pick any two colors from the palette, the scale, white or black as text and background. The checker shows the WCAG 2 ratio and whether it passes AA and AAA for normal and large text: 4.5 and 3 for AA, 7 and 4.5 for AAA. Pass `apca` to also show the APCA lightness contrast (Lc), the candidate method for WCAG 3. A preview shows both text sizes in the two colors.
+
+## Export
+
+CSS writes the palette and the scale as variables on `:root`, `--palette-1` and `--primary-50` to `--primary-950`. Tailwind writes the same colors in a `@theme` block, as `--color-palette-1` and `--color-primary-500`, so classes like `bg-primary-500` work. JSON writes `{ palette, scale }`.
+
+## Color math
+
+The math is exported and works without the component. Every function takes any color string the [Color Picker](/docs/components/color-picker) reads, and colors come back as hex.
+
+```ts
+import { apcaContrast, contrastRatio, harmony, tonalScale, toOklch } from '@/components/ui/color-palette'
+
+contrastRatio('#000000', '#ffffff') // 21
+apcaContrast('#000000', '#ffffff') // 106.04
+toOklch('#ff0000') // { l: 0.628, c: 0.258, h: 29.23 }
+harmony('#ff0000', 'triadic') // ['#ff0000', ..., ...]
+tonalScale('#3b82f6')[500] // '#3b82f6'
+```
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `defaultBase` | `#6d28d9` | The color the palette and the scale grow from. |
+| `defaultHarmony` | `analogous` | `complementary`, `analogous`, `triadic`, `split`, `tetradic` or `monochrome`. |
+| `onValueChange` | | Called with the palette as hex strings. |
+| `apca` | `false` | Show the APCA lightness contrast next to the WCAG 2 ratio. |
+| `labels` | English | Words it shows and reads out. See [Labels](#labels). |
+
+## Accessibility
+
+Each lock is a toggle button named after its color that says whether it is on. Each copy button names the value it copies, and says "Copied" after a copy. The swatch list can take focus to hold the `Space` shortcut, and announces it. The pass and fail results are written as words, not only shown by color. The text and background pickers are labelled selects.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'color-palette'` in a [`LabelsProvider`](/docs/localization). AA, AAA, APCA and the export format names stay as they are.
+
+```ts
+const defaultColorPaletteLabels: ColorPaletteLabels = {
+  base: 'Base color',
+  harmony: 'Harmony',
+  complementary: 'Complementary',
+  analogous: 'Analogous',
+  triadic: 'Triadic',
+  split: 'Split complementary',
+  tetradic: 'Tetradic',
+  monochrome: 'Monochrome',
+  palette: 'Palette',
+  shuffle: 'Shuffle',
+  lock: (color) => `Lock ${color}`,
+  copy: (value) => `Copy ${value}`,
+  scale: 'Tonal scale',
+  contrast: 'Contrast',
+  text: 'Text',
+  background: 'Background',
+  white: 'White',
+  black: 'Black',
+  normalText: 'Normal text',
+  largeText: 'Large text',
+  pass: 'Pass',
+  fail: 'Fail',
+  export: 'Export',
+}
+```

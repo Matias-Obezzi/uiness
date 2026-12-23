@@ -1,0 +1,174 @@
+The screens of a sales CRM: a contacts list, a contact record, a deal page, a forecast against quota and an outreach sequence. They build on the [Data Table](/docs/components/data-table), [Drawer](/docs/components/drawer), [Inline Edit](/docs/components/inline-edit), [Funnel Chart](/docs/components/funnel-chart) and [Metric Card](/docs/components/metric-card). Every block keeps its own state, takes its data and words through props, reports each change through a callback, and lays itself out by the width of its container.
+
+For a pipeline board of deals by stage, see [Dashboard 02](/docs/blocks/dashboard#dashboard-02).
+
+## CRM 01
+
+A contacts list. Saved views sit in tabs with their counts. Stage and owner chips filter the table, a column picker shows or hides columns, and ticking rows brings up bulk actions to reassign, restage or delete them. A contact's name opens it in a drawer with its details and a button to email them. Under 36rem the table becomes one card per contact.
+
+<BlockPreview name="crm-01" />
+
+<Install name="crm-01" />
+
+```tsx
+import { Crm01 } from '@/components/crm-01'
+
+<Crm01
+  contacts={contacts} // { id, name, email, phone?, company, title?, owner, lifecycle, lastContacted, value }[]
+  views={[
+    { id: 'all', label: 'All contacts' },
+    { id: 'mine', label: 'My contacts', filter: (c) => c.owner === me },
+  ]}
+  defaultColumns={['company', 'owner', 'lifecycle']}
+  onContactsChange={(contacts) => save(contacts)}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title`, `description` | The heading. `null` hides the description. |
+| `contacts` | `lifecycle` is one of `lead`, `qualified`, `customer` or `churned`; `lastContacted` is an ISO date; `value` the open deal value. |
+| `views` | `{ id, label, filter? }[]`, shown as tabs. A view with no `filter` shows everyone. |
+| `defaultColumns` | Which of `company`, `owner`, `lifecycle`, `lastContacted`, `value` and `phone` show at first. The name always shows. |
+| `onContactsChange` | Called with the whole list after a bulk change. |
+| `currency`, `locale` | How money and dates are written. |
+| `labels` | Every word on the page, including `columns` and `lifecycles`. |
+
+## CRM 02
+
+A contact record. The header shows the name, a status badge and the key fields. Below it, a composer logs a note, call, email or meeting to the top of the activity feed, and chips filter the feed by kind. The sidebar holds the properties, which you click to edit in place, beside the related deals and people. It moves under the feed on a narrow container.
+
+<BlockPreview name="crm-02" />
+
+<Install name="crm-02" />
+
+```tsx
+import { Crm02 } from '@/components/crm-02'
+
+<Crm02
+  name="Maya Chen"
+  subtitle="Head of Operations at Northwind"
+  status="Customer"
+  properties={properties} // { id, label, value, key? }[]
+  activities={activities} // { id, type, author, date, body }[], newest first
+  deals={deals} // { id, name, stage, amount }[]
+  people={people} // { id, name, role }[]
+  author={me.name}
+  onActivityAdd={(activity) => api.log(activity)}
+  onPropertyChange={(id, value) => api.update({ [id]: value })}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `name`, `subtitle`, `status` | The header. `status` is shown as a badge beside the name. |
+| `properties` | The editable fields. Those with `key: true` also show in the header. |
+| `activities` | `type` is one of `note`, `call`, `email` or `meeting`; `date` an ISO date or date and time. |
+| `deals`, `people` | The related deals and people in the sidebar. |
+| `author` | Credited with what is logged here. |
+| `onActivityAdd` | Called with each new activity. |
+| `onPropertyChange` | Called with the property id and its new value. |
+| `currency`, `locale` | How money and dates are written. |
+| `labels` | Every word on the page, including `types`. |
+
+## CRM 03
+
+A deal page. Click a stage in the bar to move the deal, and its probability follows. The amount adds up from the product lines, whose quantities you change in place or remove. Stakeholders are grouped by role, with how each one feels about the deal. Next steps can be ticked off or added. Mark won or Mark lost opens a dialog that asks for the reason and a note, and a closed deal can be reopened.
+
+<BlockPreview name="crm-03" />
+
+<Install name="crm-03" />
+
+```tsx
+import { Crm03 } from '@/components/crm-03'
+
+<Crm03
+  name="Northwind · 40 seats"
+  company="Northwind"
+  owner="Ana Ruiz"
+  closeDate="2027-01-15"
+  stages={stages} // { id, label, probability }[]
+  defaultStage="proposal"
+  lineItems={items} // { id, name, price, quantity }[]
+  stakeholders={people} // { id, name, title, role, sentiment }[]
+  tasks={tasks} // { id, title, due?, done? }[]
+  reasons={{ won: ['Product fit', 'Price'], lost: ['Price', 'No budget'] }}
+  onOutcomeChange={(outcome, reason, note) => api.close(outcome, reason, note)}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `name`, `company`, `owner`, `closeDate` | The deal. `closeDate` is an ISO date. |
+| `stages`, `defaultStage` | The steps before closing, in order. `probability` runs from 0 to 1. |
+| `lineItems` | The products. The amount is the sum of `price` times `quantity`. |
+| `stakeholders` | `role` is one of `decision`, `champion`, `influencer` or `blocker`; `sentiment` one of `positive`, `neutral` or `negative`. |
+| `tasks` | The next steps. `due` is an ISO date. |
+| `reasons` | The reasons offered for each outcome. |
+| `onStageChange` | Called with the new stage id. |
+| `onOutcomeChange` | Called with `won` or `lost`, the reason and the note, or with `null` on reopen. |
+| `onLineItemsChange`, `onTasksChange` | Called with the whole list after each change. |
+| `currency`, `locale` | How money and dates are written. |
+| `labels` | Every word on the page, including `roles` and `sentiments`. |
+
+## CRM 04
+
+A forecast against quota. The period switch recomputes everything: how much of the quota is closed, the forecast from closed and committed deals, the best case, and how well the open pipeline covers the gap. A team bar splits the forecast into closed, commit, best case and pipeline with a tick at the quota. The reps are ranked by attainment, each with the same bar, and the stage funnel shows the conversion between stages.
+
+<BlockPreview name="crm-04" />
+
+<Install name="crm-04" />
+
+```tsx
+import { Crm04 } from '@/components/crm-04'
+
+<Crm04
+  periods={[
+    {
+      id: 'q4',
+      label: 'Q4',
+      reps, // { id, name, quota, closed, commit, bestCase, pipeline }[]
+      funnel, // { key, label, value }[], widest first
+    },
+  ]}
+  defaultPeriod="q4"
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title`, `description` | The heading. `null` hides the description. |
+| `periods` | `{ id, label, reps, funnel }[]`, one per segment of the switch. Each rep's amounts are for that period. |
+| `defaultPeriod` | The period shown first. Default the first one. |
+| `currency`, `locale` | How money and percents are written. |
+| `labels` | Every word on the page, including `categories`. |
+
+## CRM 05
+
+An outreach sequence builder. Emails, waits, calls and tasks run down a vertical flow, each with the day it lands on and how many people are on it now. Emails show their open and reply rates. An A/B test shows both versions and marks the one ahead on replies, and Add A/B test starts one. Steps move up and down, can be removed, or get added from a menu, and the days follow. Beside the flow is the list of people enrolled, filtered by status. A switch pauses the whole sequence.
+
+<BlockPreview name="crm-05" />
+
+<Install name="crm-05" />
+
+```tsx
+import { Crm05 } from '@/components/crm-05'
+
+<Crm05
+  steps={steps} // { id, type, title?, days?, variants? }[]
+  enrollments={people} // { id, name, company, step, status }[]
+  onStepsChange={(steps) => api.saveSequence(steps)}
+  onActiveChange={(active) => api.setActive(active)}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title`, `description` | The heading. `null` hides the description. |
+| `steps` | `type` is one of `email`, `wait`, `call` or `task`. A wait has `days`; a call or task a `title`; an email one or two `variants` of `{ id, subject, sent, opened, replied }`. |
+| `enrollments` | `step` is the id of the step the person is on; `status` one of `active`, `replied`, `bounced` or `finished`. |
+| `defaultActive` | Whether the sequence starts running. Default `true`. |
+| `onStepsChange` | Called with the whole list after each change. |
+| `onActiveChange` | Called when the sequence is paused or resumed. |
+| `locale` | How percents are written. |
+| `labels` | Every word on the page, including `types` and `statuses`. |

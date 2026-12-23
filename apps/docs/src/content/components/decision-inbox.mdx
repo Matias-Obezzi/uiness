@@ -1,0 +1,97 @@
+The decisions agents left for a person, as one queue to work through. Each item says which agent asks, what it wants to do and why, and how risky it is, and opens to a preview. Filter by agent and risk, triage from the keyboard, or approve every low risk item at once.
+
+<ComponentPreview name="decision-inbox-demo" />
+
+## Installation
+
+<Install name="decision-inbox" />
+
+## Usage
+
+```tsx
+import { DecisionInbox } from '@/components/ui/decision-inbox'
+
+<DecisionInbox
+  items={items}
+  onDecide={(id, decision) => {
+    send(id, decision)
+    setItems((list) => list.filter((item) => item.id !== id))
+  }}
+/>
+```
+
+An item is `{ id, agent, action, reason?, risk, preview?, options?, question?, expiresAt? }`, with `risk` one of `low`, `medium` or `high`. For one tool call at a time, inside a chat, use [Tool Approval](/docs/components/tool-approval) instead.
+
+A decided item slides out and a strip offers Undo for five seconds. Only then is `onDecide` called, so drop the item from `items` there. Making the next decision sends the one before at once, and leaving the page sends whatever is still waiting. The strip waits while the pointer or focus is on it.
+
+The decision is `{ choice, answer? }`. `choice` is `approve`, `reject`, `answer` or the id of one of the item's `options`. An item with a `question` shows a field and a Send button in place of Approve, and `answer` holds what was written. Once `expiresAt` has passed, an item shows Expired and can't be decided; take it out when your agent gives up waiting.
+
+Tick items to approve or reject them together. With nothing ticked and more than one low risk item in view, one button approves them all. Items with a question are left out of batch approval, since each needs its own answer.
+
+## Keyboard
+
+| Key | Does |
+| --- | --- |
+| `J` / `↓`, `K` / `↑` | Move to the next or previous item. `Home` and `End` go to the ends. |
+| `A` | Approve. On an item with a question, go to its field. |
+| `R` | Reject. |
+| `Enter` | Open or close the preview. |
+| `X` / `Space` | Tick or untick the item. |
+| `Z` | Undo the last decision. |
+
+A hint with these keys shows under the list on devices with a mouse.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `items` |  | What is waiting, in order. |
+| `onDecide` |  | Called with an item's id and the decision once it can no longer be undone. |
+
+## Accessibility
+
+The items form a grid with one row per item, named by its action and described by the agent, the risk and the reason. Only one row is in the tab order; the keys above move between rows, and Tab goes into the row's buttons. Ticked rows are marked as selected. After a decision, focus moves to the next item, or to the all clear message when nothing is left. Every decision and undo is read out.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. `DecisionInbox` takes them as `labels`. To set them for the whole app, put them under `'decision-inbox'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+export const defaultDecisionInboxLabels: DecisionInboxLabels = {
+  inbox: 'Decisions',
+  waiting: (count) => `${count} waiting`,
+  agents: 'Agent',
+  allAgents: 'All agents',
+  risks: 'Risk',
+  allRisks: 'All',
+  risk: { low: 'Low risk', medium: 'Medium risk', high: 'High risk' },
+  approve: 'Approve',
+  reject: 'Reject',
+  send: 'Send',
+  details: 'Details',
+  select: (action) => `Select ${action}`,
+  approveSelected: (count) => `Approve ${count}`,
+  rejectSelected: (count) => `Reject ${count}`,
+  approveLowRisk: (count) => `Approve ${count} low risk`,
+  expiresIn: (minutes) =>
+    minutes < 1 ? 'Expires in under a minute' : `Expires in ${minutes} min`,
+  expired: 'Expired',
+  outcome: { approve: 'Approved', reject: 'Rejected', answer: 'Answered' },
+  decided: (outcome, subject) => `${outcome}: ${subject}`,
+  decisions: (count) => `${count} decisions`,
+  undo: 'Undo',
+  undone: (subject) => `Restored: ${subject}`,
+  allClear: 'All clear',
+  allClearHint: 'Nothing is waiting for you.',
+  noMatch: 'Nothing matches these filters.',
+  shortcuts: 'Keyboard shortcuts',
+  keys: {
+    move: 'move',
+    approve: 'approve',
+    reject: 'reject',
+    expand: 'details',
+    select: 'select',
+    undo: 'undo',
+  },
+}
+```

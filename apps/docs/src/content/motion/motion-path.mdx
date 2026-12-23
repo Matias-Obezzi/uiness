@@ -1,0 +1,73 @@
+Moves anything along an SVG path: a dot down a wave, a plane along its route, a train of items round a loop. It moves on its own, or follows a value you pass, like a scroll or a slider.
+
+<ComponentPreview name="motion-path-demo" />
+
+## Installation
+
+<Install name="motion-path" />
+
+## Usage
+
+```tsx
+import { MotionPath } from '@/components/ui/motion-path'
+
+<MotionPath path="M10 60C60 0 100 0 150 40S240 80 290 20" viewBox="0 0 300 80" guide className="aspect-[15/4] w-full">
+  <span className="block size-3 rounded-full bg-primary" />
+</MotionPath>
+```
+
+Each child is one item, centered on the path. The first leads and the rest follow, spread evenly round the path, or `spacing` apart for a train. Give the box a size; with `viewBox` the path is fitted into it the way an SVG fits its view box, so it scales with the layout while the items keep their own size. Without `viewBox` the path's units are pixels from the box's top left.
+
+By default items turn to face along the path. Content pointing right faces forward, so turn an icon that points elsewhere, as the demo does with `rotate-45` on the rocket. `rotate={false}` keeps them upright.
+
+- **Loop**: the default. Items go round for ever, jumping back to the start after each trip on an open path. `alternate` sends them there and back instead.
+- **Once**: with `loop={false}` they make one trip and stop at the end, or two with `alternate`.
+- **Progress**: pass `progress` from 0 to 1 and the items sit there instead of moving.
+
+## Follow a value
+
+<ComponentPreview name="motion-path-progress-demo" />
+
+```tsx
+<MotionPath path={route} viewBox="0 0 300 100" progress={value / 100} className="aspect-[3/1] w-full">
+  <Send className="size-6 rotate-45" />
+</MotionPath>
+```
+
+## A path already on the page
+
+Pass `pathRef` to follow a path drawn elsewhere, such as one in an illustration. Lay the box over that SVG; the items follow the path wherever it sits and however its SVG is scaled.
+
+```tsx
+const ref = React.useRef<SVGPathElement>(null)
+
+<div className="relative">
+  <svg viewBox="0 0 400 200" className="w-full">
+    <path ref={ref} d="M20 180C120 20 280 20 380 180" stroke="currentColor" fill="none" />
+  </svg>
+  <MotionPath pathRef={ref} className="absolute inset-0">
+    <Plane />
+  </MotionPath>
+</div>
+```
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `path` | | Path data. |
+| `viewBox` | | The coordinate space of `path`. Without it, pixels. |
+| `pathRef` | | A `<path>` on the page to follow instead of `path`. |
+| `duration` | `6` | Seconds for one trip along the path. |
+| `loop` | `true` | Go round for ever, or make one trip. |
+| `alternate` | `false` | Go there and back. |
+| `rotate` | `true` | Face along the path, or stay upright. |
+| `start` | `0` | Where the first item starts, 0 to 1. |
+| `spacing` | evenly | Share of the path between items. |
+| `guide` | `false` | Draw the path as a dashed line. |
+| `progress` | | Where the first item sits, 0 to 1, instead of moving. |
+| `easing` | `'linear'` | Any CSS easing for each trip. |
+
+## Accessibility
+
+The items stay in the page in their order, so links and buttons among them are read and focused as usual. The guide is hidden from screen readers. With `prefers-reduced-motion` timed items stop halfway along the path; with `progress` they still follow it, since the reader moves them.

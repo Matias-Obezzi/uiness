@@ -278,11 +278,21 @@ function VideoPlayer({
   labels: labelsProp,
   children,
   style,
+  ref,
   ...props
 }: VideoPlayerProps) {
   const labels = useLabels('video-player', defaultVideoPlayerLabels, labelsProp)
   const rootRef = React.useRef<HTMLDivElement>(null)
   const videoRef = React.useRef<HTMLVideoElement>(null)
+  // `ref` is a plain prop in React 19: share the node with the caller instead of losing ours.
+  const setRef = React.useCallback(
+    (node: HTMLVideoElement | null) => {
+      videoRef.current = node
+      if (typeof ref === 'function') ref(node)
+      else if (ref) ref.current = node
+    },
+    [ref],
+  )
   const [video, setVideo] = React.useState<HTMLVideoElement | null>(null)
   const state = useVideo(videoRef)
   const [active, setActive] = React.useState(true)
@@ -436,7 +446,7 @@ function VideoPlayer({
       onFocus={wake}
     >
       <video
-        ref={videoRef}
+        ref={setRef}
         playsInline
         className={cn('block size-full', videoClassName)}
         onClick={(e) => {

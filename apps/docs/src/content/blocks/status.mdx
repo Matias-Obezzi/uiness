@@ -1,0 +1,174 @@
+Status pages for a service: how everything is doing now, incidents as they unfold, planned maintenance, regions on a map and small widgets for inside the product. Every block takes its words and data through props and lays itself out by the width of its container.
+
+## Status 01
+
+The classic public status page. A banner sums up how everything is doing, the components sit in groups that fold, each with 90 days of [uptime bars](/docs/components/uptime-card), and the past incidents follow day by day. How a component is doing now is the last day of its strip. Press a bar to read that day's log.
+
+<BlockPreview name="status-01" />
+
+<Install name="status-01" />
+
+```tsx
+import { Status01 } from '@/components/status-01'
+
+<Status01
+  title="Acme status"
+  updated="Updated 2 minutes ago"
+  groups={[
+    {
+      name: 'Core',
+      services: [{ name: 'API', days: [{ date: '2026-12-22', status: 'up' }] }],
+    },
+  ]}
+  history={[
+    {
+      date: 'Dec 18, 2026',
+      incidents: [{ title: 'API outage in us-east', impact: 'major', time: '09:12 UTC' }],
+    },
+  ]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title`, `description` | The heading. `null` hides the description. |
+| `updated` | When the page last checked, under the banner. `null` hides it. |
+| `groups` | `{ name, services }[]`, where `services` are the services the Uptime card takes. |
+| `history` | `{ date, incidents: { title, impact?, time?, summary? }[] }[]`, newest day first. `impact` is `minor`, `major` or `maintenance`. |
+| `labels` | The banner texts, the status and impact names, and the history heading. |
+
+## Status 02
+
+An incident in progress. A track shows where it stands from investigating to resolved, every update sits on a [Timeline](/docs/motion/timeline), and a side column lists the affected components and a form to follow the incident by email, RSS or webhook. Webhooks must use https. The side column drops under the updates when the container is narrow.
+
+<BlockPreview name="status-02" />
+
+<Install name="status-02" />
+
+```tsx
+import { Status02 } from '@/components/status-02'
+
+<Status02
+  title="Webhook deliveries delayed"
+  impact="minor"
+  updates={[
+    { phase: 'identified', time: 'Dec 22, 14:31 UTC', body: 'We are rolling back a deploy.' },
+    { phase: 'investigating', time: 'Dec 22, 14:02 UTC', body: 'Some webhooks arrive late.' },
+  ]}
+  affected={[{ name: 'Webhooks', status: 'partial' }]}
+  feedUrl="https://status.example.com/incidents/w8k2.rss"
+  onSubscribe={async ({ method, target }) => {
+    await fetch('/api/subscribe', { method: 'POST', body: JSON.stringify({ method, target }) })
+  }}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title`, `started` | The incident's name and when it started. `null` hides `started`. |
+| `impact` | `minor`, `major` or `critical`. |
+| `updates` | `{ phase, time, body }[]`, newest first. The first sets the phase on the track. |
+| `affected` | `{ name, status }[]`, with `status` one of `operational`, `degraded`, `partial` or `major`. |
+| `feedUrl` | The RSS feed shown under the RSS tab. |
+| `onSubscribe` | Called with `{ method, target }` for email and webhook. Return a promise to show the pending state; throw to show an error. |
+| `labels` | Every word, including the validation messages. |
+
+## Status 03
+
+Scheduled maintenance. A split-flap [Flip clock](/docs/motion/flip-clock) counts down to the next window, or to the end of the one running. Region chips filter the windows, and on the calendar only days with maintenance can be picked, to narrow the list to that day. Times show in the reader's time zone.
+
+<BlockPreview name="status-03" />
+
+<Install name="status-03" />
+
+```tsx
+import { Status03 } from '@/components/status-03'
+
+<Status03
+  windows={[
+    {
+      id: 'failover',
+      title: 'Database failover drill',
+      start: '2026-12-24T02:00:00Z',
+      end: '2026-12-24T04:00:00Z',
+      regions: ['US East', 'US West'],
+      components: ['Database', 'API'],
+    },
+  ]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title`, `description` | The heading. `null` hides the description. |
+| `windows` | `{ id, title, start, end, regions, components?, description? }[]` with ISO times. Defaults to a few windows around today. |
+| `now` | The time the clock starts from. Defaults to now; it ticks every second from there. |
+| `locale` | Locale of the dates and times. Defaults to the browser's. |
+| `labels` | Every word, including the countdown and the state names. |
+
+## Status 04
+
+Status by region. A [Dotted map](/docs/motion/dotted-map) puts a pin per region in the color of its status, the regions sit as cards with their response time now, and a [Line chart](/docs/components/line-chart) shows the median and 95th percentile over the last day for the one picked. It starts on the first region with a problem. The pins pick too, as a pointer shortcut.
+
+<BlockPreview name="status-04" />
+
+<Install name="status-04" />
+
+```tsx
+import { Status04 } from '@/components/status-04'
+
+<Status04
+  regions={[
+    {
+      id: 'eu-central',
+      name: 'Europe',
+      city: 'Frankfurt',
+      lat: 50.1,
+      lng: 8.7,
+      status: 'degraded',
+      latency: 184,
+      history: [{ time: '2026-12-22T10:00:00Z', p50: 160, p95: 310 }],
+    },
+  ]}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title`, `description` | The heading. `null` hides the description. |
+| `regions` | `{ id, name, city, lat, lng, status, latency, history? }[]`. `status` is `operational`, `degraded` or `outage`; `history` is `{ time, p50, p95 }[]`, oldest first. |
+| `defaultValue` | The `id` shown first. |
+| `locale` | Locale of the times on the chart. |
+| `labels` | Every word, including the summary over the map. |
+
+## Status 05
+
+Status inside the product, shown in a mock app window. A toast-like banner announces an incident and can be closed; a pill in the footer sums up every service and opens their list, with the incident and a link to the full status page. Closing the banner moves the focus to the pill.
+
+<BlockPreview name="status-05" />
+
+<Install name="status-05" />
+
+```tsx
+import { Status05 } from '@/components/status-05'
+
+<Status05
+  appName="Acme Docs"
+  components={[
+    { name: 'Editor', status: 'operational' },
+    { name: 'Sync', status: 'degraded' },
+  ]}
+  incident={{ title: 'Sync is slower than usual', href: '/status/incidents/42' }}
+  statusUrl="https://status.example.com"
+  onDismiss={() => localStorage.setItem('incident-42', 'seen')}
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `appName` | The name in the mock window and its footer. |
+| `components` | `{ name, status }[]`, with `status` one of `operational`, `degraded`, `outage` or `maintenance`. The worst sets the pill. |
+| `incident` | `{ title, body?, href, impact? }` for the banner. `null` shows none. |
+| `statusUrl` | The full status page, linked from the pill's list. |
+| `onDismiss` | Called when the banner is closed, to remember it. |
+| `labels` | Every word, including the pill summaries. |

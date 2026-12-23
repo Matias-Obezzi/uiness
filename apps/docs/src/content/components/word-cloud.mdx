@@ -1,0 +1,72 @@
+Words sized by weight, packed in a spiral out from the center so none overlap. Hover a word to see its value, click it to pick it, and words that do not fit are counted instead of dropped.
+
+<ComponentPreview name="word-cloud-demo" />
+
+## Installation
+
+<Install name="word-cloud" extra="Brings the chart item along. Colors come from the --chart-1 to --chart-5 variables of the theme." />
+
+## Usage
+
+```tsx
+import { WordCloud } from '@/components/ui/word-cloud'
+
+<WordCloud
+  words={[
+    { text: 'React', value: 96 },
+    { text: 'TypeScript', value: 82 },
+    { text: 'Accessibility', value: 64 },
+  ]}
+  rotations={[0, 90]}
+  onSelect={(word) => console.log(word.text)}
+/>
+```
+
+A word's `value` sets its size: the area of the text grows with it, from 12 pixels up to a size that follows the width of the box. Give words a `group` to color them by group, `--chart-1` to `--chart-5` in the order groups first appear. Without groups, heavier words get a stronger shade of `--chart-1`.
+
+## Layout
+
+The layout needs no library. The heaviest word goes first, in the middle. Each next word walks an Archimedean spiral out from the center, stretched to the shape of the box, and takes the first spot where its box fits inside the cloud and touches no other word. Text is measured in the font it is drawn in, with a canvas, so the boxes match what you see.
+
+`rotations` lists the angles words may take, like `[0, 90]` or `[-30, 0, 30]`; each word picks one. The picks and the start of each spiral come from `seed`, so the same words in the same box always give the same cloud. Change the seed for another arrangement.
+
+The cloud lays out again when its box changes size, a short moment after the resize ends, and once the fonts have loaded. `layoutWordCloud(words, width, height, options)` is exported too, for your own drawing.
+
+## Words that do not fit
+
+A word that finds no free spot is not lost. A note under the cloud says how many are left out, like "+3 more", and `onOverflow` gets the words themselves after every layout, so you can list them elsewhere. Make the cloud taller, or pass fewer words, to fit more.
+
+## Motion
+
+Words fly out from the center to their places, heaviest first, when the cloud first scrolls into view. A resize moves them without playing it again. With reduced motion, they show in place right away.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `words` | | `{ text, value, group? }` per word. |
+| `height` | `320` | Height of the cloud in pixels. It takes the width of its container. |
+| `rotations` | `[0]` | Angles in degrees for words to pick from. |
+| `seed` | `1` | Change it for another layout of the same words. |
+| `onSelect` | | Called with the word that was clicked, or pressed with <kbd>Enter</kbd> or <kbd>Space</kbd>. |
+| `onOverflow` | | Called with the words that did not fit, after every layout. |
+| `format` | | Extra `Intl.NumberFormat` options for values. |
+| `locale` | browser | Locale of the formats. |
+| `empty` | `"No data"` | Shown when there is no word. |
+| `aria-label` | generated | Replaces the generated name of the cloud. |
+
+## Accessibility
+
+The words are real SVG text, so they stay crisp at any zoom and can be read by screen readers. The cloud is a group named after its size, like "Word cloud of 30 words". Each word is a button that reads its value, like "React: 96", takes focus with Tab, and says whether it is the picked one. A list hidden from sight gives every word and value, heaviest first, including the ones that did not fit. Focus shows the same value box as hovering.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'word-cloud'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers and words that go in the sentence.
+
+```ts
+const defaultWordCloudLabels: WordCloudLabels = {
+  summary: (count) => `Word cloud of ${count} ${count === 1 ? 'word' : 'words'}`,
+  word: (text, value) => `${text}: ${value}`,
+  more: (count) => `+${count} more`,
+}
+```
