@@ -1,0 +1,162 @@
+A visual filter builder, like the filter menus of issue trackers and spreadsheets. Each rule is a field, an operator that suits the field's type and a value editor to match. Rules join with and/or in groups that can nest, and the whole query is plain JSON.
+
+<ComponentPreview name="query-builder-demo" align="start" />
+
+## Installation
+
+<Install name="query-builder" />
+
+## Usage
+
+```tsx
+import {
+  QueryBuilder,
+  type QueryField,
+  type QueryGroup,
+  toPredicate,
+  toText,
+} from '@/components/ui/query-builder'
+
+const fields: QueryField[] = [
+  { id: 'title', label: 'Title', type: 'text' },
+  { id: 'points', label: 'Points', type: 'number' },
+  { id: 'status', label: 'Status', type: 'select', options: [{ value: 'todo', label: 'Todo' }] },
+]
+
+const [query, setQuery] = useState<QueryGroup>({ id: 'root', combinator: 'and', rules: [] })
+const rows = issues.filter(toPredicate(query, fields))
+
+<QueryBuilder fields={fields} value={query} onValueChange={setQuery} />
+<p>{toText(query, fields)}</p>
+```
+
+## Fields and operators
+
+Each field has an `id`, the key read from each row, a `label` and a `type`. The type decides the operators and the value editor.
+
+| Type | Operators | Value editor |
+| --- | --- | --- |
+| `text` | contains, is, is not, starts with, is empty, is not empty | Input |
+| `number` | `=`, `≠`, `<`, `>`, is between, is empty, is not empty | Number field, two for between |
+| `date` | is before, is after, is within the last N days, is empty, is not empty | Date picker, or a number of days |
+| `select` | is, is not, is any of, is none of, is empty, is not empty | Select, or multi-select for any of and none of |
+| `multi-select` | is any of, is none of, is empty, is not empty | Multi-select |
+| `boolean` | is | Switch |
+
+Changing the field resets the operator to the first one it offers. Changing the operator keeps the value while its shape still fits, so "is" to "is not" keeps the text.
+
+## The value
+
+The query is a group: `{ id, combinator: 'and' | 'or', rules }`. Each entry in `rules` is a rule, `{ id, field, operator, value }`, or another group. The value of a rule depends on its operator:
+
+| Operator | Value |
+| --- | --- |
+| text operators, `is` and `is not` | a string |
+| `=`, `≠`, `<`, `>` | a number |
+| `is between` | `[min, max]` |
+| `is before`, `is after` | a day, `"2026-12-23"` |
+| `is within the last` | a number of days |
+| `is any of`, `is none of` | a list of option values |
+| boolean `is` | `true` or `false` |
+| `is empty`, `is not empty` | none |
+
+Ids only need to be unique within the query. New rules and copies get random ones.
+
+## Groups
+
+"Add filter group" puts a nested group under the current one, with its own and/or. `maxDepth` sets how many levels of groups can sit inside the top one: 2 by default, so a group can hold one more group. Set it to 0 to turn groups off. Every rule and group can be duplicated or removed.
+
+## Chips
+
+With `layout="chips"` the builder turns into a compact bar. Each top level rule is a chip that reads as a sentence and opens a popover to edit it; a group is a chip too, and its popover holds the full builder. "Filter" adds a rule and opens it straight away, and "Clear" removes them all.
+
+<ComponentPreview name="query-builder-chips-demo" align="start" />
+
+## Incomplete rules
+
+A rule counts only when its field exists, the operator suits the field and the value is filled in. Until then it is marked with an icon, or a dashed chip, and the helpers skip it. An empty group is skipped too, and a query with nothing complete keeps every row.
+
+## Helpers
+
+`toPredicate(value, fields)` returns a function for `Array.filter` that reads each field as `row[field.id]`.
+
+- Text matching ignores case and trims the query.
+- Numbers also read from numeric strings.
+- Dates are compared by day, from a `Date`, a timestamp or a date string. "Within the last 7 days" means from seven days ago up to today.
+- A multi-select field holds an array, and "is any of" passes when one of its values is picked.
+- "Is not", "≠" and "is none of" pass rows with no value; the other operators do not. `null`, `""` and `[]` count as empty.
+
+`toText(value, fields, labels?)` reads the query as a sentence, like `Status is any of Todo, Doing and (Points > 3 or Owner is empty)`. Nested groups with more than one rule get parentheses. Pass `labels` for another language.
+
+## Accessibility
+
+Every menu and editor has a name: Field, Operator, Value, and From and To for a range. Nested groups are named groups. A rule just added takes focus on its field menu, and removing a rule or chip moves focus to the add button, so the keyboard never lands on nothing. The incomplete mark is read out too. Chips name their remove button after the chip's text.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `fields` | | What rules can filter on. |
+| `value` | | The query, to control it. |
+| `defaultValue` | an empty `and` group | The query on the first render, when uncontrolled. |
+| `onValueChange` | | Called with the whole new query on every edit. |
+| `layout` | `panel` | `panel` or `chips`. |
+| `maxDepth` | `2` | Levels of groups inside the top one. |
+
+### QueryField
+
+| Field | Description |
+| --- | --- |
+| `id` | Key of the value in each row. |
+| `label` | Name in the menus, chips and sentence. |
+| `type` | `text`, `number`, `date`, `select`, `multi-select` or `boolean`. |
+| `options` | `{ value, label }[]` for the select types. |
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'query-builder'` in a [`LabelsProvider`](/docs/localization). Functions get the numbers and names that go in the sentence.
+
+```ts
+const defaultQueryBuilderLabels: QueryBuilderLabels = {
+  where: 'Where',
+  and: 'and',
+  or: 'or',
+  contains: 'contains',
+  is: 'is',
+  isNot: 'is not',
+  startsWith: 'starts with',
+  eq: '=',
+  neq: '≠',
+  lt: '<',
+  gt: '>',
+  between: 'is between',
+  before: 'is before',
+  after: 'is after',
+  withinLast: 'is within the last',
+  anyOf: 'is any of',
+  noneOf: 'is none of',
+  isEmpty: 'is empty',
+  isNotEmpty: 'is not empty',
+  days: (count) => `${count} ${count === 1 ? 'day' : 'days'}`,
+  checked: 'checked',
+  unchecked: 'unchecked',
+  field: 'Field',
+  operator: 'Operator',
+  value: 'Value',
+  min: 'From',
+  max: 'To',
+  combinator: 'Match',
+  addRule: 'Add filter',
+  addGroup: 'Add filter group',
+  duplicateRule: 'Duplicate filter',
+  removeRule: 'Remove filter',
+  duplicateGroup: 'Duplicate group',
+  removeGroup: 'Remove group',
+  group: 'Filter group',
+  incomplete: 'Incomplete, not applied',
+  empty: 'No filters yet.',
+  filter: 'Filter',
+  clear: 'Clear',
+  removeFilter: (text) => `Remove filter: ${text}`,
+}
+```

@@ -1,0 +1,88 @@
+An editor for CSS gradients. Pick linear, radial or conic, set the angle or the center, click the stop bar to add a stop and drag it into place, and choose the color space the stops blend in. A large preview shows the result and the CSS is one click from the clipboard.
+
+<ComponentPreview name="gradient-picker-demo" />
+
+## Installation
+
+<Install name="gradient-picker" extra="Installs the Color Picker, Number Field, Segmented Control, Button and Copy Button along with it." />
+
+## Usage
+
+```tsx
+import { GradientPicker, gradientToCss, type GradientValue } from '@/components/ui/gradient-picker'
+
+const [gradient, setGradient] = useState<GradientValue>({
+  type: 'linear',
+  angle: 90,
+  center: { x: 50, y: 50 },
+  space: 'oklch',
+  stops: [
+    { color: '#f97316', position: 0 },
+    { color: '#8b5cf6', position: 100 },
+  ],
+})
+
+<GradientPicker value={gradient} onValueChange={setGradient} />
+
+<div style={{ background: gradientToCss(gradient) }} />
+```
+
+The value is an object, so you can read and change each part without parsing CSS. `gradientToCss` writes it out, for example `linear-gradient(90deg in oklch, #f97316 0%, #8b5cf6 100%)`. Stops can be in any order; they are sorted when written. Each stop color is any string the [Color Picker](/docs/components/color-picker) reads: hex, rgb(), hsl() or oklch().
+
+## Types
+
+A linear gradient uses the angle dial. A radial one uses the center pad. A conic one uses both: it starts at the angle and turns around the center. The angle is measured clockwise from the top, as in CSS, so 90 points right.
+
+## Stops
+
+Click anywhere on the bar to add a stop there, in the color the bar already shows at that point, and keep the pointer down to drag it. Drag any stop along the bar, or focus it and use the keys. The selected stop gets its color picker and position field under the bar. A gradient always keeps at least two stops.
+
+## Color space
+
+`srgb` blends the way older CSS does, which can pass through grey between two bright colors. `oklch` keeps the colors bright and turns through the hues in between. `oklab` goes straight across, with even lightness. The space is always written into the CSS, because the browser default changes with the colors: sRGB for hex and rgb(), OKLab once any stop is oklch().
+
+## Presets
+
+The presets swap in a set of stops and a color space, and keep the type, angle and center you have.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `value`, `defaultValue`, `onValueChange` | a sunset | The gradient, as `GradientValue`. |
+| `labels` | English | Words it shows and reads out. See [Labels](#labels). |
+
+## Accessibility
+
+Each stop is a slider: the arrow keys move it by 1%, with `Shift` by 10%, `Home` and `End` go to the ends, and `Delete` or `Backspace` removes it. It reads its color and position. The angle dial is a slider too, with `Shift` for steps of 15 degrees. The center pad is a two dimensional slider. The preview is an image named "Gradient preview", and the CSS is plain text next to it.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'gradient-picker'` in a [`LabelsProvider`](/docs/localization). The color space names are CSS keywords, so they stay as they are.
+
+```ts
+const defaultGradientPickerLabels: GradientPickerLabels = {
+  type: 'Gradient type',
+  linear: 'Linear',
+  radial: 'Radial',
+  conic: 'Conic',
+  space: 'Color space',
+  stops: 'Color stops',
+  stopsHint: 'Click the bar to add a stop. Delete removes the focused one.',
+  stop: (n) => `Stop ${n}`,
+  color: 'Color',
+  position: 'Position',
+  removeStop: 'Remove stop',
+  angle: 'Angle',
+  center: 'Center',
+  centerRole: '2D slider',
+  centerValue: (x, y) => `x ${x}%, y ${y}%`,
+  presets: 'Presets',
+  sunset: 'Sunset',
+  ocean: 'Ocean',
+  aurora: 'Aurora',
+  candy: 'Candy',
+  preview: 'Gradient preview',
+  output: 'CSS gradient',
+}
+```

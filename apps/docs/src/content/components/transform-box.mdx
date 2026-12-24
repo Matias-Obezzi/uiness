@@ -1,0 +1,88 @@
+Wrap any element in a selection frame you can move, resize and rotate, like an object on a design canvas. Resizing follows the element's own sides even after it turns.
+
+<ComponentPreview name="transform-box-demo" />
+
+## Installation
+
+<Install name="transform-box" />
+
+## Usage
+
+```tsx
+import { TransformBox, type TransformValue } from '@/components/ui/transform-box'
+
+const [value, setValue] = React.useState<TransformValue>({
+  x: 40,
+  y: 40,
+  width: 200,
+  height: 120,
+  rotation: 0,
+})
+
+<div className="relative h-96">
+  <TransformBox value={value} onValueChange={setValue} bounds="parent">
+    <img src="/photo.jpg" alt="A pier" draggable={false} className="size-full object-cover" />
+  </TransformBox>
+</div>
+```
+
+The box is placed absolutely, so give its parent `position: relative`. Press it to select it: a frame with eight resize handles and a round rotate handle shows. Press anywhere outside to deselect it.
+
+## Moving, resizing and rotating
+
+- Drag the body to move it.
+- Drag a corner or an edge to resize it. The opposite side stays put. Hold Shift to keep the shape, or Alt to resize from the center. `lockAspect` keeps the shape all the time.
+- Drag the round handle to rotate it about its center. Hold Shift to snap to 15 degrees.
+- It never gets smaller than `minSize` on either side.
+- With `bounds="parent"` it stays inside its offset parent, turned corners included. A resize or a turn that would leave the parent stops at the last size or angle that fit.
+
+## The value
+
+`value` is `{ x, y, width, height, rotation }` in pixels of the parent: the top left corner and size of the box before it turns, and the turn in degrees clockwise about its center. That is the same as `left`, `top`, `width`, `height` and `transform: rotate()` in CSS, so it saves as JSON and draws back the same.
+
+`onValueChange` gets every change, during a drag too. `onChangeEnd` gets the value once a drag ends, and after each key press: use it to save or to push to an undo stack.
+
+## Accessibility
+
+The box is a focusable group named Transformable element, with a hint that lists the keys. Focusing it selects it.
+
+| Keys | Action |
+| --- | --- |
+| Arrow keys | Move 1 pixel, 10 with Shift |
+| Alt or Control with the arrows | Resize along its own sides: right and down grow it, left and up shrink it |
+| `[` and `]` | Rotate 1 degree, 15 with Shift |
+| Escape | Deselect |
+
+The new position, size or angle is announced politely when a change ends. On touch screens each handle takes a 44 pixel press.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `value` |  | `{ x, y, width, height, rotation }`, controlled. |
+| `defaultValue` | 160 by 120 at the top left | Where it starts when the component owns the value. |
+| `onValueChange` |  | Every change, during a drag too. |
+| `onChangeEnd` |  | Once a drag ends, and after each key press. |
+| `selected` |  | Whether the frame and handles show, controlled. |
+| `defaultSelected` | `false` | Whether it starts selected. |
+| `onSelectedChange` |  | Called when it is selected or deselected. |
+| `lockAspect` | `false` | Always keep the shape while resizing. |
+| `minSize` | `16` | The smallest width and height, in pixels. |
+| `bounds` |  | `'parent'` keeps it inside its offset parent. |
+| `labels` |  | The words it reads out, below. |
+
+The geometry is exported too: `resizeTransform(value, handle, dx, dy, { keepAspect, fromCenter, minSize })`, `fitsIn(value, width, height)` and `clampMove(value, width, height)`.
+
+## Labels
+
+Every word it reads out to screen readers, in English by default. `TransformBox` takes them as `labels`. To set them for the whole app, put them under `'transform-box'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+export const defaultTransformBoxLabels: TransformBoxLabels = {
+  box: 'Transformable element',
+  hint: 'Arrow keys move it, with Shift by 10 pixels. Alt or Control with the arrows resize it. The bracket keys rotate it.',
+  moved: (x, y) => `Moved to ${x}, ${y}`,
+  resized: (width, height) => `Resized to ${width} by ${height}`,
+  rotated: (degrees) => `Rotated to ${degrees} degrees`,
+}
+```

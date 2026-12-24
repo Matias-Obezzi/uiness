@@ -192,14 +192,24 @@ const demoSources: CitationSource[] = [
   },
 ]
 
-/** The default history is written relative to the moment it is shown, so it never looks stale. */
-const ago = (hours: number) => new Date(Date.now() - hours * 3600 * 1000).toISOString()
+/**
+ * The default history is written relative to the moment it is shown, so it never looks stale.
+ * `days` counts calendar days back and the time is pinned inside that day, so "1 hour ago" at
+ * 00:30 can't slip into yesterday. Today's entry sits halfway between midnight and now.
+ */
+const ago = (days: number) => {
+  const now = new Date()
+  const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()
+  const at =
+    days === 0 ? midnight + (now.getTime() - midnight) / 2 : midnight - days * 864e5 + 12 * 36e5
+  return new Date(at).toISOString()
+}
 
 const makeDefaults = (): AiConversation[] => [
   {
     id: 'c1',
     title: 'Team offsite in May',
-    updatedAt: ago(1),
+    updatedAt: ago(0),
     messages: [
       {
         id: 'c1-1',
@@ -236,7 +246,7 @@ const makeDefaults = (): AiConversation[] => [
   {
     id: 'c2',
     title: 'Container queries',
-    updatedAt: ago(26),
+    updatedAt: ago(1),
     messages: [
       { id: 'c2-1', role: 'user', content: 'How do container queries differ from media queries?' },
       {
@@ -250,7 +260,7 @@ const makeDefaults = (): AiConversation[] => [
   {
     id: 'c3',
     title: 'Summary of the Q3 report',
-    updatedAt: ago(24 * 4),
+    updatedAt: ago(4),
     messages: [
       {
         id: 'c3-1',
@@ -271,7 +281,7 @@ const makeDefaults = (): AiConversation[] => [
   {
     id: 'c4',
     title: 'Coffee shop names',
-    updatedAt: ago(24 * 20),
+    updatedAt: ago(20),
     messages: [
       { id: 'c4-1', role: 'user', content: 'Ten names for a small coffee shop by the river.' },
       {

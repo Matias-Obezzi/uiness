@@ -1,0 +1,77 @@
+The card at the end of an agent run: a headline, the numbers rolling up, and what changed, grouped into files, records or settings that fold open to small diffs or before and after values. Changes that need review stand out, and the run can be accepted, reviewed or reverted, as a whole or one change at a time.
+
+<ComponentPreview name="change-summary-demo" />
+
+## Installation
+
+<Install name="change-summary" />
+
+## Usage
+
+```tsx
+import { ChangeSummary } from '@/components/ui/change-summary'
+
+<ChangeSummary
+  headline="Added tax to the cart total."
+  stats={{ files: 4, added: 38, removed: 9, tests: { passed: 48, total: 48 }, duration: 134000 }}
+  groups={[
+    {
+      id: 'settings',
+      label: 'Settings',
+      changes: [{ id: 'rate', name: 'tax.rate', type: 'modified', before: '0', after: '0.21' }],
+    },
+  ]}
+  onAcceptAll={accept}
+  onRevertChange={(id) => revert(id)}
+/>
+```
+
+A change is `{ id, name, type, from?, before?, after?, warning? }`, with `type` one of `added`, `modified`, `deleted` or `renamed`. Text over several lines shows as a line diff, with the same `diffLines` as [Diff Review](/docs/components/diff-review); a single line shows as before → after. A change with a `warning` is highlighted with it, and a line under the stats counts how many need review. To accept or reject a coding agent's edits file by file while it works, use Diff Review.
+
+Only the stats you pass show. They count up with [Number Ticker](/docs/motion/number-ticker): the duration in seconds, or in minutes from one minute up, the cost in US dollars and the tokens in short form, like 48K. On mount the parts of the card come in one after another; with reduced motion they are simply there.
+
+Each action shows only when you pass its handler. `onRevertChange` puts a Revert button on every change; take the change out of `groups` once it is reverted.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `headline` |  | One sentence on what the run did. |
+| `stats` | `{}` | `{ files?, added?, removed?, tests?: { passed, total }, duration?, cost?, tokens? }`, with `duration` in milliseconds. |
+| `groups` |  | Each `{ id, label, changes }`. |
+| `onAcceptAll` |  | Shows Accept all. |
+| `onReview` |  | Shows Review. |
+| `onRevert` |  | Shows Revert, for the whole run. |
+| `onRevertChange` |  | Called with a change's id from its Revert button. |
+
+## Accessibility
+
+The stats are a description list, each number read out once at its final value, the lines as "38 added, 9 removed" and the tests as "48 of 48". Each group is a disclosure that opens and closes from its name. Every change reads out its type, and before and after values are announced as such. Added and removed diff lines carry a + or − for screen readers. Each Revert button is named after its change.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. `ChangeSummary` takes them as `labels`. To set them for the whole app, put them under `'change-summary'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+export const defaultChangeSummaryLabels: ChangeSummaryLabels = {
+  summary: 'Run summary',
+  files: 'Files changed',
+  lines: 'Lines',
+  tests: 'Tests passed',
+  duration: 'Duration',
+  cost: 'Cost',
+  tokens: 'Tokens',
+  linesChanged: (added, removed) => `${added} added, ${removed} removed`,
+  testsPassed: (passed, total) => `${passed} of ${total}`,
+  type: { added: 'Added', modified: 'Modified', deleted: 'Deleted', renamed: 'Renamed' },
+  changes: (count) => `${count} ${count === 1 ? 'change' : 'changes'}`,
+  needsReview: (count) => `${count} ${count === 1 ? 'change needs' : 'changes need'} review`,
+  renamedFrom: (from) => `from ${from}`,
+  before: 'Before',
+  after: 'After',
+  acceptAll: 'Accept all',
+  review: 'Review',
+  revert: 'Revert',
+  revertChange: (name) => `Revert ${name}`,
+}
+```

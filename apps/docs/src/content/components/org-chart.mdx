@@ -1,0 +1,84 @@
+An organization chart from nested data: people as cards in a top-down tree, colored by department. Fold a team to a count of hidden people, search for someone to light the path to them, and pan and zoom around a big org.
+
+<ComponentPreview name="org-chart-demo" />
+
+## Installation
+
+<Install name="org-chart" extra="Installs Zoom Pan, Avatar and Input along with it." />
+
+## Usage
+
+```tsx
+import { OrgChart, type OrgChartPerson } from '@/components/ui/org-chart'
+
+const org: OrgChartPerson = {
+  id: 'maya',
+  name: 'Maya Ortiz',
+  title: 'Chief Executive',
+  department: 'Leadership',
+  children: [
+    { id: 'sam', name: 'Sam Patel', title: 'VP Engineering', department: 'Engineering' },
+    { id: 'ada', name: 'Ada Brooks', title: 'Head of Design', department: 'Design' },
+  ],
+}
+
+<OrgChart data={org} onSelect={(person) => setPerson(person)} />
+```
+
+A person is `{ id, name, title?, avatar?, department?, children? }`, where `children` are their direct reports. The card shows the avatar, or initials while it loads or when there is none, the name and the title. People of the same `department` share a color on the edge of their card, `--chart-1` to `--chart-5` in the order departments first appear, and a legend below names them. Clicking a card selects it and calls `onSelect` with the person; the demo shows them in a side card.
+
+## Layout
+
+The layout is a tidy tree, with no library. Each team is laid out on its own, then set next to the team on its left as close as the widest level of the two allows, so cards never overlap at any depth. A manager sits centered over their first and last report, and elbow lines join them. The view starts on the whole chart when it fits at 60% or more, and on the top person otherwise. `layoutOrgChart(person, collapsed)` is exported too, for your own drawing.
+
+Pass `compact` for large orgs: smaller cards with the name only, closer together. The title stays in what screen readers hear.
+
+## Folding and search
+
+The round button under a manager folds their team away and then shows how many people are hidden under them, everyone down the tree, not only direct reports. Press it again to unfold.
+
+Type in the search box to find someone by name or title, without minding accents or case. The first match unfolds the teams above it, lights the cards and lines from the top down to them, and moves the canvas so they are in the middle. When nobody matches, the box says so.
+
+## Keyboard
+
+Focus a card, by Tab or a click, then:
+
+| Key | Does |
+| --- | --- |
+| <kbd>↑</kbd> | Goes to their manager. |
+| <kbd>↓</kbd> | Goes to their first report. |
+| <kbd>←</kbd> <kbd>→</kbd> | Goes to the sibling on that side. |
+| <kbd>Home</kbd> | Goes to the top person. |
+| <kbd>Enter</kbd> | Folds or unfolds their team. |
+| <kbd>Space</kbd> | Selects them, like a click. |
+
+When the focus moves to a card that is off screen, the canvas moves to show it. Everything else is [Zoom Pan](/docs/components/zoom-pan): drag empty space to move, ctrl or ⌘ and the wheel to zoom, and <kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd> on the canvas.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `data` | | The top person, with everyone under them as `children`. |
+| `onSelect` | | Called with the person whose card is clicked, or selected with <kbd>Space</kbd>. |
+| `compact` | `false` | Smaller cards with the name only. |
+| `height` | `480` | Height of the canvas in pixels. |
+| `labels` | English | See [Labels](#labels). |
+
+## Accessibility
+
+The chart is a tree and each person a tree item, named by their name, title and department, with their level, their place among their siblings, whether their team is expanded, and whether they are selected. One card is in the tab order at a time, and the focus follows the arrow keys. The search box has a name, and a status line says when nobody matches. The fold buttons say how many people they show or whose team they hide. The lines are hidden from screen readers, since the tree already says who reports to whom.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. `OrgChart` takes them as `labels`, together with the [Zoom Pan labels](/docs/components/zoom-pan#labels). To set them for the whole app, put them under `'org-chart'` in a [`LabelsProvider`](/docs/localization). Functions get the names and numbers that go in the sentence.
+
+```ts
+const defaultOrgChartLabels: OrgChartLabels = {
+  chart: 'Organization chart',
+  search: 'Search people',
+  noMatch: 'No one found',
+  expand: (name: string, hidden: number) =>
+    `Show ${hidden} ${hidden === 1 ? 'person' : 'people'} under ${name}`,
+  collapse: (name: string) => `Hide the reports of ${name}`,
+}
+```

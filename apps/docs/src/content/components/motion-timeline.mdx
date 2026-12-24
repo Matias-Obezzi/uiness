@@ -1,0 +1,100 @@
+A keyframe timeline editor drawn from plain data. Tracks fold by layer, keys show their easing, and a playhead runs over a ruler in seconds and frames.
+
+<ComponentPreview name="motion-timeline-demo" />
+
+## Installation
+
+<Install name="motion-timeline" />
+
+## Usage
+
+```tsx
+import { MotionTimeline, type TimelineTrack, valueAt } from '@/components/ui/motion-timeline'
+
+const [tracks, setTracks] = useState<TimelineTrack[]>([
+  {
+    id: 'logo-opacity',
+    layer: 'Logo',
+    property: 'opacity',
+    keyframes: [
+      { id: 'a', time: 0, value: 0, easing: 'ease-out' },
+      { id: 'b', time: 0.6, value: 1 },
+    ],
+  },
+])
+const [time, setTime] = useState(0)
+const [playing, setPlaying] = useState(false)
+
+<div style={{ opacity: valueAt(tracks[0].keyframes, time) }}>Logo</div>
+<MotionTimeline
+  tracks={tracks}
+  onTracksChange={setTracks}
+  time={time}
+  onTimeChange={setTime}
+  playing={playing}
+  onPlayingChange={setPlaying}
+  duration={3}
+  fps={30}
+/>
+```
+
+It is the editor only. It moves the playhead while playing and hands you every edit, but it animates nothing itself. Read `valueAt(keyframes, time)` for each track and apply it to your own elements, as the demo does with its preview.
+
+## Editing
+
+- Click the ruler, or drag on it, to scrub. Times snap to frames.
+- Click a key to select it and shift-click to add or remove more. Click empty track space to clear the selection.
+- Drag selected keys to move them together. They snap to frames, and to another key or the playhead when they come within a few pixels of it.
+- The + on a track adds a key at the playhead, with the value the track already has there, so the motion does not change until you edit it.
+- Delete or Backspace removes the selected keys, and so does the trash button.
+- Ctrl or ⌘ and the wheel, or a trackpad pinch, zooms toward the pointer. The slider zooms around the playhead. The wheel alone scrolls.
+- The chevron on a layer folds its tracks into one row of small marks.
+
+## Easing
+
+A key's `easing` shapes the way to the next key, and its shape shows it: a diamond is `linear`, a round side eases (`ease-in`, `ease-out`, both for `ease-in-out`) and a square is `step`, which holds the value until the next key. `valueAt` uses the same curves.
+
+## Accessibility
+
+The ruler is a slider named Time that reads the playhead out as seconds and frames. On it the arrows step one frame, Shift and an arrow one second, and Home and End jump to the ends. Each key is a toggle button named by its track, value, time and easing, like "Logo · opacity: 1 at 00:18, linear", and pressed while selected. On a key the arrows nudge the selection one frame and Shift ten. Space plays or pauses from the ruler or a key. Layers are groups, and their fold buttons say whether they are open.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `tracks` |  | `{ id, layer, property, keyframes }[]`. Keyframes are `{ id, time, value, easing? }`, with ids unique across the timeline. |
+| `onTracksChange` |  | Called with the new tracks on every edit. Without it the keys stay put. |
+| `duration` |  | Length in seconds. |
+| `fps` | `30` | Frames per second, the grid times snap to. |
+| `time` | its own | Playhead in seconds. |
+| `onTimeChange` |  | Called as the playhead moves. |
+| `playing` | its own | Whether the playhead runs. Loop is a toggle in the toolbar. |
+| `onPlayingChange` |  | Called on play and pause, and when it stops at the end. |
+| `labels` |  | The words it shows and reads out, below. |
+
+`valueAt(keyframes, time)` and `formatTimecode(time, fps)` are exported too.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. `MotionTimeline` takes them as `labels`. To set them for the whole app, put them under `'motion-timeline'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+export const defaultMotionTimelineLabels: MotionTimelineLabels = {
+  timeline: 'Timeline',
+  play: 'Play',
+  pause: 'Pause',
+  loop: 'Loop',
+  time: 'Time',
+  zoom: 'Zoom',
+  remove: 'Delete selected keyframes',
+  add: (track) => `Add keyframe to ${track} at the playhead`,
+  keyframe: (track, value, time, easing) => `${track}: ${value} at ${time}, ${easing}`,
+  easings: {
+    linear: 'linear',
+    'ease-in': 'ease in',
+    'ease-out': 'ease out',
+    'ease-in-out': 'ease in and out',
+    step: 'hold',
+  },
+}
+```

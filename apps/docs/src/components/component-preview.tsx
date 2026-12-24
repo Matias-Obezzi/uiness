@@ -67,7 +67,7 @@ export function ComponentPreview({
           <div
             {...themeScope}
             className={cn(
-              'flex min-h-[320px] w-full min-w-0 rounded-[inherit] bg-background p-4 sm:p-8',
+              'relative flex min-h-[320px] w-full min-w-0 rounded-[inherit] bg-background p-4 sm:p-8',
               align === 'center' ? 'items-center justify-center' : 'items-start justify-start',
             )}
           >

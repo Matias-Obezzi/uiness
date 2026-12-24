@@ -1,0 +1,182 @@
+Creative editor screens: motion, video, photo, audio and slides. They build on the [Motion Timeline](/docs/components/motion-timeline), [Transform Box](/docs/components/transform-box), [Easing Editor](/docs/components/easing-editor), [Image Cropper](/docs/components/image-cropper) and [Synced Transcript](/docs/components/synced-transcript). Every block keeps its own state, takes its starting data and words through props, reports each change through `onChange`, and lays itself out by the width of its container.
+
+All five share the same keys. Ctrl or ⌘ Z undoes and Ctrl or ⌘ Shift Z redoes, anywhere but in a text field, where the field's own undo runs. One gesture is one step: a whole drag undoes at once, and so does each key press. Delete removes what is selected. Where there is something to play, Space plays it, unless a button or a field has the focus.
+
+## Editor 01
+
+A motion design editor, in the spirit of After Effects and Motion Canvas. Layers sit on a stage where you select them and drag, resize and turn them. A properties panel edits position, scale, rotation and opacity with number fields, and a keyframe timeline at the bottom drives the stage as it plays or scrubs. Pick a key in the timeline and the Easing button opens a curve or spring editor for the way to the next key.
+
+<BlockPreview name="editor-01" />
+
+<Install name="editor-01" />
+
+```tsx
+import { Editor01 } from '@/components/editor-01'
+
+<Editor01
+  defaultScene={{
+    layers: [
+      { id: 'logo', name: 'Logo', kind: 'ellipse', width: 80, height: 80, color: 'var(--primary)', x: 320, y: 180, scale: 1, rotation: 0, opacity: 1 },
+    ],
+    tracks: [
+      { id: 'logo:scale', layer: 'Logo', property: 'scale', keyframes: [{ id: 'a', time: 0, value: 0, easing: 'ease-out' }, { id: 'b', time: 0.6, value: 1 }] },
+    ],
+    curves: {},
+  }}
+  duration={3}
+  onChange={(scene) => save(scene)}
+/>
+```
+
+The stage is 640 by 360 units and scales to fit, so the scene draws the same at any width. A property with keyframes follows the timeline; one without keeps the layer's own value. Changing a property that has keyframes, on the stage or in the panel, sets a key at the playhead, the way After Effects does. A custom curve from the easing editor shapes the stage, and the key in the timeline takes the shape of the nearest named easing. In a narrow container the stage comes first, then the layers and the panel, then the timeline.
+
+| Prop | Description |
+| --- | --- |
+| `defaultScene` | `{ layers, tracks, curves }`. Layers are `{ id, name, kind, width, height, color, text?, x, y, scale, rotation, opacity }`, front to back, with `x` and `y` the center. Tracks are the Motion Timeline's, with the id `layerId:property`. `curves` maps keyframe ids to Easing Editor values. |
+| `duration` | Seconds. Default 3. |
+| `fps` | Frames per second the keys snap to. Default 30. |
+| `onChange` | Called with the whole scene on every edit, undo and redo. |
+| `labels` | Every word in the block. |
+
+## Editor 02
+
+A video editor. A preview shows the shot at the playhead with its caption. A timeline holds clips on video, caption and audio tracks: video clips show a filmstrip and audio clips a waveform. Drag a clip to move it and its edges to trim it. A media bin adds more at the playhead, and Export opens a dialog that renders with a progress bar.
+
+<BlockPreview name="editor-02" />
+
+<Install name="editor-02" />
+
+```tsx
+import { Editor02 } from '@/components/editor-02'
+
+<Editor02
+  media={[
+    { id: 'm1', kind: 'video', name: 'Harbor', length: 6, src: '/stills/harbor.jpg' },
+    { id: 'm2', kind: 'text', name: 'Title', length: 3, text: 'Six days on the coast' },
+  ]}
+  defaultClips={[{ id: 'c1', mediaId: 'm1', track: 'video', start: 0, end: 5 }]}
+  duration={20}
+  onExport={(settings) => queueRender(settings)}
+/>
+```
+
+| Keys | Action |
+| --- | --- |
+| Space | Play or pause, also from a clip |
+| S | Split the selected clip at the playhead |
+| Q and W | Trim the start or the end of the selected clip to the playhead |
+| Delete | Delete the selected clip |
+| Arrows on a clip | Move it a tenth of a second, a second with Shift |
+| Arrows on the ruler | Move the playhead the same way; Home and End jump to the ends |
+
+Stills stand in for the footage and a drawn waveform for the audio, so the block runs with no media files. The render in the export dialog is a timer: replace it with your encoder's progress. Where clips overlap on a track, the later one plays.
+
+| Prop | Description |
+| --- | --- |
+| `media` | `{ id, kind, name, length, src?, text? }[]`, `kind` being `video`, `audio` or `text`. |
+| `defaultClips` | `{ id, mediaId, track, start, end }[]`, in seconds. |
+| `duration` | Seconds the timeline shows. Default 20. |
+| `onChange` | Called with the clips on every edit, undo and redo. |
+| `onExport` | Called with `{ resolution, format }` when the render finishes. |
+| `labels` | Every word in the block. |
+
+## Editor 03
+
+A photo editor. Sliders set brightness, contrast, saturation and warmth, and a divider compares the result with the original. Crop to a free or fixed ratio, level the horizon on a ruler, flip, and pick a filter from a strip of live thumbnails. Every change lands in a History panel, and clicking any step goes back to it.
+
+<BlockPreview name="editor-03" />
+
+<Install name="editor-03" />
+
+```tsx
+import { Editor03 } from '@/components/editor-03'
+
+<Editor03
+  src="/photos/ridge.jpg"
+  alt="A mountain ridge at dusk"
+  presets={{ mono: { name: 'Mono', filter: 'grayscale(1)' } }}
+  onChange={(edit) => save(edit)}
+/>
+```
+
+The edits are CSS filters and transforms over the original, so nothing is encoded in the page and `onChange` hands back a small object: `{ adjust, preset, angle, flip, crop }`, with the crop in pixels of the image. Apply it on a server, or draw it to a canvas. The crop tool waits for Apply crop, so trying boxes adds nothing to the history. Steps after the current one show struck through until a new edit replaces them.
+
+| Prop | Description |
+| --- | --- |
+| `src`, `alt` | The photo. |
+| `presets` | `Record<string, { name, filter }>`, each `filter` a CSS filter. Original is added in front. |
+| `defaultEdit` | The edit it opens with. |
+| `onChange` | Called with the edit on every change, undo, redo and jump. |
+| `labels` | Every word in the block, history step names included. |
+
+## Editor 04
+
+A podcast editor. Each voice and the music bed have a waveform lane with gain, mute, solo and fade handles. A meter on each lane and a master meter show the level at the playhead, chapters mark the ruler, and the transcript follows along. Select a range and cut it: every track, the transcript and the chapters close the gap together.
+
+<BlockPreview name="editor-04" />
+
+<Install name="editor-04" />
+
+```tsx
+import { Editor04 } from '@/components/editor-04'
+
+<Editor04
+  transcript={[{ speaker: 'Ana', words: [{ text: 'Welcome', start: 1 }, { text: 'back', start: 1.4 }] }]}
+  defaultEdit={{
+    kept: [[0, 42]],
+    tracks: [{ id: 'ana', name: 'Ana', speaker: 'Ana', gain: 0, muted: false, solo: false, fadeIn: 0, fadeOut: 0 }],
+    chapters: [{ id: 'intro', time: 0, title: 'Intro' }],
+  }}
+  onChange={(edit) => save(edit)}
+/>
+```
+
+| Keys | Action |
+| --- | --- |
+| Space | Play or pause |
+| I and O | Start or end the selection at the playhead |
+| Delete | Cut the selection |
+| M | Mark a chapter at the playhead |
+| Escape | Clear the selection |
+
+Drag across the lanes to select, or click to move the playhead. The edit is a list of the parts of the recording that are kept, so a cut never destroys anything and undo is exact. Chapters and transcript words keep their time in the recording and move with the cuts; one inside a cut is hidden. The helpers `cutRange(kept, from, to)`, `toEdit(kept, time)` and `toSource(kept, time)` are exported. The waveforms are drawn from the transcript's turns, as a stand-in for decoded audio.
+
+| Prop | Description |
+| --- | --- |
+| `transcript` | Synced Transcript segments, in seconds of the original recording. |
+| `defaultEdit` | `{ kept, tracks, chapters }`. `kept` is `[from, to][]` of the recording. Tracks are `{ id, name, speaker?, gain, muted, solo, fadeIn, fadeOut }`, `gain` in decibels; a track with a `speaker` is loud during that speaker's turns. Chapters are `{ id, time, title }`. |
+| `onChange` | Called with the edit on every change, undo and redo. |
+| `labels` | Every word in the block. |
+
+## Editor 05
+
+A slides editor. Thumbnails on the left reorder by drag or keyboard. The canvas holds text and shapes you move, resize and turn, and a format bar sets size, weight, alignment and color. Each slide keeps presenter notes, and Present plays the deck full screen. Every element can have an entrance: fade, rise, an outline drawn with [Svg Draw](/docs/motion/svg-draw), or a flight along a [Motion Path](/docs/motion/motion-path).
+
+<BlockPreview name="editor-05" />
+
+<Install name="editor-05" />
+
+```tsx
+import { Editor05 } from '@/components/editor-05'
+
+<Editor05
+  defaultSlides={[
+    {
+      id: 'intro',
+      notes: 'Keep it under a minute.',
+      elements: [
+        { id: 'title', kind: 'text', text: 'Quarterly review', x: 80, y: 200, width: 600, height: 90, rotation: 0, fontSize: 64, bold: true, color: 'var(--foreground)', entrance: 'rise' },
+      ],
+    },
+  ]}
+  onChange={(slides) => save(slides)}
+/>
+```
+
+Double-click a text, or press Enter on it, to type in it; Escape or a click outside ends the typing. The play button next to the entrance picker previews it on the canvas. In the show, Space, the arrows and Page Up and Down move between slides, each playing its entrances in order, and Escape ends it. With reduced motion everything shows in place. Delete on a thumbnail deletes that slide; elsewhere it deletes the selected element.
+
+| Prop | Description |
+| --- | --- |
+| `defaultSlides` | `{ id, elements, notes }[]`. Elements are `{ id, kind, x, y, width, height, rotation, color, text?, fontSize?, bold?, italic?, align?, entrance }` on a 960 by 540 slide. `entrance` is `none`, `fade`, `rise`, `draw` (shapes only) or `path`. |
+| `onChange` | Called with the slides on every edit, undo and redo. |
+| `labels` | Every word in the block. |

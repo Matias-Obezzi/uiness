@@ -1,0 +1,104 @@
+Where a parcel is: five stages from ordered to delivered with the current one pulsing, when and where each was reached, the delivery window, problems with their reason, the full history and an optional route map.
+
+<ComponentPreview name="order-tracker-demo" />
+
+## Installation
+
+<Install name="order-tracker" />
+
+## Usage
+
+```tsx
+import { OrderTracker } from '@/components/ui/order-tracker'
+
+<OrderTracker
+  stage="shipped"
+  estimate={{ from: '2026-12-26', to: '2026-12-27' }}
+  carrier="Northwind Freight"
+  trackingNumber="NW4829 1173 0056"
+  events={[
+    { time: '2026-12-18T10:00', stage: 'ordered', description: 'Order placed' },
+    { time: '2026-12-20T07:00', stage: 'shipped', description: 'Left the warehouse', location: 'Reno, NV' },
+  ]}
+/>
+```
+
+The stages are `ordered`, `packed`, `shipped`, `outForDelivery` and `delivered`. Stages before `stage` are done, the current one pulses, the rest wait.
+
+Give an event a `stage` and that stage shows its time and place, from the latest event that reached it. Events without one only appear in the history, which lists every event newest first and unfolds from the bottom of the card.
+
+## Problems
+
+Pass `exception` to mark the current stage as stuck: `delayed` is drawn in amber, `failedAttempt` and `returned` in red, each with its own icon. Its `reason` sits under the status. An event with `exception` is drawn in the same color in the history.
+
+```tsx
+<OrderTracker
+  stage="outForDelivery"
+  exception={{ type: 'failedAttempt', reason: 'No one was home to sign.' }}
+/>
+```
+
+## Delivery window
+
+`estimate` takes `from` and an optional `to`. A window over several days shows the days; a window inside one day shows the hours. When it changes, the new window fades in and screen readers hear it. It hides once the order is delivered.
+
+## Route map
+
+`route` adds a map with the origin, the parcel's current position and the destination as `[lng, lat]`, joined by a dashed line and zoomed to fit them. It uses the [Map](/docs/map), so it can be dragged and zoomed, and a legend under it names the three marks.
+
+```tsx
+<OrderTracker
+  stage="shipped"
+  route={{ origin: [-119.81, 39.53], current: [-104.99, 39.74], destination: [-87.63, 41.88] }}
+/>
+```
+
+## Layout
+
+The tracker follows its own width with container queries: the stages sit in a row from 36rem and in a column below that, with their times beside them.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `stage` | | The stage the order has reached. |
+| `events` | `[]` | Tracking events: `time`, `description`, and optionally `location`, `stage` and `exception`. |
+| `exception` | | `{ type, reason }`, a problem with the current stage. |
+| `estimate` | | `{ from, to }`, the delivery window. |
+| `carrier` | | The carrier's name. |
+| `trackingNumber` | | Shown with a copy button. |
+| `route` | | `{ origin, current, destination }`, shows the map. |
+| `locale` | the provider's | Locale for the dates. |
+
+## Accessibility
+
+The stages are an ordered list named "Shipment progress". The current stage has `aria-current="step"`, and every stage is followed by its status for screen readers: completed, current stage or not started. The status line at the top is a polite live region, so a new stage, a problem or a new window is read out as it arrives. The history toggle is a button with `aria-expanded`. The pulse stops with reduced motion.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'order-tracker'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+const defaultOrderTrackerLabels: OrderTrackerLabels = {
+  ordered: 'Ordered',
+  packed: 'Packed',
+  shipped: 'Shipped',
+  outForDelivery: 'Out for delivery',
+  delivered: 'Delivered',
+  delayed: 'Delayed',
+  failedAttempt: 'Delivery attempt failed',
+  returned: 'Returned to sender',
+  progress: 'Shipment progress',
+  complete: 'completed',
+  current: 'current stage',
+  upcoming: 'not started',
+  estimate: 'Estimated delivery',
+  carrier: 'Carrier',
+  trackingNumber: 'Tracking number',
+  copyTracking: 'Copy tracking number',
+  history: 'Shipment history',
+  origin: 'Origin',
+  now: 'Now',
+  destination: 'Destination',
+}
+```

@@ -1,0 +1,82 @@
+An editor for CSS easings. Drag a cubic bezier curve by its two handles, or tune a spring by stiffness, damping and mass and get it as a `linear()` easing with its settle time. A ball previews it next to a linear one, and the CSS is one click from the clipboard.
+
+<ComponentPreview name="easing-editor-demo" />
+
+## Installation
+
+<Install name="easing-editor" extra="Installs the Segmented Control, Slider, Button and Copy Button along with it." />
+
+## Usage
+
+```tsx
+import { EasingEditor, easingToCss, type EasingValue } from '@/components/ui/easing-editor'
+
+const [easing, setEasing] = useState<EasingValue>({ type: 'bezier', points: [0.25, 0.1, 0.25, 1] })
+
+<EasingEditor value={easing} onValueChange={setEasing} />
+
+const { easing: css, duration } = easingToCss(easing)
+```
+
+The value is an object, not a string, because a `linear()` string cannot be read back into a spring. It is either `{ type: 'bezier', points: [x1, y1, x2, y2] }` or `{ type: 'spring', stiffness, damping, mass }`. `easingToCss` turns it into the CSS easing, plus the duration in milliseconds for a spring. Switching between Curve and Spring keeps the settings of the other mode.
+
+## Curve
+
+The graph is input progress across and output up. There is room above 1 and below 0, so a handle can pull the curve past its target and back, as `back-out` does. `x` stays between 0 and 1, as CSS requires. A press anywhere on the graph grabs the nearer handle. The presets cover the four CSS keywords plus `back-in`, `back-out` and `expo-out`.
+
+## Spring
+
+The spring is solved exactly, then sampled about every 15 ms into a `linear()` easing of 10 to 120 points. The duration is the time until it stays within a thousandth of its target. Use the two together:
+
+```ts
+import { springToLinear } from '@/components/ui/easing-editor'
+
+const { easing, duration } = springToLinear({ stiffness: 400, damping: 12, mass: 1 })
+el.style.transition = `transform ${duration}ms ${easing}`
+```
+
+Low damping bounces, high damping creeps in without passing the target, more mass is slower. A spring that takes longer than 10 seconds is cut there and snaps to its end.
+
+## Preview
+
+The top ball moves with the easing, the bottom one at a steady speed for comparison, both through the Web Animations API. A curve plays over one second, a spring over its own duration. The preview replays a moment after each change. With reduced motion it only plays when you press Replay, and dashed marks show where the balls start and end.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `value`, `defaultValue`, `onValueChange` | `ease` curve | The easing, as `EasingValue`. |
+| `labels` | English | Words it shows and reads out. See [Labels](#labels). |
+
+## Accessibility
+
+Each handle is a two dimensional slider. The arrow keys move it by 0.01, with `Shift` by 0.1, and it reads its position as x and y. The mode switch is a radio group, the spring settings are sliders, and the presets are toggle buttons that say which one is on. The graph and the balls are hidden from screen readers; the CSS value is plain text next to them.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'easing-editor'` in a [`LabelsProvider`](/docs/localization). The curve presets are names from code, so they stay as they are.
+
+```ts
+const defaultEasingEditorLabels: EasingEditorLabels = {
+  mode: 'Easing type',
+  bezier: 'Curve',
+  spring: 'Spring',
+  startHandle: 'Start handle',
+  endHandle: 'End handle',
+  handleRole: '2D slider',
+  handleValue: (x, y) => `x ${x}, y ${y}`,
+  presets: 'Presets',
+  stiffness: 'Stiffness',
+  damping: 'Damping',
+  mass: 'Mass',
+  gentle: 'Gentle',
+  bouncy: 'Bouncy',
+  snappy: 'Snappy',
+  duration: 'Duration',
+  preview: 'Preview',
+  replay: 'Replay',
+  eased: 'Eased',
+  linear: 'Linear',
+  output: 'CSS easing',
+}
+```

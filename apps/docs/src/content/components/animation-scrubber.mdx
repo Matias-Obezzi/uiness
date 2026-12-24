@@ -1,0 +1,57 @@
+Wrap anything animated to get a small floating bar that pauses, plays, slows down and scrubs every animation inside it. Handy for looking at motion frame by frame.
+
+<ComponentPreview name="animation-scrubber-demo" />
+
+## Installation
+
+<Install name="animation-scrubber" />
+
+## Usage
+
+```tsx
+import { AnimationScrubber } from '@/components/ui/animation-scrubber'
+
+<AnimationScrubber>
+  <Meteors />
+</AnimationScrubber>
+```
+
+`className` and other attributes go on the wrapper. The bar floats over the bottom of what it wraps, so leave a little room there.
+
+## How it works
+
+It finds every CSS animation, CSS transition and Web Animation inside with `getAnimations({ subtree: true })`, and works them through the Web Animations API. No animation library is involved.
+
+- **Pause and play** act on all of them at once. Play at the end starts them all over.
+- **Speed** sets `playbackRate` to 0.1×, 0.25×, 0.5× or 1×.
+- **Scrub** sets each animation's `currentTime`, so they all line up from their own start, delays included. The slider runs as long as the longest animation. One that repeats forever counts one iteration, and keeps cycling if a longer one sets the length.
+- **Letting go** of the slider plays on if it was playing before, and stays paused if it was not. Animations that already ended stay on their last frame.
+- **Later animations**, such as ones that start on scroll, on hover or after a delay, are picked up as they start, and get the current speed and pause.
+
+Web Animations started from script fire no event. The bar notices them when the DOM changes around them, or at the next press of a control. An animation without fill that already finished is gone from the page, so it cannot be scrubbed back.
+
+## Accessibility
+
+The bar is a group named Animation controls. The play button says what it does. The slider is named Scrub and reads its place out as "0.42s of 1.20s". On it the arrows step a twentieth of the length, Home and End jump to the ends, Space plays or pauses, and letting go of the key plays on, like letting go of the thumb. The speed buttons are toggle buttons in a group named Speed.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `children` |  | What to inspect. |
+| `labels` |  | The words it shows and reads out, below. |
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. `AnimationScrubber` takes them as `labels`. To set them for the whole app, put them under `'animation-scrubber'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+export const defaultAnimationScrubberLabels: AnimationScrubberLabels = {
+  controls: 'Animation controls',
+  play: 'Play',
+  pause: 'Pause',
+  speed: 'Speed',
+  scrub: 'Scrub',
+  position: (current, total) => `${current} of ${total}`,
+}
+```

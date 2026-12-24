@@ -70,6 +70,7 @@ function GanttChart({
   locale: localeProp,
   labels: labelsProp,
   className,
+  ref,
   ...props
 }: GanttChartProps) {
   const labels = useLabels('gantt-chart', defaultGanttChartLabels, labelsProp)
@@ -140,6 +141,15 @@ function GanttChart({
     (daysBetween(first, today) + (today.getHours() * 60 + today.getMinutes()) / 1440) * DAY
   const showToday = todayX >= 0 && todayX <= width
   const scroller = React.useRef<HTMLElement>(null)
+  // `ref` is a plain prop in React 19: share the node with the caller instead of losing ours.
+  const setRef = React.useCallback(
+    (node: HTMLElement | null) => {
+      scroller.current = node
+      if (typeof ref === 'function') ref(node)
+      else if (ref) ref.current = node
+    },
+    [ref],
+  )
   const scrolled = React.useRef(false)
   const startX = showToday ? todayX : -1
   // Open with today in view, once: a long plan otherwise starts scrolled to its first day.
@@ -164,7 +174,7 @@ function GanttChart({
   return (
     <section
       data-slot="gantt-chart"
-      ref={scroller}
+      ref={setRef}
       aria-label={labels.chart}
       // biome-ignore lint/a11y/noNoninteractiveTabindex: a region that scrolls has to be focusable, or the end of the timeline is out of reach by keyboard
       tabIndex={0}

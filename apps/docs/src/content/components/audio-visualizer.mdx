@@ -1,0 +1,68 @@
+Draws live audio on a canvas: bars with falling peaks, a mirrored wave, an oscilloscope line, bars around a circle, or columns of dots.
+
+<ComponentPreview name="audio-visualizer-demo" />
+
+## Installation
+
+<Install name="audio-visualizer" />
+
+## Usage
+
+```tsx
+import { AudioVisualizer } from '@/components/ui/audio-visualizer'
+
+const audio = useRef<HTMLAudioElement>(null)
+
+<audio ref={audio} src="/song.mp3" controls />
+<AudioVisualizer source={audio} />
+
+<AudioVisualizer source={microphoneStream} variant="line" />
+
+<AudioVisualizer source={audio} variant="radial" className="h-64">
+  <img src="/cover.jpg" alt="" />
+</AudioVisualizer>
+```
+
+`source` takes one of three things:
+
+- A ref to an `<audio>` or `<video>` element. It draws while the element plays and rests when it pauses or ends.
+- A `MediaStream`, such as a microphone from `getUserMedia`. It is measured, never played back, so it cannot howl.
+- Any Web Audio `AudioNode`, when you already have a graph. The visualizer listens to it and leaves the rest alone.
+
+The browser lets an element feed Web Audio only once. The visualizer keeps that link for each element, so several visualizers can share one element, and it can unmount and mount again. From then on the element plays through Web Audio. A file from another origin must be served with CORS and the element needs `crossOrigin="anonymous"`, or the browser hands over silence.
+
+The variants are `bars`, `wave` (mirrored around the middle), `line` (the waveform itself, like an oscilloscope), `radial` (bars around a circle, with the children in the middle, such as album art) and `dots`. `barCount` sets how many bars, points or columns there are. `smoothing` goes from 0 to 1: higher keeps more of the last frame, so the motion is calmer.
+
+It sizes its canvas to its box at the screen's density and redraws when the box changes. It stops drawing when it scrolls off screen, when the tab is hidden, and while the media is paused. Size it with `className`; the default is the full width and 8rem tall.
+
+## Colors
+
+The bars run from `--visualizer-a` at the bottom to `--visualizer-b` at the top. By default they are the theme's `--primary` and `--chart-2`, so it looks right in light and dark. Change them with a class:
+
+```tsx
+<AudioVisualizer source={audio} className="[--visualizer-a:var(--chart-4)] [--visualizer-b:var(--chart-1)]" />
+```
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `source` | | A ref to a media element, a `MediaStream` or an `AudioNode`. |
+| `variant` | `'bars'` | `'bars'`, `'wave'`, `'line'`, `'radial'` or `'dots'`. |
+| `barCount` | `48` | Bars, points or columns across. |
+| `smoothing` | `0.8` | From 0 to 1. Higher is calmer. |
+| `children` | | Shown in the middle, sized to the hole of the `radial` variant. |
+
+## Accessibility
+
+The visualizer is an image named "Audio visualizer". It shows the same sound the person already hears, so it adds nothing to say; give the media element its own controls and labels. When the system asks for reduced motion, it shows a single level meter that updates a few times a second instead of bouncing bars.
+
+## Labels
+
+Every word it reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'audio-visualizer'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+const defaultAudioVisualizerLabels: AudioVisualizerLabels = {
+  visualizer: 'Audio visualizer',
+}
+```

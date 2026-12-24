@@ -1,0 +1,216 @@
+Screens for online courses: a course player, a quiz, a learner's home, a course page and a certificate. They build on the [Video Player](/docs/components/video-player), [Synced Transcript](/docs/components/synced-transcript), [Activity Rings](/docs/components/activity-rings), [Activity Heatmap](/docs/components/activity-heatmap), [Sortable](/docs/dnd/sortable) and [QR Code](/docs/components/qr-code). Every block keeps its own state, takes its data and words through props, and lays itself out by the width of its container. The demo video is six seconds long, so the chapters and transcripts in the examples fit in that.
+
+## Learning 01
+
+A course player. The lesson's video sits on top with its chapters below it, and the course runs down the side in modules, with a check for each lesson done and how long each one is. Notes keep the moment of the video they were written at, and a transcript follows the video word by word. Mark a lesson complete, or watch it to the end, and go on to the next one.
+
+<BlockPreview name="learning-01" />
+
+<Install name="learning-01" />
+
+```tsx
+import { Learning01 } from '@/components/learning-01'
+
+<Learning01
+  title="Interface design, from layout to launch"
+  modules={[
+    {
+      id: 'm1',
+      title: 'Foundations',
+      lessons: [
+        { id: 'l1', title: 'Welcome', duration: 154, done: true, src: '/video/welcome.mp4' },
+        {
+          id: 'l2',
+          title: 'Grids and spacing',
+          duration: 612,
+          src: '/video/grids.mp4',
+          chapters: [{ time: 0, title: 'Why a grid' }, { time: 95, title: 'The 8 point grid' }],
+        },
+      ],
+    },
+  ]}
+  onCompleteChange={(lessonId, done) => saveProgress(lessonId, done)}
+  onNoteAdd={(note) => saveNote(note)}
+/>
+```
+
+It opens on the first lesson not done. A chapter, a note's time and any word of the transcript seek the video there. In a narrow container the course list moves below the lesson.
+
+| Prop | Description |
+| --- | --- |
+| `title` | The course's name, above the lesson's. |
+| `modules` | `{ id, title, lessons }[]`. Lessons are `{ id, title, duration, done?, src?, poster?, captions?, chapters?, transcript? }`, with `duration` in seconds, `chapters` as `{ time, title }[]` and `transcript` as the Synced Transcript's segments. |
+| `defaultLessonId` | The lesson shown first. |
+| `defaultNotes` | `{ id, lessonId, time, text }[]`, `time` in seconds. |
+| `onCompleteChange` | Called with the lesson id and whether it is done, from the button or at the end of the video. |
+| `onNoteAdd` | Called with each new note. |
+| `labels` | Every word in the block. |
+
+## Learning 02
+
+A quiz or an exam. Questions come one at a time or all on one page, and can be single choice, multiple choice, a typed answer or putting things in order. A timer counts down and hands the quiz in when time is up. Flag questions to come back to, see what is left on the review screen, then read the score, a breakdown by topic and why each answer is right.
+
+<BlockPreview name="learning-02" />
+
+<Install name="learning-02" />
+
+```tsx
+import { Learning02 } from '@/components/learning-02'
+
+<Learning02
+  title="Module 1 quiz"
+  timeLimit={600}
+  passMark={70}
+  questions={[
+    {
+      id: 'q1',
+      kind: 'single',
+      topic: 'Layout',
+      prompt: 'On an eight point grid, which gap fits?',
+      options: [{ id: 'a', label: '10px' }, { id: 'b', label: '24px' }],
+      answer: 'b',
+      explanation: '24 is three steps of eight.',
+    },
+    { id: 'q2', kind: 'text', prompt: 'The space between lines is called?', answer: ['leading', 'line height'] },
+  ]}
+  onSubmit={(result) => saveAttempt(result)}
+/>
+```
+
+A typed answer is right when it matches any accepted answer, ignoring case and extra spaces. A multiple choice answer needs every right option and no other. An order question counts as answered from the start, in the order its options are given, so give them shuffled. The squares on the side jump to a question and show which ones are answered and flagged. `gradeQuestion(question, value)` is exported too, to grade on your server the same way.
+
+| Prop | Description |
+| --- | --- |
+| `title` | The quiz's name. |
+| `questions` | `{ id, kind, prompt, options?, answer, explanation?, topic? }[]`, `kind` being `single`, `multiple`, `text` or `order`. `answer` is an option id for `single`, ids in any order for `multiple`, accepted answers for `text` and ids in the right order for `order`. |
+| `timeLimit` | Seconds to answer. 0 for no timer. Default 300. |
+| `passMark` | The score out of 100 that passes. Default 70. |
+| `onSubmit` | Called with `{ correct, total, score, passed, answers }` when it is handed in, by the button or when time is up. |
+| `labels` | Every word in the block. |
+
+## Learning 03
+
+A learner's home. The course to pick up where they left off, the streak with this week's days, weekly goals as activity rings and a year of study as a heatmap. Below come their courses, filtered by in progress or completed, what to take next and the certificates earned.
+
+<BlockPreview name="learning-03" />
+
+<Install name="learning-03" />
+
+```tsx
+import { Learning03 } from '@/components/learning-03'
+
+<Learning03
+  name="Sam"
+  streak={12}
+  week={[true, true, true, false, true, false, false]}
+  rings={[
+    { label: 'Minutes', value: 145, goal: 180, unit: 'min' },
+    { label: 'Lessons', value: 9, goal: 10 },
+  ]}
+  activity={{ '2026-12-18': 3, '2026-12-19': 1 }}
+  courses={[{ id: 'ui', title: 'Interface design', instructor: 'Lena Varga', progress: 0.42, nextLesson: 'Grids and spacing' }]}
+  onResume={(courseId) => router.push(`/learn/${courseId}`)}
+/>
+```
+
+The course to continue is the first one not finished. The heatmap ends on `activityEnd`, or today, and colors a day by the lessons done in it.
+
+| Prop | Description |
+| --- | --- |
+| `name` | The learner's name, in the greeting. |
+| `streak` | Days in a row with some study. |
+| `week` | Seven booleans, Monday first: whether each day had some study. |
+| `rings` | The Activity Rings' `{ label, value, goal, unit?, color? }[]`. |
+| `activity` | Lessons per day, by ISO date. |
+| `activityEnd` | ISO date of the last day in the heatmap. Default today. |
+| `courses` | `{ id, title, instructor, progress, image?, nextLesson?, left? }[]`, `progress` from 0 to 1. |
+| `recommended` | `{ id, title, instructor, rating, level?, image? }[]`. |
+| `certificates` | `{ id, course, date, href? }[]`. |
+| `onResume`, `onOpenCourse` | Called with a course id. |
+| `labels` | Every word in the block. |
+
+## Learning 04
+
+A course's page. The pitch with its rating and students, what you will learn, the curriculum with lessons to preview for free, the instructor and reviews with a breakdown of the stars. The price card with the preview video and the enroll button stays in view as the page scrolls.
+
+<BlockPreview name="learning-04" />
+
+<Install name="learning-04" />
+
+```tsx
+import { Learning04 } from '@/components/learning-04'
+
+<Learning04
+  course={{
+    title: 'Interface design, from layout to launch',
+    rating: 4.8,
+    ratings: 2318,
+    students: 18420,
+    preview: { src: '/video/trailer.mp4', poster: '/img/trailer.jpg' },
+  }}
+  curriculum={[
+    { id: 's1', title: 'Foundations', lessons: [{ id: 'l1', title: 'Welcome', duration: 154, preview: true }] },
+  ]}
+  price={{ amount: 49, original: 129, currency: 'USD' }}
+  onEnroll={() => startCheckout()}
+/>
+```
+
+The trailer and every lesson marked `preview` open in a dialog with the player. The star breakdown is worked out from the `reviews` you pass. In a narrow container the price card comes right after the pitch.
+
+| Prop | Description |
+| --- | --- |
+| `course` | `{ title, subtitle?, badge?, rating, ratings, students, updated?, language?, level?, preview? }`, with `preview` as `{ src, poster?, captions? }`. |
+| `outcomes` | What you will learn, as a list of sentences. |
+| `curriculum` | `{ id, title, lessons }[]`, lessons being `{ id, title, duration, preview? }` with `duration` in seconds. |
+| `instructor` | `{ name, role?, avatar?, bio?, stats? }`, `stats` as `{ label, value }[]`. |
+| `reviews` | `{ id, name, rating, date, text }[]`. |
+| `price` | `{ amount, original?, currency?, note? }`. A higher `original` shows struck through, with the discount. |
+| `includes` | What the course comes with, as a list. |
+| `locale` | For the price and the counts. |
+| `onEnroll` | Called when Enroll is pressed. |
+| `onWishlist` | Called with whether the course is saved. |
+| `labels` | Every word in the block. |
+
+## Learning 05
+
+A certificate and what led to it. The certificate is paper in any theme, with a seal, a credential id and a QR code that opens the page to verify it. Below it, the badges earned and the ones still locked, each with how close it is, and the level reached in each skill. Print shows the certificate alone.
+
+<BlockPreview name="learning-05" />
+
+<Install name="learning-05" />
+
+```tsx
+import { Learning05 } from '@/components/learning-05'
+
+<Learning05
+  certificate={{
+    recipient: 'Sam Rivera',
+    course: 'Interface design, from layout to launch',
+    issuer: 'Northfield Academy',
+    date: 'December 18, 2026',
+    instructor: 'Lena Varga',
+    credentialId: 'NFA-UX-2026-48213',
+    verifyUrl: 'https://example.com/verify/NFA-UX-2026-48213',
+  }}
+  badges={[{ id: 'first', name: 'First steps', description: 'Finish your first lesson.', icon: <BookOpenIcon />, earned: true, date: 'Oct 2' }]}
+  skills={[{ name: 'Typography', level: 0.7 }]}
+/>
+```
+
+Pick a badge to read what it takes and when it was earned. A skill's level name comes from where its value falls: below a quarter is the first of `labels.levels`, and so on.
+
+| Prop | Description |
+| --- | --- |
+| `certificate` | `{ recipient, course, issuer, date, instructor, instructorRole?, credentialId, verifyUrl, length? }`. The QR code and the link point at `verifyUrl`. |
+| `badges` | `{ id, name, description, icon?, earned, date?, progress? }[]`; `progress` goes 0 to 1 on locked ones. |
+| `skills` | `{ name, level }[]`, `level` from 0 to 1. |
+| `labels` | Every word in the block, `levels` included. |
+
+## Accessibility
+
+- The lesson list marks the open lesson with `aria-current`, and a lesson done says so after its title.
+- In the quiz, each question is a fieldset named by its prompt. After Next, Previous or handing in, the focus moves to the new question or to the results. The timer is a `timer` role, so screen readers do not read every second.
+- Order questions use Sortable: Space picks an item up, the arrows move it and Space drops it.
+- The certificate's QR code is named "Scan to verify this certificate", and the verify link is written out beside it.
+- Progress bars, stars and rings all carry their value as text.

@@ -16,7 +16,7 @@ export default function NavbarTabs() {
   return (
     <Navbar mobile="tabs" breakpoint="sm" maxTabs={5} sticky={false} className="border-x-0">
       <NavbarBrand href="#home">Acme</NavbarBrand>
-      <NavbarLinks className="ml-2">
+      <NavbarLinks className="sm:ml-2">
         {links.map((link) => (
           <NavbarLink
             key={link.href}

@@ -1,0 +1,212 @@
+Layouts for a documentation site: an article, an API reference, a quickstart, a help center and a component playground. Every block takes its content and words through props and lays itself out by the width of its container. For docs search, see [Search 03](/docs/blocks/search); for release notes, see [Changelog](/docs/blocks/changelog).
+
+## Docs 01
+
+A documentation article. A nav tree of sections sits on the left, each group folding on its own, with the page being read marked. The article holds callouts and code in tabs per language, and picking a language in one tab switches every other tab on the page. An "On this page" list on the right follows the scroll. Below the article come a "Was this page helpful?" question, the last update, an edit link and previous and next pages. When narrow, the nav folds behind a Menu button; the page list shows only when there is room for three columns.
+
+<BlockPreview name="docs-01" />
+
+<Install name="docs-01" />
+
+```tsx
+import { Docs01, Docs01Callout, Docs01Code } from '@/components/docs-01'
+
+<Docs01
+  nav={[{ title: 'Guides', pages: [{ title: 'Webhooks', href: '/docs/webhooks' }] }]}
+  current="/docs/webhooks"
+  title="Webhooks"
+  sections={[
+    {
+      id: 'verify',
+      title: 'Verify the signature',
+      body: (
+        <>
+          <p>Every event carries a signature header.</p>
+          <Docs01Callout kind="warning">Reject events whose signature does not match.</Docs01Callout>
+          <Docs01Code
+            examples={[
+              { language: 'js', label: 'JavaScript', code: 'verify(body, signature, secret)' },
+              { language: 'python', label: 'Python', code: 'verify(body, signature, secret)' },
+            ]}
+          />
+        </>
+      ),
+    },
+  ]}
+  next={{ title: 'Pagination', href: '/docs/pagination' }}
+  editHref="https://github.com/acme/docs/edit/main/webhooks.mdx"
+  onFeedback={(helpful) => track('docs_feedback', { helpful })}
+/>
+```
+
+The section being read is the last one whose heading has passed the top third of the screen. Callouts are notes to screen readers, so they never interrupt the way an alert would.
+
+| Prop | Description |
+| --- | --- |
+| `nav` | `{ title, pages: { title, href }[] }[]`. |
+| `current` | The `href` of the page being read. |
+| `eyebrow` | The small line above the title. `null` hides it. |
+| `title` | The page title. |
+| `description` | The lead under the title. `null` hides it. |
+| `sections` | `{ id, title, body }[]`, one per `h2`. The `id` is the heading's anchor. |
+| `previous`, `next` | `{ title, href }`, or `null` for none. |
+| `editHref` | Where the source can be edited. `null` hides the link. |
+| `updated` | ISO day of the last change. |
+| `onFeedback` | Called with `true` or `false` when the reader answers. |
+| `locale` | Locale for the date. Defaults to the browser's. |
+| `labels` | Every word in the block. |
+
+`Docs01Callout` takes `kind` (`note`, `tip` or `warning`) and an optional `title`. `Docs01Code` takes `examples`: `{ language, label?, code, filename? }[]`.
+
+## Docs 02
+
+An API reference. Endpoints are grouped by resource with a badge per method. The open endpoint shows its path, its parameters in a table and the request in cURL, JavaScript and Python. The "Try it" form below the table feeds its values into those snippets as you type, and sending it shows the status, the time and the response in a JSON viewer. When narrow the list turns into a select; when wide the examples sit beside the reference and stay in view.
+
+<BlockPreview name="docs-02" />
+
+<Install name="docs-02" />
+
+```tsx
+import { Docs02 } from '@/components/docs-02'
+
+<Docs02
+  baseUrl="https://sandbox.acme.dev"
+  endpoints={[
+    {
+      id: 'get-project',
+      resource: 'Projects',
+      method: 'GET',
+      path: '/v1/projects/{id}',
+      title: 'Retrieve a project',
+      description: 'Returns one project by its id.',
+      params: [{ name: 'id', in: 'path', type: 'string', required: true, description: 'The project id.', example: 'prj_1' }],
+      response: { id: 'prj_1', name: 'Docs' },
+    },
+  ]}
+  onSend={async ({ method, url, body }) => {
+    const res = await fetch(url, { method, body: body && JSON.stringify(body) })
+    return { status: res.status, body: await res.json() }
+  }}
+/>
+```
+
+Without `onSend` the block waits a moment and answers with the endpoint's sample, so it runs with no server. Empty values are left out of the request. `integer`, `number` and `boolean` body parameters are sent as such. The file also exports `buildRequest` and `toSnippet` to use the same request elsewhere.
+
+| Prop | Description |
+| --- | --- |
+| `baseUrl` | Joined with each endpoint's path. |
+| `endpoints` | `{ id, resource, method, path, title, description, params?, response, status? }[]`. Params are `{ name, in, type, required?, description, example? }`, with `in` being `path`, `query` or `body`. |
+| `defaultEndpoint` | The id of the endpoint open at first. |
+| `onSend` | `(request) => Promise<{ status, body }>`, with `request` being `{ endpoint, method, url, body? }`. |
+| `labels` | Every word in the block. |
+
+## Docs 03
+
+A quickstart. A framework picker swaps every snippet at once. Numbered steps hold commands to copy and code to paste, and each one can be marked done. A progress bar counts them, a note celebrates the last one, and the framework and the steps done are remembered for the next visit.
+
+<BlockPreview name="docs-03" />
+
+<Install name="docs-03" />
+
+```tsx
+import { Docs03 } from '@/components/docs-03'
+
+<Docs03
+  frameworks={[
+    { id: 'next', name: 'Next.js' },
+    { id: 'vite', name: 'Vite' },
+  ]}
+  steps={[
+    { id: 'install', title: 'Install the SDK', language: 'bash', code: 'npm install @acme/sdk' },
+    {
+      id: 'use',
+      title: 'Call it',
+      language: 'tsx',
+      filename: { next: 'app/page.tsx', vite: 'src/App.tsx' },
+      code: { next: 'await acme.projects.list()', vite: 'acme.projects.list().then(setProjects)' },
+    },
+  ]}
+  storageKey="acme-quickstart"
+  onComplete={() => track('quickstart_done')}
+/>
+```
+
+A step whose `language` is `bash` shows as a command line with a copy button; any other shows as a code block. A framework without its own snippet gets the first one.
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow` | The small line above the heading. `null` hides it. |
+| `title` | The heading. |
+| `description` | The lead under the heading. `null` hides it. |
+| `frameworks` | `{ id, name }[]`. |
+| `steps` | `{ id, title, description?, code?, language?, filename? }[]`. `code` and `filename` are a string or one per framework id. |
+| `storageKey` | Where progress is kept in localStorage. Default `"docs-03"`. `null` forgets on reload. |
+| `onComplete` | Called when the last step is marked done. |
+| `labels` | Every word in the block. |
+
+## Docs 04
+
+A help center home. A big search, focused with `/`, filters articles as you type and announces the count. Topic cards show how many articles each holds and open that topic's list in place. The most read articles sit below, and a card at the bottom leads to support.
+
+<BlockPreview name="docs-04" />
+
+<Install name="docs-04" />
+
+```tsx
+import { Docs04 } from '@/components/docs-04'
+
+<Docs04
+  categories={[{ id: 'billing', title: 'Billing', description: 'Invoices and plans.', icon: <CreditCardIcon /> }]}
+  articles={[{ id: 'invoices', category: 'billing', title: 'Download invoices', href: '/help/invoices', views: 5200 }]}
+  contactHref="mailto:help@acme.dev"
+/>
+```
+
+| Prop | Description |
+| --- | --- |
+| `title` | The heading. |
+| `description` | The lead under the heading. `null` hides it. |
+| `categories` | `{ id, title, description, icon? }[]`. |
+| `articles` | `{ id, title, category, href, excerpt?, views? }[]`, `category` being a category id. |
+| `popular` | How many articles the popular list shows, the most viewed first. Default 5. |
+| `contactTitle`, `contactDescription`, `contactLabel` | The words of the support card. |
+| `contactHref` | Where the support button goes. |
+| `onContact` | Called when the support button is pressed. Without `contactHref`, the button only calls it. |
+| `labels` | Every word in the block. |
+
+## Docs 05
+
+A component playground. A live preview sits in a frame you size to desktop, tablet or phone. A panel of controls, switches for booleans, selects for options and fields for text, edits the props, and the JSX for the current values is written below, ready to copy. Props left at their default stay out of the code. The panel sits beside the preview when there is room.
+
+<BlockPreview name="docs-05" />
+
+<Install name="docs-05" />
+
+```tsx
+import { Docs05 } from '@/components/docs-05'
+import { Badge } from '@/components/ui/badge'
+
+<Docs05
+  title="Badge"
+  component="Badge"
+  importPath="@/components/ui/badge"
+  controls={[
+    { name: 'variant', type: 'select', options: ['default', 'secondary', 'outline'], default: 'default' },
+    { name: 'children', type: 'text', default: 'New' },
+  ]}
+  render={(values) => <Badge variant={values.variant as 'default'}>{String(values.children)}</Badge>}
+/>
+```
+
+The preview frame is a container, so a component that lays itself out with container queries changes as the frame does. The file also exports `toJsx` to write the code elsewhere.
+
+| Prop | Description |
+| --- | --- |
+| `eyebrow` | The small line above the heading. `null` hides it. |
+| `title` | The heading. |
+| `description` | The lead under the heading. `null` hides it. |
+| `component` | The name in the generated code. Default `"Button"`. |
+| `importPath` | Where the generated import comes from. `null` leaves it out. |
+| `controls` | `{ name, type, default?, options? }[]`, `type` being `boolean`, `select` or `text`. A control named `children` is written as the element's text. |
+| `render` | `(values) => ReactNode`, drawing the component with the current values. |
+| `labels` | Every word in the block. |
