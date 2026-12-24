@@ -339,7 +339,7 @@ function PatchNotes02({
         {shown.length === 0 ? (
           <p className="mt-10 text-muted-foreground">{labels.empty}</p>
         ) : (
-          <ul className="mt-10 grid gap-4 @2xl:grid-cols-2 @5xl:grid-cols-3">
+          <ul className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-4 @2xl:grid-cols-2 @5xl:grid-cols-3">
             {shown.map((target) => (
               <BalanceCard key={target.id} target={target} labels={labels} />
             ))}

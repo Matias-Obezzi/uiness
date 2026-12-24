@@ -748,7 +748,8 @@ function Whiteboard({
           }}
           onPointerDown={handlePointerDown}
           className={cn(
-            'h-[28rem] w-full',
+            // Touch-size tools make the side toolbar taller: give it room above the zoom controls.
+            'h-[28rem] w-full pointer-coarse:h-[34rem]',
             tool === 'select'
               ? 'cursor-default'
               : tool === 'text'

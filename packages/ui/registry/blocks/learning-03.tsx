@@ -227,7 +227,7 @@ function Learning03({
           <h2 id={`${id}-title`} className="font-semibold text-2xl tracking-tight">
             {labels.greeting(name)}
           </h2>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <p className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-chart-4/15 px-3 py-1 font-medium text-sm">
               <FlameIcon aria-hidden="true" className="size-4 fill-chart-4 text-chart-4" />
               {labels.streak(streak)}

@@ -156,6 +156,10 @@ export interface DecisionInboxProps extends Omit<React.ComponentProps<'section'>
  * A decided item slides out and a strip offers Undo for a few seconds; only then does
  * `onDecide` run, so a slip costs nothing. Making the next decision sends the one before.
  */
+// Too wide for the row: the filters slide sideways instead of squashing. The padding keeps the focus ring visible.
+const scrollGroup =
+  '-m-[3px] max-w-[calc(100%+6px)] overflow-x-auto p-[3px] shadow-none! [scrollbar-width:none]'
+
 function DecisionInbox({
   items,
   onDecide,
@@ -387,13 +391,13 @@ function DecisionInbox({
             aria-label={labels.agents}
             value={agentFilter || 'all'}
             onValueChange={(v) => setAgent(v === 'all' ? '' : v)}
-            className="flex-wrap"
+            className={scrollGroup}
           >
-            <ToggleGroupItem value="all" className="px-2.5">
+            <ToggleGroupItem value="all" className="shrink-0 basis-auto px-2.5">
               {labels.allAgents}
             </ToggleGroupItem>
             {agents.map((a) => (
-              <ToggleGroupItem key={a} value={a} className="px-2.5">
+              <ToggleGroupItem key={a} value={a} className="shrink-0 basis-auto px-2.5">
                 {a}
               </ToggleGroupItem>
             ))}
@@ -406,13 +410,14 @@ function DecisionInbox({
           aria-label={labels.risks}
           value={risk || 'all'}
           onValueChange={(v) => setRisk(v === 'all' ? '' : v)}
+          className={scrollGroup}
         >
-          <ToggleGroupItem value="all" className="gap-1.5 px-2.5">
+          <ToggleGroupItem value="all" className="shrink-0 basis-auto gap-1.5 px-2.5">
             {labels.allRisks}
             <span className="text-muted-foreground tabular-nums">{byAgent.length}</span>
           </ToggleGroupItem>
           {(['low', 'medium', 'high'] as const).map((r) => (
-            <ToggleGroupItem key={r} value={r} className="gap-1.5 px-2.5">
+            <ToggleGroupItem key={r} value={r} className="shrink-0 basis-auto gap-1.5 px-2.5">
               {labels.risk[r]}
               <span className="text-muted-foreground tabular-nums">
                 {byAgent.filter((i) => i.risk === r).length}

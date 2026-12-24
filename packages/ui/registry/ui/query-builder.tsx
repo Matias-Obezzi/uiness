@@ -574,7 +574,8 @@ function GroupEditor({
     <fieldset
       data-slot="query-builder-group"
       className={cn(
-        'flex min-w-0 flex-col gap-2',
+        // Each group is its own container, so a nested group lays its rows out by its own width.
+        '@container flex min-w-0 flex-col gap-2',
         depth > 0 && 'rounded-lg border bg-muted/40 p-3',
       )}
     >
@@ -584,32 +585,36 @@ function GroupEditor({
         <div
           key={node.id}
           data-slot="query-builder-row"
-          className="grid grid-cols-[5rem_minmax(0,1fr)_auto] items-start gap-2"
+          // Narrow: the joiner and the actions share the top line and the rule takes the full width
+          // under them. From 28rem they sit on one line, the rule in the middle.
+          className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2 @md:grid-cols-[5rem_minmax(0,1fr)_auto]"
         >
-          <div className="flex h-9 items-center pointer-coarse:h-11 [&>button]:w-full">
+          <div className="col-start-1 row-start-1 flex h-9 w-20 items-center pointer-coarse:h-11 [&>button]:w-full">
             <Joiner index={i} group={group} onChange={onChange} labels={labels} />
           </div>
-          {isGroup(node) ? (
-            <GroupEditor
-              group={node}
-              onChange={(g) => replace(i, g)}
-              shared={shared}
-              depth={depth + 1}
-            />
-          ) : (
-            <RuleEditor
-              rule={node}
-              onChange={(r) => replace(i, r)}
-              shared={shared}
-              fieldRef={(el) => {
-                if (el && focusId.current === node.id) {
-                  focusId.current = null
-                  el.focus()
-                }
-              }}
-            />
-          )}
-          <div className="flex">
+          <div className="col-span-2 row-start-2 min-w-0 @md:col-span-1 @md:col-start-2 @md:row-start-1">
+            {isGroup(node) ? (
+              <GroupEditor
+                group={node}
+                onChange={(g) => replace(i, g)}
+                shared={shared}
+                depth={depth + 1}
+              />
+            ) : (
+              <RuleEditor
+                rule={node}
+                onChange={(r) => replace(i, r)}
+                shared={shared}
+                fieldRef={(el) => {
+                  if (el && focusId.current === node.id) {
+                    focusId.current = null
+                    el.focus()
+                  }
+                }}
+              />
+            )}
+          </div>
+          <div className="col-start-2 row-start-1 flex justify-self-end @md:col-start-3">
             <Button
               type="button"
               variant="ghost"
@@ -688,7 +693,7 @@ function RuleEditor({
       data-incomplete={complete ? undefined : ''}
       className={cn(
         'flex min-w-0 gap-2',
-        stacked ? 'flex-col items-stretch [&>*]:w-full' : 'flex-wrap items-center',
+        stacked ? 'flex-col items-stretch [&>*]:w-full' : 'flex-wrap items-center [&>*]:max-w-full',
       )}
     >
       <Select

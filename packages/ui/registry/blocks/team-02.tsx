@@ -174,7 +174,7 @@ function Team02({
           )}
         </div>
 
-        <div className="mt-12 grid items-center gap-10 @4xl:grid-cols-[3fr_2fr]">
+        <div className="mt-12 grid grid-cols-[minmax(0,1fr)] items-center gap-10 @4xl:grid-cols-[3fr_2fr]">
           {/* Decoration: the list beside it says the same for screen readers. */}
           <div aria-hidden="true" className="relative">
             <DottedMap className="text-muted-foreground" />

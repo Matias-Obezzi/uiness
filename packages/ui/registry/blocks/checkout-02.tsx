@@ -351,8 +351,8 @@ function Checkout02({
       className={cn('@container w-full', className)}
       {...props}
     >
-      <div className="mx-auto grid max-w-5xl gap-10 px-6 py-10 @3xl:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] @3xl:items-start @3xl:py-16">
-        <div className="grid gap-8">
+      <div className="mx-auto grid max-w-5xl grid-cols-[minmax(0,1fr)] gap-10 px-6 py-10 @3xl:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] @3xl:items-start @3xl:py-16">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-8">
           <h2 id={`${id}-title`} className="text-title">
             {labels.title}
           </h2>
@@ -525,7 +525,7 @@ function Checkout02({
                     setCard((prev) => ({ ...prev, number: digits }))
                   }}
                   {...invalid('card')}
-                  className="h-full min-w-0 flex-1 bg-transparent font-mono text-sm tabular-nums outline-none placeholder:text-muted-foreground"
+                  className="h-full w-0 min-w-0 flex-1 bg-transparent font-mono text-sm tabular-nums outline-none placeholder:text-muted-foreground"
                 />
                 <label htmlFor={`${id}-expiry`} className="sr-only">
                   {labels.expiry}

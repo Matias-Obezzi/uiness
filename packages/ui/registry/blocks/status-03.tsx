@@ -229,7 +229,7 @@ function Status03({
           )}
         </div>
 
-        <div className="grid gap-8 @3xl:grid-cols-[auto_minmax(0,1fr)]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-8 @3xl:grid-cols-[auto_minmax(0,1fr)]">
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-2">
               <p id={regionsId} className="font-medium text-sm">
@@ -253,7 +253,7 @@ function Status03({
                 ))}
               </ChipGroup>
             </div>
-            <div className="flex flex-col gap-2">
+            <div className="flex min-w-0 flex-col gap-2 [&>[data-slot=calendar]]:max-w-full [&>[data-slot=calendar]]:overflow-x-auto">
               <p className="font-medium text-sm">{labels.calendar}</p>
               <Calendar
                 mode="single"
