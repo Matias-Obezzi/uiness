@@ -29,7 +29,7 @@ export interface HeroImage {
 }
 
 export interface Hero02Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the headline. `null` hides it. */
+  /** The small line above the headline. Off unless you pass one. */
   eyebrow?: React.ReactNode
   title?: React.ReactNode
   description?: React.ReactNode
@@ -132,7 +132,7 @@ function ProductMockup() {
  * when the container is narrow.
  */
 function Hero02({
-  eyebrow = 'Analytics for product teams',
+  eyebrow,
   title = 'See what moved the numbers, while it still matters',
   description = 'Revenue, usage and releases on one live board. Spot the change, find the cause and tell the team before the weekly meeting does.',
   primaryAction = { label: 'Start free trial', href: '#' },

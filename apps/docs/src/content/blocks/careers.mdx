@@ -46,7 +46,7 @@ Opening a role closes the one before, like an accordion. A closed role keeps wha
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words beside the collage. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words beside the collage. The eyebrow is off unless you pass one. `null` hides the description. |
 | `photos` | `{ src, alt }[]`, up to five. The first is the big tile. An empty list hides the collage. |
 | `perks` | `{ icon?, title, description }[]`. `icon` is a Lucide icon. An empty list hides the perks. |
 | `roles` | `{ id, title, department, location, remote?, type?, summary?, description? }[]`. The filters offer every department and location found. |
@@ -134,7 +134,7 @@ The stages are tabs, so the arrow keys move between them, and the panel also has
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words above the track. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words above the track. The eyebrow is off unless you pass one. `null` hides the description. |
 | `stages` | `{ icon?, title, duration, when?, description, who?, tips? }[]`. Three to six read best. |
 | `promises` | Short lines beside the stages. An empty list hides them. |
 | `cta` | `{ label, href }` under the promises. `null` hides it. |
@@ -170,7 +170,7 @@ Each card is a toggle button, so keep links off its faces. The face out of view 
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words at the top. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words at the top. The eyebrow is off unless you pass one. `null` hides the description. |
 | `values` | `{ title, description }[]`. An empty list hides them. |
 | `benefits` | `{ icon?, title, summary, category, details }[]`. The filter offers every category found. An empty list hides them. |
 | `labels` | Headings, the chip group name, `all`, `flip`, and `count` with `{count}`. |
@@ -206,7 +206,7 @@ The video is decorative, so it is hidden from assistive tech and carries no soun
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words on the video. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words on the video. The eyebrow is off unless you pass one. `null` hides the description. |
 | `video` | `{ src, poster? }`. `null` leaves a plain panel. |
 | `cta` | `{ label, href }` on the hero. `null` hides it. |
 | `stats` | `{ value, decimals?, suffix?, label }[]`. An empty list hides them. |

@@ -21,7 +21,7 @@ export interface ProcessStep {
 }
 
 export interface Process01Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode
   title?: React.ReactNode
   description?: React.ReactNode
@@ -130,7 +130,7 @@ const defaultSteps: ProcessStep[] = [
  * motion there is no panel and nothing dims: every step shows its visual in place.
  */
 function Process01({
-  eyebrow = 'How it works',
+  eyebrow,
   title = 'From raw data to a live dashboard in four steps',
   description = 'No pipelines to babysit and no SQL to write. Most teams are done before lunch.',
   steps = defaultSteps,

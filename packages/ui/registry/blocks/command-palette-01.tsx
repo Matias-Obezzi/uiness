@@ -84,7 +84,7 @@ export interface CommandPaletteLabels {
 }
 
 export interface CommandPalette01Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   description?: React.ReactNode | null
@@ -235,7 +235,7 @@ const subscribeNever = () => () => {}
  * and the crumbs above the search say where you are. Shortcuts are drawn as key caps.
  */
 function CommandPalette01({
-  eyebrow = 'Command palette',
+  eyebrow,
   title = 'Everything, one shortcut away',
   description = 'Jump anywhere and run anything without leaving the keyboard. Try it below, or press the shortcut anywhere on this page.',
   groups = defaultGroups,

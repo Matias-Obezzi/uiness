@@ -57,7 +57,7 @@ export interface BlogLabels {
 }
 
 export interface Blog01Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   description?: React.ReactNode | null
@@ -220,7 +220,7 @@ const initials = (name: string) =>
  * can read without leaving the list. One column when narrow, up to three when wide.
  */
 function Blog01({
-  eyebrow = 'Blog',
+  eyebrow,
   title = 'Notes from the team',
   description = 'Product updates, engineering deep dives and the occasional opinion.',
   posts = defaultPosts,

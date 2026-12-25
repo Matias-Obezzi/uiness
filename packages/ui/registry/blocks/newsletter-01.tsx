@@ -37,7 +37,7 @@ export interface NewsletterLabels {
 }
 
 export interface Newsletter01Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   description?: React.ReactNode | null
@@ -107,7 +107,7 @@ const fan = [
  * thank you. The address is checked before anything is sent.
  */
 function Newsletter01({
-  eyebrow = 'The Field Notes newsletter',
+  eyebrow,
   title = 'One good idea about product design, every other Friday',
   description = 'Short essays on interfaces, writing and craft, from people who ship. No tracking pixels, unsubscribe in one click.',
   issues = defaultIssues,

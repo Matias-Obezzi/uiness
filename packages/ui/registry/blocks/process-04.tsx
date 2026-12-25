@@ -16,7 +16,7 @@ export interface ProcessPhoneStep {
 }
 
 export interface Process04Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode
   title?: React.ReactNode
   description?: React.ReactNode
@@ -94,7 +94,7 @@ const defaultSteps: ProcessPhoneStep[] = [
  * beams are still lines.
  */
 function Process04({
-  eyebrow = 'How it works',
+  eyebrow,
   title = 'Three taps to your first plan',
   description = 'No questionnaires and no swiping for hours. Set it up once and let the weekend come to you.',
   steps = defaultSteps,

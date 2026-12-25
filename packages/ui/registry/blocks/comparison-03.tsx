@@ -31,7 +31,7 @@ export interface Comparison03Props extends Omit<React.ComponentProps<'section'>,
   brand?: { name: string }
   /** What people use instead, on the left. */
   them?: { name: string }
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   /** Default `<them.name> or <brand.name>?`. */
   title?: React.ReactNode
@@ -103,7 +103,7 @@ function Mark({
 function Comparison03({
   brand = { name: 'Acme' },
   them = { name: 'The usual stack' },
-  eyebrow = 'Us vs them',
+  eyebrow,
   title = `${them.name} or ${brand.name}?`,
   description = 'Everything you get, against what you are paying for now.',
   rows = defaultRows,

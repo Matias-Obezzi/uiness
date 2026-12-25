@@ -1,0 +1,42 @@
+Shows an image, or anything else, through an opening that grows: a camera iris, a window catching light, or blinds turning open.
+
+<ComponentPreview name="aperture-reveal-demo" />
+
+## Installation
+
+<Install name="aperture-reveal" />
+
+## Usage
+
+```tsx
+import { ApertureReveal } from '@/components/ui/aperture-reveal'
+
+<ApertureReveal shape="iris" className="overflow-hidden rounded-xl">
+  <img src="/harbour.jpg" alt="A harbour at dusk" />
+</ApertureReveal>
+
+<ApertureReveal shape="iris" origin="0% 100%" open={expanded}>
+  <Card />
+</ApertureReveal>
+```
+
+Without `open` it opens once when it scrolls into view. Pass `open` to open and close it yourself; then both ways are animated. `origin` sets where the iris starts, as a CSS position such as `'20% 80%'` or `'right top'`.
+
+Only `clip-path` changes, so the content never moves or reflows. Add `overflow-hidden` and a radius to the wrapper if the content should have rounded corners once open.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `shape` | `'iris'` | `iris`, `window` or `blinds`. |
+| `origin` | `'50% 50%'` | Where the iris opens from. |
+| `open` | | Open or close it yourself. Leave it out to open on scroll. |
+| `duration` | `1000` | Milliseconds the opening takes. |
+
+## Server rendering
+
+Left to the scroll trigger, it behaves like [Reveal](/docs/motion/reveal): the server sends it open, and it closes only after mount, with motion allowed, while it is still off screen. Without JavaScript nothing is hidden.
+
+## Accessibility
+
+Clipping hides nothing from screen readers, so an image keeps its alt text and text stays readable the whole time. With `prefers-reduced-motion` it is shown at once, and a controlled `open` switches without a transition.

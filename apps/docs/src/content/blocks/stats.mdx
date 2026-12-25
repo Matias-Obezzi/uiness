@@ -25,7 +25,7 @@ import { Stats01 } from '@/components/stats-01'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow` | The small line above the heading. `null` hides it. |
+| `eyebrow` | The small line above the heading. Off unless you pass one. |
 | `title` | The heading. |
 | `description` | An optional paragraph under the heading. |
 | `stats` | `{ value, prefix?, suffix?, decimals?, label, caption? }[]`. `value` is the number the figure counts up to. |
@@ -62,7 +62,7 @@ import { Stats02 } from '@/components/stats-02'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow` | The small line above the heading. `null` hides it. |
+| `eyebrow` | The small line above the heading. Off unless you pass one. |
 | `title` | The heading. |
 | `description` | An optional paragraph under the heading. |
 | `periods` | `{ value, label, comparison? }[]`. The ranges a reader can switch between. One period hides the switch. |
@@ -98,7 +98,7 @@ import { Stats03 } from '@/components/stats-03'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow` | The small line above the heading. `null` hides it. |
+| `eyebrow` | The small line above the heading. Off unless you pass one. |
 | `title` | The heading. |
 | `description` | An optional paragraph under the heading. |
 | `live` | `{ value, label, step? }`. The counter that climbs while on screen, by up to `step` (default 40) every 1.6 seconds. `null` hides it. |
@@ -132,7 +132,7 @@ import { Stats04 } from '@/components/stats-04'
 | Prop | Description |
 | --- | --- |
 | `year` | The big outlined figure behind the heading. Hidden from screen readers. `null` hides it. |
-| `eyebrow` | The small line above the heading. `null` hides it. |
+| `eyebrow` | The small line above the heading. Off unless you pass one. |
 | `title` | The heading. |
 | `description` | An optional paragraph under the heading. |
 | `chapters` | `{ value, prefix?, suffix?, decimals?, label, story? }[]`. The suffix is set smaller, in the primary color. |
@@ -160,7 +160,7 @@ The math: hours back are team × hours × 48 weeks; savings are those hours × t
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow` | The small line above the heading. `null` hides it. |
+| `eyebrow` | The small line above the heading. Off unless you pass one. |
 | `title` | The heading. |
 | `description` | An optional paragraph under the heading. |
 | `pricePerSeat` | What one seat costs a month, in `currency`. Default `12`. |

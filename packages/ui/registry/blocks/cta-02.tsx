@@ -39,7 +39,7 @@ export interface Cta02Labels {
 }
 
 export interface Cta02Props extends Omit<React.ComponentProps<'section'>, 'title' | 'onSubmit'> {
-  /** The small line above the headline. `null` hides it. */
+  /** The small line above the headline. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   /** The line under the headline. `null` hides it. */
@@ -82,7 +82,7 @@ const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, 
  * and the confetti all stay still with reduced motion.
  */
 function Cta02({
-  eyebrow = 'Ready when you are',
+  eyebrow,
   title = 'Ship your best work yet',
   description = 'Join thousands of teams who plan, build and launch in one place. Set up takes two minutes.',
   onSubmit = () => wait(700),

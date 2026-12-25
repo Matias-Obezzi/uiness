@@ -132,9 +132,19 @@ const sections: NavSection[] = [
         'Sections that open in place, with closed answers still findable.',
       ),
       page(
+        'components/agent-handoff',
+        'Agent Handoff',
+        'One agent handing work to another, with what travels along.',
+      ),
+      page(
         'components/agent-metro-map',
         'Agent Metro Map',
         'Agents as metro lines, with handoff interchanges and trains.',
+      ),
+      page(
+        'components/agent-tree',
+        'Agent Tree',
+        'An agent and its sub-agents as a tree with status, time and cost.',
       ),
       page(
         'components/alert',
@@ -238,6 +248,11 @@ const sections: NavSection[] = [
         'components/color-palette',
         'Color Palette',
         'Harmonies, tonal scales, lock and shuffle, contrast checks, export.',
+      ),
+      page(
+        'components/context-map',
+        'Context Map',
+        'What fills a context window, as a treemap sized by tokens.',
       ),
       page(
         'components/cookie-consent',
@@ -654,6 +669,11 @@ const sections: NavSection[] = [
       page('components/tabs', 'Tabs', 'Switch between views in the same space.'),
       page('components/textarea', 'Textarea', 'A multi line text field.'),
       page(
+        'components/thinking-loader',
+        'Thinking Loader',
+        'A ray spinner and shimmering phrases while an agent works.',
+      ),
+      page(
         'components/time-picker',
         'Time Picker',
         'Hour and minute segments for the keyboard, with an optional list.',
@@ -664,6 +684,11 @@ const sections: NavSection[] = [
         'A countdown in a draining ring that keeps time in background tabs.',
       ),
       page('components/toggle', 'Toggle', 'A button that stays pressed, alone or in a group.'),
+      page(
+        'components/tool-call-card',
+        'Tool Call Card',
+        'One tool call: arguments, status, time and the result, folded.',
+      ),
       page('components/tooltip', 'Tooltip', 'A short hint on hover or focus.'),
       page(
         'components/activity-heatmap',
@@ -1522,6 +1547,11 @@ const sections: NavSection[] = [
     icon: SparklesIcon,
     pages: [
       page(
+        'motion/aperture-reveal',
+        'Aperture Reveal',
+        'Content shown through a growing iris, window or blinds.',
+      ),
+      page(
         'motion/ascii-image',
         'ASCII Image',
         'An image or video as live ASCII art, with a lens to the real picture.',
@@ -1541,6 +1571,8 @@ const sections: NavSection[] = [
         'Elastic Slider',
         'A slider that stretches like rubber past its ends.',
       ),
+      page('motion/fit-text', 'Fit Text', 'A heading whose lines each fill the full width.'),
+      page('motion/foldout', 'Foldout', 'Panels folded like paper that open into a panorama.'),
       page(
         'motion/glow-border',
         'Glow Border',
@@ -1566,6 +1598,7 @@ const sections: NavSection[] = [
         'Hover Image List',
         'Big text rows with an image that trails the pointer',
       ),
+      page('motion/image-fan', 'Image Fan', 'A pile of photos that fans out into an arc.'),
       page(
         'motion/image-trail',
         'Image Trail',
@@ -1610,6 +1643,11 @@ const sections: NavSection[] = [
         'motion/pixel-image',
         'Pixel Image',
         'An image that sharpens from big pixels in steps, in view or on hover.',
+      ),
+      page(
+        'motion/reveal-button',
+        'Reveal Button',
+        'A button whose label splices, drops or irises into a second one.',
       ),
       page(
         'motion/scroll-velocity-text',
@@ -1780,6 +1818,18 @@ const sections: NavSection[] = [
 
 /** Pages that shipped on the same day. Add a batch here when new pages land. */
 const releases: Record<string, string[]> = {
+  '1224': [
+    'components/agent-tree',
+    'components/context-map',
+    'components/agent-handoff',
+    'components/tool-call-card',
+    'components/thinking-loader',
+    'motion/image-fan',
+    'motion/foldout',
+    'motion/fit-text',
+    'motion/aperture-reveal',
+    'motion/reveal-button',
+  ],
   '2026-12-23': [
     'components/order-tracker',
     'components/review-summary',
@@ -2350,14 +2400,17 @@ const groups: Record<string, Record<string, string[]>> = {
     ],
     Conversations: ['chat-thread', 'comment-thread', 'reaction-bar'],
     AI: [
+      'agent-handoff',
       'agent-lanes',
       'agent-metro-map',
       'agent-steps',
+      'agent-tree',
       'attachments',
       'autocomplete-input',
       'change-summary',
       'chat-branches',
       'citations',
+      'context-map',
       'context-meter',
       'decision-inbox',
       'diff-review',
@@ -2370,8 +2423,10 @@ const groups: Record<string, Record<string, string[]>> = {
       'redact-prompt',
       'rewrite-selection',
       'streaming-markdown',
+      'thinking-loader',
       'token-alternatives',
       'tool-approval',
+      'tool-call-card',
       'trace-waterfall',
       'voice-input',
       'voice-orb',
@@ -2495,6 +2550,7 @@ const groups: Record<string, Record<string, string[]>> = {
   Motion: {
     Text: [
       'cradle-text',
+      'fit-text',
       'flip-words',
       'glitch-text',
       'gradient-text',
@@ -2546,6 +2602,7 @@ const groups: Record<string, Record<string, string[]>> = {
       'warp',
     ],
     Scroll: [
+      'aperture-reveal',
       'horizontal-scroll',
       'marquee',
       'marquee-3d',
@@ -2576,6 +2633,7 @@ const groups: Record<string, Record<string, string[]>> = {
       'pixel-trail',
       'pointer',
       'proximity-glow',
+      'reveal-button',
       'ripple',
       'scratch-reveal',
       'smooth-cursor',
@@ -2593,7 +2651,9 @@ const groups: Record<string, Record<string, string[]>> = {
       'dissolve',
       'flip-card',
       'flip-clock',
+      'foldout',
       'glow-border',
+      'image-fan',
       'infinite-grid',
       'masonry',
       'motion-path',

@@ -1,0 +1,42 @@
+An “agent is working” indicator: a small eight-ray spinner next to a label with a light sweeping across it. The label can take turns through phrases like “Reading files…” and “Searching…”, and can show the seconds so far.
+
+<ComponentPreview name="thinking-loader-demo" />
+
+## Installation
+
+<Install name="thinking-loader" />
+
+## Usage
+
+```tsx
+import { ThinkingLoader } from '@/components/ui/thinking-loader'
+
+<ThinkingLoader phrases={['Reading files…', 'Searching…']} elapsed />
+```
+
+Without `phrases` it says “Working…”. One phrase gives a fixed label; with several, each stays for `interval` milliseconds and crossfades into the next, round and round. The label is as wide as the longest phrase, so the row does not jump when it changes.
+
+The spinner is pure CSS: each ray runs the same fade a tenth of a second after the last, so it moves before JavaScript loads. The label uses [Shimmer](/docs/motion/shimmer) for the sweep.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `phrases` | `['Working…']` | What the agent is doing. Several take turns. |
+| `interval` | `3000` | Milliseconds each phrase stays. |
+| `elapsed` | `false` | Show the seconds since it appeared. |
+
+## Accessibility
+
+It is a status, a polite live region. Only the current phrase is read out, once each time it changes; the seconds ticking up are hidden from screen readers so they do not interrupt every second. The spinner is hidden too. With reduced motion the rays give way to three still dots, the label does not sweep and the phrases swap without a fade.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. `ThinkingLoader` takes them as `labels`. To set them for the whole app, put them under `'thinking-loader'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+export const defaultThinkingLoaderLabels: ThinkingLoaderLabels = {
+  working: 'Working…',
+  elapsed: (seconds) => `${seconds}s`,
+}
+```

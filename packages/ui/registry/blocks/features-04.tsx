@@ -14,7 +14,7 @@ export interface TourFeature {
 }
 
 export interface Features04Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode
   title?: React.ReactNode
   description?: React.ReactNode
@@ -57,7 +57,7 @@ const defaultFeatures: TourFeature[] = [
  * good once someone picks a feature. With reduced motion it never moves on its own.
  */
 function Features04({
-  eyebrow = 'How it works',
+  eyebrow,
   title = 'One tool for the whole week',
   description = 'Four things teams do every week, each a click instead of a meeting.',
   features = defaultFeatures,

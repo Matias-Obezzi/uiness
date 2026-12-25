@@ -15,7 +15,7 @@ export interface CtaStore {
 }
 
 export interface Cta03Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the headline. `null` hides it. */
+  /** The small line above the headline. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   /** The line under the headline. `null` hides it. */
@@ -97,7 +97,7 @@ function SampleScreen() {
  * steps aside and the buttons do the work.
  */
 function Cta03({
-  eyebrow = 'Now on iPhone and Android',
+  eyebrow,
   title = 'Take your week with you',
   description = 'Check off tasks on the train, catch up on the couch, and pick up where you left off on any device.',
   stores = defaultStores,

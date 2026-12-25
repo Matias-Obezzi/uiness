@@ -1,0 +1,64 @@
+One tool call by an agent, sized for a chat column. The header shows the tool’s name, its arguments on one line and whether it is running, done or failed, with how long it took. It opens to the arguments and the result in full, each with a copy button.
+
+<ComponentPreview name="tool-call-card-demo" />
+
+## Installation
+
+<Install name="tool-call-card" />
+
+## Usage
+
+```tsx
+import { ToolCallCard } from '@/components/ui/tool-call-card'
+
+<ToolCallCard
+  name="search_files"
+  status="done"
+  duration={840}
+  args={{ query: 'rateLimit' }}
+  result={matches}
+/>
+```
+
+Arguments and results can be anything: a string shows as it is, anything else as indented JSON. The line in the header is the arguments squeezed onto one line; pass `summary` for something easier to read, like the command a shell tool ran.
+
+Long output is cut to `maxLines` lines, or about 120 characters a line for one long line, with a “Show all” button under it. A failed call shows its `error` in the body.
+
+It is built on the [Collapsible](/docs/components/collapsible), so it takes `open`, `defaultOpen` and `onOpenChange`, and the folded body stays in the page for find in page. To ask before a call runs, use [Tool Approval](/docs/components/tool-approval).
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `name` |  | The tool’s name. |
+| `status` |  | `running`, `done` or `error`. |
+| `icon` | a wrench | Shown before the name. |
+| `args` |  | What it was called with. |
+| `summary` | the arguments | The line beside the name. |
+| `result` |  | What it returned. |
+| `error` |  | Why it failed. |
+| `duration` |  | How long it took, in milliseconds. |
+| `maxLines` | `12` | Lines shown before “Show all”. |
+
+## Accessibility
+
+The header is a button that says whether the body is open, and works with Enter and Space. The status is written out for screen readers, not only shown as an icon. When a call finishes, a polite live region says so, like “fetch_url: Failed”. The arguments, result and error are regions named by their headings, and each copy button says what it copies.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. `ToolCallCard` takes them as `labels`. To set them for the whole app, put them under `'tool-call-card'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+export const defaultToolCallCardLabels: ToolCallCardLabels = {
+  arguments: 'Arguments',
+  result: 'Result',
+  error: 'Error',
+  copyArguments: 'Copy arguments',
+  copyResult: 'Copy result',
+  copyError: 'Copy error',
+  showAll: 'Show all',
+  showLess: 'Show less',
+  status: { running: 'Running', done: 'Done', error: 'Failed' },
+  duration: (ms) => (ms < 1000 ? `${Math.round(ms)}ms` : `${(ms / 1000).toFixed(1)}s`),
+}
+```

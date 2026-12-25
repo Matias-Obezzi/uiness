@@ -60,7 +60,7 @@ export interface CommandPalette04Labels {
 }
 
 export interface CommandPalette04Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   description?: React.ReactNode | null
@@ -216,7 +216,7 @@ export function calculate(input: string): number | null {
  * is a sum (Enter copies the result). It goes solid for readers who ask for less transparency.
  */
 function CommandPalette04({
-  eyebrow = 'Launcher',
+  eyebrow,
   title = 'Everything on your desk, one keystroke away',
   description = 'Open apps, run commands and do quick math from a single field that floats over your work.',
   groups = defaultGroups,

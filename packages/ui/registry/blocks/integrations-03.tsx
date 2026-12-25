@@ -21,7 +21,7 @@ export interface BeamIntegration {
 }
 
 export interface Integrations03Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   description?: React.ReactNode | null
@@ -69,7 +69,7 @@ const TOUR = 2600
  * motion the tour stays put and the beam is a still line.
  */
 function Integrations03({
-  eyebrow = 'Connections',
+  eyebrow,
   title = 'Everything flows through one place',
   description = 'Bring in work from the tools that start it and send results to the tools that need them.',
   product = { name: 'Lumen' },

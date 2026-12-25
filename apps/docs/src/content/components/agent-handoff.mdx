@@ -1,0 +1,71 @@
+One agent handing its work to another: who hands it to whom, why, and what goes with it, such as a summary, files and open questions. It shows whether the receiver took it, and can ask a person to accept or decline. Use it as a card, or as a single row between chat messages.
+
+<ComponentPreview name="agent-handoff-demo" />
+
+## Installation
+
+<Install name="agent-handoff" />
+
+## Usage
+
+```tsx
+import { AgentHandoff } from '@/components/ui/agent-handoff'
+
+<AgentHandoff
+  from={{ name: 'Research Agent', role: 'Planner' }}
+  to={{ name: 'Coder', role: 'Implementer', avatar: '/coder.png' }}
+  reason="The plan is settled and needs building."
+  summary="Picked a token bucket per API key."
+  files={['plan.md', 'limits.ts']}
+  questions={['Should admins skip the limit?']}
+  state={state}
+  onAccept={() => setState('accepted')}
+  onDecline={() => setState('declined')}
+/>
+```
+
+An agent is `{ name, role?, avatar?, initials? }`. Without a picture it shows initials, by default the first letters of the first two words of the name.
+
+`state` is `pending`, `accepted`, `declined` or `returned`, the last for a receiver that handed the work back; the arrow then points the other way. The Accept and Decline buttons show while it is pending, each only when you pass its handler.
+
+When it changes to accepted, a pulse runs once along the line between the two agents. `variant="inline"` keeps it to one row with the names and the reason; the summary, files and questions show only in the card.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `from` |  | The agent handing the work over. |
+| `to` |  | The agent receiving it. |
+| `reason` |  | Why the work moves. |
+| `summary` |  | What was done so far. |
+| `files` |  | Files and artifacts that go with it. |
+| `questions` |  | What is still to settle. |
+| `state` | `pending` | Whether the receiver took it. |
+| `variant` | `card` | `card` or `inline`. |
+| `onAccept` |  | Shows an Accept button while pending. |
+| `onDecline` |  | Shows a Decline button while pending. |
+
+## Accessibility
+
+Each handoff is an article named “Handoff from Research Agent to Coder”, and its state is written out, not only colored. Pictures and the arrow are hidden from screen readers, since the names already say it. After Accept or Decline the buttons go away, so focus moves to the new state rather than being lost. With reduced motion the pulse does not run.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. `AgentHandoff` takes them as `labels`. To set them for the whole app, put them under `'agent-handoff'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+export const defaultAgentHandoffLabels: AgentHandoffLabels = {
+  handoff: (from, to) => `Handoff from ${from} to ${to}`,
+  summary: 'Summary',
+  files: 'Files',
+  questions: 'Open questions',
+  accept: 'Accept',
+  decline: 'Decline',
+  state: {
+    pending: 'Pending',
+    accepted: 'Accepted',
+    declined: 'Declined',
+    returned: 'Returned',
+  },
+}
+```

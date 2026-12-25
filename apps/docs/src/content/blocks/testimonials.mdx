@@ -32,7 +32,7 @@ import { Testimonials01 } from '@/components/testimonials-01'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow` | The small line above the heading. `null` hides it. |
+| `eyebrow` | The small line above the heading. Off unless you pass one. |
 | `title` | The heading. |
 | `description` | The lead under the heading. `null` hides it. |
 | `testimonials` | `{ quote, name, role?, image?: { src, alt? }, rating? }[]`, split between the two rows alternately. Without `image` the avatar shows initials; without `rating` no stars. |
@@ -108,7 +108,7 @@ The wall shows one column when narrow, three with room and four when wide. Cards
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow` | The small line above the heading. `null` hides it. |
+| `eyebrow` | The small line above the heading. Off unless you pass one. |
 | `title` | The heading. |
 | `score` | `{ value, label }` for the big score with its stars. `null` hides it. |
 | `testimonials` | `{ quote, name, role?, image?, rating?, source?, video? }[]`. `source` is `{ kind: 'social' \| 'review' \| 'email', label }` and gets a plain icon for its kind. `video` is `{ poster, alt, length? }` and makes that card the featured one. |
@@ -148,7 +148,7 @@ The quote is plain text, so its words can rise one at a time. The rotation pause
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow` | The small line above the quote. `null` hides it. |
+| `eyebrow` | The small line above the quote. Off unless you pass one. |
 | `title` | The heading, for screen readers only: the quote is the headline. |
 | `testimonials` | `{ quote, name, role?, image? }[]`. `quote` is a string. Without `image` the face shows initials. |
 | `interval` | Milliseconds each quote stays before the next. `0` turns the rotation off. Default `7000`. |
@@ -190,7 +190,7 @@ The run scrolls and snaps natively, so touch, the trackpad and the keyboard all 
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow` | The small line above the heading. `null` hides it. |
+| `eyebrow` | The small line above the heading. Off unless you pass one. |
 | `title` | The heading. It also names the carousel. |
 | `description` | The paragraph under the heading. |
 | `stories` | `{ company, logo?, image, metric, quote, name, role?, href? }[]`. `metric` is `{ value, label, prefix?, suffix?, decimals? }`. Without `href` the card has no link. |

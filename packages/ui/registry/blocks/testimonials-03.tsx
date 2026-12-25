@@ -41,7 +41,7 @@ export interface Testimonials03Labels {
 }
 
 export interface Testimonials03Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   /** The big aggregate score under the heading. `null` hides it. */
@@ -251,7 +251,7 @@ function WallCard({ testimonial }: { testimonial: WallTestimonial }) {
  * the columns stand still as a plain masonry showing every card.
  */
 function Testimonials03({
-  eyebrow = 'Wall of love',
+  eyebrow,
   title = 'Teams that switched never looked back',
   score = { value: 4.9, label: 'from 2,000+ reviews' },
   testimonials = defaultTestimonials,

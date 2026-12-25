@@ -36,7 +36,7 @@ import { Process01 } from '@/components/process-01'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words above the steps. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words above the steps. The eyebrow is off unless you pass one. `null` hides the description. |
 | `steps` | `{ title, description?, visual }[]`. Three to five read best. `visual` is any node; give it a fixed height or let it fill the panel. |
 | `anchor` | Line across the viewport that decides the active step, 0 top to 1 bottom. Default `0.5`. |
 
@@ -65,7 +65,7 @@ import { Process02 } from '@/components/process-02'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words above the steps. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words above the steps. The eyebrow is off unless you pass one. `null` hides the description. |
 | `steps` | `{ title, description?, icon?, meta? }[]`. `meta` is a short tag above the title, like how long the step takes. Three to six read best. |
 | `anchor` | Line across the viewport the path draws down to, 0 top to 1 bottom. Default `0.6`. |
 
@@ -99,7 +99,7 @@ import { Process03 } from '@/components/process-03'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words beside the cards. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words beside the cards. The eyebrow is off unless you pass one. `null` hides the description. |
 | `steps` | `{ title, description?, points?, visual? }[]`. `visual` sits beside the words when the card is wide and under them when narrow. |
 | `top` | Where the first card and the heading stick, in pixels from the top of the scroller. Default `96`; set it to the height of a sticky header. |
 
@@ -133,7 +133,7 @@ import { Process04 } from '@/components/process-04'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words above the phones. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words above the phones. The eyebrow is off unless you pass one. `null` hides the description. |
 | `steps` | `{ title, description?, screen, screenLabel }[]`. Three fit best. `screen` fills the phone; size its text in `em` and it scales with the phone. |
 
 Each screen is an image to screen readers, named by its `screenLabel`.
@@ -161,7 +161,7 @@ import { Process05 } from '@/components/process-05'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words above the diagram. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words above the diagram. The eyebrow is off unless you pass one. `null` hides the description. |
 | `stages` | `{ title, caption?, description?, icon?, sample? }[]`, in the order data flows. Three to five fit a row. |
 | `defaultStage` | Index of the stage picked at first. Default `0`. |
 | `stageLabel` | The line above the picked stage's title. Default `` (index, count) => `Stage ${index + 1} of ${count}` ``. |

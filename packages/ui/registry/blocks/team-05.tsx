@@ -23,7 +23,7 @@ export interface TeamStat {
 }
 
 export interface Team05Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode
   title?: React.ReactNode
   description?: React.ReactNode
@@ -59,7 +59,7 @@ const defaultRoles: TeamRole[] = [
  * pointer and stands still with reduced motion.
  */
 function Team05({
-  eyebrow = 'Careers',
+  eyebrow,
   title = 'Do the best work of your life, from anywhere',
   description = 'We are a small, remote team that ships every week and meets in person four times a year.',
   photos = defaultPhotos,

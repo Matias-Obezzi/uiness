@@ -33,7 +33,7 @@ export interface TimelineRelease {
 }
 
 export interface Changelog02Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   /** The lead under the heading. `null` hides it. */
@@ -110,7 +110,7 @@ const toDay = (iso: string) => {
  * sticky column beside the release; narrow, they sit above it.
  */
 function Changelog02({
-  eyebrow = 'Changelog',
+  eyebrow,
   title = 'Every release, in order',
   description = 'What we shipped, with a look at each piece.',
   releases = defaultReleases,

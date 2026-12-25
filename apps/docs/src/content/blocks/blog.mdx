@@ -34,7 +34,7 @@ import { Blog01 } from '@/components/blog-01'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words above the index. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words above the index. The eyebrow is off unless you pass one. `null` hides the description. |
 | `posts` | `{ slug, title, excerpt, category, date, readingTime?, author, image?, body?, featured? }[]`, newest first. The first `featured` post leads the page while no filter is on. |
 | `perPage` | Cards per page, after the featured post. Default `6`. |
 | `onOpenPost` | Called with the slug when a post opens in the reader. |

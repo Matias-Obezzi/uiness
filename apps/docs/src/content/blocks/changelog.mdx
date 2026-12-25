@@ -38,7 +38,7 @@ import { Changelog01 } from '@/components/changelog-01'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words above the feed. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words above the feed. The eyebrow is off unless you pass one. `null` hides the description. |
 | `entries` | `{ version, date, title, summary, tags?, details?, href? }[]`, newest first. `date` is an ISO day and groups the entry by month. An entry without `details` or `href` does not open. |
 | `tags` | The chips to offer. Defaults to every tag found in `entries`. |
 | `defaultOpen` | Version of the entry that starts open. Defaults to the first; `null` starts with all closed. |
@@ -81,7 +81,7 @@ import { Changelog02 } from '@/components/changelog-02'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words above the timeline. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words above the timeline. The eyebrow is off unless you pass one. `null` hides the description. |
 | `releases` | `{ version, date, title, summary?, highlights?, media?, href? }[]`, newest first. `media` is `{ src, alt, type?, poster? }`; `type: 'video'` plays it in a player with controls. |
 | `latest` | The badge on the newest release. Default "Latest"; `null` hides it. |
 | `readMore` | The text of the link on a release with `href`. |
@@ -163,7 +163,7 @@ import { Changelog04 } from '@/components/changelog-04'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words above the grid. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words above the grid. The eyebrow is off unless you pass one. `null` hides the description. |
 | `releases` | `{ version, date, title, highlights?, href? }[]`, newest first, with semver versions. |
 | `stats` | `{ value, label }[]` that count up above the grid. `null` hides the row. |
 | `bumps` | Words for `all`, `major`, `minor` and `patch`, on the switch and the cards. |
@@ -203,7 +203,7 @@ import { Changelog05 } from '@/components/changelog-05'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words above the log. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words above the log. The eyebrow is off unless you pass one. `null` hides the description. |
 | `releases` | `{ version, date, changes }[]`, newest first. Each change is `{ type, text }` with `type` one of `added`, `changed`, `deprecated`, `removed`, `fixed` or `security`. |
 | `file` | The file name in the window bar. |
 | `types` | Words for each kind of change, on the toggles and in the copied Markdown. |

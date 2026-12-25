@@ -44,7 +44,7 @@ export interface Waitlist03Labels {
 }
 
 export interface Waitlist03Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   description?: React.ReactNode | null
@@ -97,7 +97,7 @@ const reducedMotion = () =>
  * waitlist form and another swaps it back. The ring and the burst stay still with reduced motion.
  */
 function Waitlist03({
-  eyebrow = 'Private beta',
+  eyebrow,
   title = 'Enter your invite code',
   description = 'Vault is opening to a few teams at a time. Your code is in the email that invited you.',
   length = 6,

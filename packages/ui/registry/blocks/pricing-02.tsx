@@ -69,7 +69,7 @@ export interface Pricing02Labels {
 }
 
 export interface Pricing02Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   /** The lead under the heading. `null` hides it. */
@@ -157,7 +157,7 @@ function fittingPlan(plans: UsagePlan[], usage: number) {
  * one wears a flowing gradient ring.
  */
 function Pricing02({
-  eyebrow = 'Pricing',
+  eyebrow,
   title = 'Pay for what you use',
   description = 'Slide to your monthly active users and see what each plan costs. No seats, no surprises, and you only move up when you grow.',
   plans = defaultPlans,
@@ -260,7 +260,7 @@ function Pricing02({
             className="relative flex w-full touch-none select-none items-center"
           >
             <SliderPrimitive.Track className="relative h-2 grow overflow-hidden rounded-full bg-muted">
-              <SliderPrimitive.Range className="absolute h-full bg-linear-to-r from-violet-500 via-pink-500 to-cyan-500" />
+              <SliderPrimitive.Range className="absolute h-full bg-primary" />
             </SliderPrimitive.Track>
             <SliderPrimitive.Thumb
               aria-labelledby={sliderLabelId}

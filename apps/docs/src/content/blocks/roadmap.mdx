@@ -49,7 +49,7 @@ The count changes before `onVote` settles. If it throws, the vote is taken back 
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words above the board. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words above the board. The eyebrow is off unless you pass one. `null` hides the description. |
 | `items` | `{ id, title, description?, status, tags?, votes, voted?, comments?, quarter, href? }[]`. `status` is `planned`, `progress` or `shipped`. `quarter` reads like `Q1 2027`, and the timeline sorts by it. `href` links a shipped card to the changelog. |
 | `tags` | The chips to offer. Defaults to every tag found in `items`. |
 | `defaultView` | `board` or `timeline`. Default `board`. |
@@ -83,7 +83,7 @@ Drag the row with the mouse, swipe it, or focus it and use the arrow keys. The b
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words above the row. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words above the row. The eyebrow is off unless you pass one. `null` hides the description. |
 | `quarters` | The columns, in order. |
 | `current` | The quarter we are in. It is marked and scrolled into view on load. |
 | `milestones` | `{ id, title, description?, quarter, progress, tag? }[]`. `quarter` is one of `quarters`, and `progress` goes from 0 to 100. |
@@ -114,7 +114,7 @@ The columns are only hidden for their entrance once the page runs on the client,
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words above the columns. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words above the columns. The eyebrow is off unless you pass one. `null` hides the description. |
 | `horizons` | `{ label, note?, items: { id, title, description?, href? }[] }[]`, usually three. The first word is solid, the second muted, the rest outlined. An item with `href` links its title. |
 | `footnote` | A line under the columns, like when it was last updated. `null` hides it. |
 
@@ -148,7 +148,7 @@ Typing in the field filters the list as you go, so people find an idea before th
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words above the board. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words above the board. The eyebrow is off unless you pass one. `null` hides the description. |
 | `requests` | `{ id, title, description?, status, votes, voted?, authorId, createdAt, comments? }[]`. `status` is `review`, `planned`, `progress` or `shipped`. `comments` takes the comments of Comment Thread. |
 | `users`, `currentUserId` | Everyone who posted or commented, and the visitor. |
 | `onVote` | `(id, voted) => void \| Promise<void>`. Throw to take the vote back. |
@@ -181,5 +181,5 @@ The beam reaches the end of the path while it is still near the bottom of the sc
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words above the path. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words above the path. The eyebrow is off unless you pass one. `null` hides the description. |
 | `stages` | `{ id, horizon, title, description?, icon? }[]`, in order. `horizon` is a loose when, like `2027` or `North star`. `icon` is a Lucide icon for the node; without one it shows a dot. |

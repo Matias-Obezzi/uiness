@@ -32,7 +32,7 @@ export interface GlobalDataRegion {
 
 export interface Global03Props
   extends Omit<React.ComponentProps<'section'>, 'title' | 'defaultValue'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode
   title?: React.ReactNode
   description?: React.ReactNode
@@ -127,7 +127,7 @@ const toPercent = (lat: number, lng: number) => ({
  * keyboard and screen readers.
  */
 function Global03({
-  eyebrow = 'Data residency',
+  eyebrow,
   title = 'Your data stays where you put it',
   description = 'Pick a region when you create a workspace. Files, backups and logs never leave it without you asking.',
   regions = defaultRegions,

@@ -43,7 +43,7 @@ export interface Careers03Labels {
 }
 
 export interface Careers03Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   /** The lead under the heading. `null` hides it. */
@@ -144,7 +144,7 @@ const fill = (template: string, values: Record<string, string | number>) =>
  * well. The stages are tabs, so arrow keys move between them. Promises to candidates sit beside.
  */
 function Careers03({
-  eyebrow = 'How we hire',
+  eyebrow,
   title = 'From hello to offer in about three weeks',
   description = 'Five steps, no trick questions, and a person on the other side of every one.',
   stages = defaultStages,

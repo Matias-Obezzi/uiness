@@ -28,7 +28,7 @@ export interface Cta04Booking {
 }
 
 export interface Cta04Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the headline. `null` hides it. */
+  /** The small line above the headline. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   /** The line under the headline. `null` hides it. */
@@ -96,7 +96,7 @@ function weekdays(from: Date, count: number) {
  * button that names the time it books. The picker turns into a confirmation once it went through.
  */
 function Cta04({
-  eyebrow = 'See it live',
+  eyebrow,
   title = 'Book a 30 minute demo',
   description = 'A product expert walks you through the parts that matter to your team, then answers everything else.',
   points = [

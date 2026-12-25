@@ -70,7 +70,7 @@ import { Waitlist02 } from '@/components/waitlist-02'
 | --- | --- |
 | `logo` | The mark that fades in first. Default a ring of light. Give it `alt=""`: the name beside it is read instead. |
 | `name` | The product name, flown together letter by letter. Screen readers hear it once. |
-| `eyebrow`, `title`, `description` | The words under the logo. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words under the logo. The eyebrow is off unless you pass one. `null` hides the description. |
 | `colors` | Two to six CSS colors for the moving background. Default the theme chart colors. |
 | `onJoin` | Called with the address. Return a promise to show the pending state; throw an `Error` to show its message. |
 | `note` | A line under the field. `null` hides it. |
@@ -101,7 +101,7 @@ import { Waitlist03 } from '@/components/waitlist-03'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words over the code field. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words over the code field. The eyebrow is off unless you pass one. `null` hides the description. |
 | `length` | Characters in a code. Even, so it splits in two halves. Default 6. |
 | `onRedeem` | Called with the code in capitals. Resolve to unlock; throw an `Error` to show its message, or one without a message to show `labels.wrongCode`. The demo accepts `BETA42`. |
 | `continueHref` | Where the button after unlocking goes. |

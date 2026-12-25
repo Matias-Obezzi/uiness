@@ -54,7 +54,7 @@ export interface Integrations02Labels {
 }
 
 export interface Integrations02Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   description?: React.ReactNode | null
@@ -164,7 +164,7 @@ const INSTALLED = '\0installed'
  * permissions before they say yes.
  */
 function Integrations02({
-  eyebrow = 'Marketplace',
+  eyebrow,
   title = 'Add apps to your workspace',
   description = 'Browse what works with your workspace, see what each app can do and switch it on.',
   apps = defaultApps,

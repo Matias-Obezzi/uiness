@@ -17,7 +17,7 @@ export interface LogRelease {
 }
 
 export interface Changelog05Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   /** The lead under the heading. `null` hides it. */
@@ -118,7 +118,7 @@ const slug = (version: string) => `v${version.replace(/[^\w]+/g, '-')}`
  * panel stays dark in both themes, like a terminal.
  */
 function Changelog05({
-  eyebrow = 'Changelog',
+  eyebrow,
   title = 'For people who read diffs',
   description = 'Every change, one line each. Filter it, jump to a version, copy it.',
   releases = defaultReleases,

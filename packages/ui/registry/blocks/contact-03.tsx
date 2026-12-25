@@ -56,7 +56,7 @@ export interface Contact03Labels {
 
 export interface Contact03Props
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSubmit'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   description?: React.ReactNode | null
@@ -177,7 +177,7 @@ const nothing = () => null
  * offsets come out right, and a time that lands on another date says so.
  */
 function Contact03({
-  eyebrow = 'Book a call',
+  eyebrow,
   title = 'Talk to a real person',
   description = 'Thirty minutes, no slides unless you want them. Pick a time that suits you.',
   host = defaultHost,

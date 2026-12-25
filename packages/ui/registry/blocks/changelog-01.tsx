@@ -36,7 +36,7 @@ export interface ChangelogLabels {
 }
 
 export interface Changelog01Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   /** The lead under the heading. `null` hides it. */
@@ -157,7 +157,7 @@ const toDay = (iso: string) => {
  * accordion. On a wide container the month rides beside its entries; narrow, it sits above.
  */
 function Changelog01({
-  eyebrow = 'Changelog',
+  eyebrow,
   title = 'What’s new',
   description = 'New features, improvements and fixes, every couple of weeks.',
   entries = defaultEntries,

@@ -64,7 +64,7 @@ export interface Contact04Labels {
 }
 
 export interface Contact04Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   description?: React.ReactNode | null
@@ -238,7 +238,7 @@ function highlight(text: string, terms: string[]) {
  * each saying whether it is staffed right now and until when, in the visitor's own time.
  */
 function Contact04({
-  eyebrow = 'Help center',
+  eyebrow,
   title = 'How can we help?',
   description = 'Search the guides, or reach a person if you would rather talk.',
   status = { label: 'All systems operational', href: '#', tone: 'ok' },

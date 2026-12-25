@@ -26,7 +26,7 @@ export interface ComparisonStat {
 }
 
 export interface Comparison02Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   /** The lead under the heading. `null` hides it. */
@@ -149,7 +149,7 @@ function WorkflowPanel({
  * what is seen. A row of short facts under it sums up the gap.
  */
 function Comparison02({
-  eyebrow = 'Before and after',
+  eyebrow,
   title = 'Same job, a fraction of the steps',
   description = 'Drag the divider to see how the weekly report changes when it builds itself.',
   before = defaultBefore,

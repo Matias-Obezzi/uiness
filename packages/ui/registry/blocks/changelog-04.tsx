@@ -21,7 +21,7 @@ export interface ReleaseCard {
 export type ReleaseBump = 'major' | 'minor' | 'patch'
 
 export interface Changelog04Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   /** The lead under the heading. `null` hides it. */
@@ -114,7 +114,7 @@ const toDay = (iso: string) => {
  * numbers counts up above it.
  */
 function Changelog04({
-  eyebrow = 'Releases',
+  eyebrow,
   title = 'Shipped, one version at a time',
   description = 'Big launches and small fixes, side by side.',
   releases = defaultReleases,
@@ -231,9 +231,7 @@ function Changelog04({
                         <span
                           className={cn(
                             'text-[clamp(4.5rem,18cqw,8rem)]',
-                            isMajor
-                              ? 'bg-gradient-to-br from-foreground to-primary bg-clip-text text-transparent'
-                              : 'text-foreground',
+                            isMajor ? 'text-primary' : 'text-foreground',
                           )}
                         >
                           {major}

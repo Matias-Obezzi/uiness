@@ -26,7 +26,7 @@ export interface RoadmapStage {
 }
 
 export interface Roadmap05Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   /** The lead under the heading. `null` hides it. */
@@ -80,7 +80,7 @@ const defaultStages: RoadmapStage[] = [
  * on alternating sides, on wide ones. With reduced motion the whole path is lit from the start.
  */
 function Roadmap05({
-  eyebrow = 'Vision',
+  eyebrow,
   title = 'Where we are headed',
   description = 'Not dates, a direction. Each step makes the next one possible.',
   stages = defaultStages,

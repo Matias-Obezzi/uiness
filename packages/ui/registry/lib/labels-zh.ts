@@ -41,10 +41,33 @@ export const zh = {
     less: '少',
     more: '多',
   },
+  'agent-handoff': {
+    handoff: (from: string, to: string) => `从 ${from} 交接给 ${to}`,
+    summary: '摘要',
+    files: '文件',
+    questions: '待解决问题',
+    accept: '接受',
+    decline: '拒绝',
+    state: { pending: '待处理', accepted: '已接受', declined: '已拒绝', returned: '已退回' },
+  },
   'agent-metro-map': {
     map: '智能体地图',
     status: { pending: '待办', running: '进行中', done: '完成', error: '失败' },
     handoff: (agent: string) => `交给 ${agent}`,
+  },
+  'agent-tree': {
+    tree: '智能体',
+    status: {
+      queued: '排队中',
+      running: '运行中',
+      done: '已完成',
+      failed: '失败',
+      cancelled: '已取消',
+    },
+    agents: (count: number) => `${count} 个智能体`,
+    running: (count: number) => `${count} 个运行中`,
+    failed: (count: number) => `${count} 个失败`,
+    tokens: (amount: string) => `${amount} 个 token`,
   },
   'alert-dialog': {
     confirm: '继续',
@@ -374,6 +397,14 @@ export const zh = {
     error: '出了点问题',
     undo: '撤销',
   },
+  'context-map': {
+    title: '上下文窗口',
+    usage: (used: string, limit: string) => `已用 ${used} / ${limit} 个 token`,
+    free: '空闲',
+    tokens: (amount: string) => `${amount} 个 token`,
+    large: '占比过大',
+    columns: { segment: '片段', tokens: 'Token', share: '占比' },
+  },
   'cookie-consent': {
     region: 'Cookie 同意',
     message: '我们使用 Cookie 来维持网站运行。经你允许后，我们还会用它们统计流量并个性化广告。',
@@ -636,6 +667,10 @@ export const zh = {
     summary: (cards: number, reviews: number) => `${cards} 张卡片，共复习 ${reviews} 次`,
     restart: '再学一次',
   },
+  foldout: {
+    open: '展开',
+    close: '折叠',
+  },
   'funnel-chart': {
     summary: (stages: number) => `漏斗图，共 ${stages} 个阶段`,
     conversion: (percent: string) => `上一阶段的 ${percent}`,
@@ -729,6 +764,9 @@ export const zh = {
     hint: '方向键移动，Shift 加方向键调整大小。',
     zoom: '缩放',
     size: (width: number, height: number) => `${width} × ${height} 像素`,
+  },
+  'image-fan': {
+    group: '照片',
   },
   'infinite-grid': {
     region: '图片网格',
@@ -1340,6 +1378,10 @@ export const zh = {
     result: (direction: 'left' | 'right' | 'up') =>
       direction === 'right' ? '已喜欢' : direction === 'left' ? '已跳过' : '已超级喜欢',
   },
+  'thinking-loader': {
+    working: '处理中…',
+    elapsed: (seconds: number) => `${seconds}s`,
+  },
   timer: {
     timer: '计时器',
     duration: '时长',
@@ -1350,6 +1392,18 @@ export const zh = {
     minutesLeft: (minutes: number) => `还剩 ${minutes} 分钟`,
     secondsLeft: (seconds: number) => `还剩 ${seconds} 秒`,
     done: '时间到',
+  },
+  'tool-call-card': {
+    arguments: '参数',
+    result: '结果',
+    error: '错误',
+    copyArguments: '复制参数',
+    copyResult: '复制结果',
+    copyError: '复制错误',
+    showAll: '显示全部',
+    showLess: '收起',
+    status: { running: '运行中', done: '完成', error: '失败' },
+    duration: (ms: number) => (ms < 1000 ? `${Math.round(ms)}ms` : `${(ms / 1000).toFixed(1)}s`),
   },
   'trace-waterfall': {
     trace: '追踪',

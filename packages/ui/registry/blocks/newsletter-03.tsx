@@ -63,7 +63,7 @@ export interface Newsletter03Labels {
 }
 
 export interface Newsletter03Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   description?: React.ReactNode | null
@@ -132,7 +132,7 @@ const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, 
  * Subscribing stamps the preview and keeps the choices one click away.
  */
 function Newsletter03({
-  eyebrow = 'Newsletter',
+  eyebrow,
   title = 'Only the parts you care about',
   description = 'Pick your topics and how often. Change it any time from the footer of any email.',
   topics = defaultTopics,

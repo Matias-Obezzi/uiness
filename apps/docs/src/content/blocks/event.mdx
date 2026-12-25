@@ -90,7 +90,7 @@ import { Event02 } from '@/components/event-02'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The heading. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The heading. The eyebrow is off unless you pass one. `null` hides the description. |
 | `tracks` | `{ id, name }[]`, the columns in order. |
 | `sessions` | `{ id, title, track, start, end, speakers?, description? }[]` in any order, grouped by day. Each speaker is `{ name, role?, bio?, image? }`. |
 | `defaultSaved`, `onSavedChange` | The ids starred when it loads, and a call with every starred id when a star changes. |
@@ -129,7 +129,7 @@ import { Event03 } from '@/components/event-03'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `description` | Around the heading. `null` hides them. |
+| `eyebrow`, `description` | Around the heading. The eyebrow is off unless you pass one. `null` hides the description. |
 | `title`, `start`, `venue` | Printed on the ticket too. `null` hides the venue. |
 | `tiers` | `{ id, name, price, perks?, total, sold, color? }[]`. A price of 0 reads as free. Without a color, tiers take the theme's chart colors. |
 | `defaultTier` | The tier picked first. Default the first with tickets left. |

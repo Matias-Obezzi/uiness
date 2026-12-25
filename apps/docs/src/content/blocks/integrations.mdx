@@ -24,7 +24,7 @@ import { Integrations01 } from '@/components/integrations-01'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words above the rings. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words above the rings. The eyebrow is off unless you pass one. `null` hides the description. |
 | `product` | `{ name, letter? }` for the hub. The letter defaults to the first one of the name. |
 | `integrations` | `{ name, description, category, letter?, color? }[]`. All of them are in the grid; the first four circle on the inner ring and the next six on the outer one. `color` is any CSS color and defaults to the chart colors in turn. |
 | `labels` | `orbit`, `hint`, `search`, `categories`, `all`, `results(count)` and `empty` (with `{query}`). |
@@ -63,7 +63,7 @@ The block keeps which apps are installed itself and tells you through `onInstall
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words above the marketplace. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words above the marketplace. The eyebrow is off unless you pass one. `null` hides the description. |
 | `apps` | `{ name, description, category, publisher?, permissions?, installed?, letter?, color? }[]`. `installed` is where each app starts. |
 | `onInstalledChange` | `(name, installed) => void`, called from the switch and from the details. |
 | `labels` | `search`, `categories`, `all`, `installed`, `results(count)`, `empty` (with `{query}`), `details(name)`, `permissions`, `by` (with `{publisher}`), `install` and `uninstall`. |
@@ -95,7 +95,7 @@ Each logo is a link to its integration's page, named after it and described by w
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words above the diagram. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words above the diagram. The eyebrow is off unless you pass one. `null` hides the description. |
 | `product` | `{ name, letter? }` for the middle. |
 | `sources`, `destinations` | `{ name, description, href, letter?, color? }[]` for the left and the right. Four each fit best. |
 | `labels` | `sources` and `destinations`, the names of the two columns. |
@@ -125,7 +125,7 @@ Nothing is really connected: it is a demonstration for a landing page. Each step
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words beside the demo. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words beside the demo. The eyebrow is off unless you pass one. `null` hides the description. |
 | `product` | `{ name, letter? }`, what the apps connect to. |
 | `apps` | `{ name, permissions, records?, letter?, color? }[]`. `records` is how many the sync counts up to, 1,200 by default. |
 | `labels` | `steps` (three names), `pick`, `connect(app)`, `wants(product, app)`, `authorize`, `back`, `syncing(done, total)`, `progress`, `connected(app)`, `synced(count)` and `again`. |
@@ -159,7 +159,7 @@ The code is plain monospace with a copy button, or highlighted when a sample bri
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The pitch. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The pitch. The eyebrow is off unless you pass one. `null` hides the description. |
 | `points` | Short claims, one check each. An empty list hides them. |
 | `actions` | `{ label, href }[]`; the first is filled. An empty list hides them. |
 | `samples` | `{ label, code, language?, filename?, html? }[]`, one tab each. |

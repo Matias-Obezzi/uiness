@@ -18,7 +18,7 @@ export interface TeamIndexMember {
 }
 
 export interface Team04Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode
   title?: React.ReactNode
   description?: React.ReactNode
@@ -87,7 +87,7 @@ const defaultMembers: TeamIndexMember[] = [
  * with its head count.
  */
 function Team04({
-  eyebrow = 'People',
+  eyebrow,
   title = 'The index',
   description = 'Everyone who builds, designs and answers for the product. Point at a name to meet them.',
   members = defaultMembers,
