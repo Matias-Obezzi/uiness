@@ -1,5 +1,11 @@
 # @uiness/dnd
 
+## 0.3.1
+
+### Patch Changes
+
+- 7cf867f: `useSortable`, `useSortableGroups` and `ReorderableGrid` now show a new order right away when the items change outside a drag, such as after adding, removing or sorting them.
+
 ## 0.3.0
 
 ### Minor Changes
