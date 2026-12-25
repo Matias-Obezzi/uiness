@@ -12110,6 +12110,45 @@
           "target": "~/.claude/skills/uiness/SKILL.md"
         }
       ]
+    },
+    {
+      "name": "uiness-page-skill",
+      "type": "registry:file",
+      "title": "uiness page skill",
+      "description": "A skill for coding agents that build whole pages with uiness: plans the page from its content, picks the blocks and components for each kind of page, and keeps it from looking like the generic AI template. Installs to .claude/skills/uiness-page/SKILL.md.",
+      "files": [
+        {
+          "path": "registry/skills/uiness-page/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/uiness-page/SKILL.md"
+        }
+      ]
+    },
+    {
+      "name": "uiness-design-review-skill",
+      "type": "registry:file",
+      "title": "uiness design review skill",
+      "description": "A skill for coding agents that reviews a React and Tailwind UI for the template look: gradient text, default purple palettes, eyebrows, rows of icon cards, motion everywhere and filler copy, and fixes them with theme tokens and uiness pieces. Installs to .claude/skills/uiness-design-review/SKILL.md.",
+      "files": [
+        {
+          "path": "registry/skills/uiness-design-review/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/uiness-design-review/SKILL.md"
+        }
+      ]
+    },
+    {
+      "name": "uiness-motion-skill",
+      "type": "registry:file",
+      "title": "uiness motion skill",
+      "description": "A skill for coding agents that add motion with uiness: when something should move, which motion piece fits, the theme timing tokens and reduced motion. Installs to .claude/skills/uiness-motion/SKILL.md.",
+      "files": [
+        {
+          "path": "registry/skills/uiness-motion/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/uiness-motion/SKILL.md"
+        }
+      ]
     }
   ]
 }

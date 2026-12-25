@@ -70,6 +70,11 @@ const sections: NavSection[] = [
         'AI and MCP',
         'Give coding agents the registry: an MCP server, Markdown docs, llms.txt and a skill.',
       ),
+      page(
+        'prompts',
+        'Prompts',
+        'Prompts for coding agents that build with uiness and avoid the page every AI makes.',
+      ),
     ],
   },
   {
@@ -1818,7 +1823,8 @@ const sections: NavSection[] = [
 
 /** Pages that shipped on the same day. Add a batch here when new pages land. */
 const releases: Record<string, string[]> = {
-  '1224': [
+  '2026-12-25': ['prompts'],
+  '2026-12-24': [
     'components/agent-tree',
     'components/context-map',
     'components/agent-handoff',
