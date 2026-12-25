@@ -78,6 +78,8 @@ Pages put together from blocks drift toward the same template. When choosing and
 - **Real copy.** Specific words and numbers, no "Unlock the power of", no lorem ipsum, no signup form that sends nothing. If the copy is not known yet, ask for it.
 - **Check it on a phone.** Look at the page at 360px before calling it done: nothing past the edge, no controls on top of each other.
 
+For a whole page, use the `uiness-page` skill if it is installed, or start from the matching prompt at `https://uiness.vercel.app/docs/prompts.md`. To review a page for the template look, `uiness-design-review`; to add motion, `uiness-motion`. Without them, read them at `https://uiness.vercel.app/skills/<name>/SKILL.md`.
+
 ## Packages
 
 Use the registry item when there is one (`npx shadcn@latest add @uiness/toast` installs `@uiness/toast` plus a wrapper wired to the theme), and import from `@/components/ui/toast` in app code. The packages themselves have no runtime dependencies and work without the registry; their pages are `/docs/image`, `/docs/island`, `/docs/fx`, `/docs/toast`, `/docs/scroll`, `/docs/dnd` and `/docs/choreo`.

@@ -29,7 +29,7 @@ UI primitives for React, published under the `@uiness` scope.
 
 ## AI and MCP
 
-Coding agents can search the registry, read the docs and fetch any item's source through the MCP server at `https://uiness.vercel.app/api/mcp` (Streamable HTTP, no key). Every docs page is also served as Markdown (add `.md` to its address), with an index at [`/llms.txt`](https://uiness.vercel.app/llms.txt) and everything in [`/llms-full.txt`](https://uiness.vercel.app/llms-full.txt), and the `uiness-skill` registry item installs a skill with the project's conventions. Setup for Claude Code, Cursor, VS Code, Windsurf, Codex, Gemini CLI, Zed and others: [AI and MCP](https://uiness.vercel.app/docs/ai).
+Coding agents can search the registry, read the docs and fetch any item's source through the MCP server at `https://uiness.vercel.app/api/mcp` (Streamable HTTP, no key). Every docs page is also served as Markdown (add `.md` to its address), with an index at [`/llms.txt`](https://uiness.vercel.app/llms.txt) and everything in [`/llms-full.txt`](https://uiness.vercel.app/llms-full.txt), the `uiness-skill` registry item installs a skill with the project's conventions, three more skills plan pages, review them for the template look and add motion, and [ready-made prompts](https://uiness.vercel.app/docs/prompts) ask for a page without getting the generic one. Setup for Claude Code, Cursor, VS Code, Windsurf, Codex, Gemini CLI, Zed and others: [AI and MCP](https://uiness.vercel.app/docs/ai).
 
 ## Development
 

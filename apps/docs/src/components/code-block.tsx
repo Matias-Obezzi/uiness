@@ -129,12 +129,21 @@ export function CodeBlock({
       <div className={cn('overflow-x-auto', collapse && 'max-h-80 overflow-y-hidden')}>
         {html ? (
           <div
-            className="[&_pre]:m-0 [&_pre]:px-4 [&_pre]:py-3 [&_pre]:font-mono [&_pre]:text-[13px] [&_pre]:leading-6"
+            className={cn(
+              '[&_pre]:m-0 [&_pre]:px-4 [&_pre]:py-3 [&_pre]:font-mono [&_pre]:text-[13px] [&_pre]:leading-6',
+              // Prose, like prompts, wraps instead of scrolling sideways.
+              lang === 'text' && '[&_pre]:whitespace-pre-wrap [&_pre]:break-words',
+            )}
             // biome-ignore lint/security/noDangerouslySetInnerHtml: shiki output from our own source files
             dangerouslySetInnerHTML={{ __html: html }}
           />
         ) : (
-          <pre className="m-0 px-4 py-3 font-mono text-[13px] leading-6 text-foreground/80">
+          <pre
+            className={cn(
+              'm-0 px-4 py-3 font-mono text-[13px] leading-6 text-foreground/80',
+              lang === 'text' && 'whitespace-pre-wrap break-words',
+            )}
+          >
             {trimmed}
           </pre>
         )}

@@ -48,7 +48,7 @@ npx shadcn@latest add ./packages/ui/public/r/button.json
 
 ## AI and MCP
 
-Agents can use the registry through the MCP server at `https://uiness.vercel.app/api/mcp`, the Markdown docs (`/llms.txt`, `/llms-full.txt`, or `.md` after any page address) and the agent skill, `npx shadcn@latest add @uiness/uiness-skill`. Client setup: [AI and MCP](https://uiness.vercel.app/docs/ai).
+Agents can use the registry through the MCP server at `https://uiness.vercel.app/api/mcp`, the Markdown docs (`/llms.txt`, `/llms-full.txt`, or `.md` after any page address) the agent skills (`npx shadcn@latest add @uiness/uiness-skill`, plus `uiness-page-skill`, `uiness-design-review-skill` and `uiness-motion-skill`) and the [prompts](https://uiness.vercel.app/docs/prompts). Client setup: [AI and MCP](https://uiness.vercel.app/docs/ai).
 
 ## What is in the registry
 
@@ -150,6 +150,7 @@ Agents can use the registry through the MCP server at `https://uiness.vercel.app
 | `choreo` | `<Choreo />` that animates a whole site from its DOM, skipping the registry components that animate themselves. Re-exports `@uiness/choreo`. |
 | `map` | `<Map />`, `<MapMarker />`, `<MapPopup />` and `<MapZoomControl />` on the theme tokens, tiles tinted to the theme in light and dark mode (`themed={false}` for the original tiles), re-exports the `@uiness/map` providers, engines and `useMap`. |
 | `uiness-skill` | An agent skill, installed to `.claude/skills/uiness/SKILL.md`: how to install items, where to look up their APIs, and the conventions to keep. |
+| `uiness-page-skill`, `uiness-design-review-skill`, `uiness-motion-skill` | Skills for specific jobs: planning a whole page from its content, reviewing a UI for the template look, and adding motion with the right piece and timing. |
 
 ### Blocks
 

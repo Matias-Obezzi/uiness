@@ -1,8 +1,8 @@
 // Markdown for agents, written next to the site: /docs/<slug>.md for every page (/docs.md for
 // the introduction), /llms.txt, /llms-full.txt, /docs/pages.json (the index the MCP server
-// reads) and the agent skill as a plain file at /skills/uiness/SKILL.md. Emitted by the build
+// reads) and the agent skills as plain files at /skills/<name>/SKILL.md. Emitted by the build
 // and served on the fly by the dev server.
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { Plugin } from 'vite'
@@ -21,7 +21,7 @@ import { site } from '../src/lib/site.ts'
 const docs = fileURLToPath(new URL('..', import.meta.url))
 const ui = join(docs, '..', '..', 'packages', 'ui')
 const registryJson = join(ui, 'registry.json')
-const skill = join(ui, 'registry', 'skills', 'uiness', 'SKILL.md')
+const skills = join(ui, 'registry', 'skills')
 
 /** What /docs/pages.json holds. The MCP server reads it to find pages and the page of each item. */
 export interface DocsIndex {
@@ -110,7 +110,9 @@ export function docsMarkdownFiles(): Map<string, string> {
     items: itemPages(sources),
   }
   files.set('docs/pages.json', `${JSON.stringify(index, null, 2)}\n`)
-  files.set('skills/uiness/SKILL.md', read(skill))
+  for (const name of readdirSync(skills)) {
+    files.set(`skills/${name}/SKILL.md`, read(join(skills, name, 'SKILL.md')))
+  }
   return files
 }
 

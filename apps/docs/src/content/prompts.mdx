@@ -1,0 +1,178 @@
+Ask an agent for "a landing page" and you get the same page everyone gets: a gradient headline, a small label above it, three cards with icons, a row of logos and a signup at the end. These prompts ask for something else. Each one says what the page has to prove, which uiness pieces fit it and what to leave out, and leaves blanks in brackets for your product.
+
+They work best with the [MCP server or the skill](/docs/ai) connected, so the agent looks up real props instead of guessing them. Paste the base prompt once at the start of a session, then the one for the page you need, and fill in the brackets.
+
+## Base prompt
+
+Paste it first. It holds for every page after it.
+
+```text
+You are building UI with uiness, a React component registry (https://uiness.vercel.app). Rules for this whole session:
+
+- Look items up before using them. With the uiness MCP server, use search_items and get_item. Without it, read https://uiness.vercel.app/llms.txt and add .md to any docs page. Never invent props.
+- Install with: npx shadcn@latest add @uiness/<name>. Install @uiness/theme first if the project has no theme yet. Blocks take their words through props: pass mine, do not edit their defaults.
+- Theme tokens only (bg-background, text-muted-foreground, bg-primary, --chart-1 to --chart-5). No hex, no gray-500, no purple-to-blue or rainbow gradients, no gradient text. Use primary once per view, for the main action.
+- No small uppercase label above headings unless it says something (a version, a status, a section). Block eyebrows are off by default: leave them off.
+- No section that repeats the one before it. Three equal cards with an icon on top is allowed once per page at most, and only for items that really are parallel.
+- Motion only where it explains something or answers the pointer. No fade-up on every section. Forms, tables and dashboards stay still.
+- Real copy from what I give you. If you are missing a fact, a number or a name, ask me instead of writing filler like "Unlock the power of".
+- Every word through labels, accessible names on icon buttons, full keyboard support, prefers-reduced-motion respected.
+- Before you say it is done, check the page at 360px wide: nothing past the edge, nothing on top of something else.
+```
+
+## Landing page for a developer tool
+
+```text
+Build the landing page for [product], a [one line on what it does] for [who uses it].
+
+The page has to prove one thing: [the claim, e.g. "deploys take seconds, not minutes"]. Lead with the product doing it, not with a slogan:
+- Top: a short headline in plain words and the real thing working. Use terminal or code-block for a CLI, code-comparison for before and after, or a screenshot inside safari or macbook for a web app.
+- Then the proof: [numbers and where they come from]. Show them with number-ticker or metric-card only if they are real; otherwise skip this.
+- Then how it works in [3 or 4] steps, as a list or a process block, not as cards.
+- One section that is specific to this product and nobody else's: [e.g. a live log-viewer, a diff-review, a json-viewer of a real response].
+- End with the install command and one link to the docs. No newsletter signup.
+
+Use a navbar block and a footer block, and pick the hero from the hero blocks only if one fits the content above. No logo wall unless I give you real customers: [customers or "none"].
+```
+
+## Pricing page
+
+```text
+Build the pricing page for [product]. Plans: [name, price, who it is for, what is in it, for each plan]. Billing: [monthly, yearly with discount, usage-based].
+
+- Use one of the pricing blocks with billing-toggle if there is a yearly price. Highlight the plan most people should pick with primary, and only that one.
+- Under the plans, a comparison table of every limit and feature, from a comparison block or data-table, so nobody has to read the cards to compare.
+- If there is usage pricing, add a small calculator: a slider or number-field for [the unit] that shows the monthly total as you move it.
+- Then the questions people actually ask before paying: [questions]. Use an faq block.
+- No glowing card behind the popular plan, no gradient borders, no "Most popular" ribbon on more than one plan.
+```
+
+## Product dashboard
+
+```text
+Build the main dashboard for [product]. The person opening it is [role] and comes here to answer: [the 2 or 3 questions they have every morning].
+
+- Start from those questions. Each one gets the view that answers it fastest: a metric-card with a sparkline for one number and its trend, an area-chart or bar-chart for a change over time, a data-table for things to act on, a usage-meter for limits.
+- Not a grid of six equal cards. The most important answer gets the most space.
+- Use a sidebar for navigation and a page-header block on top with the date range (date-range-picker) and the one action that matters here.
+- Empty and loading states for every panel: skeleton while loading, empty-state with the next step when there is no data.
+- Chart colors from --chart-1 to --chart-5, labels in words next to colors, numbers formatted with Intl.
+- No animation on load, no hover scale. It is a tool, it should feel still.
+
+Data: [describe the real fields, or say "use realistic sample data for a [kind of business]"].
+```
+
+## Settings and account
+
+```text
+Build the settings area for [product]. Sections: [e.g. profile, team, billing, notifications, API keys, danger zone].
+
+- Use a settings block as the frame. Each section is a short list of rows: label and help text on one side, the control on the other. Not a card per setting.
+- Pick controls that fit the value: switch for on and off, radio-cards for a choice that needs explaining, select for long lists, tag-input for lists of emails or domains, password-field and copy-button for API keys.
+- Save per section, with save-button showing saving and saved. Destructive actions behind alert-dialog or hold-to-confirm, with the consequence written out.
+- Team members in a data-table with avatar, role select and a remove action. Invites through share-dialog.
+- Everything must work with the keyboard alone and be readable at 360px: rows stack on narrow screens.
+```
+
+## AI chat or agent app
+
+```text
+Build the main screen of [product], an assistant that [what it does] for [who].
+
+- The conversation in the middle with chat-thread, prompt-input at the bottom with attachments and model-selector if users can choose a model.
+- Show the agent's work instead of a spinner: thinking-loader while it starts, reasoning for its thinking, tool-call-card for each tool it runs, agent-steps for a multi-step plan, tool-approval when it needs permission.
+- If it runs subagents, show them with agent-tree. Show the context use with context-meter, and context-map behind a button for the full breakdown.
+- Answers stream with streaming-markdown, and sources show with citations.
+- A history sidebar with past chats. Empty state: [3 real examples of what to ask, specific to this product].
+- No glowing orb, no sparkle icon on every button, no purple. The product's own accent from the theme.
+```
+
+## Docs or help center
+
+```text
+Build the docs site for [product]. Content: [list of sections and pages, or "a getting started page, 3 guides and an API reference"].
+
+- Use a docs block for the layout: sidebar navigation, the page, and an "on this page" list on wide screens.
+- Search first: command or spotlight on Cmd+K, finding pages by title and headings.
+- Code with code-block and copy-button. Steps with stepper. Options tables with table. Callouts with alert, sparingly.
+- Each guide starts with what you will have at the end and what you need before starting.
+- Previous and next links at the bottom, breadcrumb at the top.
+- Here an eyebrow is allowed: the section name above the page title.
+```
+
+## Studio or portfolio site
+
+```text
+Build the site for [studio or person], who does [work] for [clients]. Work to show: [projects with a title, a client, a year and images].
+
+This page should feel edited, not templated:
+- Type does the work. A large name or statement set with fit-text, then the projects.
+- Projects as a hover-image-list or masonry of real images, each opening its own page. Use image-fan or contact-sheet for one project's set of photos.
+- Let one or two moments move: aperture-reveal or reveal on a key image, reveal-button for the contact link. Nothing else animates.
+- An about section in a few honest sentences: [what they care about].
+- Contact as an email address and links, not a form.
+- Black and white plus one accent from the theme. No gradients, no glass.
+```
+
+## Store product page
+
+```text
+Build the product page for [product] from [brand]. Details: [price, variants, materials, sizes, shipping, returns].
+
+- Use a product block: gallery on one side, price, variants and add to cart on the other. On phones the gallery comes first and the add to cart button stays reachable.
+- Variants with toggle-group or radio-cards, quantity with number-field, cart-button for the add to cart feedback.
+- Below: the details people check before buying (size guide, materials, shipping and returns) in an accordion, then reviews with review-summary and rating.
+- Real photos: [image URLs or "use placeholders I will replace, sized 4:5"].
+- No countdown timer, no fake "12 people are viewing this", no discount banner unless there is a real discount: [discount or "none"].
+```
+
+## Event page
+
+```text
+Build the page for [event], on [date] in [place or online]. Audience: [who]. Content: [schedule, speakers, tickets, venue].
+
+- The date, place and ticket button visible without scrolling. Use an event block.
+- The schedule as a timeline or table by time, with timezone-planner if people join from several timezones.
+- Speakers with their photo, name, talk title and one line, from what I give you. No placeholder avatars.
+- Tickets with their real prices and what each includes. If there is a seat choice, seat-map.
+- The venue with map and how to get there.
+- After the event, the same page shows recordings instead of tickets: [yes or no].
+```
+
+## Changelog and roadmap
+
+```text
+Build the changelog and roadmap for [product]. Releases: [version, date, what changed, for each]. Planned: [items and status].
+
+- Changelog with a changelog block: newest first, each release with its version, its date and the changes grouped as new, improved and fixed. The version number is the eyebrow here, which is fine.
+- Screenshots or short videos only for changes people can see.
+- Roadmap with a roadmap block in three columns: planned, in progress, done. Each item says what problem it solves, not just a feature name.
+- A subscribe link to the RSS feed or a short email signup, once, at the end.
+```
+
+## Remove the template look from a page
+
+Use it on a page that already exists and looks like every other one.
+
+```text
+Review [file or page] and remove what makes it look generated. Keep the content and the structure that works; change only what is generic.
+
+Look for and fix:
+- Small uppercase labels above headings that say nothing: remove them, or turn them into something informative.
+- Gradient text, purple or rainbow gradients, glows behind cards: replace them with theme tokens and one primary accent.
+- Rows of three identical cards with an icon tile: turn them into a list, a table, a single wide visual, or merge them.
+- Fade-up or scale animations on every section: remove them, keep motion only where it explains something.
+- Vague copy ("seamless", "unlock", "supercharge", "next-level"): rewrite it with the specific claim, or ask me for it.
+- Fake social proof or stats with no source: remove them or ask me for real ones.
+
+Then check it at 360px and tell me in a short list what you changed and why.
+```
+
+## Write your own
+
+A good prompt answers four questions before it names a single component:
+
+1. **Who opens this page and what do they need to decide or do?** That picks the first thing on the screen.
+2. **What has to be proven, and with what?** A screenshot, a number with its source, a table, a quote from a real person.
+3. **Which two or three pieces fit that content?** Ask the agent to search the registry for them by what they do.
+4. **What should not be on it?** Say it out loud: the agent's habits fill every gap you leave.
