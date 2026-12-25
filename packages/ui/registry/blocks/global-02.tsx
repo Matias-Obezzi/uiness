@@ -23,7 +23,7 @@ export interface GlobalActivity {
 }
 
 export interface Global02Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode
   title?: React.ReactNode
   description?: React.ReactNode
@@ -77,7 +77,7 @@ const ARCS = 3
  * runs only while on screen; a button pauses it, and with reduced motion it starts paused.
  */
 function Global02({
-  eyebrow = 'Live',
+  eyebrow,
   title = 'Every second, somewhere in the world',
   description = 'Orders, payments and deliveries move across 120 countries. This is the last few seconds of it.',
   activity = defaultActivity,

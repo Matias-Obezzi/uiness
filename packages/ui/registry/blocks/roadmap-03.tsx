@@ -23,7 +23,7 @@ export interface RoadmapHorizon {
 }
 
 export interface Roadmap03Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   /** The lead under the heading. `null` hides it. */
@@ -78,7 +78,7 @@ const defaultHorizons: RoadmapHorizon[] = [
  * sure each plan is reads at a glance. Columns rise in one after another as they come into view.
  */
 function Roadmap03({
-  eyebrow = 'Roadmap',
+  eyebrow,
   title = 'What we are working on',
   description = 'No dates, just honest priorities. The further right, the less certain.',
   horizons = defaultHorizons,

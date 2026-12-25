@@ -47,10 +47,33 @@ export const fr = {
     less: 'Moins',
     more: 'Plus',
   },
+  'agent-handoff': {
+    handoff: (from: string, to: string) => `Passation de ${from} à ${to}`,
+    summary: 'Résumé',
+    files: 'Fichiers',
+    questions: 'Questions ouvertes',
+    accept: 'Accepter',
+    decline: 'Refuser',
+    state: { pending: 'En attente', accepted: 'Accepté', declined: 'Refusé', returned: 'Renvoyé' },
+  },
   'agent-metro-map': {
     map: 'Carte des agents',
     status: { pending: 'À faire', running: 'En cours', done: 'Terminé', error: 'Échec' },
     handoff: (agent: string) => `transmet à ${agent}`,
+  },
+  'agent-tree': {
+    tree: 'Agents',
+    status: {
+      queued: 'En attente',
+      running: 'En cours',
+      done: 'Terminé',
+      failed: 'Échoué',
+      cancelled: 'Annulé',
+    },
+    agents: (count: number) => (count === 1 ? '1 agent' : `${count} agents`),
+    running: (count: number) => `${count} en cours`,
+    failed: (count: number) => (count === 1 ? '1 en échec' : `${count} en échec`),
+    tokens: (amount: string) => `${amount} jetons`,
   },
   'alert-dialog': {
     confirm: 'Continuer',
@@ -385,6 +408,14 @@ export const fr = {
     error: 'Une erreur est survenue',
     undo: 'Annuler',
   },
+  'context-map': {
+    title: 'Fenêtre de contexte',
+    usage: (used: string, limit: string) => `${used} sur ${limit} jetons`,
+    free: 'Libre',
+    tokens: (amount: string) => `${amount} jetons`,
+    large: 'Part importante',
+    columns: { segment: 'Segment', tokens: 'Jetons', share: 'Part' },
+  },
   'cookie-consent': {
     region: 'Consentement aux cookies',
     message:
@@ -655,6 +686,10 @@ export const fr = {
       `${cards} ${cards === 1 ? 'carte' : 'cartes'} en ${reviews} ${reviews === 1 ? 'révision' : 'révisions'}`,
     restart: 'Réviser à nouveau',
   },
+  foldout: {
+    open: 'Déplier',
+    close: 'Replier',
+  },
   'funnel-chart': {
     summary: (stages: number) =>
       `Graphique en entonnoir, ${stages} ${stages === 1 ? 'étape' : 'étapes'}`,
@@ -750,6 +785,9 @@ export const fr = {
     hint: 'Les flèches la déplacent ; Maj avec les flèches la redimensionne.',
     zoom: 'Zoom',
     size: (width: number, height: number) => `${width} sur ${height} pixels`,
+  },
+  'image-fan': {
+    group: 'Photos',
   },
   'infinite-grid': {
     region: 'Grille d’images',
@@ -1375,6 +1413,10 @@ export const fr = {
     result: (direction: 'left' | 'right' | 'up') =>
       direction === 'right' ? 'Aimée' : direction === 'left' ? 'Passée' : 'Super like',
   },
+  'thinking-loader': {
+    working: 'En cours…',
+    elapsed: (seconds: number) => `${seconds}s`,
+  },
   timer: {
     timer: 'Minuteur',
     duration: 'Durée',
@@ -1386,6 +1428,18 @@ export const fr = {
       minutes === 1 ? 'Plus que 1 minute' : `Plus que ${minutes} minutes`,
     secondsLeft: (seconds: number) => `Plus que ${seconds} secondes`,
     done: 'Temps écoulé',
+  },
+  'tool-call-card': {
+    arguments: 'Arguments',
+    result: 'Résultat',
+    error: 'Erreur',
+    copyArguments: 'Copier les arguments',
+    copyResult: 'Copier le résultat',
+    copyError: 'Copier l’erreur',
+    showAll: 'Tout afficher',
+    showLess: 'Afficher moins',
+    status: { running: 'En cours', done: 'Terminé', error: 'Échec' },
+    duration: (ms: number) => (ms < 1000 ? `${Math.round(ms)}ms` : `${(ms / 1000).toFixed(1)}s`),
   },
   'trace-waterfall': {
     trace: 'Trace',

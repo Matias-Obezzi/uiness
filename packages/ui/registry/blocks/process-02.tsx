@@ -15,7 +15,7 @@ export interface ProcessPathStep {
 }
 
 export interface Process02Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode
   title?: React.ReactNode
   description?: React.ReactNode
@@ -100,7 +100,7 @@ function drawPath(wrap: HTMLElement, line: number) {
  * motion the line is drawn in full and every number is filled.
  */
 function Process02({
-  eyebrow = 'How we work',
+  eyebrow,
   title = 'Four weeks from first call to launch',
   description = 'A fixed process with a fixed price. You always know what happens next.',
   steps = defaultSteps,

@@ -16,7 +16,7 @@ export interface WorkflowStep {
 }
 
 export interface Features05Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode
   title?: React.ReactNode
   description?: React.ReactNode
@@ -50,7 +50,7 @@ const minutes = { style: 'unit', unit: 'minute', unitDisplay: 'short' } as const
  * step stays readable by screen readers in the way that is shown.
  */
 function Features05({
-  eyebrow = 'Before and after',
+  eyebrow,
   title = 'The weekly report, minus the busywork',
   description = 'Same report, same people. Flip the switch to see which steps are left.',
   steps = defaultSteps,

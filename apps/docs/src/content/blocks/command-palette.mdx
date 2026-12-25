@@ -49,7 +49,7 @@ import { CommandPalette01 } from '@/components/command-palette-01'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words above the trigger. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words above the trigger. The eyebrow is off unless you pass one. `null` hides the description. |
 | `groups` | `{ heading, items }[]`. Each item is `{ id, label, icon?, keywords?, shortcut?, hint?, href?, onSelect?, page? }`. An item with `page` opens `{ title, placeholder?, groups }` instead of running. |
 | `defaultRecent` | Ids shown under Recent before anything has run. Nested items count. |
 | `maxRecent` | How many recent items to keep. Default `3`; `0` turns the group off. |
@@ -88,7 +88,7 @@ import { CommandPalette02 } from '@/components/command-palette-02'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words above the bar. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words above the bar. The eyebrow is off unless you pass one. `null` hides the description. |
 | `groups` | `{ heading, items }[]`. Each item is `{ id, label, icon?, keywords?, shortcut?, onSelect? }`. |
 | `suggestions` | Questions offered while the search is empty. Choosing one asks it. |
 | `ask` | `(question, signal) => AsyncIterable<string>`. Yield the answer in chunks and stop when `signal` aborts. The default plays a canned reply. |
@@ -129,7 +129,7 @@ import { CommandPalette03 } from '@/components/command-palette-03'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words above the trigger. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words above the trigger. The eyebrow is off unless you pass one. `null` hides the description. |
 | `items` | `{ id, kind, title, subtitle?, icon?, image?, keywords?, details?, shortcut?, href?, onSelect? }[]`. `kind` is `person`, `file` or `action`. `details` are `[label, value]` rows for the preview. |
 | `defaultRecent` | Searches listed under Recent before any has been made. |
 | `examples` | Searches offered under the trigger. Each opens the palette with it typed. |
@@ -167,7 +167,7 @@ import { CommandPalette04 } from '@/components/command-palette-04'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words above the launcher. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words above the launcher. The eyebrow is off unless you pass one. `null` hides the description. |
 | `groups` | `{ heading, items }[]`. Each item is `{ id, label, icon, subtitle?, tone?, type?, keywords?, onSelect? }`. `tone` is any CSS color for the icon tile; by default tiles cycle through the chart colors. |
 | `background` | The picture behind the glass. Decorative. |
 | `hotkey` | The letter that focuses the search with ⌘ or Ctrl. Default `k`; `null` turns it off. |
@@ -200,7 +200,7 @@ import { CommandPalette05 } from '@/components/command-palette-05'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words above the editor. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words above the editor. The eyebrow is off unless you pass one. `null` hides the description. |
 | `commands` | `{ id, label, icon, description?, keywords?, insert, caret?, block? }[]`. `insert` is text, or a function run at insert time. `caret` is where the caret lands inside it. `block` (default `true`) starts it on its own line. |
 | `defaultValue` | The text it starts with. |
 | `onValueChange` | Called with the whole text after every change. |

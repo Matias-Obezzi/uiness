@@ -15,7 +15,7 @@ export interface Stats05Action {
 }
 
 export interface Stats05Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode
   title?: React.ReactNode
   description?: React.ReactNode
@@ -51,7 +51,7 @@ const WEEKS = 48
  * figure updates as a slider moves.
  */
 function Stats05({
-  eyebrow = 'Calculator',
+  eyebrow,
   title = 'See what your team gets back',
   description = 'Move the sliders to match your team. The numbers are yours to keep.',
   pricePerSeat = 12,

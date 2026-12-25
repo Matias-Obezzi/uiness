@@ -24,7 +24,7 @@ export interface FaqCategory {
 }
 
 export interface Faq02Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   /** The lead under the heading. `null` hides it. */
@@ -127,7 +127,7 @@ const READ_AT = 0.3
  * the questions are also printed as `FAQPage` structured data.
  */
 function Faq02({
-  eyebrow = 'Help center',
+  eyebrow,
   title = 'Frequently asked questions',
   description = 'Answers about setup, billing, security and teams. Pick a topic or scroll through them all.',
   categories = defaultCategories,

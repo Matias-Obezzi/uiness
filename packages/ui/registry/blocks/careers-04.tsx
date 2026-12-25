@@ -46,7 +46,7 @@ export interface Careers04Labels {
 }
 
 export interface Careers04Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   /** The lead under the heading. `null` hides it. */
@@ -178,7 +178,7 @@ const chip =
  * instead of turning, and nothing slides in.
  */
 function Careers04({
-  eyebrow = 'Life here',
+  eyebrow,
   title = 'How we work, and how we look after you',
   description = 'The few rules we hold each other to, and what we give back for the work.',
   values = defaultValues,

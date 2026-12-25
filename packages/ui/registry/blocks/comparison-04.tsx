@@ -45,7 +45,7 @@ export interface Comparison04Labels {
 export interface Comparison04Props extends Omit<React.ComponentProps<'section'>, 'title'> {
   /** Your product, the column that is always there. Its values sit under `us` in each row. */
   brand?: { name: string }
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   /** The lead under the heading. `null` hides it. */
@@ -204,7 +204,7 @@ function Value({ value, labels }: { value: MatrixValue | undefined; labels: Comp
  */
 function Comparison04({
   brand = { name: 'Acme' },
-  eyebrow = 'Compare',
+  eyebrow,
   title = 'See how we stack up',
   description = 'Pick the tools you are weighing. The table keeps up.',
   rivals = defaultRivals,

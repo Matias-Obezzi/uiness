@@ -78,7 +78,7 @@ export interface Roadmap04Labels {
 }
 
 export interface Roadmap04Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   /** The lead under the heading. `null` hides it. */
@@ -224,7 +224,7 @@ const chip =
  * side sheet with the whole request and its comment thread.
  */
 function Roadmap04({
-  eyebrow = 'Feedback',
+  eyebrow,
   title = 'Feature requests',
   description = 'Vote for the ideas you want most. The top of the list shapes our roadmap.',
   requests = defaultRequests,

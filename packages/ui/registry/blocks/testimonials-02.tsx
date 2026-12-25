@@ -15,7 +15,7 @@ export interface Testimonials02Labels {
 }
 
 export interface Testimonials02Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode
   title?: React.ReactNode
   description?: React.ReactNode
@@ -95,7 +95,7 @@ const defaultPosts: Testimonial[] = [
  * reading order down each column.
  */
 function Testimonials02({
-  eyebrow = 'Wall of love',
+  eyebrow,
   title = 'People talk about their week',
   description = 'Unedited posts from teams who plan with us.',
   posts = defaultPosts,

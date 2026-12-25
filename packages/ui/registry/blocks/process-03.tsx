@@ -15,7 +15,7 @@ export interface ProcessCardStep {
 }
 
 export interface Process03Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode
   title?: React.ReactNode
   description?: React.ReactNode
@@ -105,7 +105,7 @@ const defaultSteps: ProcessCardStep[] = [
  * never shrink.
  */
 function Process03({
-  eyebrow = 'How it works',
+  eyebrow,
   title = 'Custom parts without the back and forth',
   description = 'From a file on your laptop to machined parts on your desk, in four steps.',
   steps = defaultSteps,

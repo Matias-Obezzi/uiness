@@ -18,7 +18,7 @@ export interface Testimonial {
 }
 
 export interface Testimonials01Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   /** The lead under the heading. `null` hides it. */
@@ -143,7 +143,7 @@ function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
  * A row pauses under the pointer so a quote can be read, and stands still with reduced motion.
  */
 function Testimonials01({
-  eyebrow = 'Testimonials',
+  eyebrow,
   title = 'Loved by teams who ship',
   description = 'Thousands of teams run their week on it. Here is what a few of them say.',
   testimonials = defaultTestimonials,

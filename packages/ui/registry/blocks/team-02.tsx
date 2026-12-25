@@ -21,7 +21,7 @@ export interface TeamMapMember {
 }
 
 export interface Team02Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode
   title?: React.ReactNode
   description?: React.ReactNode
@@ -118,7 +118,7 @@ const localHour = (now: Date, timeZone: string) =>
  * map is decoration; the list carries the same facts for screen readers.
  */
 function Team02({
-  eyebrow = 'Team',
+  eyebrow,
   title = 'Six cities, one shared week',
   description = 'Someone is always awake to answer you. Here is who, and what time it is for them.',
   members = defaultMembers,

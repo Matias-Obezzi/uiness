@@ -334,6 +334,15 @@
   }
 }
 
+@keyframes thinking-loader {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.15;
+  }
+}
+
 @keyframes hero-06-title {
   to {
     opacity: 0;

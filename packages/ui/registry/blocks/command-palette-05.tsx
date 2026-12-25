@@ -51,7 +51,7 @@ export interface CommandPalette05Labels {
 }
 
 export interface CommandPalette05Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   description?: React.ReactNode | null
@@ -207,7 +207,7 @@ function caretPoint(el: HTMLTextAreaElement, index: number) {
  * rendered.
  */
 function CommandPalette05({
-  eyebrow = 'Slash commands',
+  eyebrow,
   title = 'Format without leaving the keyboard',
   description = 'Type a slash anywhere a line begins and pick what comes next: headings, lists, tables, code and more.',
   commands = defaultCommands,

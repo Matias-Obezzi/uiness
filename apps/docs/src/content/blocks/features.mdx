@@ -26,7 +26,7 @@ import { Features01 } from '@/components/features-01'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow` | The small line above the heading. `null` hides it. |
+| `eyebrow` | The small line above the heading. Off unless you pass one. |
 | `title` | The heading. |
 | `description` | The paragraph under the heading. |
 | `features` | `{ icon?, title, description }[]`, one cell each. `icon` is an element like `<GaugeIcon />`. |
@@ -60,7 +60,7 @@ import { Features02 } from '@/components/features-02'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow` | The small line above the heading. `null` hides it. |
+| `eyebrow` | The small line above the heading. Off unless you pass one. |
 | `title` | The heading. |
 | `description` | The paragraph under the heading. |
 | `features` | `{ icon?, title, description, visual?, wide? }[]`. `visual` is the preview at the top of the cell; `wide` takes two columns when there is room. Leave it out to get the built-in previews. |
@@ -91,7 +91,7 @@ The demos are decoration: they are hidden from screen readers, so the title and 
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow` | The small line above the heading. `null` hides it. |
+| `eyebrow` | The small line above the heading. Off unless you pass one. |
 | `title` | The heading. |
 | `description` | The paragraph under the heading. |
 | `features` | `{ title, description, demo, size? }[]`. `demo` is `search`, `chart`, `notifications`, `theme`, `map` or `shortcut`. `size` is `wide` for two columns when there is room, or `tall` for two rows on the widest layout. |
@@ -128,7 +128,7 @@ The features are tabs: arrow keys move between them, and the shot is the tab's p
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow` | The small line above the heading. `null` hides it. |
+| `eyebrow` | The small line above the heading. Off unless you pass one. |
 | `title` | The heading. |
 | `description` | The paragraph under the heading. |
 | `features` | `{ title, description, image }[]`. `image` is `{ src, alt }`, the shot shown while that feature is picked. |
@@ -161,7 +161,7 @@ Each step says how many minutes it takes each way. A step with only `before` is 
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow` | The small line above the heading. `null` hides it. |
+| `eyebrow` | The small line above the heading. Off unless you pass one. |
 | `title` | The heading. It also names the switch. |
 | `description` | The paragraph under the heading. |
 | `steps` | `{ title, before?, after? }[]`, minutes for each way. |

@@ -51,7 +51,7 @@ export interface Contact02Labels {
 
 export interface Contact02Props
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSubmit'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   description?: React.ReactNode | null
@@ -124,7 +124,7 @@ type Message = { id: number; from: 'bot' | 'you'; text: string; tone?: 'error' }
  * At the end it reads back a summary to send. A friendlier form for a landing page.
  */
 function Contact02({
-  eyebrow = 'Contact',
+  eyebrow,
   title = 'Say hello',
   description = 'No long form. Answer four quick questions and we will take it from there.',
   questions = defaultQuestions,

@@ -66,6 +66,18 @@ When using or changing uiness code, write it the way the registry is written:
 - **Reduced motion.** Anything that moves must calm down under `prefers-reduced-motion`: `motion-reduce:` variants in classes, or `useReducedMotion()` from `@/hooks/use-reduced-motion` in effects and the Web Animations API. The theme already shortens CSS animations; JavaScript-driven motion is on you.
 - **Accessible by default.** Real buttons and links, a visible focus ring (`focus-visible:ring-[3px] focus-visible:ring-ring/50`), an accessible name on every icon button, state in ARIA (`aria-current`, `aria-expanded`, `aria-invalid`, `aria-busy`), full keyboard support (drag and drop included), and status shown in words, not only color. Keep what the Radix primitives give you rather than replacing it with divs.
 
+## Avoid the generic AI page
+
+Pages put together from blocks drift toward the same template. When choosing and filling blocks, steer away from it:
+
+- **Start from the content, not the template.** Ask what the page must prove and to whom, then pick the blocks that show it: a real screenshot, a table, a number with its source. Not every page needs a hero, three features, logos, testimonials, pricing and a closing signup in that order.
+- **Eyebrows are off by default: keep them that way** unless the line carries information (a section of the docs, a release, a status). A small uppercase label above every heading is the most common tell.
+- **One accent, from the theme.** No purple-to-blue or rainbow gradients, no gradient text, no one colored word in each headline. Use `primary` once per view for the thing to click.
+- **Vary the rhythm.** Do not stack sections that all look alike: three equal cards with an icon tile on top, then three more. Mix a wide visual, a list, a table, a quote. Use a grid of cards only for items that really are parallel.
+- **Motion with a reason.** No fade-up on every section and no marquee for its own sake. Animate what changed, what the pointer touches, or what explains the product. Dashboards and forms stay still: no bounce, no scale on hover.
+- **Real copy.** Specific words and numbers, no "Unlock the power of", no lorem ipsum, no signup form that sends nothing. If the copy is not known yet, ask for it.
+- **Check it on a phone.** Look at the page at 360px before calling it done: nothing past the edge, no controls on top of each other.
+
 ## Packages
 
 Use the registry item when there is one (`npx shadcn@latest add @uiness/toast` installs `@uiness/toast` plus a wrapper wired to the theme), and import from `@/components/ui/toast` in app code. The packages themselves have no runtime dependencies and work without the registry; their pages are `/docs/image`, `/docs/island`, `/docs/fx`, `/docs/toast`, `/docs/scroll`, `/docs/dnd` and `/docs/choreo`.

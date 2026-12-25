@@ -78,7 +78,7 @@ export interface ContactBrand {
 export interface Contact01Props
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSubmit'> {
   brand?: ContactBrand
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   description?: React.ReactNode | null
@@ -215,7 +215,7 @@ function useAnimatedHeight<T extends HTMLElement>() {
  */
 function Contact01({
   brand = defaultBrand,
-  eyebrow = 'Contact',
+  eyebrow,
   title = 'Let’s talk',
   description = `Questions about plans, a demo for your team, or just a hello. A real person at ${brand.name} reads every message.`,
   onSubmit = () => wait(900),

@@ -10,7 +10,7 @@ import { Safari } from '@/components/ui/safari'
 import { cn } from '@/lib/utils'
 
 export interface Hero03Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the headline. `null` hides it. */
+  /** The small line above the headline. Off unless you pass one. */
   eyebrow?: React.ReactNode
   title?: React.ReactNode
   description?: React.ReactNode
@@ -28,7 +28,7 @@ export interface Hero03Props extends Omit<React.ComponentProps<'section'>, 'titl
  * they come into view, and the phone sits under the browser when the container is narrow.
  */
 function Hero03({
-  eyebrow = 'Web and mobile',
+  eyebrow,
   title = 'Your whole week, on every screen you own',
   description = 'Plan on the big screen, check off on the go. Everything syncs the moment you change it, even offline.',
   primaryAction = { label: 'Start free', href: '#' },

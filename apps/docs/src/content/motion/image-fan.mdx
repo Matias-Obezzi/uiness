@@ -1,0 +1,50 @@
+A pile of photos that fans out into an arc when you point at it, focus it from the keyboard, or tap it. Pick a photo to put it on top.
+
+<ComponentPreview name="image-fan-demo" />
+
+## Installation
+
+<Install name="image-fan" />
+
+## Usage
+
+```tsx
+import { ImageFan } from '@/components/ui/image-fan'
+
+<ImageFan
+  images={[
+    { src: '/trip/harbor.jpg', alt: 'Boats in the harbor at dawn' },
+    { src: '/trip/market.jpg', alt: 'Fruit stalls at the market' },
+    { src: '/trip/roofs.jpg', alt: 'Red roofs of the old town' },
+  ]}
+  onSelect={(index) => console.log(index)}
+/>
+```
+
+Three to seven photos look best. The last one starts on top of the pile.
+
+On a mouse the fan opens while the pointer is over it, and each photo lifts as you point at it. On a touch screen the first tap opens the fan and the next tap picks a photo and closes it. A tap outside closes it too. The arc and the photos get smaller in narrow containers, so it fits a phone.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `images` | | The photos as `{ src, alt }`, bottom of the pile first. |
+| `selected`, `onSelect` | | The photo on top, controlled, and the callback when one is picked. |
+| `defaultSelected` | last photo | The photo on top at first. |
+
+With `prefers-reduced-motion` the fan opens and closes at once, without the swing.
+
+## Accessibility
+
+The pile is a group named "Photos". Each photo is a button named by its `alt` text, so write alt text that says what the photo shows. Tab moves through the photos and opens the fan. Enter or Space picks one. The photo on top has `aria-pressed="true"`.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'image-fan'` in a [`LabelsProvider`](/docs/localization). An `aria-label` on the component wins over the label.
+
+```ts
+const defaultImageFanLabels: ImageFanLabels = {
+  group: 'Photos',
+}
+```

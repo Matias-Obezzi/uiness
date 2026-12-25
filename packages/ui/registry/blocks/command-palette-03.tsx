@@ -70,7 +70,7 @@ export interface CommandPalette03Labels {
 }
 
 export interface CommandPalette03Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   description?: React.ReactNode | null
@@ -295,7 +295,7 @@ const touch =
  * details, a file's thumbnail and facts, or what an action does.
  */
 function CommandPalette03({
-  eyebrow = 'Search',
+  eyebrow,
   title = 'Find anyone, anything',
   description = 'People, files and actions in one search, with a preview of whatever you land on.',
   items = defaultResults,

@@ -22,7 +22,7 @@ export interface Stats04Chapter {
 export interface Stats04Props extends Omit<React.ComponentProps<'section'>, 'title'> {
   /** The big outlined figure behind the heading, usually the year. `null` hides it. */
   year?: React.ReactNode
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode
   title?: React.ReactNode
   description?: React.ReactNode
@@ -62,7 +62,7 @@ const defaultChapters: Stats04Chapter[] = [
  */
 function Stats04({
   year = '2026',
-  eyebrow = 'Year in review',
+  eyebrow,
   title = 'The year in numbers',
   description = 'Twelve months of work by the people who use us every day, in four figures.',
   chapters = defaultChapters,

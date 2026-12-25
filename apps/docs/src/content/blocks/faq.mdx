@@ -25,7 +25,7 @@ import { Faq01 } from '@/components/faq-01'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow` | The small line above the heading. `null` hides it. |
+| `eyebrow` | The small line above the heading. Off unless you pass one. |
 | `title` | The heading. |
 | `description` | The lead under the heading. `null` hides it. |
 | `items` | `{ question, answer }[]`. The answer can be any React node. |
@@ -62,7 +62,7 @@ import { Faq02 } from '@/components/faq-02'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow` | The small line above the heading. `null` hides it. |
+| `eyebrow` | The small line above the heading. Off unless you pass one. |
 | `title` | The heading. |
 | `description` | The lead under the heading. `null` hides it. |
 | `categories` | `{ title, icon?, items: { question, answer }[] }[]`. |
@@ -132,7 +132,7 @@ The sources under an answer are picked on the page, by the words the question sh
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow` | The small line above the heading. `null` hides it. |
+| `eyebrow` | The small line above the heading. Off unless you pass one. |
 | `title` | The heading. |
 | `description` | The lead under the heading. `null` hides it. |
 | `items` | `{ question, answer }[]`. Plain-string answers render as markdown and can be quoted. |
@@ -165,7 +165,7 @@ import { Faq05 } from '@/components/faq-05'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow` | The small line above the heading. `null` hides it. |
+| `eyebrow` | The small line above the heading. Off unless you pass one. |
 | `title` | The heading. |
 | `description` | The lead under the heading. `null` hides it. |
 | `items` | `{ question, answer, teaser?, icon? }[]`. The card shows two lines of `teaser`, or of a plain-string answer. |

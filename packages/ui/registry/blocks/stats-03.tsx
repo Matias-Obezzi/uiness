@@ -30,7 +30,7 @@ export interface Stats03Live {
 }
 
 export interface Stats03Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode
   title?: React.ReactNode
   description?: React.ReactNode
@@ -71,7 +71,7 @@ const defaultStats: Stats03Stat[] = [
  * pauses it. With reduced motion it starts paused and the pulses stand still.
  */
 function Stats03({
-  eyebrow = 'Global network',
+  eyebrow,
   title = 'Running close to every one of your users',
   description = 'Requests are served from the nearest region, so pages load fast wherever people are.',
   live = { value: 1_284_903, label: 'Requests served today' },

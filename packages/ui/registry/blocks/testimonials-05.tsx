@@ -38,7 +38,7 @@ export interface CaseStudy {
 }
 
 export interface Testimonials05Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode
   title?: React.ReactNode
   description?: React.ReactNode
@@ -159,7 +159,7 @@ function StoryCard({ story, linkLabel }: { story: CaseStudy; linkLabel: string }
  * move it for those not dragging.
  */
 function Testimonials05({
-  eyebrow = 'Case studies',
+  eyebrow,
   title = 'Results you can put a number on',
   description = 'Teams of every size, and the one figure each of them cares about most.',
   stories = defaultStories,

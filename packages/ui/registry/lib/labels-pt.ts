@@ -43,10 +43,33 @@ export const pt = {
     less: 'Menos',
     more: 'Mais',
   },
+  'agent-handoff': {
+    handoff: (from: string, to: string) => `Passagem de ${from} para ${to}`,
+    summary: 'Resumo',
+    files: 'Arquivos',
+    questions: 'Perguntas em aberto',
+    accept: 'Aceitar',
+    decline: 'Recusar',
+    state: { pending: 'Pendente', accepted: 'Aceito', declined: 'Recusado', returned: 'Devolvido' },
+  },
   'agent-metro-map': {
     map: 'Mapa de agentes',
     status: { pending: 'A fazer', running: 'Em andamento', done: 'Concluído', error: 'Falhou' },
     handoff: (agent: string) => `passa o trabalho para ${agent}`,
+  },
+  'agent-tree': {
+    tree: 'Agentes',
+    status: {
+      queued: 'Na fila',
+      running: 'Em execução',
+      done: 'Concluído',
+      failed: 'Falhou',
+      cancelled: 'Cancelado',
+    },
+    agents: (count: number) => (count === 1 ? '1 agente' : `${count} agentes`),
+    running: (count: number) => `${count} em execução`,
+    failed: (count: number) => (count === 1 ? '1 falhou' : `${count} falharam`),
+    tokens: (amount: string) => `${amount} tokens`,
   },
   'alert-dialog': {
     confirm: 'Continuar',
@@ -386,6 +409,14 @@ export const pt = {
     error: 'Algo deu errado',
     undo: 'Desfazer',
   },
+  'context-map': {
+    title: 'Janela de contexto',
+    usage: (used: string, limit: string) => `${used} de ${limit} tokens`,
+    free: 'Livre',
+    tokens: (amount: string) => `${amount} tokens`,
+    large: 'Parte grande',
+    columns: { segment: 'Segmento', tokens: 'Tokens', share: 'Parte' },
+  },
   'cookie-consent': {
     region: 'Consentimento de cookies',
     message:
@@ -656,6 +687,10 @@ export const pt = {
       `${cards} ${cards === 1 ? 'cartão' : 'cartões'} em ${reviews} ${reviews === 1 ? 'revisão' : 'revisões'}`,
     restart: 'Estudar de novo',
   },
+  foldout: {
+    open: 'Desdobrar',
+    close: 'Dobrar',
+  },
   'funnel-chart': {
     summary: (stages: number) => `Gráfico de funil, ${stages} ${stages === 1 ? 'etapa' : 'etapas'}`,
     conversion: (percent: string) => `${percent} da etapa anterior`,
@@ -749,6 +784,9 @@ export const pt = {
     hint: 'As setas a movem; Shift com as setas muda o tamanho.',
     zoom: 'Zoom',
     size: (width: number, height: number) => `${width} por ${height} pixels`,
+  },
+  'image-fan': {
+    group: 'Fotos',
   },
   'infinite-grid': {
     region: 'Grade de imagens',
@@ -1372,6 +1410,10 @@ export const pt = {
     result: (direction: 'left' | 'right' | 'up') =>
       direction === 'right' ? 'Curtido' : direction === 'left' ? 'Descartado' : 'Super like',
   },
+  'thinking-loader': {
+    working: 'Trabalhando…',
+    elapsed: (seconds: number) => `${seconds}s`,
+  },
   timer: {
     timer: 'Temporizador',
     duration: 'Duração',
@@ -1383,6 +1425,18 @@ export const pt = {
       minutes === 1 ? 'Falta 1 minuto' : `Faltam ${minutes} minutos`,
     secondsLeft: (seconds: number) => `Faltam ${seconds} segundos`,
     done: 'Tempo esgotado',
+  },
+  'tool-call-card': {
+    arguments: 'Argumentos',
+    result: 'Resultado',
+    error: 'Erro',
+    copyArguments: 'Copiar argumentos',
+    copyResult: 'Copiar resultado',
+    copyError: 'Copiar erro',
+    showAll: 'Mostrar tudo',
+    showLess: 'Mostrar menos',
+    status: { running: 'Executando', done: 'Concluído', error: 'Falhou' },
+    duration: (ms: number) => (ms < 1000 ? `${Math.round(ms)}ms` : `${(ms / 1000).toFixed(1)}s`),
   },
   'trace-waterfall': {
     trace: 'Rastro',

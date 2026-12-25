@@ -70,7 +70,7 @@ export interface CommandPalette02Labels {
 }
 
 export interface CommandPalette02Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   description?: React.ReactNode | null
@@ -176,7 +176,7 @@ interface Answer {
  * back to the commands with the question still typed.
  */
 function CommandPalette02({
-  eyebrow = 'Command bar',
+  eyebrow,
   title = 'Run it, or just ask',
   description = 'Commands and answers in one place. Type an action to run it, or a question to have it answered right here.',
   groups = defaultGroups,

@@ -24,7 +24,7 @@ export interface TeamMember {
 }
 
 export interface Team01Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode
   title?: React.ReactNode
   description?: React.ReactNode
@@ -97,7 +97,7 @@ const initials = (name: string) =>
  * card takes the next cell.
  */
 function Team01({
-  eyebrow = 'Team',
+  eyebrow,
   title = 'Small team, long weeks planned',
   description = 'Five people, three time zones, one shared calendar.',
   members = defaultMembers,

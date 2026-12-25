@@ -35,7 +35,7 @@ export interface Stats02Metric {
 }
 
 export interface Stats02Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode
   title?: React.ReactNode
   description?: React.ReactNode
@@ -117,7 +117,7 @@ const defaultMetrics: Stats02Metric[] = [
  * new one and redraws the sparklines in place, so the page feels like a live dashboard.
  */
 function Stats02({
-  eyebrow = 'Growth',
+  eyebrow,
   title = 'Every number is going the right way',
   description = 'Real figures from our own dashboard, updated every night.',
   periods = defaultPeriods,

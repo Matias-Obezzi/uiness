@@ -40,7 +40,7 @@ export interface Integrations04Labels {
 }
 
 export interface Integrations04Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   description?: React.ReactNode | null
@@ -89,7 +89,7 @@ const palette = [
  * Nothing is really connected; it is a demonstration.
  */
 function Integrations04({
-  eyebrow = 'Setup',
+  eyebrow,
   title = 'Connected in three steps',
   description = 'No keys to copy and no code to write. Pick a tool, say yes and your data is there in seconds.',
   product = { name: 'Lumen' },

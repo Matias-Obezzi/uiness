@@ -57,7 +57,7 @@ export interface ComparisonBrand {
 
 export interface Comparison01Props extends Omit<React.ComponentProps<'section'>, 'title'> {
   brand?: ComparisonBrand
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   /** Default `Why teams switch to <brand.name>`. */
   title?: React.ReactNode
@@ -176,7 +176,7 @@ function Value({
  */
 function Comparison01({
   brand = defaultBrand,
-  eyebrow = 'Compare',
+  eyebrow,
   title = `Why teams switch to ${brand.name}`,
   description = 'An honest look at what you get, side by side with the tools people usually come from.',
   products = defaultProducts(brand.name),

@@ -27,7 +27,7 @@ import { Newsletter01 } from '@/components/newsletter-01'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words beside the stack. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words beside the stack. The eyebrow is off unless you pass one. `null` hides the description. |
 | `issues` | `{ number, title, excerpt?, date? }[]`, newest first. The first three make the stack. |
 | `nextIssue` | `{ title, excerpt?, date?, number? }` for the card that lands on the stack. The number defaults to one after the newest issue. |
 | `onSubscribe` | Called with the address. Return a promise to show the pending state; throw an `Error` to show its message. |
@@ -92,7 +92,7 @@ import { Newsletter03 } from '@/components/newsletter-03'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words above the form. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words above the form. The eyebrow is off unless you pass one. `null` hides the description. |
 | `topics` | `{ value, label, teaser? }[]`. The teaser shows under the topic in the preview. |
 | `frequencies` | `{ value, label, perMonth }[]`. `perMonth` feeds the estimate under the preview. |
 | `defaultTopics`, `defaultFrequency` | What is picked at first. The frequency defaults to the second one. |

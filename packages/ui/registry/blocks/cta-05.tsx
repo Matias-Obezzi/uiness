@@ -7,7 +7,7 @@ import { useInView } from '@/hooks/use-in-view'
 import { cn } from '@/lib/utils'
 
 export interface Cta05Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the headline. `null` hides it. */
+  /** The small line above the headline. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   /** The headline, set very large. */
   title?: React.ReactNode
@@ -28,7 +28,7 @@ export interface Cta05Props extends Omit<React.ComponentProps<'section'>, 'title
  * there and the band stands still.
  */
 function Cta05({
-  eyebrow = 'One more thing',
+  eyebrow,
   title = 'Make the work',
   highlight = 'people remember.',
   description = 'Everything you need to plan, write and ship, in one calm place. Start today, bring the team tomorrow.',

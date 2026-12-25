@@ -1,0 +1,91 @@
+An agent and the sub-agents it spawned, as a tree. Each row shows its status, how long it has run and what it cost, and opens to show its own sub-agents. A line on top sums up the run.
+
+<ComponentPreview name="agent-tree-demo" />
+
+## Installation
+
+<Install name="agent-tree" />
+
+## Usage
+
+```tsx
+import { AgentTree } from '@/components/ui/agent-tree'
+
+<AgentTree
+  agents={[
+    {
+      id: 'lead',
+      name: 'Lead',
+      status: 'running',
+      startedAt: started,
+      cost: 0.09,
+      children: [
+        { id: 'pricing', name: 'Pricing', status: 'done', startedAt, endedAt, cost: 0.11 },
+        { id: 'reviews', name: 'Reviews', status: 'failed', tokens: 3_100 },
+        { id: 'report', name: 'Report', status: 'queued' },
+      ],
+    },
+  ]}
+  onSelect={(agent) => openTranscript(agent.id)}
+/>
+```
+
+A `status` is `queued`, `running`, `done`, `failed` or `cancelled`. Running agents spin, done ones tick, failed ones turn red, and queued and cancelled ones are dimmed.
+
+The time counts up from `startedAt` each second while an agent runs, and stops at `endedAt`. `cost` is in `currency` and `tokens` is shortened for the `locale`, "18K tokens". Tokens hide first on narrow screens.
+
+The summary counts every agent, the ones running and failed, and adds up the cost: "7 agents, 2 running, 1 failed, $0.42". Parts with nothing to say are left out.
+
+Every agent with sub-agents starts open. Pass `defaultExpanded` to choose.
+
+It sits next to [Agent Steps](/docs/components/agent-steps) for one agent's steps, [Agent Lanes](/docs/components/agent-lanes) for when each agent worked, and [Agent Metro Map](/docs/components/agent-metro-map) for handoffs. This one is for who spawned whom.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `agents` |  | Each `{ id, name, status, startedAt?, endedAt?, cost?, tokens?, children? }`. |
+| `onSelect` |  | Called with the agent a click, <kbd>Enter</kbd> or <kbd>Space</kbd> selects. |
+| `defaultExpanded` | all parents | Ids of the agents open at first. |
+| `currency` | `'USD'` | The currency of `cost`. |
+| `locale` |  | For the numbers. |
+
+## Keyboard
+
+It is built on [Tree View](/docs/components/tree-view), so it is one tab stop with the tree keyboard.
+
+| Key | Does |
+| --- | --- |
+| <kbd>↓</kbd> <kbd>↑</kbd> | Next or previous visible agent. |
+| <kbd>→</kbd> | Opens a closed agent, or moves to its first sub-agent. |
+| <kbd>←</kbd> | Closes an open agent, or moves to its parent. |
+| <kbd>Home</kbd> <kbd>End</kbd> | First or last visible agent. |
+| <kbd>Enter</kbd> <kbd>Space</kbd> | Selects the agent. |
+| Letters | Jump to the next agent starting with what you type. |
+
+A click on an agent with sub-agents opens or closes it and selects it.
+
+## Accessibility
+
+It is an ARIA tree of tree items with their level, position and open state. Each item reads its name, then its status, "Reviews, Failed", then its cost and time. With reduced motion the running spinner stands still.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. `AgentTree` takes them as `labels`. To set them for the whole app, put them under `'agent-tree'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+export const defaultAgentTreeLabels: AgentTreeLabels = {
+  tree: 'Agents',
+  status: {
+    queued: 'Queued',
+    running: 'Running',
+    done: 'Done',
+    failed: 'Failed',
+    cancelled: 'Cancelled',
+  },
+  agents: (count) => (count === 1 ? '1 agent' : `${count} agents`),
+  running: (count) => `${count} running`,
+  failed: (count) => `${count} failed`,
+  tokens: (amount) => `${amount} tokens`,
+}
+```

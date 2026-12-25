@@ -1,0 +1,70 @@
+What fills a model's context window, as a treemap. Each segment is sized by its tokens, the room left is drawn as an empty region, and segments that take too much of the window are hatched.
+
+<ComponentPreview name="context-map-demo" />
+
+## Installation
+
+<Install name="context-map" />
+
+## Usage
+
+```tsx
+import { ContextMap } from '@/components/ui/context-map'
+
+<ContextMap
+  limit={200_000}
+  segments={[
+    { label: 'System prompt', tokens: 6_200 },
+    { label: 'Tools', tokens: 9_400 },
+    { label: 'Conversation', tokens: 58_000 },
+    {
+      label: 'Files',
+      children: [
+        { label: 'checkout.ts', tokens: 11_800 },
+        { label: 'pay.ts', tokens: 7_300 },
+      ],
+    },
+  ]}
+/>
+```
+
+The header reads what is used of the `limit`, "84K of 200K tokens", and its share. Past the limit the share turns red and the free region goes away.
+
+A segment with `children` is the sum of them, and they are drawn inside it in its color. Top-level segments run through the chart colors unless they have their own `color`.
+
+A top-level segment that takes `warnAt` of the window or more, a quarter by default, is hatched in red with a warning icon, and so are its parts.
+
+## Layout
+
+The used room fills the map from the start and the free room comes after, split along the longer side. Inside, segments are laid out as a squarified treemap, so cells stay close to square. Names show only in cells big enough to hold them, and the token count only in taller ones. On a phone many cells are too small for a name: the table under the map lists every segment, and hovering or tapping a cell reads it out under the map.
+
+[Context Meter](/docs/components/context-meter) is the small ring for a prompt's footer. This one is for a panel with room to show the whole window.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `segments` |  | Each `{ label, tokens?, color?, children? }`. |
+| `limit` |  | The context window, in tokens. |
+| `warnAt` | `0.25` | Share of the limit from which a segment is flagged. |
+| `height` | `240` | Height of the map in pixels. |
+| `locale` |  | For the numbers. |
+
+## Accessibility
+
+Every cell is focusable and named with its segment, tokens and share, "Files, pay.ts: 7.3K tokens, 3.7%", plus "Large share" when flagged. The free region reads the same way. The table under the map lists every segment, nested ones indented, so the whole window can be read without the map. The warning is a hatch and an icon, not only a color.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. `ContextMap` takes them as `labels`. To set them for the whole app, put them under `'context-map'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+export const defaultContextMapLabels: ContextMapLabels = {
+  title: 'Context window',
+  usage: (used, limit) => `${used} of ${limit} tokens`,
+  free: 'Free',
+  tokens: (amount) => `${amount} tokens`,
+  large: 'Large share',
+  columns: { segment: 'Segment', tokens: 'Tokens', share: 'Share' },
+}
+```

@@ -63,7 +63,7 @@ export interface Comparison05Labels {
 
 export interface Comparison05Props extends Omit<React.ComponentProps<'section'>, 'title'> {
   brand?: { name: string }
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   /** The lead under the heading. `null` hides it. */
@@ -102,7 +102,7 @@ const defaultLabels: Comparison05Labels = {
  */
 function Comparison05({
   brand = { name: 'Acme' },
-  eyebrow = 'Switching calculator',
+  eyebrow,
   title = 'What moving over is worth',
   description = 'Tell us about your team. We count the seats and the hours.',
   defaultInputs = { seats: 25, hours: 3, price: 18 },

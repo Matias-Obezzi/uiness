@@ -36,7 +36,7 @@ import { Comparison01 } from '@/components/comparison-01'
 | Prop | Description |
 | --- | --- |
 | `brand` | `{ name }`, used in the default title and on the default highlighted column. Default `Acme`. |
-| `eyebrow`, `title`, `description` | The words above the table. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words above the table. The eyebrow is off unless you pass one. `null` hides the description. |
 | `products` | `{ id, name, caption?, highlight? }[]`, one per column. Mark yours with `highlight`. |
 | `sections` | `{ title, rows }[]`. Each row is `{ feature, description?, values }`, where `values` maps a product id to `true`, `false`, `'partial'` or a short text. A missing value reads as `false`. |
 | `action` | `{ label, href }` for the button under the highlighted column. `null` hides it. |
@@ -78,7 +78,7 @@ import { Comparison02 } from '@/components/comparison-02'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words above the slider. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words above the slider. The eyebrow is off unless you pass one. `null` hides the description. |
 | `before`, `after` | `{ label, title, steps, total? }`. `label` is the corner caption, `steps` is `{ title, meta? }[]` and `total` what the way costs in all. The box takes the height of the taller side. |
 | `initial` | Where the divider starts, 0 to 100. Default `50`. |
 | `sliderLabel` | Accessible name of the divider. |
@@ -111,7 +111,7 @@ import { Comparison03 } from '@/components/comparison-03'
 | Prop | Description |
 | --- | --- |
 | `brand`, `them` | `{ name }` for your side and the alternative. Both go into the default title. |
-| `eyebrow`, `title`, `description` | The words above the cards. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words above the cards. The eyebrow is off unless you pass one. `null` hides the description. |
 | `rows` | `{ label, us, them }[]`. Each value is `true`, `false` or a short text, which shows beside a tick. |
 | `cost` | `{ us, them }`, what each side costs over the period. The saving is the difference, counted up when positive. `null` hides the prices and the saving. |
 | `currency`, `locale` | For the prices. Default `USD` and `en-US`. |
@@ -148,7 +148,7 @@ import { Comparison04 } from '@/components/comparison-04'
 | Prop | Description |
 | --- | --- |
 | `brand` | `{ name }` of your column, which is always there. Its values sit under `us` in each row. |
-| `eyebrow`, `title`, `description` | The words above the matrix. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words above the matrix. The eyebrow is off unless you pass one. `null` hides the description. |
 | `rivals` | `{ id, name }[]`, one chip each. |
 | `rows` | `{ feature, values }[]`, where `values` maps `us` and each rival id to `true`, `false` or a short text. A missing value reads as `false`. |
 | `defaultPicked` | Rival ids picked at the start. Default the first two. |
@@ -178,7 +178,7 @@ import { Comparison05 } from '@/components/comparison-05'
 | Prop | Description |
 | --- | --- |
 | `brand` | `{ name }`, used on the bar for the cost after the switch. |
-| `eyebrow`, `title`, `description` | The words above the calculator. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words above the calculator. The eyebrow is off unless you pass one. `null` hides the description. |
 | `defaultInputs` | `{ seats, hours, price }` where the sliders start. |
 | `offer` | `{ price, timeSaved, hourlyRate }`: your price per seat a month, the share of lost hours you win back (0 to 1) and what an hour is worth. |
 | `currency`, `locale` | For the money and numbers. Default `USD` and `en-US`. |

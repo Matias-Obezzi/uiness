@@ -45,7 +45,7 @@ export interface PricingLabels {
 }
 
 export interface Pricing01Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   /** The lead under the heading. `null` hides it. */
@@ -119,7 +119,7 @@ const defaultLabels: PricingLabels = {
  * three when there is room.
  */
 function Pricing01({
-  eyebrow = 'Pricing',
+  eyebrow,
   title = 'Simple pricing that grows with you',
   description = 'Start free, upgrade when it pays for itself. Every plan includes the full editor, unlimited collaborators and our uptime promise.',
   plans = defaultPlans,
@@ -277,7 +277,7 @@ function Pricing01({
                   >
                     <div
                       aria-hidden
-                      className="-z-10 -inset-2 pointer-events-none absolute rounded-[inherit] bg-linear-to-br from-violet-500/25 via-pink-500/15 to-cyan-500/25 opacity-70 blur-2xl"
+                      className="-z-10 -inset-2 pointer-events-none absolute rounded-[inherit] bg-primary/20 opacity-70 blur-2xl"
                     />
                     {labels.popular && (
                       <Badge className="-translate-x-1/2 -top-3 absolute left-1/2 z-(--z-raised,10) px-3 py-1 shadow-sm">

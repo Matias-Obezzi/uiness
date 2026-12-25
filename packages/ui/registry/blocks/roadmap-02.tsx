@@ -35,7 +35,7 @@ export interface Roadmap02Labels {
 }
 
 export interface Roadmap02Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   /** The lead under the heading. `null` hides it. */
@@ -146,7 +146,7 @@ const statusOf = (progress: number) =>
  * milestone shows how far along it is, and the bars fill in as the row comes into view.
  */
 function Roadmap02({
-  eyebrow = 'Roadmap',
+  eyebrow,
   title = 'The year ahead',
   description = 'Where each milestone stands, quarter by quarter.',
   quarters = ['Q3 2026', 'Q4 2026', 'Q1 2027', 'Q2 2027', 'Q3 2027', 'Q4 2027'],

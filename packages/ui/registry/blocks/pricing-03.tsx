@@ -46,7 +46,7 @@ export interface Pricing03Labels {
 }
 
 export interface Pricing03Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   /** The lead under the heading. `null` hides it. */
@@ -113,7 +113,7 @@ const DOTS = 10
  * card is a plain form, so the seats and billing period reach your signup as query parameters.
  */
 function Pricing03({
-  eyebrow = 'Pricing',
+  eyebrow,
   title = 'One plan. Everything in it.',
   description = 'No feature gates and no upsells. Every seat gets the whole product, and you can add or remove people at any time.',
   plan = defaultPlan,

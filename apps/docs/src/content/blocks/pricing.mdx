@@ -37,7 +37,7 @@ import { Pricing01 } from '@/components/pricing-01'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow` | The small line above the heading. `null` hides it. |
+| `eyebrow` | The small line above the heading. Off unless you pass one. |
 | `title` | The heading. |
 | `description` | The lead under the heading. `null` hides it. |
 | `plans` | `{ name, description?, price: { monthly, yearly }, features, cta: { label, href }, highlighted? }[]`. `yearly` is the price per month when paid for a year. |
@@ -85,7 +85,7 @@ The fitting plan is the first one whose `limit` covers the chosen usage, so list
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow` | The small line above the heading. `null` hides it. |
+| `eyebrow` | The small line above the heading. Off unless you pass one. |
 | `title` | The heading. |
 | `description` | The lead under the heading. `null` hides it. |
 | `plans` | `{ name, description?, price(usage, billing), limit?, features, cta: { label, href }, recommended? }[]`. `price` returns the price per month; with `yearly` it is the monthly price when paid for a year. |
@@ -127,7 +127,7 @@ The card is a plain form: submitting it opens `action` with `seats` and `billing
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow` | The small line above the heading. `null` hides it. |
+| `eyebrow` | The small line above the heading. Off unless you pass one. |
 | `title` | The heading. |
 | `description` | The lead under the heading. `null` hides it. |
 | `plan` | `{ name, description?, price: { monthly, yearly }, seats?: { min?, max?, defaultValue? }, action }`. The price is per seat per month; `yearly` is the monthly price when paid for a year. |
@@ -177,7 +177,7 @@ A button on each face turns the card and moves the focus to the button on the ot
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow` | The small line above the heading. `null` hides it. |
+| `eyebrow` | The small line above the heading. Off unless you pass one. |
 | `title` | The heading. |
 | `description` | The lead under the heading. `null` hides it. |
 | `plans` | `{ name, tagline?, price: { monthly, yearly }, highlights?, features, cta: { label, href }, featured? }[]`. `highlights` go on the front, `features` on the back. |
@@ -222,7 +222,7 @@ Add-ons with `quantity` show an amount field once they are on; switching one off
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow` | The small line above the heading. `null` hides it. |
+| `eyebrow` | The small line above the heading. Off unless you pass one. |
 | `title` | The heading. |
 | `description` | The lead under the heading. `null` hides it. |
 | `plans` | `{ id, name, description?, price: { monthly, yearly } }[]`, the base plans. |

@@ -29,7 +29,7 @@ export interface GlobalLocale {
 }
 
 export interface Global05Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode
   title?: React.ReactNode
   description?: React.ReactNode
@@ -141,7 +141,7 @@ const defaultPoints = [
  * real. Picking a language stops the tour; it never starts with reduced motion.
  */
 function Global05({
-  eyebrow = 'Localization',
+  eyebrow,
   title = 'Feels local in every market',
   description = 'One product, written and priced for the people reading it. Switch the language and watch the whole page follow.',
   points = defaultPoints,

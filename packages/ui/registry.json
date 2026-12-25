@@ -11933,6 +11933,172 @@
       ]
     },
     {
+      "name": "agent-tree",
+      "type": "registry:ui",
+      "title": "Agent Tree",
+      "description": "An agent and the sub-agents it spawned as a keyboard tree, each with its status, time and cost, under a summary of the run.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@uiness/utils", "@uiness/labels", "@uiness/tree-view"],
+      "files": [
+        {
+          "path": "registry/ui/agent-tree.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-map",
+      "type": "registry:ui",
+      "title": "Context Map",
+      "description": "What fills a model’s context window as a treemap of segments sized by tokens, with the free room, flagged large shares and a table.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@uiness/utils", "@uiness/labels"],
+      "files": [
+        {
+          "path": "registry/ui/context-map.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "agent-handoff",
+      "type": "registry:ui",
+      "title": "Agent Handoff",
+      "description": "One agent handing work to another: who to whom, why, a summary, files and open questions, with accept and decline.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/labels",
+        "@uiness/avatar",
+        "@uiness/button"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/agent-handoff.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tool-call-card",
+      "type": "registry:ui",
+      "title": "Tool Call Card",
+      "description": "One tool call by an agent: name, arguments on one line, status and time, opening to the arguments and result with copy buttons.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/labels",
+        "@uiness/collapsible",
+        "@uiness/copy-button"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/tool-call-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "thinking-loader",
+      "type": "registry:ui",
+      "title": "Thinking Loader",
+      "description": "An “agent is working” indicator: an eight-ray CSS spinner and a shimmering label that takes turns through phrases.",
+      "registryDependencies": ["@uiness/utils", "@uiness/labels", "@uiness/shimmer"],
+      "files": [
+        {
+          "path": "registry/ui/thinking-loader.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "css": {
+        "@layer base": {
+          "@keyframes thinking-loader": {
+            "from": {
+              "opacity": "1"
+            },
+            "to": {
+              "opacity": "0.15"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "image-fan",
+      "type": "registry:ui",
+      "title": "Image Fan",
+      "description": "A pile of photos that fans out into an arc on hover, focus or tap.",
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/use-reduced-motion",
+        "@uiness/use-click-outside",
+        "@uiness/labels"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/image-fan.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "foldout",
+      "type": "registry:ui",
+      "title": "Foldout",
+      "description": "Panels folded like a paper leaflet that unfold into a panorama.",
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/button",
+        "@uiness/use-reduced-motion",
+        "@uiness/labels"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/foldout.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "fit-text",
+      "type": "registry:ui",
+      "title": "Fit Text",
+      "description": "A heading whose every line is sized to fill the container width.",
+      "registryDependencies": ["@uiness/utils"],
+      "files": [
+        {
+          "path": "registry/ui/fit-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "aperture-reveal",
+      "type": "registry:ui",
+      "title": "Aperture Reveal",
+      "description": "Shows content through a growing iris, window or blinds when it scrolls into view.",
+      "registryDependencies": ["@uiness/use-in-view", "@uiness/use-motion-ready"],
+      "files": [
+        {
+          "path": "registry/ui/aperture-reveal.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "reveal-button",
+      "type": "registry:ui",
+      "title": "Reveal Button",
+      "description": "A button whose label gives way to a second one with a splice, curtain or iris.",
+      "registryDependencies": ["@uiness/button", "@uiness/utils"],
+      "files": [
+        {
+          "path": "registry/ui/reveal-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "uiness-skill",
       "type": "registry:file",
       "title": "uiness agent skill",

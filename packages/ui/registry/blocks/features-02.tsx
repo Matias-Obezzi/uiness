@@ -24,7 +24,7 @@ export interface BentoFeature {
 }
 
 export interface Features02Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode
   title?: React.ReactNode
   description?: React.ReactNode
@@ -233,7 +233,7 @@ const defaultFeatures: BentoFeature[] = [
  * a tablet, three when there is room.
  */
 function Features02({
-  eyebrow = 'Why teams switch',
+  eyebrow,
   title = 'Small details, all of them working',
   description = 'A product is the sum of a hundred little decisions. Here are a few of ours, running live.',
   features = defaultFeatures,

@@ -1,0 +1,40 @@
+A button whose label gives way to a second one on hover, keyboard focus and press. The second label splices in between the halves of the first, drops in on a curtain, or grows in a circle from the pointer.
+
+<ComponentPreview name="reveal-button-demo" />
+
+## Installation
+
+<Install name="reveal-button" />
+
+## Usage
+
+```tsx
+import { RevealButton } from '@/components/ui/reveal-button'
+
+<RevealButton reveal="splice" revealLabel="Let's go">Get started</RevealButton>
+
+<RevealButton reveal="iris" variant="outline" revealLabel="It's free">Sign up</RevealButton>
+
+<RevealButton asChild reveal="curtain" revealLabel="Read them">
+  <a href="/docs">Docs</a>
+</RevealButton>
+```
+
+It is a [Button](/docs/components/button), so `variant`, `size`, `loading` and `asChild` work as usual. Without `revealLabel` the children are revealed again.
+
+- `splice` splits the label down the middle, moves the halves apart and opens the new label between them.
+- `curtain` drops a fill in the button's text color, with the label in its background color, so it reads inverted.
+- `iris` grows that same fill as a circle from where the pointer came in, and shrinks it back to where it left. From the keyboard it grows from the last point, or the center.
+
+The button is as wide as the longer of the two labels, so nothing jumps. Everything runs in CSS on `clip-path`, `translate` and `opacity`.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `reveal` | `'curtain'` | `splice`, `curtain` or `iris`. |
+| `revealLabel` | children | The label revealed on hover, focus and press. |
+
+## Accessibility
+
+Screen readers always hear the children: the revealed label is `aria-hidden`, so the name never changes. Keyboard focus plays the same reveal as hover. On touch screens it reaches 44 pixels. With `prefers-reduced-motion` nothing slides or grows; the second label fades in instead.

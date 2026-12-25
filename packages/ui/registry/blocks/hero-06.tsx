@@ -14,7 +14,7 @@ export interface Hero06Feature {
 }
 
 export interface Hero06Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the headline. `null` hides it. */
+  /** The small line above the headline. Off unless you pass one. */
   eyebrow?: React.ReactNode
   title?: React.ReactNode
   description?: React.ReactNode
@@ -74,7 +74,7 @@ const animated = {
  * nothing re-renders while scrolling. With reduced motion it is a flat, one-screen layout.
  */
 function Hero06({
-  eyebrow = 'Introducing Canvas',
+  eyebrow,
   title = 'Build the page while you see it',
   description = 'Design, write and ship from one window. Scroll to take a look inside.',
   primaryAction = { label: 'Start building', href: '#' },

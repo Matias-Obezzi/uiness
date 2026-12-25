@@ -16,7 +16,7 @@ export interface GlobalHub {
 }
 
 export interface Global04Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode
   title?: React.ReactNode
   description?: React.ReactNode
@@ -125,7 +125,7 @@ function segments(start: number, end: number): [number, number][] {
  * on its own every minute; nothing on it moves faster than that.
  */
 function Global04({
-  eyebrow = 'Around the clock',
+  eyebrow,
   title = 'Someone is always awake to help',
   description = 'Five support hubs hand over to each other as the sun goes round, so you reach a person in office hours wherever you are.',
   hubs = defaultHubs,

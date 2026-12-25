@@ -28,7 +28,7 @@ export interface WebhookEvent {
 }
 
 export interface Integrations05Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   description?: React.ReactNode | null
@@ -95,7 +95,7 @@ const defaultEvents: WebhookEvent[] = [
  * with its status and time. The log stands still with reduced motion.
  */
 function Integrations05({
-  eyebrow = 'For developers',
+  eyebrow,
   title = 'An API that stays out of your way',
   description = 'Everything in the app is in the API. Subscribe to events with one call and get them in milliseconds, signed and retried.',
   points = ['REST and typed SDKs', 'Signed webhook payloads', 'Retries with backoff for 72 hours'],

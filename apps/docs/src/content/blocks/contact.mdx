@@ -29,7 +29,7 @@ import { Contact01 } from '@/components/contact-01'
 | Prop | Description |
 | --- | --- |
 | `brand` | `{ name, domain? }`. The default description names the brand, and the default channels write to `sales@` and `press@` its domain. Default `Acme` at `acme.com`. |
-| `eyebrow`, `title`, `description` | The words above the channels. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words above the channels. The eyebrow is off unless you pass one. `null` hides the description. |
 | `onSubmit` | Called with `{ name, email, company, message }` once every field passes. Return a promise to show the pending state; throw an `Error` to show its message and keep what was typed. |
 | `minMessage` | Shortest message accepted, in characters. Default `20`. |
 | `channels` | `{ icon?, title, description, label, href }[]` for the cards beside the form, in place of the defaults for the brand. An empty list hides them. |
@@ -67,7 +67,7 @@ import { Contact02 } from '@/components/contact-02'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words beside the chat. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words beside the chat. The eyebrow is off unless you pass one. `null` hides the description. |
 | `questions` | `{ id, label?, prompt, type?, options?, placeholder?, optional? }[]`. `prompt` can be a function of the answers so far. `type` is `text`, `email`, `long` or `choice`; a choice shows `options` as quick replies. `optional` adds a skip reply. |
 | `onSubmit` | Called with the answers by question id. Return a promise to show the pending state; throw an `Error` and the bot says its message. |
 | `avatar` | An image for the bot. Without one it shows the first letter of its name. |
@@ -101,7 +101,7 @@ import { Contact03 } from '@/components/contact-03'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words above the host. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words above the host. The eyebrow is off unless you pass one. `null` hides the description. |
 | `host` | `{ name, role?, avatar? }`. |
 | `agenda` | What the call covers, as a checklist. An empty list hides it. |
 | `hostTimeZone` | An IANA name. Working hours are in this zone. Default `America/New_York`. |
@@ -143,7 +143,7 @@ import { Contact04 } from '@/components/contact-04'
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow`, `title`, `description` | The words above the search. `null` hides the eyebrow or the description. |
+| `eyebrow`, `title`, `description` | The words above the search. The eyebrow is off unless you pass one. `null` hides the description. |
 | `status` | `{ label, href, tone? }` for the line on top. `tone` is `ok` (green) or `warn` (amber). `null` hides it. |
 | `articles` | `{ title, excerpt?, category, href, keywords? }[]`. The search looks at every field. The categories become the topic chips. |
 | `limit` | How many articles to list at once. Default `5`. |

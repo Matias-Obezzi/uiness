@@ -16,7 +16,7 @@ export interface GlobalRegion {
 }
 
 export interface Global01Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode
   title?: React.ReactNode
   description?: React.ReactNode
@@ -64,7 +64,7 @@ const defaultRegions: GlobalRegion[] = [
  * The globe can be dragged. The columns stack when the container is narrow.
  */
 function Global01({
-  eyebrow = 'Everywhere',
+  eyebrow,
   title = 'Planned in more time zones than we can keep track of',
   description = 'Teams on every continent but one plan their week with us. We are working on Antarctica.',
   regions = defaultRegions,

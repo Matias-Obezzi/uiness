@@ -33,7 +33,7 @@ export interface FaqCard {
 }
 
 export interface Faq05Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   /** The lead under the heading. `null` hides it. */
@@ -90,7 +90,7 @@ const defaultItems: FaqCard[] = [
  * focus returns to the card of the question last read.
  */
 function Faq05({
-  eyebrow = 'FAQ',
+  eyebrow,
   title = 'Good questions',
   description = 'The things people ask before they sign up. Open any card for the full answer.',
   items = defaultItems,

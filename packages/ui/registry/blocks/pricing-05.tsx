@@ -65,7 +65,7 @@ export interface Pricing05Labels {
 }
 
 export interface Pricing05Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   /** The lead under the heading. `null` hides it. */
@@ -163,7 +163,7 @@ const defaultLabels: Pricing05Labels = {
  * stays in view beside the choices when wide.
  */
 function Pricing05({
-  eyebrow = 'Pricing',
+  eyebrow,
   title = 'Build the plan you need',
   description = 'Start from a base plan and add only what you use. The total updates as you go.',
   plans = defaultPlans,

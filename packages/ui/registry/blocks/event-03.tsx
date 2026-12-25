@@ -158,7 +158,7 @@ const notches: React.CSSProperties = {
  * code that tilts under the pointer. Booking stamps it confirmed.
  */
 function Event03({
-  eyebrow = 'Tickets',
+  eyebrow,
   title = 'Calm Product Summit',
   description = 'Two days of talks and workshops in Lisbon. Every ticket includes lunch and coffee.',
   start = defaultStart,

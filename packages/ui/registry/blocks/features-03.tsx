@@ -31,7 +31,7 @@ export interface DemoFeature {
 }
 
 export interface Features03Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode
   title?: React.ReactNode
   description?: React.ReactNode
@@ -449,7 +449,7 @@ const defaultFeatures: DemoFeature[] = [
  * reduced motion, and lift with a lit border under the pointer.
  */
 function Features03({
-  eyebrow = 'Built to be felt',
+  eyebrow,
   title = 'See it working, not described',
   description = 'Every tile is the real interaction in miniature. Hover one, or just watch.',
   features = defaultFeatures,

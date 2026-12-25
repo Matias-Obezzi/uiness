@@ -48,7 +48,7 @@ export interface Careers05Labels {
 }
 
 export interface Careers05Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   /** The lead under the heading. `null` hides it. */
@@ -131,7 +131,7 @@ const shapes = ['aspect-[4/5]', 'aspect-square', 'aspect-[4/3]', 'aspect-[3/4]',
  * and the figures and stories appear without moving.
  */
 function Careers05({
-  eyebrow = 'Our culture',
+  eyebrow,
   title = 'Good people, doing their best work, from wherever they are',
   description = 'We are a remote team of sixty-odd people who like each other, and the work.',
   video = { src: '/video/text-video-background.webm', poster: '/img/gallery-1.png' },

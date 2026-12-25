@@ -1,0 +1,60 @@
+A strip of panels folded like a paper leaflet. A button unfolds it into a wide panorama.
+
+<ComponentPreview name="foldout-demo" />
+
+## Installation
+
+<Install name="foldout" />
+
+## Usage
+
+```tsx
+import { Foldout } from '@/components/ui/foldout'
+
+<Foldout className="[--foldout-height:14rem]">
+  <Cover />
+  <DayOne />
+  <DayTwo />
+</Foldout>
+```
+
+Each child is one panel. Two to four panels work best. Folded, the first panel shows and the rest sit behind it, folded back and forth with shaded creases. Unfolded, the panels lie flat side by side across the full width.
+
+Panels are `--foldout-height` tall, 16rem by default. Set it with a class or a style. In containers narrower than 32rem the panels unfold downwards instead, and the foldout grows to fit them.
+
+### An image across the panels
+
+Pass `src` and `alt` instead of children to split one picture across the panels. It lines up again when unfolded.
+
+<ComponentPreview name="foldout-image-demo" />
+
+```tsx
+<Foldout src="/bay.jpg" alt="The bay from the lighthouse" panels={3} />
+```
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `open`, `onOpenChange` | | Controlled state. |
+| `defaultOpen` | `false` | Start unfolded. |
+| `src` | | An image to split across the panels. |
+| `alt` | `''` | What the image shows. |
+| `panels` | `3` | How many panels the image is split into. |
+
+With `prefers-reduced-motion` the folded panels fade in instead of unfolding.
+
+## Accessibility
+
+The button is a disclosure: it has `aria-expanded` and `aria-controls` pointing at the panels. While folded, the panels behind the first one are inert, so they are hidden from screen readers and cannot take focus. Once unfolded, everything in them is reachable. With an image, only the first slice carries the alt text, so it is read once.
+
+## Labels
+
+Every word it shows or reads out to screen readers, in English by default. Pass the ones to change as `labels`. To set them for the whole app, put them under `'foldout'` in a [`LabelsProvider`](/docs/localization).
+
+```ts
+const defaultFoldoutLabels: FoldoutLabels = {
+  open: 'Unfold',
+  close: 'Fold',
+}
+```

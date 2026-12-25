@@ -30,7 +30,7 @@ export interface Waitlist02Props extends Omit<React.ComponentProps<'section'>, '
   logo?: React.ReactNode
   /** The product name, flown together letter by letter beside the mark. */
   name?: string
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   description?: React.ReactNode | null
@@ -76,7 +76,7 @@ function HaloMark() {
 function Waitlist02({
   logo = <HaloMark />,
   name = 'Halo',
-  eyebrow = 'Arriving spring 2027',
+  eyebrow,
   title = 'Light for the work you do after dark',
   description = 'A focus app that dims everything but the task in front of you. Leave your email and hear about it first.',
   colors,

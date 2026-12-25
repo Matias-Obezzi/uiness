@@ -55,7 +55,7 @@ The address is checked before `onSubmit` runs. While its promise is pending the 
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow` | The small line above the headline. `null` hides it. |
+| `eyebrow` | The small line above the headline. Off unless you pass one. |
 | `title` | The headline. |
 | `description` | The line under the headline. `null` hides it. |
 | `onSubmit` | Called with the trimmed address. Return a promise to show the pending state; throw to show an error. |
@@ -90,7 +90,7 @@ Point `qrValue` at one link that sends each phone to its own store. The code is 
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow` | The small line above the headline. `null` hides it. |
+| `eyebrow` | The small line above the headline. Off unless you pass one. |
 | `title` | The headline. |
 | `description` | The line under the headline. `null` hides it. |
 | `stores` | `{ icon?, caption, name, href }[]`, the store buttons. An empty list hides them. |
@@ -126,7 +126,7 @@ Weekends are skipped. Picking a day moves the meeting to the free time nearest a
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow` | The small line above the headline. `null` hides it. |
+| `eyebrow` | The small line above the headline. Off unless you pass one. |
 | `title` | The headline. |
 | `description` | The line under the headline. `null` hides it. |
 | `points` | What the call covers, one check each. An empty list hides them. |
@@ -163,7 +163,7 @@ Keep `highlight` to a few words: it stays on one line so the underline can follo
 
 | Prop | Description |
 | --- | --- |
-| `eyebrow` | The small line above the headline. `null` hides it. |
+| `eyebrow` | The small line above the headline. Off unless you pass one. |
 | `title` | The headline, set very large. |
 | `highlight` | Words after the title that get the drawn underline. `null` leaves them out. |
 | `description` | The line beside the button. `null` hides it. |

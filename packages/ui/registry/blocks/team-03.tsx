@@ -18,7 +18,7 @@ export interface OrgPerson {
 }
 
 export interface Team03Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode
   title?: React.ReactNode
   description?: React.ReactNode
@@ -220,7 +220,7 @@ function OrgChart({ root, expandLabel, collapseLabel }: ChartProps) {
  * around it. The chart fits itself into view at first; the canvas buttons zoom and fit again.
  */
 function Team03({
-  eyebrow = 'Team',
+  eyebrow,
   title = 'How we are organized',
   description = 'Small teams with one lead each. Open a card to see who works with them.',
   root = defaultRoot,

@@ -17,7 +17,7 @@ export interface FaqContact {
 }
 
 export interface Faq01Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   /** The lead under the heading. `null` hides it. */
@@ -71,7 +71,7 @@ const defaultItems: FaqItem[] = [
  * answer slides open; elsewhere it simply appears.
  */
 function Faq01({
-  eyebrow = 'FAQ',
+  eyebrow,
   title = 'Questions, answered',
   description = 'Everything you need to know about plans, billing and your data. Can’t find what you are looking for?',
   items = defaultItems,

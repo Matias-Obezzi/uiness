@@ -18,7 +18,7 @@ export interface SpotlightTestimonial {
 }
 
 export interface Testimonials04Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the quote. `null` hides it. */
+  /** The small line above the quote. Off unless you pass one. */
   eyebrow?: React.ReactNode
   /** The heading. Shown to screen readers only by default, since the quote is the headline. */
   title?: React.ReactNode
@@ -84,7 +84,7 @@ const RING = 2 * Math.PI * 27
  * face. With reduced motion it never moves on its own and the words simply appear.
  */
 function Testimonials04({
-  eyebrow = 'Customer stories',
+  eyebrow,
   title = 'What our customers say',
   testimonials = defaultTestimonials,
   interval = 7000,

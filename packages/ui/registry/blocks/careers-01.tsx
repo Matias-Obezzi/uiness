@@ -99,7 +99,7 @@ export interface CareersLabels {
 }
 
 export interface Careers01Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line above the heading. `null` hides it. */
+  /** An optional small line above the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   /** The lead under the heading. `null` hides it. */
@@ -295,7 +295,7 @@ const chip =
  * or pick, checks every field, and turns into a confirmation.
  */
 function Careers01({
-  eyebrow = 'Careers',
+  eyebrow,
   title = 'Do the best work of your life',
   description = 'We are a small team building tools for teams everywhere. Come help, from wherever you are.',
   photos = defaultPhotos,

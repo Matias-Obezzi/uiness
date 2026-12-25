@@ -92,6 +92,10 @@ Agents can use the registry through the MCP server at `https://uiness.vercel.app
 | `easing-editor`, `motion-timeline`, `animation-scrubber` | Motion tools: a bezier and spring editor that gives CSS `cubic-bezier()` or `linear()` with a live preview, a keyframe timeline with a playhead, snapping and zoom, and a bar that pauses, slows and scrubs every animation inside it. |
 | `transform-box`, `gif-recorder` | A frame to move, resize and rotate any element by handles or keys, and a canvas recorded to an animated GIF in the browser on `gifenc`. |
 | `decision-inbox`, `change-summary` | Agent pieces: a queue of decisions to triage by keyboard with undo, and the summary at the end of a run with stats, grouped changes, accept and revert. |
+| `agent-tree`, `context-map` | An agent and its sub-agents as a keyboard tree with status, time and cost, and what fills a context window as a treemap sized by tokens. |
+| `agent-handoff`, `tool-call-card`, `thinking-loader` | One agent handing work to another with what travels along, one tool call with its arguments and result folded, and a ray spinner with shimmering phrases. |
+| `image-fan`, `foldout`, `fit-text` | Editorial pieces: photos that fan into an arc, panels folded like paper that open into a panorama, and a heading whose lines each fill the width. |
+| `aperture-reveal`, `reveal-button` | Content shown through a growing iris, window or blinds, and a button whose label splices, drops or irises into a second one. |
 | `query-builder` | A visual filter builder: typed fields, operators by type, nested and/or groups, as a panel or a bar of chips, with `toPredicate` and `toText` helpers. |
 | `gradient-picker`, `color-palette` | Design tools: a linear, radial or conic gradient editor with stops and an interpolation space, and palettes from a base color with harmonies, a tonal scale, a WCAG contrast check and exports. |
 | `audio-visualizer`, `camera-capture` | Live audio as bars, a wave, an oscilloscope, radial bars or dots, and photos and short clips from the camera with a timer, a grid and filters. |

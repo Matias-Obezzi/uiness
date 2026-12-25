@@ -66,7 +66,7 @@ export interface Event02Labels {
 }
 
 export interface Event02Props extends Omit<React.ComponentProps<'section'>, 'title'> {
-  /** The small line over the heading. `null` hides it. */
+  /** The small line over the heading. Off unless you pass one. */
   eyebrow?: React.ReactNode | null
   title?: React.ReactNode
   description?: React.ReactNode | null
@@ -234,7 +234,7 @@ const initials = (name: string) =>
  * its speakers. Below the container's `3xl` width it becomes one list in time order.
  */
 function Event02({
-  eyebrow = 'Schedule',
+  eyebrow,
   title = 'Plan your two days',
   description = 'Three rooms run at once. Star the sessions you want and we’ll flag any clashes.',
   tracks = defaultTracks,

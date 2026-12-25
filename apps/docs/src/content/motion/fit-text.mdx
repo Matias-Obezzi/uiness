@@ -1,0 +1,38 @@
+A heading that fills the width of its container. Every line gets its own font size, so each one spans edge to edge.
+
+<ComponentPreview name="fit-text-demo" />
+
+## Installation
+
+<Install name="fit-text" />
+
+## Usage
+
+```tsx
+import { FitText } from '@/components/ui/fit-text'
+
+<FitText as="h1" className="font-black uppercase">
+  {'Read\nthe whole\nstory first'}
+</FitText>
+```
+
+Split lines with `\n`. Each line is measured once at a known size and scaled to the width, so it costs two layouts however many lines there are. It fits again when the container resizes and once web fonts have loaded, so it works with the page font.
+
+The server renders a first guess from the length of each line, in container units, so the first paint is close to the final size. Set `line-height` and `letter-spacing` with classes as usual: letter spacing in `em` scales with the line.
+
+A line that would need a size below `min` stops there and runs past the edge. Keep lines short, or raise the container width.
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `children` | | The text. Each line, split on `\n`, fills the width. |
+| `as` | `'h2'` | The heading level, `h1` to `h6`. |
+| `min` | `12` | Smallest font size in pixels. |
+| `max` | `480` | Largest font size in pixels. |
+
+There is no motion, so nothing changes with `prefers-reduced-motion`.
+
+## Accessibility
+
+It renders one heading element with the real text inside, so it is selectable, can be found with the browser's search and is read as one heading. The lines are separated by spaces, so screen readers and copy and paste keep the words apart.
