@@ -18,14 +18,24 @@ import {
   AccentPicker,
   BasePicker,
   ColorEditor,
+  ContrastReadout,
   CopyThemeCss,
+  DirectionGrid,
   editedCount,
   Field,
+  FontPicker,
   ModePicker,
+  MotionPicker,
   PresetGrid,
   RadiusPicker,
   ResetTheme,
+  useContrastFailures,
 } from './theme-controls'
+
+const trigger =
+  'group flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left font-medium text-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50'
+const chevron =
+  'size-4 text-muted-foreground transition-transform duration-(--duration-fast,150ms) group-data-[state=open]:rotate-90'
 
 /**
  * The theme, from any page. A sheet from the right with no dimming, so the previews behind it
@@ -35,6 +45,7 @@ export function CustomizeDrawer() {
   const open = useCustomizerOpen()
   const choice = useThemeChoice()
   const edited = editedCount(choice)
+  const failures = useContrastFailures()
   return (
     <Drawer open={open} onOpenChange={setCustomizerOpen}>
       <DrawerContent
@@ -51,7 +62,10 @@ export function CustomizeDrawer() {
           </DrawerDescription>
         </DrawerHeader>
         <DrawerBody className="flex flex-col gap-6 px-5 py-5">
-          <Field label="Presets">
+          <Field label="Directions">
+            <DirectionGrid compact className="grid-cols-2" />
+          </Field>
+          <Field label="Color presets">
             <PresetGrid compact className="grid-cols-4" />
           </Field>
           <Field label="Accent color">
@@ -63,12 +77,30 @@ export function CustomizeDrawer() {
           <Field label="Radius">
             <RadiusPicker />
           </Field>
+          <Field label="Fonts">
+            <FontPicker />
+          </Field>
+          <Field label="Motion">
+            <MotionPicker />
+          </Field>
           <Field label="Theme">
             <ModePicker />
           </Field>
           <Collapsible className="rounded-lg border">
-            <CollapsibleTrigger className="group flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left font-medium text-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
-              <ChevronRightIcon className="size-4 text-muted-foreground transition-transform duration-(--duration-fast,150ms) group-data-[state=open]:rotate-90" />
+            <CollapsibleTrigger className={trigger}>
+              <ChevronRightIcon className={chevron} />
+              Contrast
+              <Badge variant={failures ? 'destructive' : 'secondary'} className="ml-auto font-mono">
+                {failures ? `${failures} failing` : 'All pass'}
+              </Badge>
+            </CollapsibleTrigger>
+            <CollapsibleContent className="border-t px-3 pt-3 pb-3">
+              <ContrastReadout />
+            </CollapsibleContent>
+          </Collapsible>
+          <Collapsible className="rounded-lg border">
+            <CollapsibleTrigger className={trigger}>
+              <ChevronRightIcon className={chevron} />
               Edit colors
               {edited > 0 && (
                 <Badge variant="secondary" className="ml-auto font-mono">

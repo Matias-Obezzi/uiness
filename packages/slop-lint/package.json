@@ -1,0 +1,75 @@
+{
+  "name": "@uiness/slop-lint",
+  "version": "0.0.0",
+  "description": "Finds the patterns that make AI-generated interfaces look alike: gradient text, the purple palette, glows, eyebrows, icon card rows, filler copy. In source files, and in a rendered page at phone widths. Zero dependencies.",
+  "keywords": [
+    "lint",
+    "linter",
+    "cli",
+    "design",
+    "tailwind",
+    "ai",
+    "slop",
+    "accessibility",
+    "uiness"
+  ],
+  "author": "Matías Obezzi",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Matias-Obezzi/uiness.git",
+    "directory": "packages/slop-lint"
+  },
+  "homepage": "https://uiness.vercel.app/docs/slop-lint",
+  "bugs": "https://github.com/Matias-Obezzi/uiness/issues",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "bin": {
+    "slop-lint": "./dist/cli.mjs"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "playwright-core": ">=1.40"
+  },
+  "peerDependenciesMeta": {
+    "playwright-core": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@types/node": "^26.4.1",
+    "tsdown": "^0.23.0",
+    "vitest": "^5.0.0"
+  }
+}

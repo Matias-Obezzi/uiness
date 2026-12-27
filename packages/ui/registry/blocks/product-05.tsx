@@ -112,22 +112,22 @@ const defaultPlatforms: Product05Platform[] = [
 
 const defaultScreenshots: Product05Screenshot[] = [
   {
-    src: '/img/gallery-1.png',
+    src: '/img/photos/fog-lake.jpg',
     alt: 'Lumen editing a sunrise photo',
     caption: 'Grade a whole shoot at once.',
   },
   {
-    src: '/img/gallery-2.png',
+    src: '/img/photos/pine-lake.jpg',
     alt: 'Lumen matching the colors of two photos',
     caption: 'Match the color of one photo to another in a click.',
   },
   {
-    src: '/img/gallery-3.png',
+    src: '/img/photos/dunes.jpg',
     alt: 'Lumen showing a dusk photo before and after',
     caption: 'Compare before and after side by side.',
   },
   {
-    src: '/img/gallery-5.png',
+    src: '/img/photos/ridges.jpg',
     alt: 'Lumen removing haze from a misty photo',
     caption: 'Lift haze without flattening the light.',
   },

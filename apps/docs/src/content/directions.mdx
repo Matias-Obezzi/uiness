@@ -1,0 +1,93 @@
+Directions are whole looks, not color schemes. Each one sets colors for light and dark, a radius, a pairing of heading, body and mono fonts, and how much things move. Pick one in [Themes](/themes) or Customize to see every component in it, or install it into your project.
+
+Every direction passes the same contrast checks as the color presets: 4.5:1 for text pairs and 3:1 for the focus ring, in light and in dark, with chart colors far enough apart to tell in a legend.
+
+## Install a direction
+
+A direction is a theme item that builds on the base theme. It writes its colors into `:root` and `.dark`, its body and mono fonts into `@theme inline`, its heading font and durations into the base layer, and installs its fonts from Fontsource, so they are served from your own site. Headings read `--font-heading`.
+
+Switch the site to dark mode to see each one in its dark version. The [templates](/docs/templates/devtool) are each shown in one.
+
+## Editorial
+
+Fraunces headlines over Inter, ink on warm paper and small corners. Motion is halved, so pages feel settled. For magazines, blogs and long reads.
+
+<DirectionPreview name="Editorial" />
+
+<Install name="direction-editorial" />
+
+## Swiss
+
+Inter Tight and Inter on pure white, square corners and a single red for actions. Charts stay in red, black and grays. For portfolios and clear, grid driven pages.
+
+<DirectionPreview name="Swiss" />
+
+<Install name="direction-swiss" />
+
+## Terminal
+
+JetBrains Mono for every word, phosphor green on near black, square corners and no motion at all. The light version reads like a printout. For developer tools and status pages.
+
+<DirectionPreview name="Terminal" />
+
+<Install name="direction-terminal" />
+
+## Paper
+
+Source Sans 3 on warm off-white with a sepia brown and soft corners. For calm products, notes and writing apps.
+
+<DirectionPreview name="Paper" />
+
+<Install name="direction-paper" />
+
+## Brutal
+
+Space Grotesk, black lines and a loud yellow, square corners and short motion. Borders take the text color, so every edge shows. For launches and campaigns that want to be noticed.
+
+<DirectionPreview name="Brutal" />
+
+<Install name="direction-brutal" />
+
+## Soft
+
+DM Sans with lavender, mint and pink pastels and the largest corners. For friendly consumer apps and onboarding.
+
+<DirectionPreview name="Soft" />
+
+<Install name="direction-soft" />
+
+## Utility
+
+Zinc, blue and a small radius, with Inter Tight and Inter and quick motion. For dashboards, admin panels and settings.
+
+<DirectionPreview name="Utility" />
+
+<Install name="direction-utility" />
+
+## Luxe
+
+Cormorant for display type over Manrope, a quiet gold on deep black, small corners. The light version is ivory with gold on black buttons. For premium brands and hospitality.
+
+<DirectionPreview name="Luxe" />
+
+<Install name="direction-luxe" />
+
+## Civic
+
+Public Sans, an accessible blue and field outlines dark enough to read as fields at 3:1. Motion is halved. For public services, forms and anything everyone must be able to use.
+
+<DirectionPreview name="Civic" />
+
+<Install name="direction-civic" />
+
+## Playful
+
+Fredoka headlines over Nunito, a bright pink, sunny yellow and the largest corners. For games, kids and anything that should smile.
+
+<DirectionPreview name="Playful" />
+
+<Install name="direction-playful" />
+
+## Make your own
+
+Start from a direction in Customize and change what you like: the gray and accent pickers swap its colors for theirs, while fonts, radius and motion stay. **View code** exports the result as CSS, a Tailwind v4 `@theme` block or W3C design tokens.

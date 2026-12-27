@@ -25,6 +25,7 @@ UI primitives for React, published under the `@uiness` scope.
 | [`@uiness/three`](packages/three) | 3D model viewer and stage: lazy loading, orbit controls, demand rendering, shadows and lighting. Core controller without React. |
 | [`@uiness/map`](packages/map) | Maps with zero dependencies: OpenStreetMap or any XYZ tiles, markers, popups, pan and zoom by pointer, touch or keyboard, and the same API on Google Maps or Apple Maps. |
 | [`@uiness/card-validator`](packages/card-validator) | Card checks for the server (brand, Luhn, expiry, security code), and the bank behind a card from its first digits through a cached endpoint of your own. |
+| [`@uiness/slop-lint`](packages/slop-lint) | Finds the patterns that make generated interfaces look alike (gradient text, the default purple palette, eyebrows, rows of icon cards, motion everywhere, filler copy) in source files, and checks a rendered page for overflow, overlaps and small touch targets. Text, JSON, GitHub and SARIF output. |
 | [`@uiness/ui`](packages/ui) | Radix + Tailwind components distributed through a shadcn registry, includes island, image, fx and toast items, plus motion pieces: spotlights, marquees, typewriters, tilting cards. |
 
 ## AI and MCP

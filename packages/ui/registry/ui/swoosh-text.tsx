@@ -1,5 +1,6 @@
 'use client'
 
+// slop-lint-disable gradient-text -- the brushed metal face is the effect
 import * as React from 'react'
 import { cn } from '@/lib/utils'
 

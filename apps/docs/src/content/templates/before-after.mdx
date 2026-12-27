@@ -1,0 +1,35 @@
+The same landing page twice. The first is what you get when you ask for "a landing page for a developer tool" and accept the first answer. The second is the [Devtool template](/docs/templates/devtool). Same product, same sections in roughly the same order; every difference is one of the habits the [design review skill](/docs/ai#more-skills) looks for.
+
+<Tabs>
+<Tab title="Before">
+<ComponentPreview name="before-after-generic-demo" align="start" />
+</Tab>
+<Tab title="After">
+<BlockPreview name="template-devtool" theme="Terminal" />
+</Tab>
+</Tabs>
+
+The "before" is a demo on this page only, not a registry item.
+
+## What changed
+
+Each line names the rule from the design review and the slop-lint rule id that catches it.
+
+| Rule id | Before | After |
+| --- | --- | --- |
+| `gradient-text` | "seamless testing" and the figures painted with a purple to pink gradient. | Headings in the foreground color. The headline is a plain claim and needs no paint. |
+| `default-ai-palette` | Indigo, purple and pink everywhere: the logo, the buttons, the closing banner. | The theme's tokens, with `primary` once per view, on the main action. |
+| `raw-color` | `text-gray-500`, `bg-white`, `bg-purple-600`, so dark mode and custom themes break. | `text-muted-foreground`, `bg-background`, `bg-primary`. Change the theme and the page follows. |
+| `glow` | A blurred purple blob behind the hero and a colored shadow under the button. | Nothing behind the content. The terminal is the visual. |
+| `eyebrow` | A small uppercase label over every heading: "Introducing", "Features", "Why ShakeAI". | One line above the headline, and it says something: the version, the license, the Node version. |
+| `icon-card-row` | Three cards with an icon tile on top, twice, saying the same kind of thing. | How it works as a numbered list, because the steps are a sequence. The product's own view, the log, replaces the second row. |
+| `motion-everywhere` | Every section fades up, cards lift and grow on hover. | The terminal plays once when it scrolls in. Nothing else moves on its own. |
+| `filler-copy` | "Unlock the power of", "supercharge", "next-level", "effortless", "elevate". | What it does in one sentence: reruns your suite with a new order, seed and clock, then shows the run that failed. |
+| `fake-proof` | "Trusted by 10,000+ teams", a logo wall of made-up companies, "5x faster" with no source, a five star quote from "Sarah Johnson, CTO". | Four figures with the benchmark, date and setup under them, and a real failing log instead of a quote. |
+| `emoji-icons` | 🚀 in the button, ✨ in the label, 🔒 and ⚡ as card icons. | No emoji. Icons only where a control needs one, with an accessible name. |
+
+The "before" also ends with an email form that sends nothing. The "after" ends with the install command and the docs: what a developer who got that far wants next.
+
+## Do it on your own page
+
+Paste the [prompt that removes the template look](/docs/prompts#remove-the-template-look-from-a-page) into your agent with the page's files, or install the skill and ask it to review the page. It searches for each pattern above, fixes what is generic and keeps your content.

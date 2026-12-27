@@ -252,8 +252,8 @@ function Blog03({
   },
   date = '2026-10-02',
   cover = {
-    src: '/img/gallery-2.png',
-    alt: 'An open notebook beside a cup of coffee',
+    src: '/img/photos/pen-cup.jpg',
+    alt: 'A pen standing in a white cup',
     caption: 'The first draft is always too long. The second is usually too short.',
   },
   sections = defaultSections,

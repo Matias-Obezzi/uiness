@@ -87,7 +87,7 @@ function PageHeader04({
   published = '2026-11-04',
   updated = '2026-12-01',
   readingTime = 6,
-  image = { src: '/img/gallery-5.png', alt: 'Misty hills over a still grey sea' },
+  image = { src: '/img/photos/fog-lake.jpg', alt: 'Fog over a still lake at dusk' },
   url,
   editHref = '#',
   height = '36rem',

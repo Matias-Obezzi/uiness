@@ -123,7 +123,7 @@ const initials = (name: string) =>
  */
 function PageHeader02({
   person = defaultPerson,
-  cover = { src: '/img/gallery-3.png', alt: 'Hills against a pink and violet sunset' },
+  cover = { src: '/img/photos/ridges.jpg', alt: 'Snowy granite peaks under a grey sky' },
   facts = defaultFacts,
   followers = 12840,
   stats = [

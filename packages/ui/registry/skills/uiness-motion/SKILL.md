@@ -41,10 +41,19 @@ Use the theme's tokens instead of numbers, so a theme can speed everything up or
 - In classes: `duration-(--duration-normal,200ms) ease-(--easing-standard,cubic-bezier(0.2,0,0,1))`. In the Web Animations API, read them with `getComputedStyle`.
 - Animate `transform` and `opacity`. Avoid animating layout (`width`, `height`, `top`), and never block input while something plays.
 
-## 4. Reduced motion
+## 4. Interaction details
+
+- **Interruptible.** A new input wins over a running animation: a menu closed mid-opening reverses from where it is, it does not finish first. Use CSS transitions (they retarget) or `animation.reverse()` / `commitStyles()` with the Web Animations API, not chained timeouts.
+- **No layout shift.** Reserve space for what loads (images with `width` and `height` or `aspect-ratio`, skeletons the size of the content), and animate `transform` instead of size so nothing around it jumps.
+- **Gestures follow the finger.** A drag, swipe or sheet moves 1:1 with the pointer while held, then settles with velocity (`--easing-sheet` for sheets). Let the person cancel by moving back. Set `touch-action` so scrolling and the gesture do not fight.
+- **Press feedback is instant.** `:active` states within `--duration-instant`, no delay before the response; motion starts on pointer down for things that feel physical.
+- **Exits are faster than entrances.** Leaving takes about two thirds of the time arriving does, with `--easing-exit`.
+- **Frequent things barely move.** An action used a hundred times a day (a command menu, a toggle) gets the shortest motion or none; a rare moment (a first success) can take longer.
+
+## 5. Reduced motion
 
 Every animation must calm down under `prefers-reduced-motion`. In classes, `motion-reduce:` variants (`motion-reduce:transition-none`, `motion-reduce:animate-none`). In effects and the Web Animations API, `useReducedMotion()` from `@/hooks/use-reduced-motion`: skip to the end state, or swap movement for a short fade. The theme already shortens CSS animations; JavaScript motion is on you. Loops and autoplay also stop when the element is off screen and can be paused.
 
-## 5. Check it
+## 6. Check it
 
 Watch it at normal speed and with reduced motion on. Ask of each moving thing: what does this tell the person that a still page would not? If there is no answer, remove it.

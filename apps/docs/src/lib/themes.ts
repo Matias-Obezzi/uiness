@@ -1,3 +1,5 @@
+import { type FontName, fontPackages, fontUrl, fontVars } from './fonts'
+
 /**
  * Theme presets for the themes page: a gray to build on, a color for primary actions and a
  * radius. Values are Tailwind's palette in oklch, the same scales shadcn/ui themes use, so a
@@ -31,7 +33,7 @@ export const baseColors = {
       soft: 'oklch(0.97 0 0)',
       mutedFg: 'oklch(0.52 0 0)',
       border: 'oklch(0.922 0 0)',
-      ring: 'oklch(0.708 0 0)',
+      ring: 'oklch(0.62 0 0)',
       sidebar: 'oklch(0.985 0 0)',
     },
     dark: {
@@ -52,7 +54,7 @@ export const baseColors = {
       soft: 'oklch(0.97 0.001 106.424)',
       mutedFg: 'oklch(0.52 0.013 58.071)',
       border: 'oklch(0.923 0.003 48.717)',
-      ring: 'oklch(0.709 0.01 56.259)',
+      ring: 'oklch(0.62 0.01 56.259)',
       sidebar: 'oklch(0.985 0.001 106.423)',
     },
     dark: {
@@ -73,7 +75,7 @@ export const baseColors = {
       soft: 'oklch(0.967 0.001 286.375)',
       mutedFg: 'oklch(0.52 0.016 285.938)',
       border: 'oklch(0.92 0.004 286.32)',
-      ring: 'oklch(0.705 0.015 286.067)',
+      ring: 'oklch(0.62 0.015 286.067)',
       sidebar: 'oklch(0.985 0 0)',
     },
     dark: {
@@ -94,7 +96,7 @@ export const baseColors = {
       soft: 'oklch(0.968 0.007 247.896)',
       mutedFg: 'oklch(0.52 0.046 257.417)',
       border: 'oklch(0.929 0.013 255.508)',
-      ring: 'oklch(0.704 0.04 256.788)',
+      ring: 'oklch(0.62 0.04 256.788)',
       sidebar: 'oklch(0.984 0.003 247.858)',
     },
     dark: {
@@ -115,7 +117,7 @@ export const baseColors = {
       soft: 'oklch(0.967 0.003 264.542)',
       mutedFg: 'oklch(0.52 0.027 264.364)',
       border: 'oklch(0.928 0.006 264.531)',
-      ring: 'oklch(0.707 0.022 261.325)',
+      ring: 'oklch(0.62 0.022 261.325)',
       sidebar: 'oklch(0.985 0.002 247.839)',
     },
     dark: {
@@ -133,6 +135,8 @@ interface AccentColor {
   label: string
   light: { primary: string; fg: string }
   dark: { primary: string; fg: string }
+  /** Light focus ring, when the primary is too pale to show on white. */
+  ring?: string
   /** Hue and chroma of the scale the chart colors are drawn from. */
   hue: number
   chroma: number
@@ -142,35 +146,35 @@ export const accentColors = {
   blue: {
     label: 'Blue',
     light: { primary: 'oklch(0.546 0.245 262.881)', fg: 'oklch(0.97 0.014 254.604)' },
-    dark: { primary: 'oklch(0.623 0.214 259.815)', fg: 'oklch(0.97 0.014 254.604)' },
+    dark: { primary: 'oklch(0.546 0.245 262.881)', fg: 'oklch(0.97 0.014 254.604)' },
     hue: 262,
     chroma: 0.2,
   },
   green: {
     label: 'Green',
-    light: { primary: 'oklch(0.627 0.194 149.214)', fg: 'oklch(0.982 0.018 155.826)' },
+    light: { primary: 'oklch(0.517 0.17 149.214)', fg: 'oklch(0.982 0.018 155.826)' },
     dark: { primary: 'oklch(0.723 0.219 149.579)', fg: 'oklch(0.266 0.065 152.934)' },
     hue: 150,
     chroma: 0.17,
   },
   orange: {
     label: 'Orange',
-    light: { primary: 'oklch(0.646 0.222 41.116)', fg: 'oklch(0.98 0.016 73.684)' },
-    dark: { primary: 'oklch(0.705 0.213 47.604)', fg: 'oklch(0.98 0.016 73.684)' },
+    light: { primary: 'oklch(0.566 0.2 41.116)', fg: 'oklch(0.98 0.016 73.684)' },
+    dark: { primary: 'oklch(0.566 0.2 41.116)', fg: 'oklch(0.98 0.016 73.684)' },
     hue: 45,
     chroma: 0.19,
   },
   rose: {
     label: 'Rose',
-    light: { primary: 'oklch(0.586 0.253 17.585)', fg: 'oklch(0.969 0.015 12.422)' },
-    dark: { primary: 'oklch(0.645 0.246 16.439)', fg: 'oklch(0.969 0.015 12.422)' },
+    light: { primary: 'oklch(0.546 0.235 17.585)', fg: 'oklch(0.969 0.015 12.422)' },
+    dark: { primary: 'oklch(0.546 0.235 17.585)', fg: 'oklch(0.969 0.015 12.422)' },
     hue: 16,
     chroma: 0.2,
   },
   violet: {
     label: 'Violet',
     light: { primary: 'oklch(0.541 0.281 293.009)', fg: 'oklch(0.969 0.016 293.756)' },
-    dark: { primary: 'oklch(0.606 0.25 292.717)', fg: 'oklch(0.969 0.016 293.756)' },
+    dark: { primary: 'oklch(0.541 0.281 293.009)', fg: 'oklch(0.969 0.016 293.756)' },
     hue: 293,
     chroma: 0.22,
   },
@@ -178,13 +182,15 @@ export const accentColors = {
     label: 'Yellow',
     light: { primary: 'oklch(0.795 0.184 86.047)', fg: 'oklch(0.421 0.095 57.708)' },
     dark: { primary: 'oklch(0.795 0.184 86.047)', fg: 'oklch(0.421 0.095 57.708)' },
+    // Yellow is too light to outline anything on white, so its light ring is a deep amber.
+    ring: 'oklch(0.554 0.135 66.442)',
     hue: 86,
     chroma: 0.17,
   },
   red: {
     label: 'Red',
-    light: { primary: 'oklch(0.577 0.245 27.325)', fg: 'oklch(0.971 0.013 17.38)' },
-    dark: { primary: 'oklch(0.637 0.237 25.331)', fg: 'oklch(0.971 0.013 17.38)' },
+    light: { primary: 'oklch(0.55 0.23 27.325)', fg: 'oklch(0.971 0.013 17.38)' },
+    dark: { primary: 'oklch(0.55 0.23 27.325)', fg: 'oklch(0.971 0.013 17.38)' },
     hue: 27,
     chroma: 0.2,
   },
@@ -198,12 +204,21 @@ export const radii = [0, 0.3, 0.5, 0.625, 0.75, 1] as const
 export type ThemeVars = Record<string, string>
 export type ThemeMode = 'light' | 'dark'
 
+export const motionLevels = ['full', 'reduced', 'none'] as const
+export type MotionLevel = (typeof motionLevels)[number]
+
 export interface ThemeChoice {
   base: BaseColorName
   accent: AccentColorName
   radius: number
   /** Colors edited by hand, per mode. They win over what base and accent give. */
   custom: Record<ThemeMode, ThemeVars>
+  /** Heading, body and mono faces. System fonts when absent. */
+  font?: FontName
+  /** How much things move. Full when absent. */
+  motion?: MotionLevel
+  /** A direction's own colors, per mode: over base and accent, under hand edits. */
+  palette?: Record<ThemeMode, ThemeVars>
 }
 
 const noCustom = () => ({ light: {}, dark: {} })
@@ -327,7 +342,38 @@ export const presets: ThemePreset[] = [
   },
 ]
 
-export const sameTheme = (a: ThemeChoice, b: ThemeChoice) => JSON.stringify(a) === JSON.stringify(b)
+// Field by field, so a choice saved before fonts and motion existed still matches its preset.
+const fingerprint = (c: ThemeChoice) =>
+  JSON.stringify([
+    c.base,
+    c.accent,
+    c.radius,
+    c.custom,
+    c.font ?? 'system',
+    c.motion ?? 'full',
+    c.palette ?? null,
+  ])
+
+export const sameTheme = (a: ThemeChoice, b: ThemeChoice) => fingerprint(a) === fingerprint(b)
+
+/** The theme's durations, as theme.css ships them. */
+export const durations = { instant: 100, fast: 150, normal: 200, slow: 300, slower: 500 }
+
+/**
+ * Durations for a motion level, in ms. Reduced halves them; none keeps 1ms rather than 0 so
+ * `transitionend` still fires for components that wait on it. Full sets nothing.
+ */
+export function motionDurations(level: MotionLevel = 'full'): Record<string, number> {
+  if (level === 'full') return {}
+  return Object.fromEntries(
+    Object.entries(durations).map(([k, ms]) => [k, level === 'none' ? 1 : ms / 2]),
+  )
+}
+
+const motionVars = (level?: MotionLevel): ThemeVars =>
+  Object.fromEntries(
+    Object.entries(motionDurations(level)).map(([k, ms]) => [`duration-${k}`, `${ms}ms`]),
+  )
 
 /** The variables people can edit by hand, grouped the way the editor shows them. */
 export const editableGroups: { label: string; vars: string[] }[] = [
@@ -371,7 +417,8 @@ const defaultCharts = {
     'oklch(0.6 0.118 184.704)',
     'oklch(0.398 0.07 227.392)',
     'oklch(0.828 0.189 84.429)',
-    'oklch(0.769 0.188 70.08)',
+    // Purple, not the amber shadcn ships: amber next to yellow read as one series.
+    'oklch(0.627 0.265 303.9)',
   ],
   dark: [
     'oklch(0.488 0.243 264.376)',
@@ -382,18 +429,18 @@ const defaultCharts = {
   ],
 }
 
-/** Five steps of the accent, light to dark, so charts read as one family. */
+/** Five steps of the accent, light to dark and 0.1 apart, so charts read as one family. */
 const accentCharts = ({ hue, chroma }: AccentColor) =>
-  [0.81, 0.71, 0.62, 0.54, 0.46].map(
+  [0.84, 0.74, 0.64, 0.54, 0.44].map(
     (l, i) => `oklch(${l} ${(chroma * ([0.6, 0.85, 1, 1, 0.9][i] ?? 1)).toFixed(3)} ${hue})`,
   )
 
-export function themeVars({ base, accent, radius, custom }: ThemeChoice): {
+export function themeVars({ base, accent, radius, custom, palette }: ThemeChoice): {
   light: ThemeVars
   dark: ThemeVars
 } {
   const b = baseColors[base]
-  const a = accent === 'none' ? null : accentColors[accent]
+  const a: AccentColor | null = accent === 'none' ? null : accentColors[accent]
   const lightPrimary = a?.light.primary ?? b.light.primary
   const lightPrimaryFg = a?.light.fg ?? 'oklch(0.985 0 0)'
   const darkPrimary = a?.dark.primary ?? b.dark.primary
@@ -419,7 +466,7 @@ export function themeVars({ base, accent, radius, custom }: ThemeChoice): {
     destructive: 'oklch(0.53 0.245 27.325)',
     border: b.light.border,
     input: b.light.border,
-    ring: a ? lightPrimary : b.light.ring,
+    ring: a ? (a.ring ?? lightPrimary) : b.light.ring,
     ...Object.fromEntries(charts.light.map((c, i) => [`chart-${i + 1}`, c])),
     sidebar: b.light.sidebar,
     'sidebar-foreground': b.light.fg,
@@ -428,7 +475,7 @@ export function themeVars({ base, accent, radius, custom }: ThemeChoice): {
     'sidebar-accent': b.light.soft,
     'sidebar-accent-foreground': b.light.primary,
     'sidebar-border': b.light.border,
-    'sidebar-ring': a ? lightPrimary : b.light.ring,
+    'sidebar-ring': a ? (a.ring ?? lightPrimary) : b.light.ring,
   }
 
   const dark: ThemeVars = {
@@ -461,7 +508,10 @@ export function themeVars({ base, accent, radius, custom }: ThemeChoice): {
     'sidebar-ring': a ? darkPrimary : b.dark.ring,
   }
 
-  return { light: { ...light, ...custom.light }, dark: { ...dark, ...custom.dark } }
+  return {
+    light: { ...light, ...palette?.light, ...custom.light },
+    dark: { ...dark, ...palette?.dark, ...custom.dark },
+  }
 }
 
 const block = (selector: string, vars: ThemeVars, indent = '  ') =>
@@ -469,10 +519,40 @@ const block = (selector: string, vars: ThemeVars, indent = '  ') =>
     .map(([k, v]) => `${indent}--${k}: ${v};`)
     .join('\n')}\n}`
 
-/** The CSS to paste into a project's global stylesheet. */
+export const HEADINGS = 'h1, h2, h3, h4, h5, h6'
+
+/** The font imports a project needs, with the install line, or nothing for system fonts. */
+export function packageImports(choice: ThemeChoice) {
+  const packages = fontPackages(choice.font)
+  if (!packages.length) return ''
+  return `/* Fonts: npm i ${packages.join(' ')}\n * Keep these imports at the top of the stylesheet. */\n${packages
+    .map((p) => `@import "${p}";`)
+    .join('\n')}\n\n`
+}
+
+/**
+ * The CSS to paste into a project's global stylesheet. Fonts go in `@theme inline`, where the
+ * theme keeps its stacks, so `font-sans` and `font-mono` pick them up; the heading face is a
+ * plain variable that headings read.
+ */
 export function themeCss(choice: ThemeChoice) {
   const { light, dark } = themeVars(choice)
-  return `${block(':root', light)}\n\n${block('.dark', dark)}\n`
+  const { 'font-heading': heading, ...faces } = fontVars(choice.font)
+  const parts = [
+    block(':root', {
+      ...light,
+      ...(heading && { 'font-heading': heading }),
+      ...motionVars(choice.motion),
+    }),
+    block('.dark', dark),
+  ]
+  if (heading) {
+    parts.push(
+      block('@theme inline', faces),
+      `@layer base {\n  ${HEADINGS} {\n    font-family: var(--font-heading);\n  }\n}`,
+    )
+  }
+  return `${packageImports(choice)}${parts.join('\n\n')}\n`
 }
 
 /**
@@ -498,6 +578,30 @@ const SCOPE = '[data-theme-scope]'
 const PORTALS = `body > :not(#root, script, style, .${siteChrome}, :has(.${siteChrome}))`
 
 /**
+ * Fonts and motion for scoped previews. Tailwind inlines the site's stacks into `font-sans`
+ * and `font-mono`, so a scope cannot just redefine the variables: it sets its own font and
+ * points those two classes back at the variables. Headings sit in the base layer, so a
+ * heading that asks for `font-mono` or `font-serif` keeps it.
+ */
+function extrasCss(scope: string, choice: ThemeChoice) {
+  const fonts = fontVars(choice.font)
+  const vars = { ...fonts, ...motionVars(choice.motion) }
+  const rules = Object.keys(vars).length ? [block(scope, vars)] : []
+  if (fonts['font-sans']) {
+    rules.push(
+      `${scope}, ${scope} .font-sans {\n  font-family: var(--font-sans);\n}`,
+      `${scope} .font-mono {\n  font-family: var(--font-mono);\n}`,
+      `@layer base {\n  ${scope} :where(${HEADINGS}) {\n    font-family: var(--font-heading);\n  }\n  ${scope} :where(code, kbd, pre, samp) {\n    font-family: var(--font-mono);\n  }\n}`,
+    )
+  }
+  return rules
+}
+
+/** `@import` rules for a choice's web fonts. They have to open the stylesheet. */
+export const fontImports = (choice: ThemeChoice) =>
+  fontPackages(choice.font).map((p) => `@import url("${fontUrl(p)}");`)
+
+/**
  * A preset worn by one preview, through `data-preset`, while the reader keeps the default
  * theme: a block made for a look can show in it without changing anyone's choice.
  */
@@ -505,9 +609,11 @@ export function presetCss(preset: ThemePreset) {
   const { light, dark } = themeVars(preset.theme)
   const scope = `[data-preset="${preset.name}"]`
   return [
+    ...fontImports(preset.theme),
     block(scope, light),
     block(`.dark ${scope}`, dark),
     `${scope} {\n  color: var(--foreground);\n}`,
+    ...extrasCss(scope, preset.theme),
   ].join('\n')
 }
 
@@ -520,11 +626,14 @@ export function scopedCss(choice: ThemeChoice) {
   const { light, dark } = themeVars(choice)
   // Separate rules on purpose: a browser without :has() drops only the portal ones.
   return [
+    ...fontImports(choice),
     block(SCOPE, light),
     block(`.dark ${SCOPE}`, dark),
     block(PORTALS, light),
     block(`.dark ${PORTALS}`, dark),
     // Text that sets no color of its own follows the theme, not the page around the preview.
     `${SCOPE} {\n  color: var(--foreground);\n}`,
+    ...extrasCss(SCOPE, choice),
+    ...extrasCss(PORTALS, choice),
   ].join('\n')
 }

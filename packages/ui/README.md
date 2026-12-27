@@ -48,7 +48,7 @@ npx shadcn@latest add ./packages/ui/public/r/button.json
 
 ## AI and MCP
 
-Agents can use the registry through the MCP server at `https://uiness.vercel.app/api/mcp`, the Markdown docs (`/llms.txt`, `/llms-full.txt`, or `.md` after any page address) the agent skills (`npx shadcn@latest add @uiness/uiness-skill`, plus `uiness-page-skill`, `uiness-design-review-skill` and `uiness-motion-skill`) and the [prompts](https://uiness.vercel.app/docs/prompts). Client setup: [AI and MCP](https://uiness.vercel.app/docs/ai).
+Agents can use the registry through the MCP server at `https://uiness.vercel.app/api/mcp`, the Markdown docs (`/llms.txt`, `/llms-full.txt`, or `.md` after any page address) the agent skills (`npx shadcn@latest add @uiness/uiness-skill`, plus `uiness-page-skill`, `uiness-design-review-skill`, `uiness-motion-skill`, `uiness-refine-skill` and `uiness-taste-skill`, and a `design-md` template) and the [prompts](https://uiness.vercel.app/docs/prompts). Client setup: [AI and MCP](https://uiness.vercel.app/docs/ai).
 
 ## What is in the registry
 
@@ -150,11 +150,13 @@ Agents can use the registry through the MCP server at `https://uiness.vercel.app
 | `choreo` | `<Choreo />` that animates a whole site from its DOM, skipping the registry components that animate themselves. Re-exports `@uiness/choreo`. |
 | `map` | `<Map />`, `<MapMarker />`, `<MapPopup />` and `<MapZoomControl />` on the theme tokens, tiles tinted to the theme in light and dark mode (`themed={false}` for the original tiles), re-exports the `@uiness/map` providers, engines and `useMap`. |
 | `uiness-skill` | An agent skill, installed to `.claude/skills/uiness/SKILL.md`: how to install items, where to look up their APIs, and the conventions to keep. |
-| `uiness-page-skill`, `uiness-design-review-skill`, `uiness-motion-skill` | Skills for specific jobs: planning a whole page from its content, reviewing a UI for the template look, and adding motion with the right piece and timing. |
+| `uiness-page-skill`, `uiness-design-review-skill`, `uiness-motion-skill`, `uiness-refine-skill`, `uiness-taste-skill` | Skills for specific jobs: planning a whole page from its content, reviewing a UI for the template look, adding motion with the right piece and timing, changing how a screen feels on request, and keeping the project's taste in `DESIGN.md`. |
+| `design-md` | A `DESIGN.md` template for the project root: product, direction, rules, words and a log of corrections for agents to read. |
+| `direction-editorial` … `direction-playful` | Ten directions: whole looks with light and dark colors, a radius, a heading, body and mono font pairing and a motion level. Editorial, Swiss, Terminal, Paper, Brutal, Soft, Utility, Luxe, Civic and Playful. |
 
 ### Blocks
 
-Whole page sections built from the items above, installed into `components/` to be edited. Every category has at least five variants, from `hero-01` to `hero-06`, `pricing-01` to `pricing-05` and `navbar-01` to `navbar-05`. Marketing: hero, logos, features, stats, pricing, testimonials, faq, cta, footer, newsletter, waitlist, integrations, comparison, contact, team, blog, changelog, global, page-header, not-found, roadmap, careers, process, event and docs. Application: auth, dashboard, settings, notifications, command-palette, file-upload, files, mail, ai-chat, checkout, invoice, onboarding, product, chat, calendar, projects, search, profile, editor, status, crm and learning. Gaming: shop, battle-pass, leaderboard, player and patch-notes. Each takes its copy through props and lays itself out with container queries, by the width of its container.
+Whole page sections built from the items above, installed into `components/` to be edited. Every category has at least five variants, from `hero-01` to `hero-06`, `pricing-01` to `pricing-05` and `navbar-01` to `navbar-05`. Marketing: hero, logos, features, stats, pricing, testimonials, faq, cta, footer, newsletter, waitlist, integrations, comparison, contact, team, blog, changelog, global, page-header, not-found, roadmap, careers, process, event and docs. Application: auth, dashboard, settings, notifications, command-palette, file-upload, files, mail, ai-chat, checkout, invoice, onboarding, product, chat, calendar, projects, search, profile, editor, status, crm and learning. Gaming: shop, battle-pass, leaderboard, player and patch-notes. Templates are whole pages made from blocks, each in a direction: `template-devtool`, `template-studio`, `template-store`, `template-dashboard`, `template-event` and `template-agent`. Each takes its copy through props and lays itself out with container queries, by the width of its container.
 
 Components import the unified `radix-ui` package and mark themselves `'use client'` where they hold state, so they work in Next.js App Router out of the box.
 

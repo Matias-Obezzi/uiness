@@ -1,0 +1,36 @@
+The main screen of a transactional email service, for the engineer who opens it first thing in the morning. It starts from the three questions they come with, and the most important one gets the most room: is mail getting through, what needs fixing, and will we hit the plan limit.
+
+<BlockPreview name="template-dashboard" theme="Utility" />
+
+<Install name="template-dashboard" />
+
+```tsx
+import { TemplateDashboard } from '@/components/template-dashboard'
+
+<TemplateDashboard brand="Postwise" workspace="Fernhill" domain="news.fernhill.co" />
+```
+
+The template installs the blocks it uses next to it and imports them by relative path. The numbers are sample data for a fictional product, written in the file: replace them with your own queries. Pick another period and the chart follows it.
+
+## What it shows and why
+
+| Section | What it proves | Built with |
+| --- | --- | --- |
+| Navigation | Where everything else lives, out of the way: a rail of icons that opens on hover, a drawer on phones. Domains and Webhooks carry a count because each has an open issue. | `sidebar` |
+| Header | Which workspace, which period, and the one action that fits a read-only overview: export. No live badge pulsing in the corner. | Page Header 03 with `date-range-picker` |
+| Is mail getting through? | The answer first, as one large figure, then the bounces per day that explain it, with the spike named in a sentence under the chart. It takes two thirds of the width because it is the first question. | `bar-chart` |
+| Time to inbox and complaints | The two figures that warn before delivery drops, each with its trend and what it compares to. The values do not count up on load. | `metric-card`, `sparkline` |
+| What needs fixing? | The things to act on, blocking first, each with a link to the setting that fixes it. Cards instead of rows on a phone. | `data-table`, `badge` |
+| Will we hit the plan limit? | Used against the allowance by stream, and a sentence that does the arithmetic: when it runs out at this pace, or that it will not. | `usage-meter` |
+| Anything going out this week? | An empty panel that says what would be there and how to get it. | `empty-state` |
+
+Pass `loading` and every panel shows placeholders of the same size, so nothing jumps when the numbers arrive. Left out on purpose: six equal cards, motion on load, hover scaling and a greeting.
+
+## Props
+
+| Prop | Description |
+| --- | --- |
+| `brand` | The product's name, in the sidebar and the phone bar. |
+| `workspace` | The customer's workspace, first in the breadcrumbs. |
+| `domain` | The sending domain named in the incident and the first issue. |
+| `loading` | Placeholders in every panel while the numbers load. |

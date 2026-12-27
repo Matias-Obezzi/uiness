@@ -84,7 +84,7 @@ const defaultStories: MagazineStory[] = [
     date: '2026-10-13',
     readingTime: 9,
     reads: 61300,
-    image: { src: '/img/gallery-2.png', alt: 'A quiet factory floor' },
+    image: { src: '/img/photos/welder.jpg', alt: 'A welder cutting steel with a torch' },
   },
   {
     slug: 'city-trees',
@@ -96,7 +96,7 @@ const defaultStories: MagazineStory[] = [
     date: '2026-10-13',
     readingTime: 7,
     reads: 22900,
-    image: { src: '/img/gallery-3.png', alt: 'A tree-lined street from above' },
+    image: { src: '/img/photos/pine-lake.jpg', alt: 'Pine forest around a turquoise lake' },
   },
   {
     slug: 'slow-software',
@@ -119,7 +119,7 @@ const defaultStories: MagazineStory[] = [
     date: '2026-10-12',
     readingTime: 12,
     reads: 52700,
-    image: { src: '/img/gallery-4.png', alt: 'A research vessel at sea' },
+    image: { src: '/img/photos/water-metal.jpg', alt: 'Drops of water on a metal surface' },
   },
   {
     slug: 'bread-prices',

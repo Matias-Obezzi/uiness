@@ -1,4 +1,4 @@
-import { CheckIcon, CodeIcon, MoonIcon, RotateCcwIcon, SunIcon } from 'lucide-react'
+import { CheckIcon, CodeIcon, MoonIcon, RotateCcwIcon, SunIcon, XIcon } from 'lucide-react'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import {
   Accordion,
@@ -18,9 +18,19 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog'
 import { SegmentedControl, SegmentedControlItem } from '@/components/ui/segmented-control'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 import { useThemeTransition } from '@/components/ui/theme-switch'
 import { cn } from '@/lib/utils'
 import { hexToOklch, oklchToHex, parseOklch } from '~/lib/color'
+import { checkContrast, closestCharts, MIN_CHART_DELTA } from '~/lib/contrast'
+import { type Direction, directions } from '~/lib/directions'
+import { type FontName, fontPackages, fontPairings, fontStack, fontUrl } from '~/lib/fonts'
 import { track } from '~/lib/metrics'
 import { type SiteTheme, useTheme } from '~/lib/theme'
 import { setThemeChoice, useThemeChoice } from '~/lib/theme-choice'
@@ -31,6 +41,8 @@ import {
   baseColors,
   defaultTheme,
   editableGroups,
+  type MotionLevel,
+  motionLevels,
   presets,
   radii,
   sameTheme,
@@ -41,6 +53,7 @@ import {
   themeCss,
   themeVars,
 } from '~/lib/themes'
+import { dtcgTokens, tailwindTheme } from '~/lib/token-export'
 import { CodeBlock } from './code-block'
 
 /*
@@ -56,11 +69,12 @@ export const editedCount = (choice: ThemeChoice) =>
 
 /** A short name for the choice: the preset it matches, or what it is made of. */
 export function themeName(choice: ThemeChoice) {
-  const preset = presets.find((p) => sameTheme(p.theme, choice))
+  const preset = [...presets, ...directions].find((p) => sameTheme(p.theme, choice))
   if (preset) return preset.name
   return [
-    baseColors[choice.base].label,
+    choice.palette ? 'Direction' : baseColors[choice.base].label,
     choice.accent === 'none' ? null : accentColors[choice.accent].label,
+    choice.font && choice.font !== 'system' ? fontPairings[choice.font].label : null,
     editedCount(choice) ? 'custom' : null,
   ]
     .filter(Boolean)
@@ -173,6 +187,220 @@ export function PresetGrid({ compact, className }: { compact?: boolean; classNam
   )
 }
 
+/** Loads a pairing's web fonts. React hoists the links into <head> and drops duplicates. */
+export function FontLinks({ fonts }: { fonts: (FontName | undefined)[] }) {
+  const packages = [...new Set(fonts.flatMap((f) => fontPackages(f)))]
+  return packages.map((p) => <link key={p} rel="stylesheet" href={fontUrl(p)} precedence="fonts" />)
+}
+
+/** A direction as a small page: its name in the heading face, a line of body text, its colors. */
+export function DirectionCard({
+  direction,
+  mode,
+  active,
+  compact,
+  onClick,
+}: {
+  direction: Direction
+  mode: ThemeMode
+  active: boolean
+  compact?: boolean
+  onClick: () => void
+}) {
+  const vars = themeVars(direction.theme)[mode]
+  const fonts = fontPairings[direction.theme.font ?? 'system']
+  const radius = `${Math.min(direction.theme.radius, 0.75)}rem`
+  return (
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={cn(
+        'flex min-w-0 flex-col rounded-xl border bg-card text-left transition-[border-color,box-shadow] hover:border-foreground/30 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
+        compact ? 'gap-1.5 rounded-lg p-1.5 text-xs' : 'gap-2 p-2 text-sm',
+        active && 'border-foreground ring-1 ring-foreground',
+      )}
+    >
+      <span
+        className={cn('flex flex-col gap-1 border', compact ? 'p-2' : 'p-3')}
+        style={{
+          background: vars.background,
+          color: vars.foreground,
+          borderColor: vars.border,
+          borderRadius: radius,
+        }}
+      >
+        <span
+          className={cn('truncate font-semibold leading-tight', compact ? 'text-base' : 'text-xl')}
+          style={{ fontFamily: fontStack(fonts.heading) }}
+        >
+          {direction.name}
+        </span>
+        {!compact && (
+          <span
+            className="line-clamp-2 text-xs"
+            style={{ fontFamily: fontStack(fonts.sans), color: vars['muted-foreground'] }}
+          >
+            {direction.summary}
+          </span>
+        )}
+        <span aria-hidden className="mt-1 flex items-center gap-1">
+          <span
+            className={cn(compact ? 'h-2 w-6' : 'h-3 w-10')}
+            style={{ background: vars.primary, borderRadius: radius }}
+          />
+          {[1, 2, 3].map((i) => (
+            <span
+              key={i}
+              className={cn('rounded-full', compact ? 'size-2' : 'size-3', i === 1 && 'ml-auto')}
+              style={{ background: vars[`chart-${i}`] }}
+            />
+          ))}
+        </span>
+      </span>
+      <span className="flex items-center justify-between gap-1 px-0.5 font-medium">
+        <span className="truncate text-muted-foreground">
+          {fonts.label}
+          {direction.theme.radius === 0 ? ', square' : ''}
+        </span>
+        {active && <CheckIcon className={cn('shrink-0', compact ? 'size-3' : 'size-3.5')} />}
+      </span>
+    </button>
+  )
+}
+
+export function DirectionGrid({ compact, className }: { compact?: boolean; className?: string }) {
+  const choice = useThemeChoice()
+  const { theme } = useTheme()
+  return (
+    <div className={cn('grid gap-2', className)}>
+      <FontLinks fonts={directions.map((d) => d.theme.font)} />
+      {directions.map((direction) => (
+        <DirectionCard
+          key={direction.name}
+          direction={direction}
+          mode={theme}
+          compact={compact}
+          active={sameTheme(direction.theme, choice)}
+          onClick={() => {
+            setThemeChoice(direction.theme)
+            track('theme', { value: direction.name })
+          }}
+        />
+      ))}
+    </div>
+  )
+}
+
+export function FontPicker() {
+  const choice = useThemeChoice()
+  const current = choice.font ?? 'system'
+  return (
+    <Select value={current} onValueChange={(v) => update({ font: v as FontName })}>
+      <SelectTrigger aria-label="Fonts" className="w-full">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent className={siteChrome}>
+        <FontLinks fonts={Object.keys(fontPairings) as FontName[]} />
+        {(Object.keys(fontPairings) as FontName[]).map((name) => (
+          <SelectItem key={name} value={name}>
+            <span style={{ fontFamily: fontStack(fontPairings[name].heading) }}>
+              {fontPairings[name].label}
+            </span>
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  )
+}
+
+const motionLabels: Record<MotionLevel, string> = { full: 'Full', reduced: 'Reduced', none: 'None' }
+
+/** How long transitions take inside previews: as shipped, halved, or instant. */
+export function MotionPicker() {
+  const choice = useThemeChoice()
+  return (
+    <SegmentedControl
+      aria-label="Motion"
+      size="sm"
+      fullWidth
+      value={choice.motion ?? 'full'}
+      onValueChange={(v) => update({ motion: v as MotionLevel })}
+    >
+      {motionLevels.map((level) => (
+        <SegmentedControlItem key={level} value={level}>
+          {motionLabels[level]}
+        </SegmentedControlItem>
+      ))}
+    </SegmentedControl>
+  )
+}
+
+/** How many contrast checks the current mode fails, for the drawer's summary. */
+export function useContrastFailures() {
+  const choice = useThemeChoice()
+  const { theme: mode } = useTheme()
+  const vars = themeVars(choice)[mode]
+  return (
+    checkContrast(vars).filter((r) => !r.pass).length +
+    (closestCharts(vars).delta < MIN_CHART_DELTA ? 1 : 0)
+  )
+}
+
+/** The main color pairs of the current mode, with their WCAG ratio, APCA Lc and a verdict. */
+export function ContrastReadout() {
+  const choice = useThemeChoice()
+  const { theme: mode } = useTheme()
+  const vars = themeVars(choice)[mode]
+  const charts = closestCharts(vars)
+  const rows = [
+    ...checkContrast(vars).map((r) => ({
+      label: r.label,
+      value: `${r.ratio.toFixed(1)}:1`,
+      detail: `Lc ${Math.abs(r.lc).toFixed(0)}`,
+      need: `needs ${r.min}:1`,
+      pass: r.pass,
+    })),
+    {
+      label: `Charts ${charts.a} and ${charts.b}`,
+      value: `ΔE ${charts.delta.toFixed(0)}`,
+      detail: 'closest',
+      need: `needs ${MIN_CHART_DELTA}`,
+      pass: charts.delta >= MIN_CHART_DELTA,
+    },
+  ]
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="text-muted-foreground text-xs">
+        The {mode} colors against WCAG 2: 4.5:1 for text, 3:1 for the focus ring. Lc is the APCA
+        score, where body text wants 75.
+      </p>
+      <ul className="flex flex-col text-xs">
+        {rows.map((r) => (
+          <li key={r.label} className="flex items-center gap-2 border-b py-1.5 last:border-b-0">
+            <span className="min-w-0 flex-1 truncate">{r.label}</span>
+            <span className="font-mono tabular-nums">{r.value}</span>
+            <span className="hidden w-11 text-right font-mono text-muted-foreground tabular-nums min-[360px]:inline">
+              {r.detail}
+            </span>
+            <span
+              className={cn(
+                'flex w-12 shrink-0 items-center justify-end gap-0.5 font-medium',
+                r.pass ? 'text-muted-foreground' : 'text-destructive',
+              )}
+              title={r.need}
+            >
+              {r.pass ? <CheckIcon className="size-3" /> : <XIcon className="size-3" />}
+              {r.pass ? 'Pass' : 'Fail'}
+              <span className="sr-only">, {r.need}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 function Swatch({
   label,
   color,
@@ -215,7 +443,7 @@ export function AccentPicker() {
         label="None"
         color={baseColors[choice.base][theme].primary}
         active={choice.accent === 'none'}
-        onClick={() => update({ accent: 'none' })}
+        onClick={() => update({ accent: 'none', palette: undefined })}
       />
       {(Object.keys(accentColors) as Exclude<AccentColorName, 'none'>[]).map((name) => (
         <Swatch
@@ -223,7 +451,7 @@ export function AccentPicker() {
           label={accentColors[name].label}
           color={accentColors[name][theme].primary}
           active={choice.accent === name}
-          onClick={() => update({ accent: name })}
+          onClick={() => update({ accent: name, palette: undefined })}
         />
       ))}
     </div>
@@ -240,7 +468,7 @@ export function BasePicker() {
           label={baseColors[name].label}
           color={baseColors[name].swatch}
           active={choice.base === name}
-          onClick={() => update({ base: name })}
+          onClick={() => update({ base: name, palette: undefined })}
         />
       ))}
     </div>
@@ -328,10 +556,50 @@ export function CopyThemeCss(props: Omit<CopyButtonProps, 'value'>) {
   )
 }
 
-/** The theme's CSS in a dialog, to read before copying. */
+const formats = {
+  css: {
+    label: 'CSS',
+    lang: 'css',
+    description: (
+      <>
+        Paste this into your global stylesheet, in place of the theme's <code>:root</code> and{' '}
+        <code>.dark</code> blocks. The names match shadcn/ui, so it works there too.
+      </>
+    ),
+    code: themeCss,
+  },
+  tailwind: {
+    label: 'Tailwind',
+    lang: 'css',
+    description: (
+      <>
+        A Tailwind v4 <code>@theme</code> block that stands alone: colors become{' '}
+        <code>bg-primary</code> and friends with no other theme file.
+      </>
+    ),
+    code: tailwindTheme,
+  },
+  tokens: {
+    label: 'Tokens',
+    lang: 'json',
+    description: (
+      <>
+        W3C design tokens (DTCG): colors in oklch with a hex fallback, radius, fonts and durations,
+        for Figma plugins and token pipelines.
+      </>
+    ),
+    code: (choice: ThemeChoice) => `${JSON.stringify(dtcgTokens(choice), null, 2)}\n`,
+  },
+}
+
+type Format = keyof typeof formats
+
+/** The theme in a dialog, as CSS, Tailwind or design tokens, to read before copying. */
 export function ThemeCodeDialog({ trigger }: { trigger?: ReactNode }) {
   const choice = useThemeChoice()
-  const css = themeCss(choice)
+  const [format, setFormat] = useState<Format>('css')
+  const { label, lang, description, code } = formats[format]
+  const css = code(choice)
   return (
     <Dialog>
       <DialogTrigger asChild>
@@ -344,25 +612,35 @@ export function ThemeCodeDialog({ trigger }: { trigger?: ReactNode }) {
       <DialogContent className={cn(siteChrome, 'sm:max-w-2xl')}>
         <DialogHeader>
           <DialogTitle>Theme: {themeName(choice)}</DialogTitle>
-          <DialogDescription>
-            Paste this into your global stylesheet, in place of the theme's <code>:root</code> and{' '}
-            <code>.dark</code> blocks. The names match shadcn/ui, so it works there too.
-          </DialogDescription>
+          <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
+        <SegmentedControl
+          aria-label="Format"
+          size="sm"
+          value={format}
+          onValueChange={(v) => setFormat(v as Format)}
+          className="self-start"
+        >
+          {(Object.keys(formats) as Format[]).map((f) => (
+            <SegmentedControlItem key={f} value={f}>
+              {formats[f].label}
+            </SegmentedControlItem>
+          ))}
+        </SegmentedControl>
         <CodeBlock
           code={css}
-          lang="css"
+          lang={lang}
           collapsible={false}
-          className="max-h-[55vh] overflow-y-auto"
+          className="max-h-[50vh] overflow-y-auto"
         />
         <DialogFooter>
           <CopyButton
             variant="default"
             value={css}
-            label="Copy CSS"
+            label={`Copy ${label}`}
             onCopy={() => track('theme-css', { value: themeName(choice) })}
           >
-            Copy CSS
+            Copy {label}
           </CopyButton>
         </DialogFooter>
       </DialogContent>
