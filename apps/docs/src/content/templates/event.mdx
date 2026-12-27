@@ -1,0 +1,38 @@
+The page of a two-day conference on user research, set on a Swiss grid: the name large, then date, place and the ticket button before any scrolling. Every section after it answers one thing a visitor checks before buying.
+
+<BlockPreview name="template-event" theme="Swiss" />
+
+<Install name="template-event" />
+
+```tsx
+import { TemplateEvent } from '@/components/template-event'
+
+<TemplateEvent
+  brand="Fieldwork 27"
+  tagline="Two days on user research for product teams."
+  onBuy={(ticket) => openCheckout(ticket)}
+/>
+```
+
+The template installs the blocks it uses next to it and imports them by relative path. Speakers, sessions, prices and the venue are written in the file for a fictional event: replace them with yours.
+
+## What it shows and why
+
+| Section | What it proves | Built with |
+| --- | --- | --- |
+| Top | What it is, when, where and for whom, with the ticket button and the prices under it. The name does the work, so there is no image. | `button` |
+| Schedule | Two rooms by time, day by day, in the visitor's time zone. Star talks to build a day; clashes are flagged. | Event 02 |
+| Watching from elsewhere | When the keynote is for people online, on a dial of their cities' days. | `timezone-planner` |
+| Speakers | Name, role, talk and slot as a list, with initials instead of stock faces. | `avatar` |
+| Tickets | Three prices and exactly what each includes, VAT stated, and the free seats. Of the three, the one most people want is the only filled button. | `button` |
+| Venue | The address, how to get there by metro and bike, and the place on a map. | `map` |
+
+Left out on purpose: a countdown, a sponsor wall, "seats are running out" and photos of people who are not speaking.
+
+## Props
+
+| Prop | Description |
+| --- | --- |
+| `brand` | The event's name, set large at the top and in the header and footer. |
+| `tagline` | One sentence on what the two days are about. |
+| `onBuy` | Called with the ticket's id. Without it, the buy buttons link to the ticket. |

@@ -63,7 +63,7 @@ describe('Product03', () => {
     expect(screen.getByRole('region', { name: 'Horizons' })).toBeTruthy()
     expect(screen.getByText('$64')).toBeTruthy()
     expect(screen.getByRole('region', { name: 'Plates' })).toBeTruthy()
-    expect(screen.getByRole('img', { name: 'A still green lagoon' })).toBeTruthy()
+    expect(screen.getByRole('img', { name: 'A turquoise lake below pine forest and mountains' })).toBeTruthy()
     expect(screen.getByText('Plate 11. The lagoon')).toBeTruthy()
     expect(screen.getByRole('blockquote')).toBeTruthy()
     // The first section starts open.

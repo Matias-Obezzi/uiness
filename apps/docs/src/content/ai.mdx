@@ -179,28 +179,36 @@ It is plain Markdown under a short front matter, so agents that do not read skil
 
 ### More skills
 
-Three more skills for specific jobs. Each one loads on its own when the work matches, next to the main one:
+More skills for specific jobs. Each one loads on its own when the work matches, next to the main one:
 
 | Skill | Loads when | What it does |
 | --- | --- | --- |
 | `uiness-page` | You ask for a whole page or screen. | Plans the page from its content before picking blocks, with what fits each kind of page: landing, pricing, dashboard, settings, agent app, docs, portfolio, store, event, changelog. |
-| `uiness-design-review` | You ask to review or polish a UI, or it looks generic. | Searches the code for the patterns that make generated pages look alike (gradient text, purple palettes, eyebrows, rows of icon cards, motion everywhere, filler copy) and replaces them with theme tokens and uiness pieces. |
-| `uiness-motion` | You add animation, scroll or pointer effects. | Decides whether something should move, picks the motion piece, and keeps timing on the theme tokens and reduced motion respected. |
+| `uiness-design-review` | You ask to review or polish a UI, or it looks generic. | Searches the code for the patterns that make generated pages look alike (gradient text, purple palettes, eyebrows, rows of icon cards, motion everywhere, filler copy) and replaces them with theme tokens and uiness pieces. Product screens get their own checks and a pass, revise or escalate verdict. |
+| `uiness-motion` | You add animation, scroll or pointer effects. | Decides whether something should move, picks the motion piece, and keeps timing on the theme tokens and reduced motion respected. Covers interruptible animations, layout shift and gestures. |
+| `uiness-refine` | You ask for a screen to feel bolder, quieter, calmer, denser, simpler, more polished, more premium or more playful. | Turns each word into a short list of real changes to type, color, space, surfaces and motion, instead of a gradient or a bounce. |
+| `uiness-taste` | The project has a `DESIGN.md`, you correct a design choice, or you ask for a direction. | Reads `DESIGN.md` before designing, sets a direction from references when there is none, and writes every correction down so the next screen does not repeat it. |
 
 Install the ones you want into the project:
 
 ```bash
-npx shadcn@latest add @uiness/uiness-page-skill @uiness/uiness-design-review-skill @uiness/uiness-motion-skill
+npx shadcn@latest add @uiness/uiness-page-skill @uiness/uiness-design-review-skill @uiness/uiness-motion-skill @uiness/uiness-refine-skill @uiness/uiness-taste-skill
 ```
 
 Or for every project, each from its own address:
 
 ```bash
-for s in uiness-page uiness-design-review uiness-motion; do
+for s in uiness-page uiness-design-review uiness-motion uiness-refine uiness-taste; do
   mkdir -p ~/.claude/skills/$s
   curl -fsSL https://uiness.vercel.app/skills/$s/SKILL.md -o ~/.claude/skills/$s/SKILL.md
 done
 ```
+
+### DESIGN.md
+
+A short file at the root of the project with its direction, rules, words and every correction, so agents keep the same taste from one session to the next. The `uiness-taste` skill reads it and keeps it up to date. Install the template and fill in the brackets, or let the skill ask you the questions:
+
+<Install name="design-md" />
 
 ## Prompts
 

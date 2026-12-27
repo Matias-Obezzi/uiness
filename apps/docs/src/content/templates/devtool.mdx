@@ -1,0 +1,41 @@
+A landing page for a command line tool that finds flaky tests. It leads with the tool running, not a slogan, and every claim on it has something behind it: a terminal session, figures with their source, the log of a real failure.
+
+<BlockPreview name="template-devtool" theme="Terminal" />
+
+<Install name="template-devtool" />
+
+```tsx
+import { TemplateDevtool } from '@/components/template-devtool'
+
+<TemplateDevtool
+  brand="shake"
+  title="Find the flaky test, and the line that makes it flaky."
+  command="npx shake run --runs 50"
+  docsHref="/docs"
+/>
+```
+
+The template installs the blocks it uses next to it and imports them by relative path. Change the copy, figures and log lines in the file itself: they are written for a fictional product.
+
+## What it shows and why
+
+| Section | What it proves | Built with |
+| --- | --- | --- |
+| Hero | The tool doing its job: one command and its real output, three flaky tests and why each failed. The command copies in one click. A version line above the headline says something, so it stays. | `terminal`, `copy-button`, `button` |
+| Figures | How often it finds something, with the benchmark, date and setup written under the heading. Without a source, a number is decoration. | Stats 01 |
+| How a run works | Four steps as a numbered list. They are a sequence, not four features, so they are not cards. | A list |
+| The run that failed | The one view only this product has: the log of a failing run you can filter and search, with the command that replays it. | `log-viewer`, `code-block` |
+| Install | The two commands and a link to the docs. No newsletter: a developer who wants updates watches the repository. | `code-block`, `button` |
+| Footer | Docs, source and license. No social icons the project does not have. | Footer 01 |
+
+Left out on purpose: a logo wall, testimonials, pricing cards and any motion except the terminal playing once.
+
+## Props
+
+| Prop | Description |
+| --- | --- |
+| `brand` | The tool's name, in the header, the terminal and the footer. |
+| `title` | The headline. |
+| `description` | The sentence under it. |
+| `command` | The command in the hero, the terminal and the install block. |
+| `docsHref` | Where the docs links go. |

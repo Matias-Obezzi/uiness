@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils'
 import { BlockPreview } from './block-preview'
 import { CodeBlock } from './code-block'
 import { ComponentPreview } from './component-preview'
+import { DirectionPreview } from './direction-preview'
 import { DocTab, DocTabs } from './doc-tabs'
 import { Install, InstallPackage, RegistryConfig, RegistryLink, ShadcnCommand } from './install'
 
@@ -96,6 +97,7 @@ export const mdxComponents: MDXComponents = {
     </div>
   ),
   BlockPreview,
+  DirectionPreview,
   ComponentPreview,
   Install,
   InstallPackage,

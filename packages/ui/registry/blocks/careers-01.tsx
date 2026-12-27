@@ -117,11 +117,11 @@ export interface Careers01Props extends Omit<React.ComponentProps<'section'>, 't
 }
 
 const defaultPhotos: CareersPhoto[] = [
-  { src: '/img/gallery-1.png', alt: 'The team around a table at the spring offsite' },
-  { src: '/img/gallery-2.png', alt: 'Two engineers pairing at a desk' },
-  { src: '/img/gallery-3.png', alt: 'A design review on a whiteboard' },
-  { src: '/img/gallery-4.png', alt: 'Lunch on the office terrace' },
-  { src: '/img/gallery-5.png', alt: 'The team on a hike' },
+  { src: '/img/photos/baristas.jpg', alt: 'Baristas at work in the café on our ground floor' },
+  { src: '/img/photos/laptop.jpg', alt: 'An engineer typing at a desk by the window' },
+  { src: '/img/photos/editing.jpg', alt: 'An editor cutting video in a dark room' },
+  { src: '/img/photos/workplace.jpg', alt: 'The kitchen, with wooden drawers and warm lamps' },
+  { src: '/img/photos/wood-room.jpg', alt: 'A quiet room with a yellow chair and a plant' },
 ]
 
 const defaultPerks: CareersPerk[] = [

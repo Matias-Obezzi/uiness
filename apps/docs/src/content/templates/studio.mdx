@@ -1,0 +1,46 @@
+A site for a small photography studio. Type and work carry it: the statement fills the width, the projects are a list whose pictures follow the pointer, and contact is an address you can copy.
+
+<BlockPreview name="template-studio" theme="Editorial" />
+
+<Install name="template-studio" />
+
+```tsx
+import { TemplateStudio } from '@/components/template-studio'
+
+<TemplateStudio
+  brand="Ostra"
+  statement={'We photograph\nrooms, roofs\nand weather'}
+  email="hello@ostra.studio"
+  projects={[
+    {
+      title: 'Glass Atrium, Calgary',
+      meta: 'Architecture, 2026',
+      image: '/work/atrium.jpg',
+      alt: 'Looking up into a glass dome held by a steel grid',
+      href: '/work/atrium',
+    },
+  ]}
+/>
+```
+
+## What it shows and why
+
+| Section | What it proves | Built with |
+| --- | --- | --- |
+| Statement | What the studio does, said in its own voice and set to fill the width. Each line is sized to the container, so it holds on a phone. | `fit-text` |
+| Newest project | One piece of work, large, opening like a lens the first time it scrolls in. The first of the two moments that move. | `aperture-reveal` |
+| Work | Every project with its kind and year. The picture follows the pointer on a desktop and sits under the title on a touch screen. | `hover-image-list` |
+| About | Who they are, how much they take on and what they are not, in three sentences. The one button reveals the address on hover: the second moment. | `reveal-button` |
+| Contact | The address set huge, copied on a click, and three links. No form to fill in. | Contact 05 |
+
+Left out on purpose: gradients, glass, a services grid, client logos and entrance animations on every section.
+
+## Props
+
+| Prop | Description |
+| --- | --- |
+| `brand` | The studio's name, in the header and footer. |
+| `statement` | The large heading. Split lines with `\n` and keep them short. |
+| `description` | A sentence or two under it: what, for whom, where. |
+| `projects` | `{ title, meta, image, alt, href }[]`, newest first. The first one is shown large. |
+| `email` | The contact address, for the button and the contact section. |

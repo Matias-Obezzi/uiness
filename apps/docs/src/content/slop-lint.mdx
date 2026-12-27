@@ -1,0 +1,173 @@
+{/* slop-lint-disable -- this page quotes every pattern on purpose */}
+
+Generated interfaces share a handful of habits: gradient text, a purple gradient, a glow behind the hero, a small uppercase label above every heading, three cards with an icon tile each, copy that could be on any product. Slop lint finds them in your source files, and with a browser it checks the rendered page at phone widths too. Each finding says what it is and what to do instead.
+
+## Installation
+
+<InstallPackage name="@uiness/slop-lint" />
+
+No dependencies. Or run it once without installing:
+
+```bash
+npx @uiness/slop-lint src
+```
+
+## Usage
+
+```bash
+slop-lint                          # the current folder
+slop-lint src "app/**/*.tsx"       # folders, files and globs
+slop-lint --rule raw-color         # one rule
+slop-lint --ignore-rule eyebrow    # every rule but one
+slop-lint --max-warnings 0         # fail on warnings too
+slop-lint --list-rules
+```
+
+It reads `.tsx`, `.jsx`, `.ts`, `.js`, `.html`, `.vue`, `.svelte`, `.astro`, `.css` and `.mdx` files. It skips `node_modules`, build output (`dist`, `build`, `.next` and the like), test files, and anything listed in a `.slop-lintignore` file (one glob per line) or passed with `--ignore <glob>`.
+
+It exits with 1 when it finds an error, or more warnings than `--max-warnings`, with 2 on bad usage, and with 0 otherwise.
+
+From code:
+
+```ts
+import { lint, rules } from '@uiness/slop-lint'
+
+const findings = lint(['src'])
+const inline = lint({ text: source, file: 'hero.tsx' })
+// [{ ruleId: 'gradient-text', severity: 'error', message: '…', file: 'hero.tsx', line: 4, column: 22 }]
+```
+
+`lint` takes paths, folders and globs, or `{ text, file }`, and the options `rules`, `ignoreRules`, `ignore` and `cwd`. `rules` lists every rule with its id, severity, message and link to this page.
+
+## Rules
+
+| Rule | Severity | What to do instead |
+| --- | --- | --- |
+| `gradient-text` | error | Plain `text-foreground`, and `primary` once for the thing to click. |
+| `default-ai-palette` | error | The theme's colors, or a gradient that comes from your brand. |
+| `glow` | warn | Remove it, or give the surface `bg-card` and a `border`. |
+| `raw-color` | warn | The theme token it names: `bg-background`, `text-muted-foreground`, `border`. |
+| `eyebrow` | warn | Remove it, unless it carries a version, a date or a status. |
+| `icon-card-row` | warn | A list with bold leads, a table, or one wide visual with captions. |
+| `motion-everywhere` | warn | Remove it. Keep motion that explains or answers the pointer. |
+| `filler-copy` | warn | The specific claim, the number, or what the user gets. |
+| `fake-proof` | warn | Real numbers with their source, or nothing. |
+| `emoji-icons` | warn | An icon from your set, or nothing. |
+| `overflow` | error | Render mode. Let the widest element wrap or shrink. |
+| `overlap` | error | Render mode. Stack the two, let the row wrap, or reserve room. |
+| `small-target` | warn | Render mode. Grow the hit area to 44px without changing the look. |
+
+Each finding is a candidate, not an order: keep what carries meaning, and turn the rule off for that line.
+
+### gradient-text
+
+`bg-clip-text` with `text-transparent` in one class list, or `background-clip: text` with a transparent color in CSS.
+
+### default-ai-palette
+
+A gradient with a purple, violet, indigo, fuchsia or pink stop (`from-purple-500 to-pink-500`, `via-violet-*`), or a CSS gradient in those colors. A gradient with a warm or green stop, like a sunset, is left alone.
+
+### glow
+
+A blurred (`blur-2xl`, `blur-3xl`) element that is absolutely positioned and has a color, or a `shadow-[0_0_…]` or `drop-shadow-[0_0_…]` with a blur and a color. Black shadows and rings are not glows.
+
+### raw-color
+
+Hex, rgb, hsl and oklch values in classes, `bg-white`, `text-black`, the gray palettes (`slate`, `gray`, `zinc`, `neutral`, `stone`) and the purple ones. Translucent white and black (`bg-black/50`, `text-white/80`) sit over photos, video and scrims, so they are left alone, and so are `print:` classes.
+
+### eyebrow
+
+A short line, six words at most, with `uppercase` and a wide `tracking-*`, right before a heading, and `eyebrow="…"` props. A line that shows a `{version}`, `{date}`, `{status}` or similar is information, not an eyebrow.
+
+### icon-card-row
+
+An element with `grid-cols-3` (at any breakpoint) holding three icon tiles, or a `.map()` that renders one. A tile is a centered, rounded square of 2rem or more with a background and an icon inside.
+
+### motion-everywhere
+
+`whileInView`, `hover:scale-*` and `hover:-translate-y-*` anywhere, and entrance classes (`animate-in`, `fade-in`, `fade-up`, `slide-in-from-*`) on a `section`, `header`, `footer`, `main` or `article`. A popover opening (`data-[state=open]:`) or a section rendered on a condition is a change of state, and is left alone.
+
+### filler-copy
+
+"Seamless", "effortless", "supercharge", "revolutionize", "next-level", "cutting-edge", "game-changer", "unleash", "the power of", lorem ipsum, and the marketing uses of "unlock", "elevate" and "empower" ("unlock your potential", "elevate your workflow"). Only in text a visitor reads: JSX and HTML text, strings with a space in them, MDX prose.
+
+### fake-proof
+
+"Trusted by", "Loved by", counts like "10k+ users" or "12,000+ teams", a row of five stars. Left alone when a `source` or `<cite>` sits next to it.
+
+### emoji-icons
+
+An emoji as an `icon` value, at the start of a heading, or alone right before one. Reactions, stars and check marks are content and are left alone.
+
+## Turn a rule off
+
+A comment, in any syntax the file uses:
+
+```tsx
+{/* slop-lint-disable-next-line raw-color */}
+<img className="bg-white" src="/logo.png" alt="Acme" />
+
+// slop-lint-disable-next-line glow, motion-everywhere
+```
+
+`slop-lint-disable <rule ids>` anywhere in a file turns those rules off for the whole file. With no ids, both turn every rule off. Add a reason after `--`:
+
+```css
+/* slop-lint-disable raw-color -- the print stylesheet is black on white */
+```
+
+## Render mode
+
+```bash
+npm i -D playwright-core && npx playwright install chromium
+slop-lint --render http://localhost:3000 --widths 360,768,1280
+```
+
+The page opens in Chromium at each width; widths under 768px are a phone with touch. At each width it reports:
+
+- **Horizontal overflow**: the page wider than the screen, with the element that reaches furthest, like `div.pricing > table`.
+- **Things on top of each other**: text or controls painted over other text or controls. Decorative layers, hidden elements and screen-reader-only text are not counted.
+- **Small touch targets**: on phone widths, controls under 44px, counting an invisible `::before` or `::after` that grows the hit area. Links inside a line of text are exempt.
+
+`playwright-core` is an optional peer: source mode never loads it, and without it render mode says how to install it and exits with 2. `--browser <path>` uses another Chromium or Chrome, such as the one already installed.
+
+## Output
+
+| Format | For |
+| --- | --- |
+| `text` | People. Grouped by file, colored in a terminal, with a summary line. The default. |
+| `json` | Scripts. The list of findings. |
+| `github` | GitHub Actions. Each finding becomes an annotation on the pull request. |
+| `sarif` | GitHub code scanning and other tools that read SARIF 2.1.0. |
+
+## In GitHub Actions
+
+Annotations on the pull request, failing the check on errors:
+
+```yaml
+name: Slop lint
+on: pull_request
+
+jobs:
+  slop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npx @uiness/slop-lint src --format github
+```
+
+Or into code scanning, where findings stay listed until they are fixed:
+
+```yaml
+    permissions:
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: npx @uiness/slop-lint src --format sarif > slop.sarif || true
+      - uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: slop.sarif
+```

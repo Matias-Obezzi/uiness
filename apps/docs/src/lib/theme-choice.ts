@@ -1,8 +1,10 @@
 import { useSyncExternalStore } from 'react'
+import { fontPairings } from './fonts'
 import {
   accentColors,
   baseColors,
   defaultTheme,
+  motionLevels,
   radii,
   sameTheme,
   scopedCss,
@@ -24,7 +26,9 @@ function read(): ThemeChoice {
       stored &&
       stored.base in baseColors &&
       (stored.accent === 'none' || stored.accent in accentColors) &&
-      radii.includes(stored.radius)
+      radii.includes(stored.radius) &&
+      (stored.font === undefined || stored.font in fontPairings) &&
+      (stored.motion === undefined || motionLevels.includes(stored.motion))
     ) {
       const custom = stored.custom ?? {}
       return { ...stored, custom: { light: custom.light ?? {}, dark: custom.dark ?? {} } }

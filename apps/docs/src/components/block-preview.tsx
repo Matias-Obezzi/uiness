@@ -2,9 +2,10 @@ import { MonitorIcon, SmartphoneIcon, TabletIcon } from 'lucide-react'
 import { type ComponentType, useState } from 'react'
 import { SegmentedControl, SegmentedControlItem } from '@/components/ui/segmented-control'
 import { cn } from '@/lib/utils'
+import { findPreset } from '~/lib/directions'
 import { toProjectImports } from '~/lib/registry'
 import { useThemeChoice } from '~/lib/theme-choice'
-import { defaultTheme, presetCss, presets, sameTheme, themeScope } from '~/lib/themes'
+import { defaultTheme, presetCss, sameTheme, themeScope } from '~/lib/themes'
 import { CodeBlock } from './code-block'
 
 // The tests sit next to the blocks; importing them would pull vitest into the page, which
@@ -42,8 +43,8 @@ export interface BlockPreviewProps {
   /** Registry name of the block, like `hero-01`. */
   name: string
   /**
-   * A preset the block is shown in, like `Neon`, while the reader keeps the default theme. A
-   * theme they pick in Customize replaces it.
+   * A preset or direction the block is shown in, like `Neon` or `Terminal`, while the reader
+   * keeps the default theme. A theme they pick in Customize replaces it.
    */
   theme?: string
 }
@@ -59,7 +60,7 @@ export function BlockPreview({ name, theme }: BlockPreviewProps) {
   const [tab, setTab] = useState<'preview' | 'code'>('preview')
   const [width, setWidth] = useState<Width>('desktop')
   const choice = useThemeChoice()
-  const preset = sameTheme(choice, defaultTheme) ? presets.find((p) => p.name === theme) : undefined
+  const preset = sameTheme(choice, defaultTheme) ? findPreset(theme) : undefined
 
   if (!Block || source === undefined) {
     return (

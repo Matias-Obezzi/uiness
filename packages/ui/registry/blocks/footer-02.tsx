@@ -106,10 +106,6 @@ const defaultNewsletter: Footer02Newsletter = {
   error: 'That did not go through. Try again in a moment.',
 }
 
-const noise = `url("data:image/svg+xml,${encodeURIComponent(
-  "<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>",
-)}")`
-
 const link =
   'relative pointer-coarse:after:absolute pointer-coarse:after:inset-x-[min(0px,calc((100%_-_44px)/2))] pointer-coarse:after:inset-y-[min(0px,calc((100%_-_44px)/2))] rounded-sm text-muted-foreground text-sm outline-none transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50'
 
@@ -318,19 +314,14 @@ function Footer02({
             // Capped by the screen height: the footer has to fit on screen for the reveal to work.
             style={{ fontSize: `min(calc(99cqw / ${fit}), 40svh)` }}
           >
-            {/* Padding widens each letter's box past the glyph so the clipped gradient covers it;
-                the larger negative margin tightens the tracking instead of letter-spacing. */}
             {Array.from(brand.name).map((letter, i) => (
               <span
                 // biome-ignore lint/suspicious/noArrayIndexKey: letters are positions in the word
                 key={i}
-                className="-mx-[0.06em] inline-block bg-clip-text px-[0.04em] pb-[0.1em] text-transparent transition-[translate,opacity] duration-[calc(var(--duration-slower,500ms)*1.6)] ease-(--easing-emphasized,cubic-bezier(0.16,1,0.3,1)) motion-reduce:transition-none"
-                style={{
-                  backgroundImage: `${noise}, linear-gradient(to bottom, var(--foreground), color-mix(in oklab, var(--primary) 55%, transparent))`,
-                  ...(risen
-                    ? { transitionDelay: `${i * 60}ms` }
-                    : { translate: '0 100%', opacity: 0 }),
-                }}
+                className="-mx-[0.02em] inline-block pb-[0.1em] text-foreground transition-[translate,opacity] duration-[calc(var(--duration-slower,500ms)*1.6)] ease-(--easing-emphasized,cubic-bezier(0.16,1,0.3,1)) motion-reduce:transition-none"
+                style={
+                  risen ? { transitionDelay: `${i * 60}ms` } : { translate: '0 100%', opacity: 0 }
+                }
               >
                 {letter === ' ' ? '\u00a0' : letter}
               </span>

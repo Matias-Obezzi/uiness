@@ -54,7 +54,7 @@ describe('PageHeader02', () => {
     render(<PageHeader02 />)
     expect(screen.getByRole('region', { name: 'Inés Duarte' })).toBeTruthy()
     expect(screen.getByRole('img', { name: 'Verified' })).toBeTruthy()
-    expect(screen.getByRole('img', { name: /sunset/ })).toBeTruthy()
+    expect(screen.getByRole('img', { name: /granite peaks/ })).toBeTruthy()
     expect(screen.getByRole('link', { name: 'ines.photo' })).toBeTruthy()
     expect(screen.getByRole('tablist', { name: 'Profile sections' })).toBeTruthy()
     expect(screen.getByRole('tab', { name: /Photos/ }).getAttribute('aria-selected')).toBe('true')
@@ -93,7 +93,7 @@ describe('PageHeader02', () => {
     syncFrames()
     const { unmount } = render(<PageHeader02 />)
     const section = screen.getByRole('region', { name: 'Inés Duarte' })
-    const cover = screen.getByRole('img', { name: /sunset/ }) as HTMLImageElement
+    const cover = screen.getByRole('img', { name: /granite peaks/ }) as HTMLImageElement
     Object.defineProperty(cover, 'offsetHeight', { configurable: true, value: 200 })
     scrollTo(section, 100)
     expect(cover.style.transform).toBe('translate3d(0, 40.0px, 0)')
@@ -101,7 +101,7 @@ describe('PageHeader02', () => {
 
     reducedMotion()
     render(<PageHeader02 />)
-    const still = screen.getByRole('img', { name: /sunset/ }) as HTMLImageElement
+    const still = screen.getByRole('img', { name: /granite peaks/ }) as HTMLImageElement
     scrollTo(screen.getByRole('region', { name: 'Inés Duarte' }), 100)
     expect(still.style.transform).toBe('')
   })

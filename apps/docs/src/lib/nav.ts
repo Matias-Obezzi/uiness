@@ -5,6 +5,7 @@ import {
   LayoutTemplateIcon,
   type LucideIcon,
   PackageIcon,
+  PanelsTopLeftIcon,
   SparklesIcon,
 } from 'lucide-react'
 
@@ -60,6 +61,11 @@ const sections: NavSection[] = [
         'Add the registry to your project and install your first component.',
       ),
       page('theming', 'Theming', 'CSS variables, dark mode and how to make it yours.'),
+      page(
+        'directions',
+        'Directions',
+        'Ten complete looks: colors, fonts, radius and motion, to install.',
+      ),
       page(
         'localization',
         'Localization',
@@ -125,6 +131,11 @@ const sections: NavSection[] = [
         '3D model viewer and stage with lazy loading, render on demand and orbit controls.',
       ),
       page('sound', 'Sound', 'UI sounds made with the Web Audio API, off until visitors opt in.'),
+      page(
+        'slop-lint',
+        'Slop lint',
+        'Find the patterns that make AI-generated interfaces look alike',
+      ),
     ],
   },
   {
@@ -1525,6 +1536,49 @@ const sections: NavSection[] = [
     ],
   },
   {
+    title: 'Templates',
+    icon: PanelsTopLeftIcon,
+    ordered: true,
+    pages: [
+      page(
+        'templates/devtool',
+        'Devtool',
+        'A CLI landing page that leads with the tool running. Terminal.',
+      ),
+      page(
+        'templates/studio',
+        'Studio',
+        "A photography studio's site where type and work carry it. Editorial.",
+      ),
+      page(
+        'templates/store',
+        'Store',
+        "A print's product page with details and honest reviews. Paper.",
+      ),
+      page(
+        'templates/before-after',
+        'Before and after',
+        'The devtool page as a generator writes it, and what changed.',
+      ),
+      page(
+        'templates/dashboard',
+        'Dashboard',
+        "An email service's main screen, from three morning questions",
+      ),
+      page('templates/event', 'Event', 'A two-day conference page on a Swiss grid'),
+      page(
+        'templates/agent',
+        'Agent',
+        'An AI assistant that shows its work and asks before acting',
+      ),
+      page(
+        'templates/photos',
+        'Photos',
+        'The free photos used in the previews, and who took them.',
+      ),
+    ],
+  },
+  {
     title: 'Drag and drop',
     icon: GripVerticalIcon,
     pages: [
@@ -1823,6 +1877,18 @@ const sections: NavSection[] = [
 
 /** Pages that shipped on the same day. Add a batch here when new pages land. */
 const releases: Record<string, string[]> = {
+  '2026-12-26': [
+    'slop-lint',
+    'directions',
+    'templates/devtool',
+    'templates/studio',
+    'templates/store',
+    'templates/before-after',
+    'templates/dashboard',
+    'templates/event',
+    'templates/agent',
+    'templates/photos',
+  ],
   '2026-12-25': ['prompts'],
   '2026-12-24': [
     'components/agent-tree',

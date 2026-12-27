@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { site } from '~/lib/site'
 import { setCustomizerOpen, useThemeChoice } from '~/lib/theme-choice'
 import { themeScope } from '~/lib/themes'
-import { PresetGrid, ResetTheme, ThemeCodeDialog, themeName } from './theme-controls'
+import { DirectionGrid, PresetGrid, ResetTheme, ThemeCodeDialog, themeName } from './theme-controls'
 import { ThemesPreview } from './themes-preview'
 
 /**
@@ -24,9 +24,10 @@ export function Themes() {
         <div className="max-w-2xl">
           <h1 className="font-bold text-4xl tracking-tight">Themes</h1>
           <p className="mt-3 text-lg text-muted-foreground">
-            Start from a preset, or open Customize to pick a gray, a color and a radius and tune any
-            color by hand. The theme follows you through the docs: every component preview wears it.
-            Copy the result into your global stylesheet.
+            Start from a direction, a whole look with its own fonts and motion, or from a color
+            preset. Open Customize to pick a gray, a color, a radius and fonts, and tune any color
+            by hand. The theme follows you through the docs: every component preview wears it. Copy
+            the result as CSS, a Tailwind theme or design tokens.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -38,12 +39,22 @@ export function Themes() {
         </div>
       </div>
 
+      <section aria-labelledby="directions-title" className="mt-8">
+        <h2
+          id="directions-title"
+          className="mb-3 font-medium text-muted-foreground text-xs uppercase tracking-wide"
+        >
+          Directions
+        </h2>
+        <DirectionGrid className="grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5" />
+      </section>
+
       <section aria-labelledby="presets-title" className="mt-8">
         <h2
           id="presets-title"
           className="mb-3 font-medium text-muted-foreground text-xs uppercase tracking-wide"
         >
-          Presets
+          Color presets
         </h2>
         <PresetGrid className="grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8" />
       </section>

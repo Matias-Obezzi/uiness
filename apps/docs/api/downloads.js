@@ -15,6 +15,7 @@ export const PACKAGES = [
   'map',
   'card-validator',
   'sound',
+  'slop-lint',
 ]
 
 async function weekly(/** @type {string} */ name) {

@@ -63,11 +63,31 @@ export interface Product03Props extends Omit<React.ComponentProps<'section'>, 't
 }
 
 const defaultPlates: Product03Plate[] = [
-  { src: '/img/gallery-1.png', alt: 'Hills under an orange dawn', caption: 'Plate 3. First light' },
-  { src: '/img/gallery-2.png', alt: 'A still green lagoon', caption: 'Plate 11. The lagoon' },
-  { src: '/img/gallery-3.png', alt: 'A violet sky over a ridge', caption: 'Plate 24. After rain' },
-  { src: '/img/gallery-5.png', alt: 'Grey cliffs in the mist', caption: 'Plate 40. North face' },
-  { src: '/img/gallery-6.png', alt: 'Clouds over a flat plain', caption: 'Plate 52. Weather' },
+  {
+    src: '/img/photos/fog-lake.jpg',
+    alt: 'Fog over a lake at dusk, reeds lit orange',
+    caption: 'Plate 3. First light',
+  },
+  {
+    src: '/img/photos/pine-lake.jpg',
+    alt: 'A turquoise lake below pine forest and mountains',
+    caption: 'Plate 11. The lagoon',
+  },
+  {
+    src: '/img/photos/dunes.jpg',
+    alt: 'A sand dune under a blue sky with clouds',
+    caption: 'Plate 24. After rain',
+  },
+  {
+    src: '/img/photos/ridges.jpg',
+    alt: 'Snow on granite peaks above a larch forest',
+    caption: 'Plate 40. North face',
+  },
+  {
+    src: '/img/photos/water-metal.jpg',
+    alt: 'Drops of water on a grey metal surface',
+    caption: 'Plate 52. Weather',
+  },
 ]
 
 const defaultStory = [

@@ -9,6 +9,8 @@ Generated pages share a handful of habits. This review finds them in the code an
 
 ## 1. Search the code
 
+If `@uiness/slop-lint` is available, run it first: `npx @uiness/slop-lint <paths>` finds most of the table below, and `npx @uiness/slop-lint --render <url>` checks the rendered page at 360, 768 and 1280px. Then search for what it cannot judge.
+
 Search the files of the page for each pattern. Each hit is a candidate, not an automatic change: keep what carries meaning.
 
 | Look for | Pattern to search | Usually means |
@@ -35,14 +37,28 @@ Search the files of the page for each pattern. Each hit is a candidate, not an a
 - **Fake proof:** remove it, or ask the user for the real thing.
 - **Dead forms:** wire them to what the user names, or remove them and list it.
 
-## 3. Check the rhythm
+## 3. Apps: dashboards, forms and tables
+
+Product screens have their own failure: they get dressed up like landing pages. On a screen people use to work, also check:
+
+- **The first view is the task.** No hero, no marketing headline, no illustration above the data or the form.
+- **Surfaces are solid.** No glass, no blur, no gradients on cards. Flat cards with a border or one soft shadow, one radius (6 to 10px is typical) used everywhere.
+- **Nothing moves on its own.** No entrance animation, no count-up on load, no hover lift or scale. Feedback on press and state changes only.
+- **Navigation stays put.** The sidebar or tabs keep their place and width between pages; the current page is marked with `aria-current`.
+- **Data reads first.** Numbers right-aligned with tabular figures (`tabular-nums`), units and dates formatted with `Intl`, status in words next to its color, charts with labeled axes and no decorative 3D or gradients.
+- **Forms are plain.** Labels above inputs, help text under them, errors in words next to the field, one primary button, destructive actions confirmed with the consequence written out.
+- **Every state exists.** Loading (`skeleton`), empty (`empty-state` with the next step), error with a retry, and long content (a name of 60 characters, a table of 500 rows).
+
+End an app review with a verdict: **Pass** (ship it), **Revise** (list the fixes, most important first), or **Escalate** (the problem is the flow or the information, not the styling; say what decision the user has to make).
+
+## 4. Check the rhythm
 
 Read the page top to bottom and name each section in two or three words. If two neighbors read the same ("three cards", "three cards"), change one of them. If every section is centered text over a grid, give one of them a different shape: a split with an image, a full-width table, a single quote, a list.
 
-## 4. Check it on a phone
+## 5. Check it on a phone
 
 Look at the page at 360px wide, with touch emulation if you can. Nothing past the edge (no horizontal scroll), nothing painted on top of something else, buttons at least 44px tall to the finger, text readable without zooming.
 
-## 5. Report
+## 6. Report
 
 End with a short list: what you changed and why, one line each, then the placeholders and questions the user has to answer. Do not claim a fix you did not check.

@@ -1,3 +1,4 @@
+// slop-lint-disable default-ai-palette -- a gradient button is what this component is
 import { cva, type VariantProps } from 'class-variance-authority'
 import type * as React from 'react'
 import { cn } from '@/lib/utils'

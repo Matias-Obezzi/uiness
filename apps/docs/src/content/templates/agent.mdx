@@ -1,0 +1,44 @@
+The main screen of an assistant for a small online shop's operations. Instead of a spinner, the open chat shows the agent's work: what it thought, its plan as steps, the tools it ran, the answer with its sources, and the refund it will not issue without a person's approval.
+
+<BlockPreview name="template-agent" theme="Soft" />
+
+<Install name="template-agent" />
+
+```tsx
+import { TemplateAgent } from '@/components/template-agent'
+
+<TemplateAgent
+  brand="Harbor"
+  examples={[
+    'Which orders shipped late this week, and who has not been told yet?',
+    'Compare December returns by product and flag anything above 8%.',
+    'Draft replies to the open tickets about the Linen Apron restock.',
+  ]}
+/>
+```
+
+The conversation, its tool calls and the history are sample data for a fictional product, written in the file: connect them to your agent's events. In the preview, approve or deny the refund, or open New chat.
+
+## What it shows and why
+
+| Section | What it proves | Built with |
+| --- | --- | --- |
+| History | Past chats by day, named after what was asked. A drawer on phones. | `sidebar` |
+| Header | The chat's title and how full the context is, with the breakdown one click away. | `context-meter` |
+| The ask | The question and the file it came with. | `chat-thread` parts, `attachments` |
+| Thinking | What the agent planned, folded to how long it took. | `reasoning`, `streaming-markdown` |
+| The plan | Each step with what it found, the one waiting on you marked, and the time so far. | `agent-steps` |
+| Tools it ran | Each call with its arguments, result and time, folded to one line. | `tool-call-card` |
+| The answer | The finding first, a table of the orders, and each claim tied to the file, the store or the email that backs it. | `streaming-markdown`, `citations` |
+| Approval | The refund, its orders and total, and a press and hold to approve, because money cannot be taken back. | `tool-approval` |
+| New chat | Three asks only this product can answer, then the agent working on the one picked. | `empty-state`, `thinking-loader` |
+| Prompt | Files, the tools it may use, and the model with its effort. | `prompt-input`, `model-selector` |
+
+Left out on purpose: a glowing orb, sparkle icons, a gradient and "How can I help you today?".
+
+## Props
+
+| Prop | Description |
+| --- | --- |
+| `brand` | The assistant's name, in the sidebar, on its replies and in the prompt. |
+| `examples` | The three asks offered on a new chat. |

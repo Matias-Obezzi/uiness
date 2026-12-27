@@ -9,6 +9,10 @@ Pages assembled from blocks drift toward the same template: a gradient headline 
 
 ## 1. Ask before you build
 
+If the project has a `DESIGN.md`, read it first: its direction, rules and words come before anything below. If it has no direction yet, pick one with the user (a uiness direction such as `direction-editorial` or `direction-utility`, listed at `https://uiness.vercel.app/docs/directions.md`) before building, and write it down.
+
+When a uiness template is close to the page asked for (`template-devtool`, `template-studio`, `template-store`, `template-dashboard`, `template-event`, `template-agent`), start from it and replace its content instead of assembling from scratch.
+
 Answer these four, from what the user gave you. Ask for whatever is missing instead of filling it in:
 
 1. **Who opens this page, and what do they need to decide or do?** That picks the first thing on the screen.

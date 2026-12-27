@@ -1,0 +1,220 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`formatters > github annotations 1`] = `
+"::error file=src/hero.tsx,line=4,col=22,title=slop-lint gradient-text::Gradient text (\`bg-clip-text\` with \`text-transparent\`) is the most common sign of a generated page. Use \`text-foreground\`, and the theme’s \`primary\` once for the thing to click.
+::warning file=src/hero.tsx,line=4,col=53,title=slop-lint filler-copy::“Seamless” could be on any product. Say the specific claim, the number, or what the user gets.
+::warning file=src/hero.tsx,line=4,col=63,title=slop-lint filler-copy::“effortless” could be on any product. Say the specific claim, the number, or what the user gets.
+::warning file=src/hero.tsx,line=5,col=21,title=slop-lint raw-color::\`text-gray-500\` is a raw color: it ignores dark mode and custom themes. Use \`text-muted-foreground\`.
+::warning file=src/hero.tsx,line=5,col=36,title=slop-lint fake-proof::Social proof with no source: “Trusted by”, “10k+ users”, a row of five stars. Use real numbers with their source, or remove it.
+::error title=slop-lint overflow::The page is 420px wide in a 360px screen. (http://localhost:3000/ at 360px)
+"
+`;
+
+exports[`formatters > sarif 2.1.0 1`] = `
+"{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "slop-lint",
+          "informationUri": "https://uiness.vercel.app/docs/slop-lint",
+          "rules": [
+            {
+              "id": "gradient-text",
+              "shortDescription": {
+                "text": "Gradient text"
+              },
+              "fullDescription": {
+                "text": "Gradient text (\`bg-clip-text\` with \`text-transparent\`) is the most common sign of a generated page. Use \`text-foreground\`, and the theme’s \`primary\` once for the thing to click."
+              },
+              "helpUri": "https://uiness.vercel.app/docs/slop-lint#gradient-text",
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "raw-color",
+              "shortDescription": {
+                "text": "Raw colors"
+              },
+              "fullDescription": {
+                "text": "A raw color ignores dark mode and custom themes. Use a theme token."
+              },
+              "helpUri": "https://uiness.vercel.app/docs/slop-lint#raw-color",
+              "defaultConfiguration": {
+                "level": "warning"
+              }
+            },
+            {
+              "id": "filler-copy",
+              "shortDescription": {
+                "text": "Filler copy"
+              },
+              "fullDescription": {
+                "text": "Words that could be on any product. Say the specific claim, the number, or what the user gets."
+              },
+              "helpUri": "https://uiness.vercel.app/docs/slop-lint#filler-copy",
+              "defaultConfiguration": {
+                "level": "warning"
+              }
+            },
+            {
+              "id": "fake-proof",
+              "shortDescription": {
+                "text": "Proof with no source"
+              },
+              "fullDescription": {
+                "text": "Social proof with no source: “Trusted by”, “10k+ users”, a row of five stars. Use real numbers with their source, or remove it."
+              },
+              "helpUri": "https://uiness.vercel.app/docs/slop-lint#fake-proof",
+              "defaultConfiguration": {
+                "level": "warning"
+              }
+            },
+            {
+              "id": "overflow",
+              "shortDescription": {
+                "text": "Horizontal overflow"
+              },
+              "fullDescription": {
+                "text": "The page is wider than the screen, so it scrolls sideways. Let the widest element wrap or shrink."
+              },
+              "helpUri": "https://uiness.vercel.app/docs/slop-lint#overflow",
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "gradient-text",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Gradient text (\`bg-clip-text\` with \`text-transparent\`) is the most common sign of a generated page. Use \`text-foreground\`, and the theme’s \`primary\` once for the thing to click."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/hero.tsx"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "filler-copy",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "“Seamless” could be on any product. Say the specific claim, the number, or what the user gets."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/hero.tsx"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 53
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "filler-copy",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "“effortless” could be on any product. Say the specific claim, the number, or what the user gets."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/hero.tsx"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 63
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "raw-color",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "\`text-gray-500\` is a raw color: it ignores dark mode and custom themes. Use \`text-muted-foreground\`."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/hero.tsx"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "fake-proof",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "Social proof with no source: “Trusted by”, “10k+ users”, a row of five stars. Use real numbers with their source, or remove it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/hero.tsx"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 36
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "overflow",
+          "ruleIndex": 4,
+          "level": "error",
+          "message": {
+            "text": "The page is 420px wide in a 360px screen. (http://localhost:3000/ at 360px)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://localhost:3000/"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+"
+`;

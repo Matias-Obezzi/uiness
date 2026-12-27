@@ -98,6 +98,13 @@ const features = [
       'Interface sounds synthesized with the Web Audio API, no audio files, off until visitors turn them on.',
   },
   {
+    title: 'Slop Lint',
+    pkg: 'slop-lint',
+    href: '/docs/slop-lint',
+    description:
+      'A linter for the patterns that make generated interfaces look alike, in the code and in the rendered page at phone width.',
+  },
+  {
     title: 'Motion',
     href: '/docs/motion/spotlight',
     description:

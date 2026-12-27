@@ -1,0 +1,39 @@
+A product page for a screen print, set like a printed catalogue. It shows what someone checks before paying (the colourway, the size, the frame, the price, the paper, the delivery time, the returns) and the reviews, the critical ones included.
+
+<BlockPreview name="template-store" theme="Paper" />
+
+<Install name="template-store" />
+
+```tsx
+import { TemplateStore } from '@/components/template-store'
+
+<TemplateStore
+  brand="Fold & Ferry"
+  series="Tidewater"
+  name="Low Water"
+  description="The estuary at low tide, pulled in six inks on 300 gsm cotton paper."
+/>
+```
+
+Variants, sizes, details and reviews are written in the file for a fictional shop. Replace them with yours, and pass `onAddToCart` to Product 02 to reach your cart.
+
+## What it shows and why
+
+| Section | What it proves | Built with |
+| --- | --- | --- |
+| Series and rating | Where the print sits in the shop, and how buyers rated it, linked to the reviews. | `rating` |
+| Product | The print in four colourways, framed or not, in two sizes, with the price following the choice. A sold out colourway says so and nothing more. | Product 02 |
+| Before you buy | Paper and inks, sizes and frames, shipping with prices and times, returns. In an accordion, so the answers are one click away and still found by find in page. | `accordion` |
+| Reviews | The score, how it splits, and every review, with filters and sort. The three star review about a slow delivery stays. | `review-summary` |
+
+Left out on purpose: a countdown, "12 people are viewing this", a low stock warning and a discount banner. None of them would be true.
+
+## Props
+
+| Prop | Description |
+| --- | --- |
+| `brand` | The shop's name, in the header and footer. |
+| `series` | The series the print belongs to: the page's main heading. |
+| `seriesDescription` | A sentence on the series. |
+| `name` | The print's name, above its price. |
+| `description` | What it is and what it is made of. |

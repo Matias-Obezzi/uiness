@@ -12,6 +12,7 @@
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "lint:react": "eslint --max-warnings 0 \"packages/ui/registry/**/*.{ts,tsx}\"",
+    "lint:slop": "pnpm --filter @uiness/slop-lint build && node packages/slop-lint/dist/cli.mjs packages/ui/registry --rule gradient-text --rule default-ai-palette --format github",
     "typecheck": "turbo run typecheck",
     "changeset": "changeset",
     "changeset:version": "changeset version",

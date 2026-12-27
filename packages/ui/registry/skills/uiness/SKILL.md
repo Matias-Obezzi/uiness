@@ -78,7 +78,7 @@ Pages put together from blocks drift toward the same template. When choosing and
 - **Real copy.** Specific words and numbers, no "Unlock the power of", no lorem ipsum, no signup form that sends nothing. If the copy is not known yet, ask for it.
 - **Check it on a phone.** Look at the page at 360px before calling it done: nothing past the edge, no controls on top of each other.
 
-For a whole page, use the `uiness-page` skill if it is installed, or start from the matching prompt at `https://uiness.vercel.app/docs/prompts.md`. To review a page for the template look, `uiness-design-review`; to add motion, `uiness-motion`. Without them, read them at `https://uiness.vercel.app/skills/<name>/SKILL.md`.
+For a whole page, use the `uiness-page` skill if it is installed, or start from the matching prompt at `https://uiness.vercel.app/docs/prompts.md`. To review a page for the template look, `uiness-design-review` (and `npx @uiness/slop-lint`); to add motion, `uiness-motion`; to change how a screen feels, `uiness-refine`. If the project has a `DESIGN.md`, read it first and follow it (`uiness-taste` keeps it). Without them, read them at `https://uiness.vercel.app/skills/<name>/SKILL.md`.
 
 ## Packages
 

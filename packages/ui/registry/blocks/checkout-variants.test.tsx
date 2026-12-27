@@ -28,6 +28,7 @@ beforeAll(() => {
 
 afterEach(() => {
   reduce = false
+  vi.useRealTimers()
 })
 
 const items = [
@@ -113,6 +114,9 @@ describe('Checkout02', () => {
 
 describe('Checkout03', () => {
   it('checks each step, prices the delivery day and edits from the review', async () => {
+    // A Wednesday, so tomorrow is a delivery day (Sundays are skipped).
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date(2026, 5, 3, 10))
     const user = userEvent.setup()
     const onPlaceOrder = vi.fn()
     render(<Checkout03 items={items} onPlaceOrder={onPlaceOrder} />)

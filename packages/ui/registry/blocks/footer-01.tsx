@@ -184,7 +184,7 @@ function Footer01({
             >
               <span
                 aria-hidden
-                className="flex size-8 items-center justify-center overflow-hidden rounded-lg bg-linear-to-br from-primary to-primary/70 text-primary-foreground shadow-sm transition-transform duration-(--duration-normal,200ms) ease-(--easing-spring,ease-out) group-hover:-rotate-6 group-hover:scale-105 motion-reduce:transition-none [&_svg]:size-4"
+                className="flex size-8 items-center justify-center overflow-hidden rounded-lg bg-primary text-primary-foreground [&_svg]:size-4"
               >
                 {brand.logo ?? brand.name.charAt(0)}
               </span>
@@ -322,9 +322,7 @@ function Footer01({
           aria-hidden
           className="pointer-events-none mx-auto -mb-[3cqw] max-w-6xl select-none overflow-hidden px-6 pt-10 text-center font-bold text-[min(16cqw,12rem)] leading-none tracking-tighter"
         >
-          <span className="bg-linear-to-b from-foreground/15 to-foreground/0 bg-clip-text text-transparent">
-            {brand.name}
-          </span>
+          <span className="text-foreground/10">{brand.name}</span>
         </div>
       )}
 

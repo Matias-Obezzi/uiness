@@ -31,6 +31,7 @@ jobs:
           restore-keys: turbo-${{ runner.os }}-
       - run: pnpm lint
       - run: pnpm lint:react
+      - run: pnpm lint:slop
       - run: pnpm typecheck $AFFECTED
       - run: pnpm test $AFFECTED
       - run: pnpm build $AFFECTED
