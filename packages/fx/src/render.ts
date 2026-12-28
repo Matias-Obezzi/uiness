@@ -170,6 +170,6 @@ export function isAnimated(effects: EffectInput): boolean {
 
 export function needsPixels(effects: EffectInput): boolean {
   return flattenEffects(effects).some(
-    (e: Effect) => e.pixel || e.name === 'halftone' || e.name === 'ascii',
+    (e: Effect) => e.pixel || e.name === 'halftone' || e.name === 'ascii' || e.name === 'lines',
   )
 }

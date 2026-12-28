@@ -111,6 +111,10 @@ const PROOF = new RegExp(
 const EMOJI =
   '(?:(?![\\u2605\\u2606\\u2713-\\u2718])[\\u{1F300}-\\u{1FAFF}\\u{1F000}-\\u{1F2FF}\\u{2600}-\\u{27BF}\\u{2B50}\\u{2B55}])'
 const HEADING = '(?:h[1-6]|[A-Z]\\w*(?:Title|Heading))'
+const GRADIENT_CLASS =
+  /^bg-(gradient-to-|linear-|radial|conic|\[(?:repeating-)?(?:linear|radial|conic)-gradient)/
+const TEXTURE =
+  /GradientSurface|MeshGradient|NoiseTexture|noise|grain|feTurbulence|halftone|dither|fluted/i
 
 function isTile(list: Token[]): boolean {
   // At least 2rem: smaller ones are bullets and check marks.
@@ -418,6 +422,58 @@ export const rules: Rule[] = [
         ),
         ...(/\.mdx$/i.test(src.file) ? emojiAt(new RegExp(`^#{1,6}\\s+${EMOJI}`, 'gmu')) : []),
       ]
+    },
+  },
+  {
+    id: 'smooth-gradient',
+    severity: 'warn',
+    kind: 'source',
+    title: 'Smooth gradients on big surfaces',
+    message:
+      'A perfectly smooth gradient across a whole surface looks like plastic, a common sign of a generated page. Add texture (the `gradient-surface` or `noise-texture` components, grain, halftone) or use a flat color.',
+    url: `${DOCS}#smooth-gradient`,
+    check: (src) => {
+      if (TEXTURE.test(src.text)) return []
+      const gradient = /(?:linear|radial|conic)-gradient\(/
+      const fills = (list: Token[]) =>
+        has(list, /^(-?inset-(?![xyse]-)[\w.[\]-]+|size-full|(min-)?h-(screen|dvh|svh|lvh))$/) ||
+        (has(list, /^h-full$/) && has(list, /^w-full$/))
+      const fromClasses = eachClass(src, (list, span) => {
+        const g = has(list, GRADIENT_CLASS)
+        if (!g || !fills(list)) return undefined
+        // Not surfaces: text gradients, controls and labels, discs, blurred glows, images, and
+        // fades to transparent or translucent black or white, which are scrims over something else.
+        const skip =
+          has(list, /^(bg-clip-text|rounded-full|blur(-.+)?)$/) ||
+          /^(a|button|span|svg|path|circle|rect)$/.test(span.tag ?? '') ||
+          list.some((t) => /url\(|transparent/.test(t.base)) ||
+          has(list, /^(from|via|to)-([\w-]+\/0|(black|white)\/[\w.[\]]+)$/)
+        return skip ? undefined : { index: g.index }
+      })
+      // Inline styles: a background gradient on an element with a filling class.
+      const attrs = src.classes.filter((s) => s.tag)
+      const fromStyles = src.css
+        ? []
+        : [...src.code.matchAll(new RegExp(gradient.source, 'g'))].flatMap((m) => {
+            const i = m.index ?? 0
+            if (!/background(?:-image)?\s*:\s*['"`]?$/.test(src.code.slice(i - 40, i))) return []
+            const open = src.code.lastIndexOf('<', i)
+            const own = attrs.find((s) => s.tagAt === open)
+            const style = src.code.slice(i, src.code.indexOf('>', i) + 1 || i + 300)
+            return own && fills(tokens(own)) && !/url\(|transparent/.test(style)
+              ? [{ index: i }]
+              : []
+          })
+      // CSS on the page itself.
+      const fromCss = [...src.code.matchAll(/([^{};]*)\{([^{}]*)\}/g)].flatMap((m) => {
+        const page = (m[1] ?? '').split(',').some((s) => /^(html|body|:root)$/.test(s.trim()))
+        const body = m[2] ?? ''
+        const g = gradient.exec(body)
+        return page && g && !/url\(/.test(body)
+          ? [{ index: (m.index ?? 0) + (m[1] ?? '').length + 1 + g.index }]
+          : []
+      })
+      return [...fromClasses, ...fromStyles, ...fromCss]
     },
   },
   {

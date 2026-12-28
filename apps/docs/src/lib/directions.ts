@@ -1,3 +1,4 @@
+import type { GradientSurfaceFinish, GradientSurfaceShape } from '@/components/ui/gradient-surface'
 import type { FontName } from './fonts'
 import { type MotionLevel, presets, type ThemePreset, type ThemeVars } from './themes'
 
@@ -65,18 +66,21 @@ function palette(p: Palette): ThemeVars {
 export interface Direction extends ThemePreset {
   /** One line on what it is for. */
   summary: string
+  /** The gradient surface that fits it, painted in its chart colors. */
+  gradient: { shape: GradientSurfaceShape; surface: GradientSurfaceFinish; texture: number }
 }
 
 const direction = (
   name: string,
   summary: string,
-  look: { radius: number; font: FontName; motion: MotionLevel },
+  look: { radius: number; font: FontName; motion: MotionLevel; gradient: Direction['gradient'] },
   light: Palette,
   dark: Palette,
   base: ThemePreset['theme']['base'] = 'neutral',
 ): Direction => ({
   name,
   summary,
+  gradient: look.gradient,
   theme: {
     base,
     accent: 'none',
@@ -92,7 +96,12 @@ export const directions: Direction[] = [
   direction(
     'Editorial',
     'Serif headlines in ink on warm paper, for publications and long reads.',
-    { radius: 0.3, font: 'editorial', motion: 'reduced' },
+    {
+      radius: 0.3,
+      font: 'editorial',
+      motion: 'reduced',
+      gradient: { shape: 'radial', surface: 'grain', texture: 0.5 },
+    },
     {
       bg: 'oklch(0.97 0.012 85)',
       card: 'oklch(0.985 0.008 85)',
@@ -137,7 +146,12 @@ export const directions: Direction[] = [
   direction(
     'Swiss',
     'A grotesk on white, square corners and one red, for clear grids.',
-    { radius: 0, font: 'grotesk', motion: 'full' },
+    {
+      radius: 0,
+      font: 'grotesk',
+      motion: 'full',
+      gradient: { shape: 'linear', surface: 'ribbed', texture: 0.6 },
+    },
     {
       bg: 'oklch(1 0 0)',
       fg: 'oklch(0.15 0 0)',
@@ -179,7 +193,12 @@ export const directions: Direction[] = [
   direction(
     'Terminal',
     'Mono everywhere, phosphor green on near black, for developer tools.',
-    { radius: 0, font: 'mono', motion: 'none' },
+    {
+      radius: 0,
+      font: 'mono',
+      motion: 'none',
+      gradient: { shape: 'linear', surface: 'dither', texture: 0.6 },
+    },
     {
       bg: 'oklch(0.97 0.01 140)',
       card: 'oklch(0.99 0.005 140)',
@@ -222,7 +241,12 @@ export const directions: Direction[] = [
   direction(
     'Paper',
     'A humanist sans on warm off-white with soft corners, for calm products.',
-    { radius: 0.625, font: 'humanist', motion: 'full' },
+    {
+      radius: 0.625,
+      font: 'humanist',
+      motion: 'full',
+      gradient: { shape: 'mesh', surface: 'grain', texture: 0.25 },
+    },
     {
       bg: 'oklch(0.975 0.01 80)',
       card: 'oklch(0.99 0.006 80)',
@@ -267,7 +291,12 @@ export const directions: Direction[] = [
   direction(
     'Brutal',
     'Black lines, yellow and square corners at full contrast, for loud launches.',
-    { radius: 0, font: 'brutal', motion: 'reduced' },
+    {
+      radius: 0,
+      font: 'brutal',
+      motion: 'reduced',
+      gradient: { shape: 'radial', surface: 'halftone', texture: 0.8 },
+    },
     {
       bg: 'oklch(0.98 0.01 95)',
       card: 'oklch(1 0 0)',
@@ -317,7 +346,12 @@ export const directions: Direction[] = [
   direction(
     'Soft',
     'Muted pastels and generous corners, for friendly consumer apps.',
-    { radius: 1, font: 'soft', motion: 'full' },
+    {
+      radius: 1,
+      font: 'soft',
+      motion: 'full',
+      gradient: { shape: 'mesh', surface: 'silk', texture: 0.5 },
+    },
     {
       bg: 'oklch(0.985 0.006 300)',
       card: 'oklch(1 0 0)',
@@ -370,6 +404,7 @@ export const directions: Direction[] = [
     // Built from the pickers alone: zinc, blue and a small radius are already an app.
     name: 'Utility',
     summary: 'Neutral, tight and blue, for dashboards and admin tools.',
+    gradient: { shape: 'linear', surface: 'grain', texture: 0.2 },
     theme: {
       base: 'zinc',
       accent: 'blue',
@@ -382,7 +417,12 @@ export const directions: Direction[] = [
   direction(
     'Luxe',
     'A serif display and a quiet gold on deep black, for premium brands.',
-    { radius: 0.3, font: 'luxe', motion: 'full' },
+    {
+      radius: 0.3,
+      font: 'luxe',
+      motion: 'full',
+      gradient: { shape: 'ribbon', surface: 'metal', texture: 0.6 },
+    },
     {
       bg: 'oklch(0.975 0.008 85)',
       card: 'oklch(0.99 0.005 85)',
@@ -426,7 +466,12 @@ export const directions: Direction[] = [
   direction(
     'Civic',
     'Plain, legible type and an accessible blue, for public services and forms.',
-    { radius: 0.3, font: 'civic', motion: 'reduced' },
+    {
+      radius: 0.3,
+      font: 'civic',
+      motion: 'reduced',
+      gradient: { shape: 'radial', surface: 'thread', texture: 0.3 },
+    },
     {
       bg: 'oklch(1 0 0)',
       fg: 'oklch(0.2 0.01 250)',
@@ -471,7 +516,12 @@ export const directions: Direction[] = [
   direction(
     'Playful',
     'Round corners, chunky type and a bright pink, for games and kids.',
-    { radius: 1, font: 'playful', motion: 'full' },
+    {
+      radius: 1,
+      font: 'playful',
+      motion: 'full',
+      gradient: { shape: 'ribbon', surface: 'halftone', texture: 0.6 },
+    },
     {
       bg: 'oklch(0.99 0.01 90)',
       card: 'oklch(1 0 0)',

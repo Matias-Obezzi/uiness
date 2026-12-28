@@ -179,3 +179,35 @@ import { Waitlist05 } from '@/components/waitlist-05'
 | `labels` | `emailTitle`, `emailDescription`, `email`, `placeholder`, `continue`, `invalid`, `error`, `changeEmail`, `role`, `teamSize`, `useCases`, `firstProject`, `firstProjectPlaceholder`, `submit`, `pending`, `reviewTitle`, `reviewDescription` (with `{email}`), `applied`, `inReview`, `access` and `accessDescription`. |
 
 Each question is a group named by its title, and focus moves to it as the card changes. The Next and Previous buttons and the progress line come from the questionnaire's own labels.
+
+## Waitlist 06
+
+A teaser for before launch: the whole screen a slow mesh of color under film grain, the product name set large, one sentence and one email field. Joining swaps the field for a one line thank you.
+
+<BlockPreview name="waitlist-06" />
+
+<Install name="waitlist-06" />
+
+```tsx
+import { Waitlist06 } from '@/components/waitlist-06'
+
+<Waitlist06
+  name="Quire"
+  description="A paper notebook that files your handwriting by what it says."
+  onJoin={async (email) => {
+    const res = await fetch('/api/waitlist', { method: 'POST', body: JSON.stringify({ email }) })
+    if (!res.ok) throw new Error('We could not add you just now. Try again later.')
+  }}
+/>
+```
+
+The words sit right on the color, in the foreground color, so the default colors are the theme chart colors mixed well into the page background. If you pass your own, keep them close to the background so the text still reads. The mesh drifts slowly and holds still with reduced motion.
+
+| Prop | Description |
+| --- | --- |
+| `name` | The product name, set large. It is the heading. |
+| `description` | One sentence about it. `null` hides it. |
+| `onJoin` | Called with the address. Return a promise to show the pending state; throw an `Error` to show its message. |
+| `note` | A small line under the field. `null` hides it. |
+| `colors` | Two to five CSS colors for the background. Keep them close to the page background. |
+| `labels` | `email`, `placeholder`, `submit`, `pending`, `invalid`, `error` and `joined` (with `{email}`). |

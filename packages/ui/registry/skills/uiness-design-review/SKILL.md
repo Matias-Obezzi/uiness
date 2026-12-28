@@ -28,7 +28,7 @@ Search the files of the page for each pattern. Each hit is a candidate, not an a
 
 ## 2. Fix what you found
 
-- **Gradient text, gradients, glows:** use theme tokens. Headlines in `text-foreground`, one accent with `primary` for the main action, `bg-muted` or `bg-card` for surfaces. A background that has a job (a hero image, a glass panel over a scene) can stay; decoration goes.
+- **Gradient text, gradients, glows:** use theme tokens. Headlines in `text-foreground`, one accent with `primary` for the main action, `bg-muted` or `bg-card` for surfaces. A background that has a job (a hero image, a glass panel over a scene) can stay; decoration goes. A large gradient that stays gets texture: `gradient-surface` with a surface such as grain or halftone, in theme colors.
 - **Raw colors:** map each one to its token (`bg-background`, `text-muted-foreground`, `border`, `bg-primary`, `--chart-1` to `--chart-5` for data).
 - **Eyebrows:** remove them, unless the line says something specific (a version, a date, a status, the section of the docs). With uiness blocks, drop the `eyebrow` prop: it is off by default.
 - **Card rows:** turn them into what the content is. A list with short bold leads, a table for things to compare, one wide visual with captions, or merge them into fewer, more specific claims. Keep a grid only for items that are really parallel (plans, team members, products).

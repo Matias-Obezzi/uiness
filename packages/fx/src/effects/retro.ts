@@ -172,39 +172,83 @@ export function glitch({
 export interface HalftoneOptions {
   /** Cell size in px. Default 6. */
   size?: number
+  /** Screen angle in degrees. Default 45, the angle print uses for black ink; 0 is a square grid. */
+  angle?: number
   /** Dot color. Default black. */
   color?: string | RGB
   /** Paper color. Default white. */
   background?: string | RGB
 }
 
-/** Newspaper dots: bigger where the image is darker. */
+/** Newspaper dots on a rotated screen: bigger where the image is darker. */
 export function halftone({
   size = 6,
+  angle = 45,
   color = '#000000',
   background = '#ffffff',
 }: HalftoneOptions = {}): Effect {
   const ink = toRGB(color)
   const paper = toRGB(background)
+  const a = (angle * Math.PI) / 180
+  const cos = Math.cos(a)
+  const sin = Math.sin(a)
   return defineEffect({
     name: 'halftone',
-    key: keyOf('halftone', { size, color, background }),
+    key: keyOf('halftone', { size, angle, color, background }),
     draw: (env) => {
       const { ctx, width, height } = env
-      const cells = cellLuminance(env.read(), size)
+      const pixels = env.read()
       ctx.fillStyle = `rgb(${paper.join(',')})`
       ctx.fillRect(0, 0, width, height)
       ctx.fillStyle = `rgb(${ink.join(',')})`
       const maxRadius = (size / 2) * 1.15
-      for (const cell of cells) {
-        const radius = maxRadius * Math.sqrt(1 - cell.luminance / 255)
-        if (radius <= 0.2) continue
-        ctx.beginPath()
-        ctx.arc(cell.x + size / 2, cell.y + size / 2, radius, 0, Math.PI * 2)
-        ctx.fill()
+      // Walk the rotated grid over the canvas: u, v are screen coordinates, x, y image ones.
+      const corners = [0, width].flatMap((x) => [0, height].map((y) => [x, y] as const))
+      const us = corners.map(([x, y]) => x * cos + y * sin)
+      const vs = corners.map(([x, y]) => -x * sin + y * cos)
+      ctx.beginPath()
+      for (let j = Math.floor(Math.min(...vs) / size); j < Math.max(...vs) / size; j++) {
+        for (let i = Math.floor(Math.min(...us) / size); i < Math.max(...us) / size; i++) {
+          const u = (i + 0.5) * size
+          const v = (j + 0.5) * size
+          const x = u * cos - v * sin
+          const y = u * sin + v * cos
+          const l = areaLuminance(pixels, x, y, size)
+          if (l === undefined) continue
+          const radius = maxRadius * Math.sqrt(1 - l / 255)
+          if (radius <= 0.2) continue
+          ctx.moveTo(x + radius, y)
+          ctx.arc(x, y, radius, 0, Math.PI * 2)
+        }
       }
+      ctx.fill()
     },
   })
+}
+
+/**
+ * Average luminance of the `size` square centered on (x, y), clipped to the image.
+ * `undefined` when the square misses the image.
+ */
+export function areaLuminance(
+  { data, width, height }: Pixels,
+  x: number,
+  y: number,
+  size: number,
+): number | undefined {
+  const x0 = Math.max(0, Math.round(x - size / 2))
+  const x1 = Math.min(width, Math.round(x + size / 2))
+  const y0 = Math.max(0, Math.round(y - size / 2))
+  const y1 = Math.min(height, Math.round(y + size / 2))
+  if (x1 <= x0 || y1 <= y0) return undefined
+  let sum = 0
+  for (let yy = y0; yy < y1; yy++) {
+    for (let xx = x0; xx < x1; xx++) {
+      const i = (yy * width + xx) * 4
+      sum += luminance(data[i] as number, data[i + 1] as number, data[i + 2] as number)
+    }
+  }
+  return sum / ((x1 - x0) * (y1 - y0))
 }
 
 export interface AsciiOptions {

@@ -160,7 +160,7 @@ export function parse(file: string, text: string): Source {
   } else if (!css) {
     // `=>` and `->` are arrows, and text with `;` or `=` is code between generics, not JSX text.
     for (const m of code.matchAll(
-      /(?<![=-])>([^<>{};=]*[A-Za-z\p{Extended_Pictographic}][^<>{};=]*)</gu,
+      /(?<![=-])>([^<>{};=]*[A-Za-z★\p{Extended_Pictographic}][^<>{};=]*)</gu,
     )) {
       const start = (m.index ?? 0) + 1
       texts.push({ start, end: start + (m[1] ?? '').length, value: m[1] ?? '' })

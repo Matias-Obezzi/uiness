@@ -198,3 +198,34 @@ Where the browser has CSS scroll-driven animations, the reveal runs on them, wit
 | `primaryAction`, `secondaryAction` | `{ label, href }` for the two buttons. `null` hides one. |
 | `screenshot` | `{ url, src, alt }`: the address in the browser bar and its screenshot. |
 | `features` | `{ title, description? }[]`, the captions that appear beside the screenshot. Up to four fit around it. |
+
+## Hero 07
+
+A hero where the gradient is the picture. The words sit on the page, and under them a full-bleed band of color winds across a dark field like a waveform, woven from fine threads that follow its curves.
+
+<BlockPreview name="hero-07" />
+
+<Install name="hero-07" />
+
+```tsx
+import { Hero07 } from '@/components/hero-07'
+
+<Hero07
+  title="Transcripts that never leave your laptop"
+  description="Murmur records interviews and turns them into searchable text, right on your machine."
+  primaryAction={{ label: 'Download for Mac', href: '/download' }}
+  secondaryAction={{ label: 'How it stays local', href: '/privacy' }}
+  caption="Interview with Dr. Okafor · 41:07"
+/>
+```
+
+No text sits on the color, so the headline keeps full contrast in any theme. The caption gets a solid chip of its own. The band drifts very slowly and holds still with reduced motion.
+
+| Prop | Description |
+| --- | --- |
+| `title` | The headline. |
+| `description` | The lead paragraph. |
+| `primaryAction`, `secondaryAction` | `{ label, href }` for the two buttons. `null` hides one. |
+| `note` | A short line under the buttons. `null` hides it. |
+| `caption` | A small label on the band, on a solid chip. `null` hides it. |
+| `colors` | Two to five CSS colors for the band, from its top edge to its bottom edge. The first also tints the dark field around it. Default theme chart colors. |

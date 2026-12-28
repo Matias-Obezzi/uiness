@@ -17,13 +17,15 @@ pnpm add @uiness/fx
 ## Usage
 
 ```tsx
-import { Fx, pixelate, palette, palettes, dither, crt } from '@uiness/fx'
+import { Fx, pixelate, palette, palettes, dither, crt, fluted, grain } from '@uiness/fx'
 
 <Fx src="/photo.jpg" alt="Photo" effects={[pixelate(6), palette(palettes.gameboy)]} />
 
 <Fx src="/photo.jpg" effects={[dither({ method: 'floyd-steinberg', palette: palettes.pico8 })]} resolution={320} />
 
 <Fx src="/photo.jpg" effects={crt()} /> // animated grain, renders at 30 fps
+
+<Fx src="/photo.jpg" effects={[fluted({ width: 32 }), grain(0.1)]} /> // reeded glass and film grain, still
 ```
 
 The component draws the image into a `<canvas role="img">`, runs the effects in order and upscales without smoothing when the canvas is smaller than its box.
@@ -59,9 +61,12 @@ A ref gives you `canvas`, `render()` and `toDataURL()`.
 | `palette(colors)` | pixels | Nearest color. `palettes.mono`, `gray4`, `gameboy`, `cga`, `pico8` included. |
 | `dither(options)` | pixels | `bayer` (2, 4 or 8), `floyd-steinberg`, `atkinson`, to `levels` or a `palette`. |
 | `scanlines()`, `vignette()`, `chromatic(offset)` | pixels | |
-| `noise(amount, { animated })` | pixels | Film grain, seeded. |
+| `noise(amount, { animated })` | pixels | Even noise on every pixel, seeded. |
+| `grain(amount, { size, animated })` | pixels | Film grain, seeded: clumps over `size` px and is strongest in the midtones. Static unless `animated`. |
 | `glitch({ intensity, animated })` | pixels | Displaced slices with channel shift, flickers between frames. |
-| `halftone({ size })` | canvas | Newspaper dots. |
+| `halftone({ size, angle, color, background })` | canvas | Dots on a screen turned to `angle` (45 by default, as print does for black ink), bigger where the image is darker. Black on white by default. |
+| `lines({ spacing, angle, color, background })` | canvas | Parallel lines that swell where the image is dark, like an engraving. Horizontal by default, black on white. |
+| `fluted({ width, strength, angle })` | pixels | The image through fluted glass: each flute squeezes a wider strip, lit on one side. Vertical by default. |
 | `ascii({ size, chars, colored })` | canvas | Characters by brightness. |
 | `edge()`, `emboss()` | pixels | Sobel edges, relief. |
 | `crt()` | combo | chromatic, scanlines, vignette and live grain. |

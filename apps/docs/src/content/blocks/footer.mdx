@@ -220,3 +220,35 @@ The overlap stays inside the footer: the colored band starts partway down the ca
 ### Accessibility
 
 Each sticker is a draggable button named by its words. Focus one, press space to pick it up, the arrow keys to move it, space to drop it and escape to put it back. Each step is announced. The layer that holds the stickers lets clicks through to the links underneath, and stickers are at least 44px tall. With reduced motion they still grow a little on hover, without animating.
+
+## Footer 06
+
+A plain footer with one strong edge: a thin band along its top, dithered from the page background into the theme colors in hard steps, like an old palette screen. Under it sit the wordmark, plain columns of links and the small print.
+
+<BlockPreview name="footer-06" />
+
+<Install name="footer-06" />
+
+```tsx
+import { Footer06 } from '@/components/footer-06'
+
+<Footer06
+  brand={{ name: 'Tally', href: '/', legalName: 'Tally Books, Lda.' }}
+  description="Bookkeeping for studios of two to twenty."
+  columns={[
+    { title: 'Product', links: [{ label: 'Pricing', href: '/pricing' }] },
+    { title: 'Company', links: [{ label: 'About', href: '/about' }] },
+  ]}
+/>
+```
+
+No text sits on the band, and nothing moves.
+
+| Prop | Description |
+| --- | --- |
+| `brand` | `{ name, href?, logo?, legalName? }` for the wordmark and the copyright. Without a logo the mark shows the first letter. Default `Tally`. |
+| `description` | A line or two under the wordmark. |
+| `columns` | `{ title, links }` for each column of links. Three or four read best. |
+| `copyright` | The line in the bottom bar. Default `© <year> <legalName or name>`. |
+| `legal` | `{ label, href }` for the links in the bottom bar. |
+| `colors` | Two to five CSS colors for the band, from left to right. Default the page background into theme chart colors. |

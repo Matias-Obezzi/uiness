@@ -194,3 +194,40 @@ The card turns solid when the system asks for less transparency or more contrast
 | `period` | Seconds each authenticator code lives, for the ring. `0` hides it. Default `30`. |
 | `defaultMethod`, `defaultDone` | Start on `app` or `backup`, or on the verified screen, for previews and tests. |
 | `labels` | Titles and button text: `title`, `signedInAs` (with `{email}`), `app`, `backup`, `refreshesIn` (with `{seconds}`), `trust`, `verify`, `invalid`, `doneTitle` and more. |
+
+## Auth 05
+
+A sign in split in two: the form on one side, and on the other a panel of color seen through fluted glass, with one short line on a solid chip. On a narrow container the panel shrinks to a short band above the form.
+
+<BlockPreview name="auth-05" />
+
+<Install name="auth-05" />
+
+```tsx
+import { Auth05 } from '@/components/auth-05'
+
+<Auth05
+  brand={{ name: 'Fathom', href: '/' }}
+  tagline="Sunset at 19:42, wind easing to 8 knots by dusk."
+  onSubmit={async ({ email, password }) => {
+    const res = await fetch('/api/login', {
+      method: 'POST',
+      body: JSON.stringify({ email, password }),
+    })
+    if (!res.ok) throw new Error('That email and password do not match.')
+  }}
+/>
+```
+
+The glass holds still. The band on narrow containers leaves the line out, so the form comes first.
+
+| Prop | Description |
+| --- | --- |
+| `brand` | `{ name, href?, logo? }` for the wordmark above the form. Without a logo the mark shows the first letter. Default `Fathom`. |
+| `title`, `description` | The heading and the line under it. |
+| `onSubmit` | Called with `{ email, password }`. Return a promise to show the pending state; throw an `Error` to show its message. |
+| `forgotPasswordHref` | Where "Forgot password?" goes. `null` hides it. |
+| `signUp` | `{ prompt, label, href }` for the line under the form. `{brand}` in `prompt` becomes the brand name. `null` hides it. |
+| `tagline` | One short line on the panel, on wide containers. `null` hides it. |
+| `colors` | Two to five CSS colors for the panel, from its center to its corners. Default theme chart colors. |
+| `labels` | `email`, `emailPlaceholder`, `password`, `forgotPassword`, `showPassword`, `hidePassword`, `submit`, `pending` and `error`. |

@@ -11,7 +11,7 @@ Before you start, read `DESIGN.md` if the project has one: a verb never override
 
 ## The verbs
 
-- **Bolder.** Bigger contrast in the type scale (larger display size, heavier heading weight), one decisive accent use on the main action, larger or full-bleed key visual, fewer competing elements. Not: gradients, glows, more colors, all caps everywhere.
+- **Bolder.** Bigger contrast in the type scale (larger display size, heavier heading weight), one decisive accent use on the main action, larger or full-bleed key visual, fewer competing elements. Not: gradients, glows, more colors, all caps everywhere. If the page already has a gradient, give it texture (`gradient-surface`) instead of more color.
 - **Quieter.** Remove decoration before anything else: shadows, colored backgrounds, borders that separate nothing, badges. One weight step lighter on headings, muted foreground for secondary text, accent only on the main action. Not: lower contrast on body text.
 - **Calmer.** Remove motion that is not feedback, stop loops and autoplay, slow what stays to `--duration-slow`, fewer simultaneous changes. Fewer colors on screen at once. More space between groups.
 - **Denser.** For tools and dashboards: smaller row heights, tighter padding (one step on the spacing scale), compact table and list variants, more on screen without scrolling, smaller body size where it stays readable (never below 13px). Keep touch targets 44px on coarse pointers.

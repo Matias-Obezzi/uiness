@@ -1,0 +1,13 @@
+A perfectly smooth gradient looks like plastic. Real surfaces are never that even: paper has fibers, print has dots, glass has ridges and light catches on folds. Smooth blends also band on wide screens, where the steps between colors show as stripes. A texture laid into the colors fixes both, and makes the gradient look made instead of generated.
+
+Pick colors, a shape and a surface below, then copy the code, download a PNG or copy a prompt for your coding agent.
+
+<GradientStudio />
+
+## Notes
+
+- **Text on top.** A gradient changes color across its area, so check your text against its lightest and its darkest part. It needs 4.5:1 everywhere it sits. A plain panel behind the text is often the simpler fix.
+- **One per page.** A textured gradient draws the eye. Use it once, for the hero or the one section that matters, and keep the rest of the page quiet.
+- **Reduced motion.** With `prefers-reduced-motion`, the surface draws one still frame and stays still. Set `speed={0}` to keep it still for everyone.
+
+Each [direction](/docs/directions) has a surface of its own, which the presets above use. Every prop, the fallback without WebGL and the export methods are in [Gradient surface](/docs/motion/gradient-surface).

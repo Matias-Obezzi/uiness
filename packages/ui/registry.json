@@ -13307,6 +13307,106 @@
       ]
     },
     {
+      "name": "gradient-surface",
+      "type": "registry:ui",
+      "title": "Gradient Surface",
+      "description": "A gradient shape in the theme colors with a texture laid in, from grain and halftone to fluted glass, smoke, silk and liquid metal, painted by a WebGL shader with a canvas fallback.",
+      "registryDependencies": ["@uiness/utils", "@uiness/use-reduced-motion"],
+      "files": [
+        {
+          "path": "registry/ui/gradient-surface.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hero-07",
+      "type": "registry:block",
+      "title": "Hero 07",
+      "description": "A hero where the gradient is the picture: the words on the page over a full-bleed ribbon of color woven from fine threads.",
+      "categories": ["hero"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@uiness/utils", "@uiness/button", "@uiness/gradient-surface"],
+      "files": [
+        {
+          "path": "registry/blocks/hero-07.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "cta-06",
+      "type": "registry:block",
+      "title": "Call to Action 06",
+      "description": "A closing call to action printed in halftone: dots that swell across a band, with the words on a plain card over it.",
+      "categories": ["cta"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@uiness/utils", "@uiness/button", "@uiness/gradient-surface"],
+      "files": [
+        {
+          "path": "registry/blocks/cta-06.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "auth-05",
+      "type": "registry:block",
+      "title": "Auth 05",
+      "description": "A split sign in: the form beside a panel of color seen through fluted glass, which becomes a short band on narrow screens.",
+      "categories": ["auth"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/button",
+        "@uiness/gradient-surface",
+        "@uiness/input",
+        "@uiness/label"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/auth-05.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "waitlist-06",
+      "type": "registry:block",
+      "title": "Waitlist 06",
+      "description": "A full-screen teaser on a slow grainy mesh of theme colors: the product name set large, one sentence and one email field.",
+      "categories": ["waitlist"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@uiness/utils",
+        "@uiness/button",
+        "@uiness/gradient-surface",
+        "@uiness/input",
+        "@uiness/label"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/waitlist-06.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "footer-06",
+      "type": "registry:block",
+      "title": "Footer 06",
+      "description": "A plain footer under a thin band dithered from the page background into the theme colors, with simple columns of links.",
+      "categories": ["footer"],
+      "dependencies": [],
+      "registryDependencies": ["@uiness/utils", "@uiness/gradient-surface"],
+      "files": [
+        {
+          "path": "registry/blocks/footer-06.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "uiness-motion-skill",
       "type": "registry:file",
       "title": "uiness motion skill",

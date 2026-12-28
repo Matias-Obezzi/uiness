@@ -7,6 +7,7 @@ import { CodeBlock } from './code-block'
 import { ComponentPreview } from './component-preview'
 import { DirectionPreview } from './direction-preview'
 import { DocTab, DocTabs } from './doc-tabs'
+import { GradientStudio } from './gradient-studio'
 import { Install, InstallPackage, RegistryConfig, RegistryLink, ShadcnCommand } from './install'
 
 const slug = (children: ReactNode) =>
@@ -98,6 +99,7 @@ export const mdxComponents: MDXComponents = {
   ),
   BlockPreview,
   DirectionPreview,
+  GradientStudio,
   ComponentPreview,
   Install,
   InstallPackage,
