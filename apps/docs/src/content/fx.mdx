@@ -36,6 +36,12 @@ Characters picked by brightness. `colored` keeps the average color of each cell.
 
 <ComponentPreview name="fx-ascii" />
 
+## Textures
+
+Print and glass looks for photos. `halftone` and `lines` redraw the image in ink on paper, black on white unless you pass `color` and `background`. `grain` adds film grain that stays still unless you pass `animated`. `fluted` shows the image through reeded glass. All four are deterministic: the same image and `seed` give the same frame.
+
+<ComponentPreview name="fx-texture-demo" />
+
 ## Custom effects
 
 A pixel effect gets the RGBA buffer and an env with `random()`, `time`, `frame`, `width` and `height`. A draw effect gets the same env plus the 2D context.
@@ -55,9 +61,12 @@ A pixel effect gets the RGBA buffer and an env with `random()`, `time`, `frame`,
 | `palette(colors)` | pixels | Nearest color. `palettes.mono`, `gray4`, `gameboy`, `cga`, `pico8` included. |
 | `dither(options)` | pixels | `bayer` (2, 4 or 8), `floyd-steinberg`, `atkinson`, to `levels` or a `palette`. |
 | `scanlines()`, `vignette()`, `chromatic(offset)` | pixels | |
-| `noise(amount, { animated })` | pixels | Film grain, seeded. |
+| `noise(amount, { animated })` | pixels | Even noise on every pixel, seeded. |
+| `grain(amount, { size, animated })` | pixels | Film grain, seeded: clumps over `size` px and is strongest in the midtones. Static unless `animated`. |
 | `glitch({ intensity, animated })` | pixels | Displaced slices with channel shift, flickers between frames. |
-| `halftone({ size })` | canvas | Newspaper dots. |
+| `halftone({ size, angle, color, background })` | canvas | Dots on a screen turned to `angle` (45 by default, as print does for black ink), bigger where the image is darker. Black on white by default. |
+| `lines({ spacing, angle, color, background })` | canvas | Parallel lines that swell where the image is dark, like an engraving. Horizontal by default, black on white. |
+| `fluted({ width, strength, angle })` | pixels | The image through fluted glass: each flute squeezes a wider strip, lit on one side. Vertical by default. |
 | `ascii({ size, chars, colored })` | canvas | Characters by brightness. |
 | `edge()`, `emboss()` | pixels | Sobel edges, relief. |
 | `sharpen(amount)` | pixels | Each pixel pushed away from the average of its neighbours. |

@@ -53,6 +53,7 @@ const inline = lint({ text: '<h1 className="bg-clip-text text-transparent">Hi</h
 | `filler-copy` | warn | "Seamless", "effortless", "supercharge", "unlock the power of", lorem ipsum. |
 | `fake-proof` | warn | "Trusted by", "10k+ users", five-star rows with no source. |
 | `emoji-icons` | warn | Emoji as feature icons or at the start of headings. |
+| `smooth-gradient` | warn | A smooth gradient filling a surface or the page, with no texture in the file. |
 
 Turn a rule off for one line or a whole file, in any comment syntax:
 

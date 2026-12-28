@@ -53,6 +53,7 @@ const inline = lint({ text: source, file: 'hero.tsx' })
 | `filler-copy` | warn | The specific claim, the number, or what the user gets. |
 | `fake-proof` | warn | Real numbers with their source, or nothing. |
 | `emoji-icons` | warn | An icon from your set, or nothing. |
+| `smooth-gradient` | warn | Texture over the gradient (`gradient-surface`, `noise-texture`), or a flat color. |
 | `overflow` | error | Render mode. Let the widest element wrap or shrink. |
 | `overlap` | error | Render mode. Stack the two, let the row wrap, or reserve room. |
 | `small-target` | warn | Render mode. Grow the hit area to 44px without changing the look. |
@@ -98,6 +99,10 @@ An element with `grid-cols-3` (at any breakpoint) holding three icon tiles, or a
 ### emoji-icons
 
 An emoji as an `icon` value, at the start of a heading, or alone right before one. Reactions, stars and check marks are content and are left alone.
+
+### smooth-gradient
+
+A gradient (`bg-linear-*`, `bg-gradient-to-*`, `bg-radial`, `bg-conic`, or a CSS `linear-gradient()`) on an element that fills its container or the screen (`inset-0`, `min-h-screen`, `h-dvh`, `size-full`, `h-full w-full`), or on `body`, `html` or `:root`. Perfectly smooth, it looks like plastic. Left alone when the file has texture anywhere (`NoiseTexture`, `MeshGradient`, grain, halftone, dither, `feTurbulence`), when an image is layered with it, and for text gradients, fades to transparent, black or white scrims over photos, circles (`rounded-full`) and gradients on buttons, links and spans.
 
 ## Turn a rule off
 

@@ -1,5 +1,6 @@
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { GradientSurface } from '@/components/ui/gradient-surface'
 import { Input } from '@/components/ui/input'
 import { directions } from '~/lib/directions'
 import { fontPairings } from '~/lib/fonts'
@@ -8,9 +9,9 @@ import { presetCss } from '~/lib/themes'
 const bars = [70, 45, 90, 60, 35]
 
 /**
- * A type specimen in one direction: eyebrow, headline, body, actions, a field, chart colors
- * and code, in its own fonts, colors, radius and motion. It always shows the direction, not
- * the reader's theme, and follows the site's light or dark.
+ * A type specimen in one direction: eyebrow, headline, body, actions, a field, chart colors,
+ * its gradient surface and code, in its own fonts, colors, radius and motion. It always shows
+ * the direction, not the reader's theme, and follows the site's light or dark.
  */
 export function DirectionPreview({ name }: { name: string }) {
   const direction = directions.find((d) => d.name === name)
@@ -60,11 +61,18 @@ export function DirectionPreview({ name }: { name: string }) {
               />
             ))}
           </div>
+          {/* No colors: it reads the chart colors of the scope it sits in, this direction's. */}
+          <GradientSurface
+            {...direction.gradient}
+            speed={direction.theme.motion === 'none' ? 0 : 1}
+            className="h-12 w-28 rounded-md border"
+          />
           <code className="rounded-md bg-muted px-2 py-1 text-sm">npm run build</code>
         </div>
       </div>
       <figcaption className="border-t px-4 py-2 text-muted-foreground text-xs">
         {fonts.label}, radius {direction.theme.radius}rem, motion {direction.theme.motion ?? 'full'}
+        , {direction.gradient.shape} gradient with {direction.gradient.surface}
       </figcaption>
     </figure>
   )

@@ -67,6 +67,11 @@ const sections: NavSection[] = [
         'Ten complete looks: colors, fonts, radius and motion, to install.',
       ),
       page(
+        'gradients',
+        'Gradients',
+        'Pick colors, a shape and a texture, then copy code, a PNG or a prompt.',
+      ),
+      page(
         'localization',
         'Localization',
         'Every word of every component in your language, one at a time or all at once.',
@@ -1643,6 +1648,11 @@ const sections: NavSection[] = [
         'A round button that opens into more actions, like drops of liquid',
       ),
       page(
+        'motion/gradient-surface',
+        'Gradient Surface',
+        'A gradient with texture: grain, halftone, glass, silk, metal and more.',
+      ),
+      page(
         'motion/holo-card',
         'Holo Card',
         'A holographic foil card that shimmers and tilts with the pointer.',
@@ -1877,6 +1887,7 @@ const sections: NavSection[] = [
 
 /** Pages that shipped on the same day. Add a batch here when new pages land. */
 const releases: Record<string, string[]> = {
+  '2026-12-28': ['gradients', 'motion/gradient-surface'],
   '2026-12-26': [
     'slop-lint',
     'directions',
@@ -2656,6 +2667,7 @@ const groups: Record<string, Record<string, string[]>> = {
       'drape-background',
       'flickering-grid',
       'flow-field',
+      'gradient-surface',
       'halftone-background',
       'ink-background',
       'light-rays',

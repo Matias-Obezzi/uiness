@@ -246,6 +246,78 @@ describe('rules', () => {
   })
 })
 
+describe('smooth-gradient', () => {
+  const hero = `<div className="absolute inset-0 bg-linear-to-br from-primary to-chart-2" />`
+
+  it('flags a full-bleed gradient with no texture in the file', () => {
+    expect(only('smooth-gradient', hero)).toMatchObject([{ line: 1, column: 34, severity: 'warn' }])
+    expect(
+      only(
+        'smooth-gradient',
+        `<main className="min-h-screen bg-gradient-to-b from-muted to-background" />`,
+      ),
+    ).toHaveLength(1)
+    expect(
+      only(
+        'smooth-gradient',
+        `<div className="h-full w-full" style={{ background: 'radial-gradient(circle, red, blue)' }} />`,
+      ),
+    ).toHaveLength(1)
+    expect(
+      only('smooth-gradient', `body { background: linear-gradient(#fff, #eee); }`, 'a.css'),
+    ).toHaveLength(1)
+  })
+
+  it('leaves textured files, small gradients, text, scrims and images alone', () => {
+    expect(
+      only('smooth-gradient', `import { NoiseTexture } from './noise-texture'\n${hero}`),
+    ).toHaveLength(0)
+    expect(
+      only(
+        'smooth-gradient',
+        `<button className="rounded-md bg-linear-to-r from-primary to-chart-2 px-4">Go</button>`,
+      ),
+    ).toHaveLength(0)
+    expect(
+      only(
+        'smooth-gradient',
+        `<h1 className="size-full bg-linear-to-r from-primary to-chart-2 bg-clip-text">Hi</h1>`,
+      ),
+    ).toHaveLength(0)
+    expect(
+      only(
+        'smooth-gradient',
+        `<div className="absolute inset-0 bg-linear-to-t from-background to-transparent" />`,
+      ),
+    ).toHaveLength(0)
+    expect(
+      only(
+        'smooth-gradient',
+        `<div className="absolute inset-0 bg-linear-to-t from-black/80 to-black/10" /><span className="size-full bg-linear-to-b from-primary to-chart-2" /><div className="absolute inset-0 bg-[radial-gradient(var(--primary),transparent)]" /><div className="size-full" style={{ mask: 'linear-gradient(#000, #000)' }} />`,
+      ),
+    ).toHaveLength(0)
+    expect(
+      only(
+        'smooth-gradient',
+        `<div className="absolute inset-x-0 top-0 h-40 bg-linear-to-b from-muted" />`,
+      ),
+    ).toHaveLength(0)
+    expect(
+      only(
+        'smooth-gradient',
+        `.card { background: linear-gradient(#fff, #eee); }\nbody { background: url(a.png), linear-gradient(#fff, #eee); }`,
+        'a.css',
+      ),
+    ).toHaveLength(0)
+  })
+
+  it('turns off with a comment', () => {
+    expect(
+      only('smooth-gradient', `{/* slop-lint-disable-next-line smooth-gradient */}\n${hero}`),
+    ).toHaveLength(0)
+  })
+})
+
 describe('suppression comments', () => {
   const bad = `<h1 className="bg-clip-text text-transparent bg-white">Hi</h1>`
 

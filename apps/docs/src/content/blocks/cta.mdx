@@ -169,3 +169,32 @@ Keep `highlight` to a few words: it stays on one line so the underline can follo
 | `description` | The line beside the button. `null` hides it. |
 | `action` | `{ label, href }` for the round button. `null` hides it. |
 | `benefits` | The words that scroll along the bottom. An empty list hides the band. |
+
+## Call to Action 06
+
+A closing call to action printed in halftone: a band of dots that swell from left to right on a dark ground, and the words on a plain card laid over its quiet end. On a narrow container a strip of dots shows above the card.
+
+<BlockPreview name="cta-06" />
+
+<Install name="cta-06" />
+
+```tsx
+import { Cta06 } from '@/components/cta-06'
+
+<Cta06
+  title="Proofs on your desk by Thursday"
+  description="Upload a PDF before noon and we ship 25 proof copies the same day."
+  primaryAction={{ label: 'Upload a PDF', href: '/upload' }}
+  secondaryAction={{ label: 'Order paper samples', href: '/samples' }}
+/>
+```
+
+The card is solid, so the text has the same contrast wherever the dots fall. Nothing moves.
+
+| Prop | Description |
+| --- | --- |
+| `title` | The headline. |
+| `description` | The line under the headline. |
+| `primaryAction`, `secondaryAction` | `{ label, href }` for the two buttons. `null` hides one. |
+| `note` | A short line under the buttons. `null` hides it. |
+| `colors` | Two to five CSS colors for the halftone, from the small dots to the big ones. Default theme chart colors. |

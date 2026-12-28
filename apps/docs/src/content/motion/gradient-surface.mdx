@@ -1,0 +1,91 @@
+A gradient with a texture laid into it. A perfectly smooth blend looks like plastic; grain, dots, glass or silk make it feel made.
+
+<ComponentPreview name="gradient-surface-demo" />
+
+## Installation
+
+<Install name="gradient-surface" />
+
+## Usage
+
+```tsx
+import { GradientSurface } from '@/components/ui/gradient-surface'
+
+<GradientSurface shape="ribbon" surface="silk" className="h-96 rounded-xl p-8">
+  <h1>Your content</h1>
+</GradientSurface>
+```
+
+It is a box: size it with `className` and put content inside, which sits on top. To lay it behind other content instead, give it `absolute inset-0` and the parent `relative`.
+
+Three things make a surface: a **shape** that spreads the colors, a **surface** texture laid into them, and the **colors** themselves. The default colors are the theme chart colors, read again when the theme changes, so it follows dark mode. Pass `colors` for your own: two to five CSS colors or variables, from the start of the ramp to its end.
+
+## Surfaces
+
+`texture` sets how strong the surface is, from `0` to `1`, and `scale` the size of its dots, flutes, folds and billows.
+
+<ComponentPreview name="gradient-surface-surfaces-demo" />
+
+| Surface | What it does |
+| --- | --- |
+| `clean` | No texture: the plain gradient. |
+| `grain` | Film grain, so wide blends do not band. |
+| `halftone` | A screen of dots on a dark ground. Each dot grows with its spot on the ramp. |
+| `dither` | Ordered dither between steps of the ramp, like a palette-limited screen. `texture` sets how few steps. |
+| `pixel` | Big square pixels. `texture` sets their size. |
+| `ribbed` | Fluted glass: vertical flutes that bend the gradient behind them, each with its own highlight. |
+| `smoke` | The colors pulled into billows by layered noise. |
+| `silk` | Soft draped folds with a sheen. |
+| `metal` | Liquid chrome: warped bands of bright sky and dark horizon. |
+| `thread` | Fine rounded threads that follow the gradient's contours. |
+
+## Shapes
+
+<ComponentPreview name="gradient-surface-shapes-demo" />
+
+- `linear` runs along `angle`, in degrees as in CSS.
+- `radial` spreads from the center to the corners.
+- `mesh` lets a few points of color drift and melt into each other.
+- `ribbon` lays the ramp in a soft wavy band across a dark field of the first color.
+
+## Export
+
+The ref has `toDataURL(type?)` and `toBlob(type?)`, which return the current frame as an image. PNG unless you ask for another type.
+
+```tsx
+const surface = useRef<GradientSurfaceHandle>(null)
+
+<GradientSurface ref={surface} />
+<Button onClick={() => download(surface.current?.toDataURL())}>Save PNG</Button>
+```
+
+## Props
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `colors` | `--chart-1` to `--chart-5` | Two to five CSS colors, theme variables allowed. |
+| `shape` | `'mesh'` | `'linear'`, `'radial'`, `'mesh'` or `'ribbon'`. |
+| `surface` | `'grain'` | One of the ten surfaces above. |
+| `texture` | `0.5` | How strong the surface is, from `0` to `1`. |
+| `scale` | `1` | Size of the surface's features. |
+| `speed` | `1` | How fast it drifts. `0` holds still. |
+| `angle` | `135` | Direction of the linear shape, in degrees. |
+| `seed` | `0` | Changes the starting pattern, so two surfaces side by side differ. |
+| `ref` | | `toDataURL(type?)` and `toBlob(type?)`. |
+
+It takes every `div` prop too.
+
+## Performance
+
+- A WebGL shader paints it. Every gradient surface on the page shares one WebGL context and copies its frame onto its own canvas. Browsers drop the oldest context once a page holds about sixteen, so a grid of tiles would otherwise go blank.
+- It draws at most 1.5 device pixels per CSS pixel, so a phone with a 3x screen does a quarter of the work.
+- It stops drawing while it is off screen and starts again when it comes back.
+- `smoke` and `metal` do the most work per pixel. On a full-screen hero, prefer the others on slow phones or keep `speed` low.
+
+## Fallback
+
+Without WebGL, a 2D canvas paints the shape on a coarse grid and smooths it up. `clean`, `grain` and `pixel` look the same. `halftone` keeps its dots but on a straight grid instead of an angled one. The other six surfaces, `dither`, `ribbed`, `smoke`, `silk`, `metal` and `thread`, show as grain over the gradient. Before any canvas starts, and without JavaScript, a plain CSS gradient of the same colors fills the box.
+
+## Accessibility
+
+The canvas is decoration: hidden from screen readers and it takes no pointer events. Your content inside stays readable and interactive. With `prefers-reduced-motion` it draws one still frame, and draws again only when its size or props change. Check the contrast of your text against the lightest and darkest parts of the surface.

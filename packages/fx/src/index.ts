@@ -35,6 +35,14 @@ export {
 } from './effects/retro'
 export { blur, type EdgeOptions, edge, emboss } from './effects/stylize'
 export {
+  type FlutedOptions,
+  fluted,
+  type GrainOptions,
+  grain,
+  type LinesOptions,
+  lines,
+} from './effects/texture'
+export {
   duotone,
   hueRotate,
   kaleidoscope,
