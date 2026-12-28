@@ -1,6 +1,6 @@
 {
   "name": "@uiness/sound",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "UI sounds synthesized with the Web Audio API: taps, toggles, success and error, no audio files. Off until the visitor turns them on. Zero dependencies.",
   "keywords": [
     "react",
