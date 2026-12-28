@@ -1,6 +1,6 @@
 {
   "name": "@uiness/slop-lint",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Finds the patterns that make AI-generated interfaces look alike: gradient text, the purple palette, glows, eyebrows, icon card rows, filler copy. In source files, and in a rendered page at phone widths. Zero dependencies.",
   "keywords": [
     "lint",
